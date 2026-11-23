@@ -7,47 +7,22 @@ export(alluvial)
 export(benford)
 export(categorize)
 export(checkdata)
-export(chisqposttest)
-export(crosstable)
-export(dataquality)
-export(outlierdetection)
-export(reportcat)
-export(summarydata)
-export(tableone)
-export(vartree)
-export(venn)
 import(jmvcore)
-importFrom(ComplexUpset,
-  get_size_mode,
-  intersection_size
-)
-importFrom(DiagrammeRsvg,export_svg)
 importFrom(MASS,ginv)
 importFrom(R6,R6Class)
 importFrom(RColorBrewer,brewer.pal.info)
-importFrom(UpSetR,upset)
-importFrom(arsenal,tableby)
 importFrom(benford.analysis,
   benford,
   getSuspects
 )
 importFrom(boot,boot)
 importFrom(classInt,classIntervals)
-importFrom(dbscan,
-  lof,
-  optics
-)
-importFrom(dplyr,inner_join)
 importFrom(easyalluvial,
   add_marginal_histograms,
   alluvial_wide,
   plot_condensation
 )
 importFrom(finalfit,summary_factorlist)
-importFrom(ggVennDiagram,
-  get_shapes,
-  ggVennDiagram
-)
 importFrom(ggalluvial,
   StatStratum,
   geom_alluvium,
@@ -62,13 +37,10 @@ importFrom(ggplot2,
   coord_flip,
   discrete_scale,
   element_text,
-  geom_hline,
-  geom_point,
   geom_text,
   ggplot,
   ggtitle,
   labs,
-  scale_color_manual,
   scale_fill_viridis_d,
   scale_x_reverse,
   scale_y_reverse,
@@ -78,7 +50,6 @@ importFrom(ggplot2,
   theme_grey,
   theme_minimal
 )
-importFrom(ggvenn,ggvenn)
 importFrom(glue,glue)
 importFrom(grDevices,
   adjustcolor,
@@ -86,103 +57,27 @@ importFrom(grDevices,
   colorRampPalette
 )
 importFrom(graphics,par)
-importFrom(grid,
-  grid.text,
-  upViewport
-)
-importFrom(gt,
-  cell_text,
-  cells_column_labels,
-  cols_label,
-  fmt_number,
-  gt,
-  md,
-  opt_stylize,
-  tab_header,
-  tab_options,
-  tab_style
-)
-importFrom(gtExtras,gt_plt_summary)
-importFrom(gtsummary,
-  add_n,
-  add_overall,
-  add_p,
-  add_q,
-  all_categorical,
-  all_continuous,
-  all_stat_cols,
-  as_kable_extra,
-  bold_labels,
-  bold_levels,
-  bold_p,
-  modify_header,
-  style_pvalue,
-  tbl_summary
-)
-importFrom(htmltools,
-  HTML,
-  br,
-  div,
-  em,
-  h3,
-  h4,
-  h5,
-  p,
-  strong
-)
-importFrom(janitor,
-  adorn_pct_formatting,
-  adorn_totals,
-  clean_names,
-  tabyl
-)
-importFrom(jmvcore,
-  .,
-  constructFormula,
-  naOmit,
-  select,
-  toNumeric
-)
-importFrom(kableExtra,
-  kable,
-  kable_styling
-)
-importFrom(labelled,
-  set_variable_labels,
-  var_label
-)
+importFrom(jmvcore,toNumeric)
 importFrom(magrittr,"%>%")
-importFrom(moments,
-  kurtosis,
-  skewness
-)
 importFrom(naniar,mcar_test)
-importFrom(performance,check_outliers)
-importFrom(purrr,partial)
 importFrom(pwr,pwr.chisq.test)
 importFrom(rlang,sym)
 importFrom(scales,percent)
 importFrom(stats,
   binomial,
-  chisq.test,
   cov,
-  fisher.test,
   glm,
   median,
-  p.adjust,
   predict,
   qbeta,
-  qnorm,
   quantile,
   sd,
-  var,
-  xtabs
+  var
 )
 importFrom(stringr,
   str_to_sentence,
   str_to_title
 )
-importFrom(tableone,CreateTableOne)
 importFrom(tangram,html5)
 importFrom(tidyr,
   complete,
@@ -190,7 +85,6 @@ importFrom(tidyr,
 )
 importFrom(utils,
   capture.output,
-  combn,
   sessionInfo,
   tail
 )
@@ -200,5 +94,3 @@ importFrom(visdat,
   vis_guess,
   vis_miss
 )
-importFrom(vtree,vtree)
-importFrom(withr,with_seed)
