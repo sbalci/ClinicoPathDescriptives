@@ -1,0 +1,336 @@
+---
+name: vartree
+title: Variable Tree
+menuGroup: Exploration
+menuSubgroup: ClinicoPath Descriptive Plots
+version: '1.1.6'
+jas: '1.2'
+
+description:
+    main: >
+        Enhanced function for generating comprehensive tree summaries of variables.
+        Supports current CRAN vtree package with advanced styling, statistical summaries,
+        and interpretation features. Consolidates functionality from legacy versions
+        with modern vtree capabilities.
+    R:
+        dontrun: true
+        usage: |
+            # percvarLevel, pruneLevel1, pruneLevel2, followLevel1 and followLevel2 are
+            # 'Level' options. The jamovi compiler forbids a default on those, so the
+            # generated R function takes them as REQUIRED arguments: pass NULL whenever
+            # the variable they belong to is not being used.
+
+            # Basic variable tree
+            vartree(
+                data = histopathology,
+                vars = c("Grade", "Sex"),
+                style = "default",
+                showInterpretation = TRUE,
+                percvarLevel = NULL,
+                pruneLevel1 = NULL,
+                pruneLevel2 = NULL,
+                followLevel1 = NULL,
+                followLevel2 = NULL
+            )
+
+            # Mean and SD of a continuous variable inside every node
+            vartree(
+                data = histopathology,
+                vars = c("Group", "Grade"),
+                summaryvar = "Age",
+                summarylocation = "allnodes",
+                style = "clean",
+                showInterpretation = TRUE,
+                percvarLevel = NULL,
+                pruneLevel1 = NULL,
+                pruneLevel2 = NULL,
+                followLevel1 = NULL,
+                followLevel2 = NULL
+            )
+
+options:
+    - name: data
+      type: Data
+      description:
+          R: >
+            The data as a data frame.
+
+    - name: vars
+      title: Variables
+      type: Variables
+      default: NULL
+      suggested: [ ordinal, nominal ]
+      permitted: [ factor ]
+      description:
+          R: >
+            Categorical variables for tree construction.
+
+    - name: percvar
+      title: Variable for percentage
+      type: Variable
+      default: NULL
+      suggested: [ ordinal, nominal ]
+      permitted: [ factor ]
+      description:
+          R: >
+            Variable for percentage calculations.
+
+    - name: percvarLevel
+      title: Level
+      type: Level
+      variable: (percvar)
+      description:
+          R: >
+            Specific level for percentage calculations.
+
+    - name: summaryvar
+      title: Continuous variable for summaries
+      type: Variable
+      default: NULL
+      suggested: [ continuous ]
+      permitted: [ numeric ]
+      description:
+          R: >
+            Continuous variable for statistical summaries (mean, SD) in tree nodes.
+
+    - name: summarylocation
+      title: 'Summary location'
+      type: List
+      options:
+        - title: 'All nodes'
+          name: allnodes
+        - title: 'Leaf nodes only'
+          name: leafonly
+      default: leafonly
+      description:
+          R: >
+            Where to display statistical summaries in the tree.
+
+    - name: style
+      title: Visual style
+      type: List
+      options:
+        - name: default
+          title: Default
+        - name: clean
+          title: Clean
+        - name: minimal
+          title: Minimal
+      default: default
+      description:
+          R: >
+            Visual style preset: default (gradient-colored nodes and labels), clean
+            (white nodes, uncoloured labels), minimal (vtree's plain layout - one
+            flat tone per level, uncoloured labels, and more space between nodes).
+
+    - name: palette
+      title: Color palette
+      type: List
+      options:
+        - name: default
+          title: Default (vtree)
+        - name: colorblind
+          title: Color-blind safe
+      default: default
+      description:
+          R: >
+            Node fill palette for the default style. 'default' uses vtree's own
+            rotation (reds, blues, greens, ...); 'colorblind' rotates single-hue
+            blue, orange, purple and brown palettes that stay distinct under the
+            common color-vision deficiencies. Ignored by the clean and minimal styles.
+
+    - name: prunebelow
+      title: Prune below
+      type: Variable
+      default: NULL
+      suggested: [ ordinal, nominal ]
+      permitted: [ factor ]
+      description:
+          R: >
+            Variable for conditional pruning of tree branches.
+
+    - name: pruneLevel1
+      title: 'Level 1'
+      type: Level
+      variable: (prunebelow)
+      allowNone: true
+      description:
+          R: >
+            First level for pruning condition.
+
+    - name: pruneLevel2
+      title: 'Level 2'
+      type: Level
+      variable: (prunebelow)
+      allowNone: true
+      description:
+          R: >
+            Second level for pruning condition.
+
+    - name: follow
+      title: Follow below
+      type: Variable
+      default: NULL
+      suggested: [ ordinal, nominal ]
+      permitted: [ factor ]
+      description:
+          R: >
+            Variable for conditional following of tree branches.
+
+    - name: followLevel1
+      title: 'Level 1'
+      type: Level
+      variable: (follow)
+      allowNone: true
+      description:
+          R: >
+            First level for follow condition.
+
+    - name: followLevel2
+      title: 'Level 2'
+      type: Level
+      variable: (follow)
+      allowNone: true
+      description:
+          R: >
+            Second level for follow condition.
+
+    - name: excl
+      title: Missing-value exclusion (NA)
+      type: Bool
+      default: false
+      description:
+          R: >
+            Exclude rows with missing values from analysis.
+
+    - name: vp
+      title: Valid percentages
+      type: Bool
+      default: true
+      description:
+          R: >
+            Calculate percentages based on valid (non-missing) values.
+
+    - name: horizontal
+      title: Horizontal layout
+      type: Bool
+      default: false
+      description:
+          R: >
+            Display tree in horizontal orientation.
+
+    - name: sline
+      title: Same-line labels
+      type: Bool
+      default: true
+      description:
+          R: >
+            Display variable names and values on same line.
+
+    - name: varnames
+      title: Variable names
+      type: Bool
+      default: false
+      description:
+          R: >
+            Show variable names in tree nodes.
+
+    - name: nodelabel
+      title: Node labels
+      type: Bool
+      default: true
+      description:
+          R: >
+            Show labels for tree nodes.
+
+    - name: pct
+      title: Percentages
+      type: Bool
+      default: false
+      description:
+          R: >
+            Display percentages in tree nodes.
+
+    - name: showcount
+      title: Counts
+      type: Bool
+      default: true
+      description:
+          R: >
+            Display counts in tree nodes.
+
+    - name: legend
+      title: Legend
+      type: Bool
+      default: false
+      description:
+          R: >
+            Show legend for tree visualization.
+
+    - name: pattern
+      title: Pattern tree
+      type: Bool
+      default: false
+      description:
+          R: >
+            Generate pattern-based tree analysis.
+
+    - name: sequence
+      title: Sequence tree
+      type: Bool
+      default: false
+      description:
+          R: >
+            Generate sequence-based tree analysis.
+
+    - name: ptable
+      title: Pattern table
+      type: Bool 
+      default: false
+      description:
+          R: >
+            Display pattern table alongside tree.
+
+    - name: mytitle
+      title: Root title
+      type: String
+      default: ''
+      description:
+          R: >
+            Custom title for the tree root.
+
+    - name: useprunesmaller
+      title: Small-node pruning
+      type: Bool
+      default: false
+      description:
+          R: >
+            Enable pruning of nodes with small counts.
+
+    - name: prunesmaller
+      title: 'Prune counts <'
+      type: Integer
+      default: 5
+      description:
+          R: >
+            Minimum count threshold for node pruning.
+
+    - name: showInterpretation
+      title: Interpretation
+      type: Bool
+      default: true
+      description:
+          R: >
+            Generate and display automatic interpretation of tree results.
+
+    - name: maxwidth
+      title: Maximum width
+      type: Integer
+      default: 600
+      description:
+          R: >
+            Maximum rendered width of the tree, in points. A tree wider than this is
+            scaled down (width and height together, so it is not distorted); a tree
+            narrower than this is left at its natural size.
+
+...

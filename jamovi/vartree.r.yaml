@@ -1,0 +1,195 @@
+---
+name:  vartree
+title: Variable Tree
+jrs:   '1.1'
+
+items:
+
+    - name:  notices
+      title: Important Information
+      type:  Preformatted
+      clearWith:
+        - vars
+        - percvar
+        - percvarLevel
+        - summaryvar
+        - summarylocation
+        - style
+        - palette
+        - prunebelow
+        - pruneLevel1
+        - pruneLevel2
+        - follow
+        - followLevel1
+        - followLevel2
+        - useprunesmaller
+        - prunesmaller
+        - excl
+        - vp
+        - pct
+        - showcount
+        - pattern
+        - sequence
+        - ptable
+        - horizontal
+        - sline
+        - varnames
+        - nodelabel
+        - legend
+        - mytitle
+        - maxwidth
+        - showInterpretation
+
+    - name:  todo
+      title: To Do
+      type:  Html
+
+    - name:  text1
+      title: Variable Tree
+      type:  Html
+      clearWith:
+        - vars
+        - percvar
+        - percvarLevel
+        - summaryvar
+        - summarylocation
+        - style
+        - palette
+        - prunebelow
+        - pruneLevel1
+        - pruneLevel2
+        - follow
+        - followLevel1
+        - followLevel2
+        - useprunesmaller
+        - prunesmaller
+        - excl
+        - vp
+        - pct
+        - showcount
+        - pattern
+        - sequence
+        - ptable
+        - horizontal
+        - sline
+        - varnames
+        - nodelabel
+        - legend
+        - mytitle
+        - maxwidth
+        - showInterpretation
+
+    - name:  text2
+      title: Pattern Table
+      type:  Preformatted
+      visible: (ptable)
+      clearWith:
+        - vars
+        - percvar
+        - percvarLevel
+        - summaryvar
+        - summarylocation
+        - style
+        - palette
+        - prunebelow
+        - pruneLevel1
+        - pruneLevel2
+        - follow
+        - followLevel1
+        - followLevel2
+        - useprunesmaller
+        - prunesmaller
+        - excl
+        - vp
+        - pct
+        - showcount
+        - pattern
+        - sequence
+        - ptable
+        - horizontal
+        - sline
+        - varnames
+        - nodelabel
+        - legend
+        - mytitle
+        - maxwidth
+        - showInterpretation
+
+    - name:  reportSentence
+      title: Copy-Ready Report Sentence
+      type:  Preformatted
+      visible: (showInterpretation)
+      clearWith:
+        - vars
+        - percvar
+        - percvarLevel
+        - summaryvar
+        - summarylocation
+        - style
+        - palette
+        - prunebelow
+        - pruneLevel1
+        - pruneLevel2
+        - follow
+        - followLevel1
+        - followLevel2
+        - useprunesmaller
+        - prunesmaller
+        - excl
+        - vp
+        - pct
+        - showcount
+        - pattern
+        - sequence
+        - ptable
+        - horizontal
+        - sline
+        - varnames
+        - nodelabel
+        - legend
+        - mytitle
+        - maxwidth
+        - showInterpretation
+
+    - name:  interpretation
+      title: Clinical Interpretation
+      type:  Html
+      visible: (showInterpretation)
+      clearWith:
+        - vars
+        - percvar
+        - percvarLevel
+        - summaryvar
+        - summarylocation
+        - style
+        - palette
+        - prunebelow
+        - pruneLevel1
+        - pruneLevel2
+        - follow
+        - followLevel1
+        - followLevel2
+        - useprunesmaller
+        - prunesmaller
+        - excl
+        - vp
+        - pct
+        - showcount
+        - pattern
+        - sequence
+        - ptable
+        - horizontal
+        - sline
+        - varnames
+        - nodelabel
+        - legend
+        - mytitle
+        - maxwidth
+        - showInterpretation
+
+
+refs:
+    - ClinicoPathJamoviModule
+    - vtree
+    - DiagrammeR
+...

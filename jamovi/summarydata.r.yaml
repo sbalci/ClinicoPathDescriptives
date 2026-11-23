@@ -1,0 +1,89 @@
+---
+name: summarydata
+title: Summary of Continuous Variables
+jrs:   '1.1'
+
+items:
+
+    - name: notices
+      title: Important Information
+      type: Preformatted
+      clearWith:
+          - vars
+          - distr
+          - decimal_places
+
+    - name:  todo
+      title: Data Information
+      type:  Html
+      clearWith:
+          - vars
+
+    - name:  text
+      title: ''
+      type:  Html
+      visible: (vars)
+      clearWith:
+          - vars
+          - distr
+          - decimal_places
+
+    - name:  text1
+      title: 'Continuous Data Plots'
+      type:  Html
+      visible: (vars)
+      clearWith:
+          - vars
+          - decimal_places
+
+    - name:  clinicalInterpretation
+      title: 'Clinical Interpretation'
+      type:  Html
+      visible: (length(vars) > 0 && show_guidance)
+      clearWith:
+          - vars
+          - show_guidance
+
+    - name:  aboutAnalysis
+      title: 'About This Analysis'
+      type:  Html
+      visible: (show_guidance)
+      clearWith:
+          - vars
+          - show_guidance
+
+    - name:  outlierReport
+      title: 'Outlier Detection Results'
+      type:  Html
+      visible: (outliers)
+      clearWith:
+          - vars
+          - outliers
+          - decimal_places
+
+    - name:  reportSentences
+      title: 'Draft Statistical Summary'
+      type:  Html
+      visible: (report_sentences)
+      clearWith:
+          - vars
+          - report_sentences
+          - distr
+          - decimal_places
+
+    - name:  glossary
+      title: 'Statistical Glossary'
+      type:  Html
+      visible: (show_guidance)
+      clearWith:
+          - vars
+          - distr
+          - outliers
+          - show_guidance
+
+refs:
+    - ClinicoPathJamoviModule
+    - gt
+    - gtExtras
+    - moments
+...

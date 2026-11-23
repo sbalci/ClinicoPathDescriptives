@@ -93,6 +93,125 @@ analyses:
       the break points and the resulting category frequencies, draws the
       distribution with the boundaries marked, and can add the categorized
       variable straight to the dataset.
+  - title: Chi-Square Post-Hoc Tests
+    name: chisqposttest
+    ns: ClinicoPathDescriptives
+    category: analyses
+    menuGroup: Exploration
+    menuSubgroup: ClinicoPath Comparisons
+    menuTitle: Chi-Square Post-Hoc Tests
+    description: >
+      Performs Chi-Square test and post-hoc pairwise comparisons. Post-hoc
+      pairwise comparisons are ONLY performed when the overall chi-square test
+      is significant (p < α). This enforces proper statistical workflow and
+      prevents data dredging. Selecting 'None' for post-hoc method DISABLES all
+      pairwise testing. If you want unadjusted pairwise comparisons, this
+      feature is not available (by design, as it would encourage inappropriate
+      multiple testing). The chi-square statistic, the pairwise p-values and
+      their adjustment are checked against base R (chisq.test, fisher.test,
+      p.adjust) in the package tests. Read the pairwise results together with
+      the effect sizes and the residuals, not from the p-values alone.
+  - title: Cross Tables
+    name: crosstable
+    ns: ClinicoPathDescriptives
+    category: analyses
+    menuGroup: Exploration
+    menuSubgroup: ClinicoPath Comparisons
+    menuTitle: Cross Tables
+    description: Function for making Cross Tables with multiple table styles.
+  - title: Multi-Variable Visual Quality
+    name: dataquality
+    ns: ClinicoPathDescriptives
+    category: analyses
+    menuGroup: Exploration
+    menuSubgroup: ClinicoPath Data Quality
+    menuTitle: Multi-Variable Visual Quality
+    description: >
+      This module provides data quality assessment including duplicate
+      detection,
+
+      missing value analysis, and data completeness summary (similar to sumvar's
+      dup() function).
+  - title: Outlier Detection
+    name: outlierdetection
+    ns: ClinicoPathDescriptives
+    category: analyses
+    menuGroup: Exploration
+    menuSubgroup: ClinicoPath Data Quality
+    menuTitle: Outlier Detection
+    description: >
+      Outlier detection using multiple statistical methods from the easystats
+      performance package.
+
+      This module provides comprehensive outlier detection through univariate
+      methods (Z-scores, IQR, confidence intervals),
+
+      multivariate methods (Mahalanobis distance, MCD, OPTICS, LOF), and
+      composite scoring across multiple algorithms.
+
+      Complements existing data quality assessment modules with state-of-the-art
+      outlier detection capabilities.
+
+      Perfect for clinical research data quality control and preprocessing.
+  - title: Summary of Categorical Variables
+    name: reportcat
+    ns: ClinicoPathDescriptives
+    category: analyses
+    menuGroup: Exploration
+    menuSubgroup: ClinicoPath Descriptives
+    menuTitle: Summary of Categorical Variables
+    description: >
+      Generates a detailed summary of categorical variables including counts,
+      percentages, and missing value information. The output is presented in
+      both textual and visual formats, making it easy to interpret the
+      distribution of your data.
+  - title: Summary of Continuous Variables
+    name: summarydata
+    ns: ClinicoPathDescriptives
+    category: analyses
+    menuGroup: Exploration
+    menuSubgroup: ClinicoPath Descriptives
+    menuTitle: Summary of Continuous Variables
+    description: >
+      This module generates descriptive statistics for continuous variables.
+
+      It provides both a textual summary and a visually appealing summary table.
+
+      Optionally, you can enable distribution diagnostics to examine normality,
+      skewness, and kurtosis.
+  - title: Table One
+    name: tableone
+    ns: ClinicoPathDescriptives
+    category: analyses
+    menuGroup: Exploration
+    menuSubgroup: ClinicoPath Descriptives
+    menuTitle: Table One
+    description: >
+      Generate an overall-cohort descriptive Table One for clinicopathological
+      research. Four output styles are available. This analysis does not
+      stratify by group or compute p-values, confidence intervals or
+      standardized mean differences. Each row is treated as one case; check for
+      repeated records before interpreting counts as patients.
+  - title: Variable Tree
+    name: vartree
+    ns: ClinicoPathDescriptives
+    category: analyses
+    menuGroup: Exploration
+    menuSubgroup: ClinicoPath Descriptive Plots
+    menuTitle: Variable Tree
+    description: >
+      Enhanced function for generating comprehensive tree summaries of
+      variables. Supports current CRAN vtree package with advanced styling,
+      statistical summaries, and interpretation features. Consolidates
+      functionality from legacy versions with modern vtree capabilities.
+  - title: Venn Diagram
+    name: venn
+    ns: ClinicoPathDescriptives
+    category: analyses
+    menuGroup: Exploration
+    menuSubgroup: ClinicoPath Descriptive Plots
+    menuTitle: Venn Diagram
+    menuSubtitle: Venn Diagram, UpSet Plot
 datasets:
   - name: Histopathology Data Including Analysis
     path: histopathologyDescriptives.omv
