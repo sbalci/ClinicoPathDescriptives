@@ -35,6 +35,10 @@ one fewer package.
 
 ## Fixed
 
+- **`tableone`: the arsenal-style table reports its missing-value check in its own words.** When
+  formatting changed which values were missing, the message reached the user prefixed with "Error
+  creating arsenal table:", as if arsenal had failed. The check now runs before the arsenal call.
+
 - **`outlierdetection`: method and threshold controls grey out when they do not apply.** The
   univariate and multivariate method lists and the composite, Z-score, IQR and confidence-level
   fields were linked to the detection category in a form jamovi does not recognise, so they stayed
