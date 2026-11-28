@@ -40,6 +40,14 @@ one fewer package.
   fields were linked to the detection category in a form jamovi does not recognise, so they stayed
   active whatever category was chosen, including where changing them had no effect.
 
+- **`outlierdetection`: a selection the method cannot use is now reported as an error.** For
+  example, a multivariate method with a single variable, or the MCD method without its package.
+  These used to appear as a generic "Outlier Detection Error" panel, suggesting a different method,
+  on an analysis that otherwise looked complete. The specific message now shows the way jamovi shows
+  any analysis error. The plot also saves only the score it draws for each row, no longer a copy of
+  the analysed data, so saved `.omv` files are smaller and the dataset is not re-read when the plot
+  is resized or exported.
+
 - **`dataquality`: the Little's MCAR test note shows its numbers again.** When non-numeric variables
   were selected, the sentence explaining that the test covers only the numeric ones printed
   "{n_num}" and "{n_non}" instead of the counts. This came in with 1.0.81.

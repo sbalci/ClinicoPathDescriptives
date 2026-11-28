@@ -2340,6 +2340,8 @@ msgstr "Ki-kare p-değeri bu örneklem büyüklüğünde yaklaşık değerdir"
 msgid "Chi-Square Post-Hoc Analysis Guide"
 msgstr "Ki-Kare Post-Hoc Analiz Kılavuzu"
 
+#: package/analyses/chisqposttest.title
+#: package/analyses/chisqposttest.menuTitle
 #: chisqposttest/options.title
 #: chisqposttest/ui.title
 #: chisqposttest/results.title
@@ -2627,6 +2629,8 @@ msgstr "Klinik Kullanım Örnekleri"
 msgid "Clinical Validation: {kind}"
 msgstr ""
 
+#: package/analyses/chisqposttest.menuSubgroup
+#: package/analyses/crosstable.menuSubgroup
 #: chisqposttest/options.menuSubgroup
 #: crosstable/options.menuSubgroup
 msgid "ClinicoPath Comparisons"
@@ -2639,6 +2643,8 @@ msgstr "ClinicoPath Veri Hazırlığı"
 
 #: package/analyses/benford.menuSubgroup
 #: package/analyses/checkdata.menuSubgroup
+#: package/analyses/dataquality.menuSubgroup
+#: package/analyses/outlierdetection.menuSubgroup
 #: benford/options.menuSubgroup
 #: checkdata/options.menuSubgroup
 #: dataquality/options.menuSubgroup
@@ -2652,6 +2658,8 @@ msgstr ""
 
 #: package/analyses/agepyramid.menuSubgroup
 #: package/analyses/alluvial.menuSubgroup
+#: package/analyses/vartree.menuSubgroup
+#: package/analyses/venn.menuSubgroup
 #: agepyramid/options.menuSubgroup
 #: alluvial/options.menuSubgroup
 #: vartree/options.menuSubgroup
@@ -2659,6 +2667,9 @@ msgstr ""
 msgid "ClinicoPath Descriptive Plots"
 msgstr "ClinicoPath Tanımlayıcı Grafikler"
 
+#: package/analyses/reportcat.menuSubgroup
+#: package/analyses/summarydata.menuSubgroup
+#: package/analyses/tableone.menuSubgroup
 #: reportcat/options.menuSubgroup
 #: summarydata/options.menuSubgroup
 #: tableone/options.menuSubgroup
@@ -3300,6 +3311,8 @@ msgstr ""
 "%d satırlık çapraz tablo, %d değişkeni (%s), %s (%s) düzeyleri arasında %s "
 "stilini kullanarak karşılaştırmaktadır."
 
+#: package/analyses/crosstable.title
+#: package/analyses/crosstable.menuTitle
 #: crosstable/options.title
 #: crosstable/ui.title
 #: crosstable/results.title
@@ -4138,6 +4151,7 @@ msgstr ""
 msgid "Enhanced edge gradients"
 msgstr "Gelişmiş kenar geçişleri"
 
+#: package/analyses/vartree.description
 #: vartree/options.description.main
 msgid ""
 "Enhanced function for generating comprehensive tree summaries of variables. "
@@ -4430,6 +4444,15 @@ msgstr "MCAR test edilebilirliğini açıkla"
 #: package/analyses/agepyramid.menuGroup
 #: package/analyses/alluvial.menuGroup
 #: package/analyses/categorize.menuGroup
+#: package/analyses/chisqposttest.menuGroup
+#: package/analyses/crosstable.menuGroup
+#: package/analyses/dataquality.menuGroup
+#: package/analyses/outlierdetection.menuGroup
+#: package/analyses/reportcat.menuGroup
+#: package/analyses/summarydata.menuGroup
+#: package/analyses/tableone.menuGroup
+#: package/analyses/vartree.menuGroup
+#: package/analyses/venn.menuGroup
 #: agepyramid/options.menuGroup
 #: alluvial/options.menuGroup
 #: benford/options.menuGroup
@@ -4861,6 +4884,10 @@ msgstr ""
 msgid "From {min} to {max}"
 msgstr ""
 
+#: package/analyses/crosstable.description
+msgid "Function for making Cross Tables with multiple table styles."
+msgstr "Birden fazla tablo stiliyle Çapraz Tablolar oluşturma fonksiyonu."
+
 #: crosstable/options.description.main
 msgid ""
 "Function for making Cross Tables with multiple table styles.\n"
@@ -4910,6 +4937,7 @@ msgstr "ne kadın ne erkek düzeyiyle eşleşen cinsiyet değerleri"
 msgid "Gender:"
 msgstr "Cinsiyet:"
 
+#: package/analyses/tableone.description
 #: tableone/options.description.main
 msgid ""
 "Generate an overall-cohort descriptive Table One for clinicopathological "
@@ -4932,6 +4960,7 @@ msgstr "Klinik raporlar için kopyalamaya hazır cümleler oluşturun"
 msgid "Generate copy-ready sentences for reports."
 msgstr "Raporlar için kopyalamaya hazır cümleler oluşturun."
 
+#: package/analyses/reportcat.description
 #: reportcat/options.description.main
 msgid ""
 "Generates a detailed summary of categorical variables including counts, "
@@ -6614,6 +6643,8 @@ msgstr ""
 msgid "Most-deviating digit combinations:"
 msgstr "En çok sapan basamak kombinasyonları:"
 
+#: package/analyses/dataquality.title
+#: package/analyses/dataquality.menuTitle
 #: dataquality/options.title
 #: dataquality/ui.title
 #: dataquality/results.title
@@ -7761,6 +7792,8 @@ msgstr ""
 
 #: R/checkdata.b.R
 #: R/summarydata.b.R
+#: package/analyses/outlierdetection.title
+#: package/analyses/outlierdetection.menuTitle
 #: outlierdetection/options.title
 #: outlierdetection/ui.title
 #: outlierdetection/results.title
@@ -7776,6 +7809,16 @@ msgstr "Aykırı değer saptama"
 #: checkdata/results/outliers.title
 msgid "Outlier Detection (Consensus: >=2 methods)"
 msgstr "Aykırı Değer Tespiti (Uzlaşı: >=2 yöntem)"
+
+#: R/outlierdetection.b.R
+msgid ""
+"Outlier detection could not be computed: {}. Check for infinite or extremely "
+"large values, or choose another method; for multivariate methods, try fewer "
+"variables."
+msgstr ""
+"Aykırı değer tespiti hesaplanamadı: {}. Sonsuz veya aşırı büyük değerleri "
+"kontrol edin ya da başka bir yöntem seçin; çok değişkenli yöntemler için daha "
+"az değişken deneyin."
 
 #: R/checkdata.b.R
 #: checkdata/results/outlierMethodSummary.title
@@ -7804,6 +7847,7 @@ msgstr "Aykırı Değer Saptama Sonuçları"
 msgid "Outlier detection returned no results"
 msgstr "Aykırı değer tespiti hiçbir sonuç döndürmedi"
 
+#: package/analyses/outlierdetection.description
 #: outlierdetection/options.description.main
 msgid ""
 "Outlier detection using multiple statistical methods from the easystats "
@@ -8221,6 +8265,7 @@ msgstr ""
 msgid "Percentages Shown for Very Small Subgroups"
 msgstr "Çok Küçük Alt Gruplar İçin Yüzdeler Gösteriliyor"
 
+#: package/analyses/chisqposttest.description
 #: chisqposttest/options.description.main
 msgid ""
 "Performs Chi-Square test and post-hoc pairwise comparisons. Post-hoc "
@@ -10003,12 +10048,16 @@ msgstr "Özet"
 msgid "Summary location"
 msgstr "Özet konumu"
 
+#: package/analyses/reportcat.title
+#: package/analyses/reportcat.menuTitle
 #: reportcat/options.title
 #: reportcat/ui.title
 #: reportcat/results.title
 msgid "Summary of Categorical Variables"
 msgstr "Kategorik Değişkenlerin Özeti"
 
+#: package/analyses/summarydata.title
+#: package/analyses/summarydata.menuTitle
 #: summarydata/options.title
 #: summarydata/ui.title
 #: summarydata/results.title
@@ -10101,6 +10150,8 @@ msgstr ""
 "Çizilen değişkenler boyunca her yolun olgu sayısı, yüzdesi ve ağırlıklıysa "
 "ağırlık toplamıyla listelendiği tablo, en sık olan önce."
 
+#: package/analyses/tableone.title
+#: package/analyses/tableone.menuTitle
 #: package/datasets/TableOne.name
 #: tableone/options.title
 #: tableone/ui.title
@@ -11696,6 +11747,7 @@ msgstr ""
 msgid "this is not a numeric variable"
 msgstr ""
 
+#: package/analyses/summarydata.description
 #: summarydata/options.description.main
 msgid ""
 "This module generates descriptive statistics for continuous variables.\n"
@@ -11708,6 +11760,7 @@ msgstr ""
 "İsteğe bağlı olarak normallik, çarpıklık ve basıklığı incelemek için dağılım "
 "tanılarını etkinleştirebilirsiniz."
 
+#: package/analyses/dataquality.description
 #: dataquality/options.description.main
 msgid ""
 "This module provides data quality assessment including duplicate detection,\n"
@@ -12524,6 +12577,8 @@ msgstr "Kategorize edilecek değişken"
 msgid "Variable to check"
 msgstr "Kontrol edilecek değişken"
 
+#: package/analyses/vartree.title
+#: package/analyses/vartree.menuTitle
 #: vartree/options.title
 #: vartree/ui.title
 #: vartree/results.title
@@ -12662,6 +12717,8 @@ msgstr "Geçerli düzeyi olmayan veya tüm değerleri eksik olan değişkenler"
 msgid "Variables with no values were left out"
 msgstr "Değeri olmayan değişkenler hariç tutuldu"
 
+#: package/analyses/venn.title
+#: package/analyses/venn.menuTitle
 #: venn/options.title
 #: venn/ui.title
 #: venn/results.title
@@ -12676,6 +12733,7 @@ msgstr "Seçilen Değişkenlerin Venn Diyagramı"
 msgid "Venn diagram shape"
 msgstr "Venn diyagramı şekli"
 
+#: package/analyses/venn.menuSubtitle
 #: venn/options.menuSubtitle
 msgid "Venn Diagram, UpSet Plot"
 msgstr "Venn Diyagramı, UpSet Grafiği"

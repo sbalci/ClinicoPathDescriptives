@@ -2067,6 +2067,8 @@ msgstr ""
 msgid "Chi-Square Post-Hoc Analysis Guide"
 msgstr ""
 
+#: package/analyses/chisqposttest.title
+#: package/analyses/chisqposttest.menuTitle
 #: chisqposttest/options.title
 #: chisqposttest/ui.title
 #: chisqposttest/results.title
@@ -2331,6 +2333,8 @@ msgstr ""
 msgid "Clinical Validation: {kind}"
 msgstr ""
 
+#: package/analyses/chisqposttest.menuSubgroup
+#: package/analyses/crosstable.menuSubgroup
 #: chisqposttest/options.menuSubgroup
 #: crosstable/options.menuSubgroup
 msgid "ClinicoPath Comparisons"
@@ -2343,6 +2347,8 @@ msgstr ""
 
 #: package/analyses/benford.menuSubgroup
 #: package/analyses/checkdata.menuSubgroup
+#: package/analyses/dataquality.menuSubgroup
+#: package/analyses/outlierdetection.menuSubgroup
 #: benford/options.menuSubgroup
 #: checkdata/options.menuSubgroup
 #: dataquality/options.menuSubgroup
@@ -2356,6 +2362,8 @@ msgstr ""
 
 #: package/analyses/agepyramid.menuSubgroup
 #: package/analyses/alluvial.menuSubgroup
+#: package/analyses/vartree.menuSubgroup
+#: package/analyses/venn.menuSubgroup
 #: agepyramid/options.menuSubgroup
 #: alluvial/options.menuSubgroup
 #: vartree/options.menuSubgroup
@@ -2363,6 +2371,9 @@ msgstr ""
 msgid "ClinicoPath Descriptive Plots"
 msgstr ""
 
+#: package/analyses/reportcat.menuSubgroup
+#: package/analyses/summarydata.menuSubgroup
+#: package/analyses/tableone.menuSubgroup
 #: reportcat/options.menuSubgroup
 #: summarydata/options.menuSubgroup
 #: tableone/options.menuSubgroup
@@ -2936,6 +2947,8 @@ msgid ""
 "the %s style."
 msgstr ""
 
+#: package/analyses/crosstable.title
+#: package/analyses/crosstable.menuTitle
 #: crosstable/options.title
 #: crosstable/ui.title
 #: crosstable/results.title
@@ -3720,6 +3733,7 @@ msgstr ""
 msgid "Enhanced edge gradients"
 msgstr ""
 
+#: package/analyses/vartree.description
 #: vartree/options.description.main
 msgid ""
 "Enhanced function for generating comprehensive tree summaries of variables. "
@@ -3975,6 +3989,15 @@ msgstr ""
 #: package/analyses/agepyramid.menuGroup
 #: package/analyses/alluvial.menuGroup
 #: package/analyses/categorize.menuGroup
+#: package/analyses/chisqposttest.menuGroup
+#: package/analyses/crosstable.menuGroup
+#: package/analyses/dataquality.menuGroup
+#: package/analyses/outlierdetection.menuGroup
+#: package/analyses/reportcat.menuGroup
+#: package/analyses/summarydata.menuGroup
+#: package/analyses/tableone.menuGroup
+#: package/analyses/vartree.menuGroup
+#: package/analyses/venn.menuGroup
 #: agepyramid/options.menuGroup
 #: alluvial/options.menuGroup
 #: benford/options.menuGroup
@@ -4370,6 +4393,10 @@ msgstr ""
 msgid "From {min} to {max}"
 msgstr ""
 
+#: package/analyses/crosstable.description
+msgid "Function for making Cross Tables with multiple table styles."
+msgstr ""
+
 #: crosstable/options.description.main
 msgid ""
 "Function for making Cross Tables with multiple table styles.\n"
@@ -4408,6 +4435,7 @@ msgstr ""
 msgid "Gender:"
 msgstr ""
 
+#: package/analyses/tableone.description
 #: tableone/options.description.main
 msgid ""
 "Generate an overall-cohort descriptive Table One for clinicopathological "
@@ -4425,6 +4453,7 @@ msgstr ""
 msgid "Generate copy-ready sentences for reports."
 msgstr ""
 
+#: package/analyses/reportcat.description
 #: reportcat/options.description.main
 msgid ""
 "Generates a detailed summary of categorical variables including counts, "
@@ -5964,6 +5993,8 @@ msgstr ""
 msgid "Most-deviating digit combinations:"
 msgstr ""
 
+#: package/analyses/dataquality.title
+#: package/analyses/dataquality.menuTitle
 #: dataquality/options.title
 #: dataquality/ui.title
 #: dataquality/results.title
@@ -6955,6 +6986,8 @@ msgstr ""
 
 #: R/checkdata.b.R
 #: R/summarydata.b.R
+#: package/analyses/outlierdetection.title
+#: package/analyses/outlierdetection.menuTitle
 #: outlierdetection/options.title
 #: outlierdetection/ui.title
 #: outlierdetection/results.title
@@ -6969,6 +7002,13 @@ msgstr ""
 #: checkdata/results/noOutliers.title
 #: checkdata/results/outliers.title
 msgid "Outlier Detection (Consensus: >=2 methods)"
+msgstr ""
+
+#: R/outlierdetection.b.R
+msgid ""
+"Outlier detection could not be computed: {}. Check for infinite or extremely "
+"large values, or choose another method; for multivariate methods, try fewer "
+"variables."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -6998,6 +7038,7 @@ msgstr ""
 msgid "Outlier detection returned no results"
 msgstr ""
 
+#: package/analyses/outlierdetection.description
 #: outlierdetection/options.description.main
 msgid ""
 "Outlier detection using multiple statistical methods from the easystats "
@@ -7375,6 +7416,7 @@ msgstr ""
 msgid "Percentages Shown for Very Small Subgroups"
 msgstr ""
 
+#: package/analyses/chisqposttest.description
 #: chisqposttest/options.description.main
 msgid ""
 "Performs Chi-Square test and post-hoc pairwise comparisons. Post-hoc "
@@ -8989,12 +9031,16 @@ msgstr ""
 msgid "Summary location"
 msgstr ""
 
+#: package/analyses/reportcat.title
+#: package/analyses/reportcat.menuTitle
 #: reportcat/options.title
 #: reportcat/ui.title
 #: reportcat/results.title
 msgid "Summary of Categorical Variables"
 msgstr ""
 
+#: package/analyses/summarydata.title
+#: package/analyses/summarydata.menuTitle
 #: summarydata/options.title
 #: summarydata/ui.title
 #: summarydata/results.title
@@ -9077,6 +9123,8 @@ msgid ""
 "percentage and, when weighted, weight total, commonest first."
 msgstr ""
 
+#: package/analyses/tableone.title
+#: package/analyses/tableone.menuTitle
 #: package/datasets/TableOne.name
 #: tableone/options.title
 #: tableone/ui.title
@@ -10290,6 +10338,7 @@ msgstr ""
 msgid "this is not a numeric variable"
 msgstr ""
 
+#: package/analyses/summarydata.description
 #: summarydata/options.description.main
 msgid ""
 "This module generates descriptive statistics for continuous variables.\n"
@@ -10298,6 +10347,7 @@ msgid ""
 "skewness, and kurtosis."
 msgstr ""
 
+#: package/analyses/dataquality.description
 #: dataquality/options.description.main
 msgid ""
 "This module provides data quality assessment including duplicate detection,\n"
@@ -11023,6 +11073,8 @@ msgstr ""
 msgid "Variable to check"
 msgstr ""
 
+#: package/analyses/vartree.title
+#: package/analyses/vartree.menuTitle
 #: vartree/options.title
 #: vartree/ui.title
 #: vartree/results.title
@@ -11153,6 +11205,8 @@ msgstr ""
 msgid "Variables with no values were left out"
 msgstr ""
 
+#: package/analyses/venn.title
+#: package/analyses/venn.menuTitle
 #: venn/options.title
 #: venn/ui.title
 #: venn/results.title
@@ -11167,6 +11221,7 @@ msgstr ""
 msgid "Venn diagram shape"
 msgstr ""
 
+#: package/analyses/venn.menuSubtitle
 #: venn/options.menuSubtitle
 msgid "Venn Diagram, UpSet Plot"
 msgstr ""

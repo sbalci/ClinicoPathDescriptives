@@ -2713,6 +2713,9 @@
             "From {min} to {max}": [
                 ""
             ],
+            "Function for making Cross Tables with multiple table styles.": [
+                ""
+            ],
             "Function for making Cross Tables with multiple table styles.\n\nCurrently implemented features:\n- Multiple table styles (arsenal, finalfit, gtsummary, NEJM, Lancet, hmisc)\n- Test selection (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis; which one\n  applies depends on the table style and on whether means or medians are shown)\n- Multiple testing correction (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli)\n- Variable name safety (special characters, spaces)\n- Data quality validation warnings": [
                 ""
             ],
@@ -4316,6 +4319,9 @@
                 ""
             ],
             "Outlier Detection (Consensus: >=2 methods)": [
+                ""
+            ],
+            "Outlier detection could not be computed: {}. Check for infinite or extremely large values, or choose another method; for multivariate methods, try fewer variables.": [
                 ""
             ],
             "Outlier Detection Method Summary (Heuristic)": [

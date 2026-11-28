@@ -2713,6 +2713,9 @@
             "From {min} to {max}": [
                 ""
             ],
+            "Function for making Cross Tables with multiple table styles.": [
+                "Birden fazla tablo stiliyle Çapraz Tablolar oluşturma fonksiyonu."
+            ],
             "Function for making Cross Tables with multiple table styles.\n\nCurrently implemented features:\n- Multiple table styles (arsenal, finalfit, gtsummary, NEJM, Lancet, hmisc)\n- Test selection (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis; which one\n  applies depends on the table style and on whether means or medians are shown)\n- Multiple testing correction (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli)\n- Variable name safety (special characters, spaces)\n- Data quality validation warnings": [
                 "Birden fazla tablo stiliyle Çapraz Tablolar oluşturma fonksiyonu.\n\nŞu anda uygulanan özellikler:\n- Birden çok tablo stili (arsenal, finalfit, gtsummary, NEJM, Lancet, hmisc)\n- Test seçimi (ki-kare, Fisher kesin, ANOVA, Kruskal-Wallis; hangisinin\n  uygulanacağı tablo stiline ve ortalama veya medyanların gösterilmesine bağlıdır)\n- Çoklu test düzeltmesi (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli)\n- Değişken adı güvenliği (özel karakterler, boşluklar)\n- Veri kalitesi doğrulama uyarıları"
             ],
@@ -4317,6 +4320,9 @@
             ],
             "Outlier Detection (Consensus: >=2 methods)": [
                 "Aykırı Değer Tespiti (Uzlaşı: >=2 yöntem)"
+            ],
+            "Outlier detection could not be computed: {}. Check for infinite or extremely large values, or choose another method; for multivariate methods, try fewer variables.": [
+                "Aykırı değer tespiti hesaplanamadı: {}. Sonsuz veya aşırı büyük değerleri kontrol edin ya da başka bir yöntem seçin; çok değişkenli yöntemler için daha az değişken deneyin."
             ],
             "Outlier Detection Method Summary (Heuristic)": [
                 "Aykırı Değer Tespit Yöntemi Özeti (Sezgisel)"
