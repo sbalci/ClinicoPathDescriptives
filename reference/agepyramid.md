@@ -1,0 +1,229 @@
+# Age Pyramid
+
+Generates an age pyramid from an age variable and a gender variable.
+
+## Usage
+
+``` r
+agepyramid(
+  data,
+  age = NULL,
+  gender = NULL,
+  female,
+  male,
+  age_groups = "custom",
+  age_interval = "left",
+  bin_width = 5,
+  custom_breaks = "",
+  pct_base = "within_gender",
+  plot_values = "count",
+  plot_title = "Age Pyramid",
+  color_palette = "standard",
+  female_color = "#E91E63",
+  male_color = "#2196F3",
+  originaltheme = FALSE,
+  enableGGCharts = FALSE,
+  ggcharts_sort = "no",
+  ggcharts_colors = "default",
+  ggcharts_color1 = "#1F77B4",
+  ggcharts_color2 = "#FF7F0E",
+  ggcharts_title = "Age Pyramid (ggcharts)",
+  ggcharts_xlab = "Population"
+)
+```
+
+## Arguments
+
+- data:
+
+  The data as a data frame.
+
+- age:
+
+  a string naming the variable from `data` that contains the continuous
+  values used for the report
+
+- gender:
+
+  a string naming the variable from `data` that contains the categorical
+  values used for the report
+
+- female:
+
+  a string naming the level of `gender` that identifies female subjects.
+  It must be chosen: it is never read from the level names or their
+  order. The argument has no default (jamovi does not allow one on a
+  level option), so a call from R must supply it. NULL leaves the
+  analysis waiting, with the levels found and their counts listed and
+  nothing drawn, unless `male` is set and `gender` has no other observed
+  level: that single-gender cohort is drawn on the male side only.
+
+- male:
+
+  a string naming the level of `gender` that identifies male subjects.
+  It must be chosen: it is never read from the level names or their
+  order. The argument has no default (jamovi does not allow one on a
+  level option), so a call from R must supply it. NULL leaves the
+  analysis waiting, with the levels found and their counts listed and
+  nothing drawn, unless `female` is set and `gender` has no other
+  observed level: that single-gender cohort is drawn on the female side
+  only.
+
+- age_groups:
+
+  Predefined age group categories. Choose 'custom' to use bin_width, or
+  select a preset. 'who' gives the WHO/UN standard five-year groups
+  (0-4, 5-9, ... 85+) used by the WHO World Standard Population and UN
+  population pyramids; 'who_infant' is the WHO abridged life-table
+  grouping, which reports infants (\<1) separately from children aged
+  1-4. All bands are left-closed, so an age on a boundary starts the
+  band named for it.
+
+- age_interval:
+
+  Which end of an age band is closed. 'left' gives \[lower, upper)
+  bands, the WHO/UN and demographic convention: a person aged exactly 65
+  starts the 65-69 band, and equal-width bands hold equal numbers of
+  single years. 'right' gives (lower, upper\] bands, where age 65 closes
+  the band below it; this reproduces the behavior of releases before
+  1.0.52 and makes the lowest band one year wider than the others, which
+  inflates the youngest bar of the pyramid. Applies to the custom age
+  grouping only: the named presets are defined by their sources as
+  left-closed bands, so a right-closed setting is ignored for them and a
+  note says so.
+
+  \[lower, upper) bands, the WHO/UN and demographic convention: a person
+  aged exactly 65 starts the 65-69 band, and equal-width bands hold
+  equal numbers of single years. 'right' gives (lower, upper\]:
+  R:lower,%20upper)%20bands,%20the%20WHO/UN%20and%20demographic%20convention:%20a%20person%20aged%0Aexactly%2065%20starts%20the%2065-69%20band,%20and%20equal-width%20bands%20hold%20equal%20numbers%0Aof%20single%20years.%20'right'%20gives%20(lower,%20upper
+
+- bin_width:
+
+  The width of the age bins in years. Adjust this to change the
+  granularity of the age groups. Ignored while `custom_breaks` is filled
+  in. A width that would produce more than 200 age bands is refused with
+  an explanatory note, and more than 25 bands raises a warning about how
+  thin the bars become.
+
+- custom_breaks:
+
+  Comma-separated age break points (e.g., "0,18,25,50,65,100"). Only
+  used when age_groups is set to 'custom'. When filled in these override
+  bin_width; leave empty to use bin_width. Entries that are not numbers
+  are reported in a note and left out, and the top band is always
+  open-ended.
+
+- pct_base:
+
+  Denominator of the percentage columns and of the percent axis of the
+  plots. 'within_gender' divides each band by the number of that gender,
+  so the Female and Male columns each sum to 100 and the two sides
+  compare the shape of the two age distributions. 'total' divides every
+  band by the number of analyzed observations, so both columns together
+  sum to 100 and the sides also reflect how many of each gender there
+  are; the Total row then shows each gender's share.
+
+- plot_values:
+
+  Whether the bars of the pyramid show counts or the percentages defined
+  by pct_base. Percentages make the two sides comparable when the
+  genders are unequal in number. Applies to both the main and the
+  ggcharts pyramid.
+
+- plot_title:
+
+  The title displayed on the age pyramid plot.
+
+- color_palette:
+
+  Color palette for gender visualization. Choose 'custom' to specify
+  your own colors.
+
+- female_color:
+
+  Custom color for female bars (hex code). Only used when color_palette
+  is 'custom'.
+
+- male_color:
+
+  Custom color for male bars (hex code). Only used when color_palette is
+  'custom'.
+
+- originaltheme:
+
+  Whether to apply the original custom theme (theme_minimal with custom
+  tweaks) instead of jamovi's default theme.
+
+- enableGGCharts:
+
+  Enable the ggcharts pyramid_chart() visualization as a second plot.
+  This provides an alternative visualization style using the ggcharts
+  package.
+
+- ggcharts_sort:
+
+  Sort bars by population count. Options: 'no' (default order),
+  'ascending' (smallest to largest), 'descending' (largest to smallest).
+
+- ggcharts_colors:
+
+  Color scheme for ggcharts pyramid. 'default' uses ggcharts defaults,
+  or select from preset palettes or custom colors.
+
+- ggcharts_color1:
+
+  Custom color for first group (hex code). Used when ggcharts_colors is
+  'custom'.
+
+- ggcharts_color2:
+
+  Custom color for second group (hex code). Used when ggcharts_colors is
+  'custom'.
+
+- ggcharts_title:
+
+  Title for the ggcharts pyramid plot.
+
+- ggcharts_xlab:
+
+  X-axis label for ggcharts pyramid.
+
+## Value
+
+A results object containing:
+
+|                        |     |     |     |     |                |
+|------------------------|-----|-----|-----|-----|----------------|
+| `results$notices`      |     |     |     |     | a preformatted |
+| `results$welcome`      |     |     |     |     | a html         |
+| `results$dataInfo`     |     |     |     |     | a html         |
+| `results$pyramidTable` |     |     |     |     | a table        |
+| `results$plot`         |     |     |     |     | an image       |
+| `results$plotGGCharts` |     |     |     |     | an image       |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$pyramidTable$asDF`
+
+`as.data.frame(results$pyramidTable)`
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# `female` and `male` are Level options: jamovi forbids a default on
+# them, so they are REQUIRED arguments of this function. They are
+# never read from the level names or order: NULL leaves the analysis
+# waiting (except for a single-gender cohort, see `female`).
+agepyramid(
+    data = histopathology,
+    age = "Age",
+    gender = "Sex",
+    female = "Female",
+    male = "Male",
+    age_groups = "who"
+)
+} # }
+```
