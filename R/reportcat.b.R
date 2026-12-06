@@ -378,37 +378,33 @@ reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
                     msg = .("No categorical variables available for summary table."))))
             }
             
-            # Create simple HTML table.
-            html <- private$.fallbackNotice(reason)
-            html <- paste0(html, "<table style='border-collapse: collapse; margin: 10px 0; width: 100%;'>")
-            html <- paste0(html, "<tr style='background-color: rgba(138, 155, 172, 0.06); color: inherit;'>")
-            html <- paste0(html, "<th style='border: 1px solid #ccc; padding: 8px;'>", .("Variable"), "</th>")
-            html <- paste0(html, "<th style='border: 1px solid #ccc; padding: 8px;'>", .("Levels"), "</th>")
-            html <- paste0(html, "<th style='border: 1px solid #ccc; padding: 8px;'>", .("N"), "</th>")
-            html <- paste0(html, "<th style='border: 1px solid #ccc; padding: 8px;'>", .("Missing"), "</th>")
-            html <- paste0(html, "</tr>")
-            
-            for (var in cat_vars) {
+            # library-audit 2026-10-23 meddecide [HIGH] DONE (same class): fallback summary uses semantic <ul> matching umbrella (guide §26)
+            rows <- character(length(cat_vars))
+            for (i in seq_along(cat_vars)) {
+                var <- cat_vars[i]
                 data_col <- dataset[[var]]
-                
-                # Convert to factor if character
                 if (is.character(data_col)) {
                     data_col <- factor(data_col)
                 }
-                
                 levels_count <- length(levels(data_col))
                 n_valid <- sum(!is.na(data_col))
                 n_missing <- sum(is.na(data_col))
-                
-                html <- paste0(html, "<tr>")
-                html <- paste0(html, "<td style='border: 1px solid #ccc; padding: 8px; font-weight: bold;'>", htmltools::htmlEscape(var), "</td>")
-                html <- paste0(html, "<td style='border: 1px solid #ccc; padding: 8px; text-align: center;'>", levels_count, "</td>")
-                html <- paste0(html, "<td style='border: 1px solid #ccc; padding: 8px; text-align: center;'>", n_valid, "</td>")
-                html <- paste0(html, "<td style='border: 1px solid #ccc; padding: 8px; text-align: center;'>", n_missing, "</td>")
-                html <- paste0(html, "</tr>")
+                rows[i] <- paste0(
+                    "<li style='padding: 6px 0; border-bottom: 1px solid rgba(138, 155, 172, 0.25);'>",
+                    "<strong>", htmltools::htmlEscape(var), "</strong> - ",
+                    .("Levels"), ": ", levels_count, "; ",
+                    .("N"), ": ", n_valid, "; ",
+                    .("Missing"), ": ", n_missing,
+                    "</li>"
+                )
             }
-            
-            html <- paste0(html, "</table>")
+            html <- paste0(
+                private$.fallbackNotice(reason),
+                "<div style='padding: 12px 16px; background-color: rgba(138, 155, 172, 0.06); border: 1px solid rgba(138, 155, 172, 0.25); border-radius: 4px; color: inherit; margin: 10px 0;'>",
+                "<ul style='list-style: none; margin: 0; padding: 0;'>",
+                paste(rows, collapse = ""),
+                "</ul></div>"
+            )
             return(htmltools::HTML(html))
         },
         

@@ -142,7 +142,7 @@ chisqposttest(
 data <- read.csv("data/chisqposttest_comprehensive.csv")
 
 # Strong association (post-hoc WILL run)
-ClinicoPath::chisqposttest(
+ClinicoPathDescriptives::chisqposttest(
   data = data,
   rows = "TreatmentGroup",
   cols = "ClinicalResponse",
@@ -151,7 +151,7 @@ ClinicoPath::chisqposttest(
 
 # Null association (post-hoc will NOT run)
 null_data <- read.csv("data/chisqposttest_null.csv")
-ClinicoPath::chisqposttest(
+ClinicoPathDescriptives::chisqposttest(
   data = null_data,
   rows = "GroupA",
   cols = "GroupB",
@@ -160,7 +160,7 @@ ClinicoPath::chisqposttest(
 
 # Weighted data
 weighted_data <- read.csv("data/chisqposttest_weighted.csv")
-ClinicoPath::chisqposttest(
+ClinicoPathDescriptives::chisqposttest(
   data = weighted_data,
   rows = "PathologyType",
   cols = "TreatmentArm",
