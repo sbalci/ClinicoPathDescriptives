@@ -12,11 +12,12 @@ items:
         - showOutliers
         - outlierTransform
         - clinicalValidation
-        - cvMinMean
 
     - name: todo
       title: Getting Started
       type: Html
+      clearWith:
+        - var
 
     - name: qualityText
       title: Quality Assessment Summary
@@ -60,7 +61,7 @@ items:
     - name: outliers
       title: "Outlier Detection (Consensus: >=2 methods)"
       type: Table
-      description: "Shows outliers detected by at least 2 of the methods that ran: Z-score (|z|>3), IQR (1.5x IQR rule), Modified Z-score (MAD-based |z|>3.5, unavailable when there are 3 or fewer complete values or the MAD is zero). Points flagged by only 1 method are not shown, except below n = 10 where single-method flags are shown, labeled informative-only in the table title and excluded from the quality grade."
+      description: "Shows outliers detected by at least 2 of the capable methods that ran (requires at least 4 complete values): Z-score (|z|>3, mathematically unreachable below n = 11 by Shiffler's bound), IQR (1.5x IQR rule), Modified Z-score (MAD-based |M|>3.5, unavailable when MAD is zero). Points flagged by only 1 method are not shown, except below n = 10 or when fewer than 2 capable methods remain, where single-method flags are shown, labeled informative-only in the table title and excluded from the quality grade."
       visible: (showOutliers)
       clearWith:
         - var
@@ -127,7 +128,7 @@ items:
       columns:
         - name: metric
           title: "Metric"
-          type: text  
+          type: text
         - name: value
           title: "Value"
           type: number
@@ -145,13 +146,13 @@ items:
       rows: 0
       columns:
         - name: value
-          title: "Value"  
+          title: "Value"
           type: text
         - name: count
           title: "Count"
           type: integer
         - name: percentage
-          title: "% of Data"
+          title: "% of Complete"
           type: number
 
     - name: patterns
@@ -161,6 +162,8 @@ items:
       clearWith:
         - var
         - showPatterns
+        - showOutliers
+        - outlierTransform
         - rareCategoryThreshold
         - mcarTest
         - clinicalValidation
@@ -182,6 +185,7 @@ items:
       visible: (showSummary)
       clearWith:
         - var
+        - showSummary
         - showOutliers
         - outlierTransform
         - clinicalValidation
@@ -192,6 +196,7 @@ items:
       visible: (showAbout)
       clearWith:
         - var
+        - showAbout
 
     - name: caveatsAssumptions
       title: Caveats & Assumptions
@@ -199,12 +204,17 @@ items:
       visible: (showCaveats)
       clearWith:
         - var
+        - showCaveats
 
 refs:
     - ClinicoPathJamoviModule
+    - iglewicz1993
     - leys2013
     - tukey1977
+    - shiffler1988
     - waldwolfowitz1940
+    - swedeisenhart1943
     - wilson1927
+    - little1988
     - naniar
 ...

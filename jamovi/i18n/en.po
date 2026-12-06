@@ -11,16 +11,6 @@ msgstr ""
 "Language: en\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
 
-#: R/checkdata.b.R
-msgid " Outlier flags below n = 10 are informative-only, so the grade excludes them."
-msgstr ""
-
-#: R/checkdata.b.R
-msgid ""
-" Outlier screening did not run for this variable, so the grade excludes it "
-"and says nothing about extreme values."
-msgstr ""
-
 #: R/benford.b.R
 msgid "... and {more} more (showing the first {shown} of {total})"
 msgstr ""
@@ -169,7 +159,15 @@ msgid "{count} of these levels have no observations."
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "{entropy} of {max} max entropy; {balance}"
+msgid "{entropy} of {max} max entropy; imbalanced"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "{entropy} of {max} max entropy; moderately balanced"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "{entropy} of {max} max entropy; well balanced"
 msgstr ""
 
 #: R/vartree.b.R
@@ -208,7 +206,13 @@ msgid "{level} - appropriate for ratio scale data"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "{level} outlier rate: {n} outliers ({pct}% of data)"
+msgid ""
+"{level} - caution: negative values present; CV assumes a ratio scale with a "
+"true zero"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "{level} outlier rate: {n} outliers ({pct}% of complete cases)"
 msgstr ""
 
 #: R/summarydata.b.R
@@ -298,7 +302,7 @@ msgid ""
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "{n} plausibility checks failed"
+msgid "{n} plausibility checks failed ({rule} rule)"
 msgstr ""
 
 #: R/alluvial.b.R
@@ -405,12 +409,32 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
+"{severity} (flagged by {k} of {m} capable methods; magnitude by {basis} on "
+"the {trans} scale)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "{severity} (flagged by {k} of {m} capable methods; magnitude by {basis})"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
 "{severity} (flagged by {k} of {m} methods; magnitude by {basis} on the "
 "{trans} scale)"
 msgstr ""
 
 #: R/checkdata.b.R
 msgid "{severity} (flagged by {k} of {m} methods; magnitude by {basis})"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"{severity} (flagged by {k} of 1 capable method; magnitude by {basis} on the "
+"{trans} scale)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "{severity} (flagged by {k} of 1 capable method; magnitude by {basis})"
 msgstr ""
 
 #: R/benford.b.R
@@ -535,7 +559,11 @@ msgid "%"
 msgstr ""
 
 #: checkdata/results/duplicates.columns.title
-msgid "% of Data"
+msgid "% of Complete"
+msgstr ""
+
+#: outlierdetection/results/method_comparison.columns.title
+msgid "% of Observations Flagged"
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -628,7 +656,7 @@ msgstr ""
 msgid "%d variable(s) compared across the levels of %s using the %s style."
 msgstr ""
 
-#: R/dataquality.b.R
+#: dataquality/results/qualitySummary.columns.title
 msgid "%Duplicates"
 msgstr ""
 
@@ -650,11 +678,11 @@ msgid ""
 "correction, p %s at alpha = %g; %s."
 msgstr ""
 
-#: R/dataquality.b.R
+#: dataquality/results/qualitySummary.columns.title
 msgid "%Missing"
 msgstr ""
 
-#: R/dataquality.b.R
+#: dataquality/results/qualitySummary.columns.title
 msgid "%Outliers"
 msgstr ""
 
@@ -698,21 +726,16 @@ msgstr ""
 
 #: R/crosstable.b.R
 msgid ""
-"<br>\n"
-"                         <b>finalfit</b> style compares continuous variables "
-"with <em>aov</em> (one-way analysis of variance) when Mean (SD) is "
-"displayed. For two groups this is the pooled-variance t-test, so it assumes "
-"equal variances in the groups; that assumption is not checked here.\n"
-"                         When Median (IQR) is displayed, Kruskal-Wallis is "
-"used instead (equivalent to the Mann-Whitney U / Wilcoxon rank sum test in "
-"two-group settings).\n"
-"                         Categorical variables use the chi-square or "
-"Fisher's exact test selected in Options, and numeric variables with fewer "
-"than 5 distinct values, counting missing as one of them, are summarised as "
-"categories rather than as measurements.\n"
-"                         See full documentation <a "
-"href='https://finalfit.org/reference/summary_factorlist.html'>here</a>.\n"
-"                         "
+"<b>finalfit</b> style compares continuous variables with <em>aov</em> "
+"(one-way analysis of variance) when Mean (SD) is displayed. For two groups "
+"this is the pooled-variance t-test, so it assumes equal variances in the "
+"groups; that assumption is not checked here. When Median (IQR) is displayed, "
+"Kruskal-Wallis is used instead (equivalent to the Mann-Whitney U / Wilcoxon "
+"rank sum test in two-group settings). Categorical variables use the "
+"chi-square or Fisher's exact test selected in Options, and numeric variables "
+"with fewer than 5 distinct values, counting missing as one of them, are "
+"summarized as categories rather than as measurements. See full documentation "
+"<a href='https://finalfit.org/reference/summary_factorlist.html'>here</a>."
 msgstr ""
 
 #: R/summarydata.b.R
@@ -761,7 +784,9 @@ msgid "<strong>Accuracy:</strong> Outlier detection and range validation"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "<strong>Clinical Trials:</strong> Regulatory compliance and data monitoring"
+msgid ""
+"<strong>Clinical Trials:</strong> Preliminary internal QC screening (not for "
+"regulatory submissions)"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -830,7 +855,7 @@ msgstr ""
 #: R/checkdata.b.R
 msgid ""
 "<strong>Outlier Analysis:</strong> Consensus-based detection ({ge}2 of 3 "
-"methods: Z-score |z|>3, IQR 1.5{times}rule, Modified Z-score |z|>3.5)"
+"methods: Z-score |z|>3, IQR 1.5{times}rule, Modified Z-score |M|>3.5)"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -869,6 +894,10 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid "1 of these levels has no observations."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "1 plausibility check failed ({rule} rule)"
 msgstr ""
 
 #: R/reportcat.b.R
@@ -1501,6 +1530,26 @@ msgstr ""
 msgid "Arctangent"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Argument '{name}' must be either TRUE or FALSE"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Argument 'cvMinMean' must be a finite number between 0 and 10"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Argument 'outlierTransform' must be one of 'none', 'log', 'sqrt'"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Argument 'rareCategoryThreshold' must be a finite number between 0.1 and 20"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Argument 'var' must be a single variable name"
+msgstr ""
+
 #: R/alluvial.b.R
 msgid ""
 "Arrange variables in logical order (e.g., temporal sequence: Grade, Stage, "
@@ -1573,7 +1622,7 @@ msgid "Assumptions Validation"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "At least 3 complete observations are required; this variable has n={n}."
+msgid "At least 4 complete observations are required; this variable has n={n}."
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -1647,12 +1696,6 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Below magnitude thresholds"
-msgstr ""
-
-#: R/checkdata.b.R
-msgid ""
-"below n = 10 (here n = {n}) only single-method flags are available and they "
-"are not statistically robust, so they are reported but not scored"
 msgstr ""
 
 #: package/analyses/benford.title
@@ -1979,6 +2022,12 @@ msgstr ""
 msgid "Category Balance Index (Entropy)"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Category balance is normalized Shannon entropy H / log2(K) over non-empty "
+"categories; balance and category-count labels are descriptive rules of thumb."
+msgstr ""
+
 #: categorize/results/freqTable.title
 msgid "Category Frequencies"
 msgstr ""
@@ -1997,6 +2046,15 @@ msgid ""
 "categories so the boundaries are further apart."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Caution (masking risk): MAD is zero for this variable, so the robust MAD "
+"method could not run and consensus required unanimous Z-score and IQR "
+"agreement. The IQR rule alone flagged {n} observation(s); multiple extreme "
+"values can mask one another under classical Z-scores, so inspect the "
+"IQR-flagged values manually."
+msgstr ""
+
 #: checkdata/results/caveatsAssumptions.title
 msgid "Caveats & Assumptions"
 msgstr ""
@@ -2011,6 +2069,10 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Central tendency"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Central tendency (SD non-finite)"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -2287,12 +2349,22 @@ msgid "Clinical plausibility checks"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid "clinical plausibility issue (1 check failed)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Clinical plausibility issue: 1 validation check failed. Verify measurement "
+"units and clinical plausibility before analysis."
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "clinical plausibility issues ({n} checks failed)"
 msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"Clinical plausibility issues: %d validation checks failed. Verify "
+"Clinical plausibility issues: {n} validation checks failed. Verify "
 "measurement units and clinical plausibility before analysis."
 msgstr ""
 
@@ -2319,10 +2391,6 @@ msgstr ""
 
 #: R/vartree.b.R
 msgid "Clinical Summary:"
-msgstr ""
-
-#: R/checkdata.b.R
-msgid "clinical units unclear (not penalized)"
 msgstr ""
 
 #: R/alluvial.b.R
@@ -2389,7 +2457,7 @@ msgid "Coefficient of Variation (%)"
 msgstr ""
 
 #: R/agepyramid.b.R
-msgid "Cohort type:"
+msgid "Cohort type"
 msgstr ""
 
 #: R/venn.b.R
@@ -2509,6 +2577,7 @@ msgid "Comparison"
 msgstr ""
 
 #: R/checkdata.b.R
+#: R/outlierdetection.b.R
 msgid "Complete Cases"
 msgstr ""
 
@@ -2530,6 +2599,10 @@ msgstr ""
 
 #: R/tableone.b.R
 msgid "Complete data were available for all cases."
+msgstr ""
+
+#: R/dataquality.b.R
+msgid "Complete Variables"
 msgstr ""
 
 #: R/alluvial.b.R
@@ -2580,6 +2653,10 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Concerning - Substantial missing data"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Concerning completeness"
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -2693,18 +2770,12 @@ msgstr ""
 msgid "Consider using Fisher's exact test for more reliable results."
 msgstr ""
 
-#: R/dataquality.b.R
+#: dataquality/results/qualitySummary.columns.title
 msgid "Constant"
 msgstr ""
 
 #: R/dataquality.b.R
 msgid "Constant (zero variance):"
-msgstr ""
-
-#: R/dataquality.b.R
-msgid ""
-"constant (zero-variance) variables, high cardinality (many unique values), "
-"and IQR-based outlier counts for numeric variables."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -2830,8 +2901,11 @@ msgid "Correction Applied:"
 msgstr ""
 
 #: R/reportcat.b.R
+#: agepyramid/results/dataInfo.columns.title
 #: categorize/results/freqTable.columns.title
 #: checkdata/results/duplicates.columns.title
+#: dataquality/results/visualOverview.columns.title
+#: outlierdetection/results/exclusion_summary.columns.title
 #: venn/options/regionLabels/count.title
 msgid "Count"
 msgstr ""
@@ -3074,7 +3148,6 @@ msgid "Data Completeness:"
 msgstr ""
 
 #: R/agepyramid.b.R
-#: R/venn.b.R
 msgid "Data contains no (complete) rows"
 msgstr ""
 
@@ -3185,7 +3258,6 @@ msgstr ""
 msgid "Data span less than two orders of magnitude"
 msgstr ""
 
-#: R/agepyramid.b.R
 #: agepyramid/results/dataInfo.title
 msgid "Data Summary"
 msgstr ""
@@ -3372,6 +3444,12 @@ msgstr ""
 
 #: chisqposttest/options/exportResults.title
 msgid "Detailed results export"
+msgstr ""
+
+#: agepyramid/results/dataInfo.columns.title
+#: dataquality/results/visualOverview.columns.title
+#: outlierdetection/results/exclusion_summary.columns.title
+msgid "Details"
 msgstr ""
 
 #: outlierdetection/ui[1].label
@@ -3723,6 +3801,12 @@ msgstr ""
 msgid "Enable Interpretation:"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Enable Log transform under Outlier-detection transformation to screen this "
+"right-skewed variable properly"
+msgstr ""
+
 #: R/categorize.b.R
 msgid ""
 "Enable the 'Categorized variable' output (below the binning options) to add "
@@ -3867,6 +3951,10 @@ msgstr ""
 msgid "evidence of departure from normality"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "exact runs test"
+msgstr ""
+
 #: package/datasets/HistopathologyDataIncludingAnalysis.description
 msgid "Example analysis for descriptive functions."
 msgstr ""
@@ -3916,10 +4004,6 @@ msgid "Example valid data: lab test values, patient ages, tumor sizes, cell coun
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "Excellent"
-msgstr ""
-
-#: R/checkdata.b.R
 msgid "Excellent - Complete data"
 msgstr ""
 
@@ -3937,6 +4021,10 @@ msgstr ""
 msgid "Exclude missing values from the analysis."
 msgstr ""
 
+#: R/agepyramid.b.R
+msgid "Excluded"
+msgstr ""
+
 #: R/categorize.b.R
 msgid ""
 "Excluded {n} observation(s) ({pct}%) that fall outside the break points "
@@ -3946,7 +4034,19 @@ msgid ""
 msgstr ""
 
 #: R/agepyramid.b.R
-msgid "Excluded:"
+msgid "Excluded: missing age/gender (source NA)"
+msgstr ""
+
+#: R/agepyramid.b.R
+msgid "Excluded: missing/unrecognized gender"
+msgstr ""
+
+#: R/agepyramid.b.R
+msgid "Excluded: outside age-break range"
+msgstr ""
+
+#: R/agepyramid.b.R
+msgid "Excluded: unusable ages (non-numeric, negative or infinite)"
 msgstr ""
 
 #: R/tableone.b.R
@@ -3956,12 +4056,16 @@ msgid ""
 "exclusion (NA), or select fewer variables."
 msgstr ""
 
-#: outlierdetection/results/exclusion_summary.title
+#: outlierdetection/results/exclusion_recommendations.title
 msgid "Exclusion Recommendations"
 msgstr ""
 
 #: outlierdetection/options/show_exclusion_summary.title
 msgid "Exclusion recommendations"
+msgstr ""
+
+#: outlierdetection/results/exclusion_summary.title
+msgid "Exclusion Summary"
 msgstr ""
 
 #: R/benford.b.R
@@ -3978,10 +4082,6 @@ msgstr ""
 
 #: chisqposttest/options/exp.title
 msgid "Expected values"
-msgstr ""
-
-#: checkdata/options/mcarTest.title
-msgid "Explain MCAR testability"
 msgstr ""
 
 #: package/analyses/benford.menuGroup
@@ -4042,7 +4142,20 @@ msgid "Exported Results"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid ""
+"Extensive missing data ({pct}%) - investigate missing data mechanisms "
+"(MCAR/MAR/MNAR) and plan imputation"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "extensive missing data (30-50%)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Extensive missing data: %.1f%% missing values. Results may be unreliable; "
+"investigate missing data mechanisms (MCAR/MAR/MNAR) and plan imputation "
+"before analysis."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -4051,10 +4164,6 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Extremely wide data range detected - possible data entry errors"
-msgstr ""
-
-#: R/checkdata.b.R
-msgid "Fair"
 msgstr ""
 
 #: venn/results/summary.columns.title
@@ -4092,10 +4201,6 @@ msgstr ""
 #: R/agepyramid.b.R
 #: agepyramid/options/female.title
 msgid "Female level"
-msgstr ""
-
-#: R/agepyramid.b.R
-msgid "Female level:"
 msgstr ""
 
 #: R/agepyramid.b.R
@@ -4153,7 +4258,7 @@ msgid "Filter data:"
 msgstr ""
 
 #: R/agepyramid.b.R
-msgid "Final observations:"
+msgid "Final observations"
 msgstr ""
 
 #: crosstable/options/sty/finalfit.title
@@ -4248,7 +4353,9 @@ msgid "Flagged Observations"
 msgstr ""
 
 #: R/dataquality.b.R
-msgid "Flags:"
+msgid ""
+"Flags: constant (zero-variance) variables, high cardinality (many unique "
+"values), and IQR-based outlier counts for numeric variables."
 msgstr ""
 
 #: alluvial/options/flowDirection.title
@@ -4546,10 +4653,6 @@ msgid "ggVennDiagram Styling"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "Good"
-msgstr ""
-
-#: R/checkdata.b.R
 msgid "Good - Minimal missing data"
 msgstr ""
 
@@ -4599,36 +4702,37 @@ msgstr ""
 #: R/checkdata.b.R
 msgid ""
 "HEURISTIC: Likely dropout pattern ({pct}% of missing values fall in the last "
-"quarter of rows, 95% CI: {lo}%-{hi}%; {expected}% expected if missingness "
-"were unrelated to row position)"
+"quarter of rows; last-quarter missing rate {lq}%, 95% CI: {lo}%-{hi}%, vs "
+"{early}% in earlier rows; {expected}% share expected if unrelated to row "
+"position; one-sided exact hypergeometric p{ph}; assumes chronological row "
+"order)"
 msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"HEURISTIC: Missing data alternates (runs test p={p}, {runs} vs {expected} "
-"expected) check data collection pattern"
+"HEURISTIC: Missing data alternates ({test} p{p}, {runs} vs {expected} "
+"expected; assumes chronological row order) - check data collection pattern"
 msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"HEURISTIC: Missing data appears clustered (runs test p={p}, {runs} vs "
-"{expected} expected) possible systematic cause"
+"HEURISTIC: Missing data appears clustered ({test} p{p}, {runs} vs {expected} "
+"expected; assumes chronological row order) - possible systematic cause"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "HEURISTIC: Missing pattern consistent with randomness (runs test p={p})"
+msgid ""
+"HEURISTIC: Missing pattern consistent with randomness ({test} p{p}; assumes "
+"chronological row order)"
 msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
 "HEURISTIC: Possible dropout pattern ({pct}% of missing values fall in the "
-"last quarter of rows, 95% CI: {lo}%-{hi}%; {expected}% expected if "
-"missingness were unrelated to row position) - the interval includes the "
-"expected share"
-msgstr ""
-
-#: R/checkdata.b.R
-msgid "HEURISTIC: Runs test variance too small for reliable inference"
+"last quarter of rows; last-quarter missing rate {lq}%, 95% CI: {lo}%-{hi}%, "
+"vs {early}% in earlier rows; {expected}% share expected if unrelated to row "
+"position; one-sided exact hypergeometric p{ph}, not statistically "
+"significant at alpha = 0.05; assumes chronological row order)"
 msgstr ""
 
 #: R/vartree.b.R
@@ -4639,7 +4743,7 @@ msgstr ""
 msgid "High"
 msgstr ""
 
-#: R/dataquality.b.R
+#: dataquality/results/qualitySummary.columns.title
 msgid "High card"
 msgstr ""
 
@@ -4673,8 +4777,8 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"High outlier rate: %.1f%% of data flagged as outliers. Review each outlier "
-"for data entry errors and clinical plausibility."
+"High outlier rate: %.1f%% of complete cases flagged as outliers. Review each "
+"outlier for data entry errors and clinical plausibility."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -4809,10 +4913,6 @@ msgstr ""
 msgid "Ignored by the GG Alluvial engine: {options}."
 msgstr ""
 
-#: R/checkdata.b.R
-msgid "imbalanced"
-msgstr ""
-
 #: R/venn.b.R
 msgid "Important Assumptions:"
 msgstr ""
@@ -4866,10 +4966,6 @@ msgstr ""
 msgid "Inferno"
 msgstr ""
 
-#: R/checkdata.b.R
-msgid "inferred from the data range"
-msgstr ""
-
 #: R/categorize.b.R
 msgid ""
 "Infinite values: {n} observation(s) are Inf or -Inf and were treated as "
@@ -4881,6 +4977,12 @@ msgid "Info"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid ""
+"INFORMATIVE ONLY (<2 capable methods: Z-score unreachable at n<=10 and MAD "
+"is zero)"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "INFORMATIVE ONLY (n<10): Single-method flags shown, not statistically robust"
 msgstr ""
 
@@ -4889,7 +4991,7 @@ msgid "Initial data exploration and quality assessment"
 msgstr ""
 
 #: R/agepyramid.b.R
-msgid "Initial observations:"
+msgid "Initial observations"
 msgstr ""
 
 #: R/tableone.b.R
@@ -5393,10 +5495,6 @@ msgstr ""
 msgid "Male level"
 msgstr ""
 
-#: R/agepyramid.b.R
-msgid "Male level:"
-msgstr ""
-
 #: R/checkdata.b.R
 msgid "Manageable number of categories"
 msgstr ""
@@ -5470,6 +5568,14 @@ msgstr ""
 
 #: vartree/options/maxwidth.title
 msgid "Maximum width"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "MCAR Not Applicable"
+msgstr ""
+
+#: checkdata/options/mcarTest.title
+msgid "MCAR testability explanation"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -5591,6 +5697,7 @@ msgid "Membership table"
 msgstr ""
 
 #: checkdata/results/outlierMethodSummary.columns.title
+#: outlierdetection/results/method_comparison.columns.title
 msgid "Method"
 msgstr "Method"
 
@@ -5635,7 +5742,7 @@ msgid ""
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "Method Summary (INFORMATIVE ONLY - n<10)"
+msgid "Method Summary (INFORMATIVE ONLY)"
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -5654,8 +5761,11 @@ msgstr ""
 msgid "Methods:"
 msgstr ""
 
+#: agepyramid/results/dataInfo.columns.title
 #: checkdata/results/missingVals.columns.title
 #: checkdata/results/distribution.columns.title
+#: dataquality/results/visualOverview.columns.title
+#: outlierdetection/results/exclusion_summary.columns.title
 msgid "Metric"
 msgstr ""
 
@@ -5735,9 +5845,9 @@ msgid "Minimum mean for CV calculation"
 msgstr ""
 
 #: R/categorize.b.R
-#: R/dataquality.b.R
 #: R/reportcat.b.R
 #: R/summarydata.b.R
+#: dataquality/results/qualitySummary.columns.title
 msgid "Missing"
 msgstr "Missing"
 
@@ -5755,10 +5865,6 @@ msgstr ""
 
 #: R/agepyramid.b.R
 msgid "missing age or gender in the source data"
-msgstr ""
-
-#: R/agepyramid.b.R
-msgid "Missing age/gender (source NA):"
 msgstr ""
 
 #: R/tableone.b.R
@@ -5906,10 +6012,6 @@ msgstr ""
 msgid "Missing: {missing}/{n} ({pct}%)"
 msgstr ""
 
-#: R/agepyramid.b.R
-msgid "Missing/unrecognized gender:"
-msgstr ""
-
 #: R/checkdata.b.R
 msgid "Modal Category (frequency)"
 msgstr ""
@@ -5951,10 +6053,6 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Moderate variability"
-msgstr ""
-
-#: R/checkdata.b.R
-msgid "moderately balanced"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -6031,10 +6129,10 @@ msgstr ""
 msgid "mv=N:"
 msgstr ""
 
-#: R/dataquality.b.R
 #: R/reportcat.b.R
 #: R/summarydata.b.R
 #: R/tableone.b.R
+#: R/vartree.b.R
 msgid "N"
 msgstr ""
 
@@ -6071,6 +6169,10 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "n={n}"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "n={ncomp} complete of {ntot}"
 msgstr ""
 
 #: categorize/options/newvarname.description.jamovi
@@ -6159,6 +6261,8 @@ msgid ""
 msgstr ""
 
 #: R/chisqposttest.b.R
+#: R/dataquality.b.R
+#: R/outlierdetection.b.R
 msgid "No"
 msgstr "No"
 
@@ -6184,6 +6288,18 @@ msgstr ""
 
 #: R/alluvial.b.R
 msgid "No Complete Data"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "no complete observations"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "No complete observations"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "No complete observations available for duplicate analysis."
 msgstr ""
 
 #: R/alluvial.b.R
@@ -6243,6 +6359,10 @@ msgid ""
 "fewer."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "No duplicate values found among complete observations."
+msgstr ""
+
 #: R/agepyramid.b.R
 msgid ""
 "No entry in 'Custom age breaks' could be read as a number, so the age bands "
@@ -6273,6 +6393,10 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid "No missing values in any of the selected variables."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "No missing values present in this variable"
 msgstr ""
 
 #: R/agepyramid.b.R
@@ -6327,6 +6451,12 @@ msgstr ""
 
 #: R/chisqposttest.b.R
 msgid "no pairwise sub-comparisons for this table shape"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"no plausibility rule matches this variable name (implemented rules: age, "
+"weight, height, hemoglobin, creatinine)"
 msgstr ""
 
 #: R/venn.b.R
@@ -6415,6 +6545,18 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
+"No value was flagged by {k} or more of the {m} capable methods (after "
+"{trans} transformation; Z-score |z|>3 is unreachable at n<=10)."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"No value was flagged by {k} or more of the {m} capable methods (Z-score "
+"|z|>3 is unreachable at n<=10)."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
 "No value was flagged by {k} or more of the {m} methods that ran (after "
 "{trans} transformation)."
 msgstr ""
@@ -6424,11 +6566,27 @@ msgid "No value was flagged by {k} or more of the {m} methods that ran."
 msgstr ""
 
 #: R/checkdata.b.R
+msgid ""
+"No value was flagged by the 1 capable method (after {trans} transformation; "
+"Z-score |z|>3 is unreachable at n<=10 and MAD is zero)."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"No value was flagged by the 1 capable method (Z-score |z|>3 is unreachable "
+"at n<=10 and MAD is zero)."
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "no variability (a single distinct value)"
 msgstr ""
 
 #: R/checkdata.b.R
 msgid "No variability (constant value)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "No variability (single unique value)"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -6583,7 +6741,15 @@ msgstr ""
 #: R/checkdata.b.R
 msgid ""
 "Not computed: needs more than 3 complete values and a non-zero MAD; "
-"detection here rests on the other two methods"
+"detection here rests on the other methods"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Not defined (constant value)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Not defined (single category - no variability)"
 msgstr ""
 
 #: R/agepyramid.b.R
@@ -6761,6 +6927,10 @@ msgid ""
 "category codes to Nominal or Ordinal in jamovi, or factor() in R."
 msgstr ""
 
+#: R/dataquality.b.R
+msgid "Observations"
+msgstr ""
+
 #: R/benford.b.R
 msgid ""
 "Observations falling in the 2 most-deviating leading-digit bins. This is bin "
@@ -6774,6 +6944,10 @@ msgstr ""
 
 #: R/benford.b.R
 msgid "Observations in those bins: {n} / {total} ({pct}%)"
+msgstr ""
+
+#: R/outlierdetection.b.R
+msgid "Observations Retained"
 msgstr ""
 
 #: R/benford.b.R
@@ -6884,6 +7058,12 @@ msgstr ""
 msgid ""
 "Only show intersections with at least this many members (ComplexUpset engine "
 "only; not applied to UpSetR)."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"only single-method informative flags are available (n={n} or <2 capable "
+"methods), so they are reported but not scored"
 msgstr ""
 
 #: R/alluvial.b.R
@@ -7017,7 +7197,7 @@ msgid "Outlier Detection Method Summary (Heuristic)"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "outlier detection needs at least 3 complete values and this variable has {n}"
+msgid "outlier detection needs at least 4 complete values and this variable has {n}"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -7038,6 +7218,10 @@ msgstr ""
 msgid "Outlier detection returned no results"
 msgstr ""
 
+#: outlierdetection/results/outlier_summary.title
+msgid "Outlier Detection Summary"
+msgstr ""
+
 #: package/analyses/outlierdetection.description
 #: outlierdetection/options.description.main
 msgid ""
@@ -7053,11 +7237,25 @@ msgid ""
 msgstr ""
 
 #: R/checkdata.b.R
+msgid "Outlier flags here are informative-only, so the grade excludes them."
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "Outlier Pattern"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid "Outlier Pattern (Skewness-Confounded)"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "Outlier rate {pct}%"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Outlier screening did not run for this variable, so the grade excludes it "
+"and says nothing about extreme values."
 msgstr ""
 
 #: R/categorize.b.R
@@ -7079,8 +7277,13 @@ msgstr ""
 msgid "Outlier-detection transformation"
 msgstr ""
 
-#: R/dataquality.b.R
+#: dataquality/results/qualitySummary.columns.title
 msgid "Outliers"
+msgstr ""
+
+#: R/outlierdetection.b.R
+#: outlierdetection/results/method_comparison.columns.title
+msgid "Outliers Detected"
 msgstr ""
 
 #: checkdata/results/outlierMethodSummary.columns.title
@@ -7121,10 +7324,6 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid "Outputs Provided"
-msgstr ""
-
-#: R/agepyramid.b.R
-msgid "Outside age-break range:"
 msgstr ""
 
 #: R/categorize.b.R
@@ -7329,6 +7528,9 @@ msgid ""
 msgstr ""
 
 #: R/tableone.b.R
+#: R/vartree.b.R
+#: agepyramid/results/dataInfo.columns.title
+#: outlierdetection/results/exclusion_summary.columns.title
 #: venn/options/regionLabels/percent.title
 msgid "Percent"
 msgstr ""
@@ -7572,11 +7774,11 @@ msgid "Polygon"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "Poor"
+msgid "Poor - Extensive missing data"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "Poor - Extensive missing data"
+msgid "Poor - Severe missing data"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -7719,9 +7921,30 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"Quality assessment completed: %d observations analyzed. Overall quality: %s "
-"(Grade %s). Note: Scoring is heuristic-based; review component breakdown for "
-"details.%s"
+"Quality assessment completed: {ntot} observations ({ncomp} complete). "
+"Overall quality: Excellent (Grade A). Note: Scoring is heuristic-based; "
+"review component breakdown for details."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Quality assessment completed: {ntot} observations ({ncomp} complete). "
+"Overall quality: Fair (Grade C). Note: Scoring is heuristic-based; review "
+"component breakdown for details."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Quality assessment completed: {ntot} observations ({ncomp} complete). "
+"Overall quality: Good (Grade B). Note: Scoring is heuristic-based; review "
+"component breakdown for details."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Quality assessment completed: {ntot} observations ({ncomp} complete). "
+"Overall quality: Poor (Grade D). Note: Scoring is heuristic-based; review "
+"component breakdown for details."
 msgstr ""
 
 #: checkdata/results/qualityText.title
@@ -7824,12 +8047,24 @@ msgstr ""
 msgid "Rare category threshold (%)"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Raw outlier rate {raw}% ({n} values) is confounded by right skewness (drops "
+"to {log}% after log transform); raw-scale penalty suppressed"
+msgstr ""
+
 #: R/chisqposttest.b.R
 msgid "Raw p = %s"
 msgstr ""
 
 #: R/chisqposttest.b.R
 msgid "Raw p-value"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Raw rate {raw}% confounded by right skew ({log}% after log transform; "
+"penalty suppressed - use Log transform)"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -8188,6 +8423,17 @@ msgstr ""
 msgid "Run Analysis:"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "runs test"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Runs test uses the exact discrete Swed-Eisenhart two-sided "
+"distance-from-mean p-value when min(n_missing, n_complete) <= 20, and the "
+"uncorrected asymptotic Wald-Wolfowitz normal approximation above 20."
+msgstr ""
+
 #: vartree/options/sline.title
 msgid "Same-line labels"
 msgstr ""
@@ -8234,15 +8480,17 @@ msgstr ""
 msgid ""
 "Screens a single variable for data-quality problems before it is used in "
 "analysis: completeness and the shape of its missingness, consensus outlier "
-"detection (at n = 10 or more a point is flagged only when at least 2 methods "
-"agree; below n = 10 single-method flags are shown, labeled informative-only "
-"and excluded from the grade; the MAD-based method is unavailable when there "
-"are 3 or fewer complete values or the MAD is zero, leaving 2 methods), "
-"distribution summaries, duplicate or repeated values, and optional "
-"plausibility checks for common clinical measurements. Reports a heuristic "
-"letter grade with a transparent component-by-component penalty breakdown. "
-"The grade uses rule-of-thumb thresholds and is not an externally validated "
-"quality metric; treat it as a screening aid, not a verdict."
+"detection (requires at least 4 complete values; at n = 10 or more a point is "
+"flagged only when at least 2 capable methods agree; below n = 10, or when "
+"fewer than 2 capable methods remain because Z-score |z| > 3 is unreachable "
+"below n = 11 and MAD is zero, single-method flags are shown, labeled "
+"informative-only and excluded from the grade; the MAD-based method is "
+"unavailable when the MAD is zero), distribution summaries, duplicate or "
+"repeated values, and optional plausibility checks for common clinical "
+"measurements (age, weight, height, hemoglobin, creatinine). Reports a "
+"heuristic letter grade with a transparent component-by-component penalty "
+"breakdown. The grade uses rule-of-thumb thresholds and is not an externally "
+"validated quality metric; treat it as a screening aid, not a verdict."
 msgstr ""
 
 #: R/summarydata.b.R
@@ -8587,18 +8835,23 @@ msgid ""
 "one table row per case is slow and is capped here."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Showing the first {shown} of {total} flagged outliers."
+msgstr ""
+
 #: R/venn.b.R
 msgid "Shows counts and percentages for each variable individually."
 msgstr ""
 
 #: checkdata/results/outliers.description
 msgid ""
-"Shows outliers detected by at least 2 of the methods that ran: Z-score "
-"(|z|>3), IQR (1.5x IQR rule), Modified Z-score (MAD-based |z|>3.5, "
-"unavailable when there are 3 or fewer complete values or the MAD is zero). "
-"Points flagged by only 1 method are not shown, except below n = 10 where "
-"single-method flags are shown, labeled informative-only in the table title "
-"and excluded from the quality grade."
+"Shows outliers detected by at least 2 of the capable methods that ran "
+"(requires at least 4 complete values): Z-score (|z|>3, mathematically "
+"unreachable below n = 11 by Shiffler's bound), IQR (1.5x IQR rule), Modified "
+"Z-score (MAD-based |M|>3.5, unavailable when MAD is zero). Points flagged by "
+"only 1 method are not shown, except below n = 10 or when fewer than 2 "
+"capable methods remain, where single-method flags are shown, labeled "
+"informative-only in the table title and excluded from the quality grade."
 msgstr ""
 
 #: alluvial/options/curveType/sigmoid.title
@@ -8671,6 +8924,22 @@ msgstr ""
 msgid "Skewness"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Skewness is the unadjusted population moment coefficient g1 (differs from "
+"jamovi Descriptives bias-adjusted G1 by sqrt(n*(n-1))/(n-2)); quartiles/IQR "
+"use R Type 7 linear interpolation; CV and skewness interpretation labels are "
+"descriptive rules of thumb (skewness bands per Bulmer, 1979)."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Skewness-confounded outlier rate: %.1f%% raw vs %.1f%% after log transform "
+"(skewness = %.2f). Raw-scale outlier penalty suppressed; enable Log "
+"transform under Outlier-detection transformation to screen this right-skewed "
+"variable properly."
+msgstr ""
+
 #: R/chisqposttest.b.R
 msgid "small"
 msgstr ""
@@ -8686,6 +8955,10 @@ msgid ""
 "within such groups are very imprecise and tests involving them have little "
 "power; consider reducing the number of categories or using quantile binning "
 "for more even group sizes."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "small complete sample size (n<30)"
 msgstr ""
 
 #: R/tableone.b.R
@@ -8713,13 +8986,9 @@ msgid "Small sample size (n = {n}) may limit reliability"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "small sample size (n<30)"
-msgstr ""
-
-#: R/checkdata.b.R
 msgid ""
-"Small sample size (n=%d). Use appropriate methods for small samples and "
-"consider collecting additional data for robust analysis."
+"Small sample size (n=%d complete of %d rows). Use appropriate methods for "
+"small samples and consider collecting additional data for robust analysis."
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -9099,6 +9368,10 @@ msgstr ""
 msgid "Suppressed (|mean| < {min}); use MAD or IQR for spread"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Suppressed (mean is zero); use MAD or IQR for spread"
+msgstr ""
+
 #: R/alluvial.b.R
 msgid "Switch on marginal histograms to see individual variable distributions"
 msgstr ""
@@ -9190,6 +9463,12 @@ msgid ""
 "requested; categorical variables as N (percent). Missingness is shown as a "
 "percentage column. Only the second level of a binary factor is displayed, "
 "with that level named."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"taken from explicit unit labels in the variable name when present, or "
+"otherwise inferred from the data median"
 msgstr ""
 
 #: R/agepyramid.b.R
@@ -9424,6 +9703,10 @@ msgstr ""
 msgid ""
 "the chi-square test, switching to Fisher's exact test where an expected "
 "count was below 5"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "the Clinical plausibility checks option is switched off"
 msgstr ""
 
 #: R/alluvial.b.R
@@ -10431,6 +10714,10 @@ msgstr ""
 msgid "Threshold Settings (Advanced)"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Tied most frequent categories: {cat} ({freq} of {total}, {pct}% each)"
+msgstr ""
+
 #: R/categorize.b.R
 msgid "Tip"
 msgstr ""
@@ -10599,10 +10886,11 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"Two exceptions: below n = 10 single-method flags ARE shown, labeled "
-"informative-only and excluded from the quality grade; and the Modified "
-"Z-score needs more than 3 complete values and a non-zero MAD, so only the "
-"other two methods run when it is unavailable."
+"Two exceptions: outlier detection requires at least 4 complete values, and "
+"below n = 10 (or when fewer than 2 capable methods remain because Z-score "
+"|z|>3 is unreachable below n = 11 and MAD is zero) single-method flags ARE "
+"shown, labeled informative-only and excluded from the quality grade; the "
+"Modified Z-score is unavailable when MAD is zero."
 msgstr ""
 
 #: R/benford.b.R
@@ -10621,10 +10909,10 @@ msgid ""
 "descriptive only."
 msgstr ""
 
-#: R/dataquality.b.R
 #: R/reportcat.b.R
 #: R/summarydata.b.R
 #: crosstable/results/smdTable.columns.title
+#: dataquality/results/qualitySummary.columns.title
 msgid "Type"
 msgstr "Type"
 
@@ -10656,7 +10944,7 @@ msgstr ""
 msgid "Union calculations"
 msgstr ""
 
-#: R/dataquality.b.R
+#: dataquality/results/qualitySummary.columns.title
 msgid "Unique"
 msgstr ""
 
@@ -10682,8 +10970,10 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"Units are inferred from the data range (centimeters against metres, mg/dL "
-"against {mu}mol/L); a misread unit will flag correct values as implausible."
+"Units are taken from explicit unit labels in the variable name when present, "
+"or otherwise inferred from the data median (centimetres against metres, g/dL "
+"against g/L, mg/dL against {mu}mol/L); a misread unit will flag correct "
+"values as implausible."
 msgstr ""
 
 #: outlierdetection/options/univariate_methods.title
@@ -10696,6 +10986,10 @@ msgstr ""
 
 #: R/tableone.b.R
 msgid "Unknown"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Unreachable at n<=10: Shiffler bound max |z| = (n-1)/sqrt(n) <= 2.846 < 3"
 msgstr ""
 
 #: R/tableone.b.R
@@ -10711,10 +11005,6 @@ msgid ""
 "ordered factors), text or logical variables. Convert dates or time intervals "
 "to explicitly defined measurements before analysis. Omitted variables do not "
 "enter missing-value exclusion or supplementary summaries."
-msgstr ""
-
-#: R/agepyramid.b.R
-msgid "Unusable ages (non-numeric, negative or infinite):"
 msgstr ""
 
 #: R/tableone.b.R
@@ -10875,12 +11165,12 @@ msgstr ""
 msgid "Values shown as: Observed"
 msgstr ""
 
-#: R/dataquality.b.R
 #: R/reportcat.b.R
 #: R/summarydata.b.R
 #: benford/options/var.title
 #: benford/ui[0][0].label
 #: crosstable/results/smdTable.columns.title
+#: dataquality/results/qualitySummary.columns.title
 #: venn/results/summary.columns.title
 msgid "Variable"
 msgstr ""
@@ -10984,37 +11274,37 @@ msgid "Variable {var} contains only one unique value"
 msgstr ""
 
 #: venn/options/var1.title
-#: venn/ui[0][0][0].label
+#: venn/ui[0][0].label
 msgid "Variable 1 (required)"
 msgstr ""
 
 #: venn/options/var2.title
-#: venn/ui[0][0][1].label
+#: venn/ui[0][1].label
 msgid "Variable 2 (required)"
 msgstr ""
 
 #: venn/options/var3.title
-#: venn/ui[0][0][2].label
+#: venn/ui[0][2].label
 msgid "Variable 3 (optional)"
 msgstr ""
 
 #: venn/options/var4.title
-#: venn/ui[0][0][3].label
+#: venn/ui[0][3].label
 msgid "Variable 4 (optional)"
 msgstr ""
 
 #: venn/options/var5.title
-#: venn/ui[0][0][4].label
+#: venn/ui[0][4].label
 msgid "Variable 5 (optional)"
 msgstr ""
 
 #: venn/options/var6.title
-#: venn/ui[0][0][5].label
+#: venn/ui[0][5].label
 msgid "Variable 6 (optional)"
 msgstr ""
 
 #: venn/options/var7.title
-#: venn/ui[0][0][6].label
+#: venn/ui[0][6].label
 msgid "Variable 7 (optional)"
 msgstr ""
 
@@ -11051,7 +11341,7 @@ msgstr ""
 msgid "Variable Not Found"
 msgstr ""
 
-#: R/dataquality.b.R
+#: dataquality/results/qualitySummary.title
 msgid "Variable Quality Summary"
 msgstr ""
 
@@ -11069,8 +11359,11 @@ msgid "Variable to categorize"
 msgstr ""
 
 #: checkdata/options/var.title
-#: checkdata/ui[0][0].label
 msgid "Variable to check"
+msgstr ""
+
+#: checkdata/ui[0][0].label
+msgid "Variable to Check"
 msgstr ""
 
 #: package/analyses/vartree.title
@@ -11132,6 +11425,7 @@ msgstr ""
 msgid "Variable:"
 msgstr ""
 
+#: R/dataquality.b.R
 #: alluvial/options/vars.title
 #: alluvial/ui[0][0].label
 #: dataquality/options/vars.title
@@ -11143,7 +11437,6 @@ msgstr ""
 #: tableone/options/vars.title
 #: tableone/ui[0][0].label
 #: vartree/options/vars.title
-#: venn/ui[0].label
 msgid "Variables"
 msgstr ""
 
@@ -11191,6 +11484,10 @@ msgstr ""
 
 #: R/outlierdetection.b.R
 msgid "Variables with constant values (no variation): {}"
+msgstr ""
+
+#: R/dataquality.b.R
+msgid "Variables with Missing"
 msgstr ""
 
 #: R/reportcat.b.R
@@ -11294,7 +11591,7 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"Very high outlier rate: %.1f%% of data flagged as outliers. Verify "
+"Very high outlier rate: %.1f%% of complete cases flagged as outliers. Verify "
 "measurement procedures and consider robust analysis methods."
 msgstr ""
 
@@ -11312,6 +11609,10 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Very low uniqueness"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "very small complete sample size (n<10)"
 msgstr ""
 
 #: R/tableone.b.R
@@ -11334,18 +11635,15 @@ msgid ""
 "caution."
 msgstr ""
 
-#: R/checkdata.b.R
-msgid "very small sample size (n<10)"
-msgstr ""
-
 #: R/dataquality.b.R
 msgid "Very small sample size (n={n}):"
 msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"Very small sample size (n=%d). Statistical analyses unreliable; outlier "
-"detection is informative-only. Consider collecting additional data."
+"Very small sample size (n=%d complete of %d rows). Statistical analyses "
+"unreliable; outlier detection is informative-only or unavailable. Consider "
+"collecting additional data."
 msgstr ""
 
 #: R/reportcat.b.R
@@ -11359,6 +11657,10 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid "visdat integration for visual exploration"
+msgstr ""
+
+#: dataquality/results/visualOverview.title
+msgid "Visual Analysis Overview"
 msgstr ""
 
 #: dataquality/ui[3].label
@@ -11521,10 +11823,6 @@ msgstr ""
 msgid "Welcome to Variable Tree Analysis"
 msgstr ""
 
-#: R/checkdata.b.R
-msgid "well balanced"
-msgstr ""
-
 #: R/chisqposttest.b.R
 msgid "What are standardized residuals?"
 msgstr ""
@@ -11640,9 +11938,10 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"Which checks run is decided by pattern-matching the variable NAME (for "
-"example 'age', 'glucose', 'systolic'), so non-standard naming can silently "
-"skip a check or apply the wrong one."
+"Which checks run is decided by whole-word pattern-matching the variable NAME "
+"for five implemented rules ('age', 'weight', 'height', 'hemoglobin', "
+"'creatinine'), so non-standard naming can silently skip a check or apply the "
+"wrong one."
 msgstr ""
 
 #: R/vartree.b.R
@@ -11739,6 +12038,8 @@ msgstr ""
 
 #: R/checkdata.b.R
 #: R/chisqposttest.b.R
+#: R/dataquality.b.R
+#: R/outlierdetection.b.R
 msgid "Yes"
 msgstr "Yes"
 

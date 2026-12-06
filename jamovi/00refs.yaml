@@ -476,4 +476,48 @@ refs:
         pages: Paper 335-2012
         url: "https://support.sas.com/resources/papers/proceedings12/335-2012.pdf"
 
+    iglewicz1993:
+        type: book
+        author: "Iglewicz, B., & Hoaglin, D. C."
+        year: 1993
+        title: "How to Detect and Handle Outliers"
+        publisher: "ASQC Quality Press, Milwaukee, WI (ASQC Basic References in Quality Control: Statistical Techniques, Vol. 16)"
+        url: "https://books.google.com/books/about/How_to_Detect_and_Handle_Outliers.html?id=siInAQAAIAAJ"
+
+    little1988:
+        type: article
+        author: "Little, R. J. A."
+        year: 1988
+        title: "A test of missing completely at random for multivariate data with missing values"
+        publisher: "Journal of the American Statistical Association"
+        volume: 83
+        issue: 404
+        pages: 1198-1202
+        doi: 10.1080/01621459.1988.10478722
+        url: "https://doi.org/10.1080/01621459.1988.10478722"
+
+    shiffler1988:
+        type: article
+        author: "Shiffler, R. E."
+        year: 1988
+        title: "Maximum Z scores and outliers"
+        publisher: "The American Statistician"
+        volume: 42
+        issue: 1
+        pages: 79-80
+        doi: 10.1080/00031305.1988.10475530
+        url: "https://doi.org/10.1080/00031305.1988.10475530"
+
+    swedeisenhart1943:
+        type: article
+        author: "Swed, F. S., & Eisenhart, C."
+        year: 1943
+        title: "Tables for testing randomness of grouping in a sequence of alternatives"
+        publisher: "The Annals of Mathematical Statistics"
+        volume: 14
+        issue: 1
+        pages: 66-87
+        doi: 10.1214/aoms/1177731494
+        url: "https://doi.org/10.1214/aoms/1177731494"
+
 ...
