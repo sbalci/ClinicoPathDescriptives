@@ -150,7 +150,7 @@ benfordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=700,
                 height=500,
                 renderFun=".plot",
-                requiresData=TRUE,
+                requiresData=FALSE,
                 clearWith=list(
                     "var",
                     "digits")))}))
