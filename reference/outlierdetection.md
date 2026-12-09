@@ -156,15 +156,25 @@ outlierdetection(
 
 A results object containing:
 
-|                             |     |     |     |     |          |
-|-----------------------------|-----|-----|-----|-----|----------|
-| `results$todo`              |     |     |     |     | a html   |
-| `results$warnings`          |     |     |     |     | a html   |
-| `results$plot`              |     |     |     |     | an image |
-| `results$outlier_table`     |     |     |     |     | a html   |
-| `results$method_comparison` |     |     |     |     | a html   |
-| `results$exclusion_summary` |     |     |     |     | a html   |
-| `results$interpretation`    |     |     |     |     | a html   |
+|                                     |     |     |     |     |          |
+|-------------------------------------|-----|-----|-----|-----|----------|
+| `results$todo`                      |     |     |     |     | a html   |
+| `results$warnings`                  |     |     |     |     | a html   |
+| `results$plot`                      |     |     |     |     | an image |
+| `results$outlier_summary`           |     |     |     |     | a html   |
+| `results$outlier_table`             |     |     |     |     | a table  |
+| `results$method_comparison`         |     |     |     |     | a table  |
+| `results$exclusion_summary`         |     |     |     |     | a table  |
+| `results$exclusion_recommendations` |     |     |     |     | a html   |
+| `results$interpretation`            |     |     |     |     | a html   |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$outlier_table$asDF`
+
+`as.data.frame(results$outlier_table)`
 
 ## Examples
 

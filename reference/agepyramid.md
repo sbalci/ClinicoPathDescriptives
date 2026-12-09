@@ -196,7 +196,7 @@ A results object containing:
 |------------------------|-----|-----|-----|-----|----------------|
 | `results$notices`      |     |     |     |     | a preformatted |
 | `results$welcome`      |     |     |     |     | a html         |
-| `results$dataInfo`     |     |     |     |     | a html         |
+| `results$dataInfo`     |     |     |     |     | a table        |
 | `results$pyramidTable` |     |     |     |     | a table        |
 | `results$plot`         |     |     |     |     | an image       |
 | `results$plotGGCharts` |     |     |     |     | an image       |
@@ -205,9 +205,9 @@ Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
 example:
 
-`results$pyramidTable$asDF`
+`results$dataInfo$asDF`
 
-`as.data.frame(results$pyramidTable)`
+`as.data.frame(results$dataInfo)`
 
 ## Examples
 

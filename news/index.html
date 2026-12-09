@@ -100,24 +100,43 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="clinicopathdescriptives-development-version">ClinicoPathDescriptives (development version)<a class="anchor" aria-label="anchor" href="#clinicopathdescriptives-development-version"></a></h2>
+<div class="section level3">
+<h3 id="fixed--library-review-of-development-version">Fixed – library review of 2026-09-16<a class="anchor" aria-label="anchor" href="#fixed--library-review-of-development-version"></a></h3>
+<ul><li>
+<strong><code>checkdata</code> is back in this module.</strong> It had been held in a test module while it was being rewritten. In the rewrite, every sentence in its summary is translated as one whole sentence; the “complete cases” note and the per-grade quality sentences are no longer built from pieces.</li>
+<li>
+<strong><code>dataquality</code>: the three data overview plots no longer save a copy of your data in the <code>.omv</code> file.</strong> Each plot remembers only which variables it shows and redraws from the dataset, so saved files stay small however many rows you have.</li>
+<li>
+<strong><code>venn</code> and <code>benford</code>: plots no longer re-read the dataset</strong> when they are resized or exported; they redraw from the results the analysis already computed.</li>
+<li>
+<strong><code>chisqposttest</code>: the residual heatmap is drawn from the residuals the analysis already computed.</strong> Resizing or exporting it no longer rebuilds the table and reruns the chi-square test.</li>
+<li>
+<strong>Turkish:</strong> eight Turkish messages in <code>chisqposttest</code>, <code>crosstable</code> and <code>venn</code> put their numbers in a different order than the English, which stopped the analysis in Turkish. They now say which number goes where. More of the module’s text is translated, and the translation file holds only this module’s own text.</li>
+<li>
+<strong>References:</strong> every citation in the References section links to its source.</li>
+<li>Open TODO notes in the code were resolved or moved to the project’s follow-up list.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.6" id="clinicopathdescriptives-116-2026-11-28">ClinicoPathDescriptives 1.1.6 (2026-11-28)<a class="anchor" aria-label="anchor" href="#clinicopathdescriptives-116-2026-11-28"></a></h2>
 <p>A short development build. Results that rest on random resampling are now reproducible and say which random seed they used, two interface and message defects are fixed, and the module installs one fewer package.</p>
 <div class="section level3">
-<h3 id="behaviour-changes--saved-analyses-may-produce-different-results-development-version">Behaviour changes – saved analyses may produce different results<a class="anchor" aria-label="anchor" href="#behaviour-changes--saved-analyses-may-produce-different-results-development-version"></a></h3>
+<h3 id="behaviour-changes--saved-analyses-may-produce-different-results-1-1-6">Behaviour changes – saved analyses may produce different results<a class="anchor" aria-label="anchor" href="#behaviour-changes--saved-analyses-may-produce-different-results-1-1-6"></a></h3>
 <ul><li>
 <strong><code>chisqposttest</code>: simulated Fisher’s exact p-values are now reproducible.</strong> When a table is too large for the exact Fisher calculation, its p-value is estimated by simulation (2,000 random tables). That simulation was not seeded, so the same data could give a slightly different p-value – occasionally on the other side of 0.05 – each time the analysis ran. It now uses the analysis’s Random seed (default 42), for the overall test and for every pairwise comparison, so a saved analysis gives the same p-values every time it is opened. The first run after upgrading can differ from the last value you saw by simulation noise.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="new-options-development-version">New options<a class="anchor" aria-label="anchor" href="#new-options-development-version"></a></h3>
+<h3 id="new-options-1-1-6">New options<a class="anchor" aria-label="anchor" href="#new-options-1-1-6"></a></h3>
 <ul><li>
 <strong><code>categorize</code>: Random seed for natural breaks (Jenks).</strong> Above 20,000 observations natural breaks are computed on a random subsample, using a seed that was fixed inside the analysis. The seed is now an option. Its default (20240101) is the old fixed value, so existing results do not change; a different seed shows how much the break points depend on the subsample. The Break Points table names the seed whenever it was used, and the generated R code uses the same seed.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="changed--results-name-the-random-seed-behind-them-development-version">Changed – results name the random seed behind them<a class="anchor" aria-label="anchor" href="#changed--results-name-the-random-seed-behind-them-development-version"></a></h3>
+<h3 id="changed--results-name-the-random-seed-behind-them-1-1-6">Changed – results name the random seed behind them<a class="anchor" aria-label="anchor" href="#changed--results-name-the-random-seed-behind-them-1-1-6"></a></h3>
 <ul><li><p><strong><code>chisqposttest</code>:</strong> the Random seed field is always available (it was greyed out unless bootstrap confidence intervals were ticked), because it now also drives the simulated Fisher p-values. The overall-test, post-hoc and export tables carry a “Random seed: N” note whenever they show a simulated p-value or a bootstrap interval.</p></li>
 <li><p><strong><code>outlierdetection</code>:</strong> the outlier table, the method comparison and the exclusion summary state “Random seed: N” whenever the flags depended on it – when a large dataset was subsampled, or when the MCD or ICS methods, which use random draws, were run.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="fixed-development-version">Fixed<a class="anchor" aria-label="anchor" href="#fixed-development-version"></a></h3>
+<h3 id="fixed-1-1-6">Fixed<a class="anchor" aria-label="anchor" href="#fixed-1-1-6"></a></h3>
 <ul><li><p><strong><code>tableone</code>: the arsenal-style table reports its missing-value check in its own words.</strong> When formatting changed which values were missing, the message reached the user prefixed with “Error creating arsenal table:”, as if arsenal had failed. The check now runs before the arsenal call.</p></li>
 <li><p><strong><code>outlierdetection</code>: method and threshold controls grey out when they do not apply.</strong> The univariate and multivariate method lists and the composite, Z-score, IQR and confidence-level fields were linked to the detection category in a form jamovi does not recognise, so they stayed active whatever category was chosen, including where changing them had no effect.</p></li>
 <li><p><strong><code>outlierdetection</code>: a selection the method cannot use is now reported as an error.</strong> For example, a multivariate method with a single variable, or the MCD method without its package. These used to appear as a generic “Outlier Detection Error” panel, suggesting a different method, on an analysis that otherwise looked complete. The specific message now shows the way jamovi shows any analysis error. The plot also saves only the score it draws for each row, no longer a copy of the analysed data, so saved <code>.omv</code> files are smaller and the dataset is not re-read when the plot is resized or exported.</p></li>
@@ -125,14 +144,14 @@
 <li><p><strong><code>venn</code>: the summary table keeps one row per selected variable.</strong> A variable that cannot be turned into yes/no membership now leaves an empty row, with the explanatory notice, instead of silently dropping out of the table.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="documentation-and-packaging-development-version">Documentation and packaging<a class="anchor" aria-label="anchor" href="#documentation-and-packaging-development-version"></a></h3>
+<h3 id="documentation-and-packaging-1-1-6">Documentation and packaging<a class="anchor" aria-label="anchor" href="#documentation-and-packaging-1-1-6"></a></h3>
 <ul><li>DescTools is no longer a dependency (nothing in this module used it); withr is added.</li>
 <li>The References section of each analysis now also cites the R packages it relies on – for example ggcharts in Age Pyramid, boot and pwr in Chi-Square Post-Hoc Tests, vtree and DiagrammeR in Variable Tree, and UpSetR, ComplexUpset, ggVennDiagram and ggvenn in Venn Diagram.</li>
 <li>The Turkish translation now ships only this module’s own text (about 2,350 messages, labels and titles, four in five of them translated) instead of the whole ClinicoPath catalogue, which makes the download smaller. Coverage is unchanged.</li>
 <li>The README has a feature table and updated quick-start examples.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="text-and-repository-development-version">Text and repository<a class="anchor" aria-label="anchor" href="#text-and-repository-development-version"></a></h3>
+<h3 id="text-and-repository-1-1-6">Text and repository<a class="anchor" aria-label="anchor" href="#text-and-repository-1-1-6"></a></h3>
 <ul><li>
 <strong>Severity labels and section headers in sentence case.</strong> Notices start with “Error:”, “Strong warning:”, “Warning:” or “Note:” instead of capitals, and the Benford and Data Quality text output uses sentence-case headers (“Data summary:”, “Note on the clinical penalty”).</li>
 <li>

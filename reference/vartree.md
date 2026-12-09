@@ -188,9 +188,17 @@ A results object containing:
 | `results$notices`        |     |     |     |     | a preformatted |
 | `results$todo`           |     |     |     |     | a html         |
 | `results$text1`          |     |     |     |     | a html         |
-| `results$text2`          |     |     |     |     | a preformatted |
+| `results$text2`          |     |     |     |     | a table        |
 | `results$reportSentence` |     |     |     |     | a preformatted |
 | `results$interpretation` |     |     |     |     | a html         |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$text2$asDF`
+
+`as.data.frame(results$text2)`
 
 ## Examples
 

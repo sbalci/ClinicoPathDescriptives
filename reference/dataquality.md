@@ -92,6 +92,8 @@ A results object containing:
 |-------------------------------|-----|-----|-----|-----|----------------|
 | `results$notices`             |     |     |     |     | a preformatted |
 | `results$todo`                |     |     |     |     | a html         |
+| `results$qualitySummary`      |     |     |     |     | a table        |
+| `results$visualOverview`      |     |     |     |     | a table        |
 | `results$text`                |     |     |     |     | a html         |
 | `results$summary`             |     |     |     |     | a html         |
 | `results$recommendations`     |     |     |     |     | a html         |
@@ -99,6 +101,14 @@ A results object containing:
 | `results$plotDataOverview`    |     |     |     |     | an image       |
 | `results$plotMissingPatterns` |     |     |     |     | an image       |
 | `results$plotDataTypes`       |     |     |     |     | an image       |
+
+Tables can be converted to data frames with `asDF` or
+[`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
+example:
+
+`results$qualitySummary$asDF`
+
+`as.data.frame(results$qualitySummary)`
 
 ## Examples
 
@@ -116,6 +126,25 @@ dataquality(
 #>  MULTI-VARIABLE VISUAL QUALITY
 #> 
 #> character(0)
+#> 
+#>  Variable Quality Summary                                                                                                           
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Variable    Type         N      Missing    %Missing    Unique    %Duplicates    Constant    High card    Outliers    %Outliers   
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Age         numeric      250          1      0.40 %        49        80.32 %    No          No                  0       0.00 %   
+#>    Sex         character    250          1      0.40 %         2        99.20 %    No          No                                   
+#>    Grade       numeric      250          1      0.40 %         3        98.80 %    No          No                  0       0.00 %   
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Note. Flags: constant (zero-variance) variables, high cardinality (many unique values), and IQR-based outlier counts for
+#>    numeric variables. The constant flag identifies variables with no variation at all; it does not screen for the broader
+#>    near-zero variance case (very low but non-zero variation), for which caret::nearZeroVar() is the appropriate tool. The
+#>    high-cardinality flag is applied to categorical and text variables only - many distinct values are expected and normal for a
+#>    continuous measurement, so numeric variables are deliberately never flagged. A high %Duplicates is expected for categorical
+#>    variables with few levels (a binary variable in n=500 reads about 99.6%) and only signals a problem for identifier
+#>    variables. Read %Outliers rather than the raw count: under the 1.5×IQR rule about 0.7% of normally distributed observations
+#>    fall outside the fences (the expected proportion does not grow with sample size, though it is estimated imprecisely in small
+#>    samples, and the rule is not applied at all to variables with 10 or fewer non-missing values).
+#> 
 #> 
 #>  Missing Value Analysis
 #> 
@@ -146,31 +175,6 @@ dataquality(
 #>  Data Completeness
 #> 
 #>  Complete cases: 247/250 (98.8%)
-#> 
-#>  Variable Quality Summary
-#> 
-#>  *Flags:* constant (zero-variance) variables, high cardinality (many
-#>  unique values), and IQR-based outlier counts for numeric variables.
-#>  The constant flag identifies variables with no variation at all; it
-#>  does not screen for the broader near-zero variance case (very low but
-#>  non-zero variation), for which caret::nearZeroVar() is the appropriate
-#>  tool. The high-cardinality flag is applied to categorical and text
-#>  variables only - many distinct values are expected and normal for a
-#>  continuous measurement, so numeric variables are deliberately never
-#>  flagged. A high %Duplicates is expected for categorical variables with
-#>  few levels (a binary variable in n=500 reads about 99.6%) and only
-#>  signals a problem for identifier variables. Read %Outliers rather than
-#>  the raw count: under the 1.5×IQR rule about 0.7% of normally
-#>  distributed observations fall outside the fences (the expected
-#>  proportion does not grow with sample size, though it is estimated
-#>  imprecisely in small samples, and the rule is not applied at all to
-#>  variables with 10 or fewer non-missing values).
-#> 
-#>  <table border='1' cellspacing='0'
-#>  cellpadding='4'>VariableTypeNMissing%MissingUnique%DuplicatesConstantHigh
-#>  cardOutliers%OutliersAgenumeric25010.44980.3FALSEFALSE00
-#>  Sexcharacter25010.4299.2FALSEFALSE--
-#>  Gradenumeric25010.4398.8FALSEFALSE00
 #> 
 #>  <div style='background-color: rgba(33, 159, 43, 0.1); padding: 20px;
 #>  border-radius: 8px; border-left: 5px solid #4caf50; color:

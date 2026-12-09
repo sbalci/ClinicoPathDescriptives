@@ -288,9 +288,9 @@ ggcharts_colors is 'custom'.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$notices</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$welcome</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$dataInfo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$pyramidTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$plot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plotGGCharts</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
-<p><code>results$pyramidTable$asDF</code></p>
-<p><code>as.data.frame(results$pyramidTable)</code></p>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$notices</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$welcome</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$dataInfo</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$pyramidTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$plot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plotGGCharts</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
+<p><code>results$dataInfo$asDF</code></p>
+<p><code>as.data.frame(results$dataInfo)</code></p>
     </div>
 
     <div class="section level2">

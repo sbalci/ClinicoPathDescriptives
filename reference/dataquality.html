@@ -195,7 +195,10 @@ and statistical tests used in the analysis.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$notices</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$text</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$summary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$recommendations</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$explanations</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plotDataOverview</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plotMissingPatterns</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plotDataTypes</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr></table></div>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$notices</code></td><td></td><td></td><td></td><td></td><td>a preformatted</td></tr><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$qualitySummary</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$visualOverview</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$text</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$summary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$recommendations</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$explanations</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plotDataOverview</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plotMissingPatterns</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plotDataTypes</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
+<p><code>results$qualitySummary$asDF</code></p>
+<p><code>as.data.frame(results$qualitySummary)</code></p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -212,6 +215,25 @@ and statistical tests used in the analysis.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  MULTI-VARIABLE VISUAL QUALITY</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> character(0)</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  Variable Quality Summary                                                                                                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Variable    Type         N      Missing    %Missing    Unique    %Duplicates    Constant    High card    Outliers    %Outliers   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Age         numeric      250          1      0.40 %        49        80.32 %    No          No                  0       0.00 %   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Sex         character    250          1      0.40 %         2        99.20 %    No          No                                   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Grade       numeric      250          1      0.40 %         3        98.80 %    No          No                  0       0.00 %   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    Note. Flags: constant (zero-variance) variables, high cardinality (many unique values), and IQR-based outlier counts for</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    numeric variables. The constant flag identifies variables with no variation at all; it does not screen for the broader</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    near-zero variance case (very low but non-zero variation), for which caret::nearZeroVar() is the appropriate tool. The</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    high-cardinality flag is applied to categorical and text variables only - many distinct values are expected and normal for a</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    continuous measurement, so numeric variables are deliberately never flagged. A high %Duplicates is expected for categorical</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    variables with few levels (a binary variable in n=500 reads about 99.6%) and only signals a problem for identifier</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    variables. Read %Outliers rather than the raw count: under the 1.5×IQR rule about 0.7% of normally distributed observations</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    fall outside the fences (the expected proportion does not grow with sample size, though it is estimated imprecisely in small</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    samples, and the rule is not applied at all to variables with 10 or fewer non-missing values).</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  Missing Value Analysis</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
@@ -242,31 +264,6 @@ and statistical tests used in the analysis.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  Data Completeness</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  Complete cases: 247/250 (98.8%)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Variable Quality Summary</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  *Flags:* constant (zero-variance) variables, high cardinality (many</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  unique values), and IQR-based outlier counts for numeric variables.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  The constant flag identifies variables with no variation at all; it</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  does not screen for the broader near-zero variance case (very low but</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  non-zero variation), for which caret::nearZeroVar() is the appropriate</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  tool. The high-cardinality flag is applied to categorical and text</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  variables only - many distinct values are expected and normal for a</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  continuous measurement, so numeric variables are deliberately never</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  flagged. A high %Duplicates is expected for categorical variables with</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  few levels (a binary variable in n=500 reads about 99.6%) and only</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  signals a problem for identifier variables. Read %Outliers rather than</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  the raw count: under the 1.5×IQR rule about 0.7% of normally</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  distributed observations fall outside the fences (the expected</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  proportion does not grow with sample size, though it is estimated</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  imprecisely in small samples, and the rule is not applied at all to</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  variables with 10 or fewer non-missing values).</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;table border='1' cellspacing='0'</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  cellpadding='4'&gt;VariableTypeNMissing%MissingUnique%DuplicatesConstantHigh</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  cardOutliers%OutliersAgenumeric25010.44980.3FALSEFALSE00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Sexcharacter25010.4299.2FALSEFALSE--</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Gradenumeric25010.4398.8FALSEFALSE00</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='background-color: rgba(33, 159, 43, 0.1); padding: 20px;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  border-radius: 8px; border-left: 5px solid #4caf50; color:</span>

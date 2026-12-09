@@ -2,6 +2,35 @@
 
 ## ClinicoPathDescriptives (development version)
 
+### Fixed – library review of 2026-09-16
+
+- **`checkdata` is back in this module.** It had been held in a test
+  module while it was being rewritten. In the rewrite, every sentence in
+  its summary is translated as one whole sentence; the “complete cases”
+  note and the per-grade quality sentences are no longer built from
+  pieces.
+- **`dataquality`: the three data overview plots no longer save a copy
+  of your data in the `.omv` file.** Each plot remembers only which
+  variables it shows and redraws from the dataset, so saved files stay
+  small however many rows you have.
+- **`venn` and `benford`: plots no longer re-read the dataset** when
+  they are resized or exported; they redraw from the results the
+  analysis already computed.
+- **`chisqposttest`: the residual heatmap is drawn from the residuals
+  the analysis already computed.** Resizing or exporting it no longer
+  rebuilds the table and reruns the chi-square test.
+- **Turkish:** eight Turkish messages in `chisqposttest`, `crosstable`
+  and `venn` put their numbers in a different order than the English,
+  which stopped the analysis in Turkish. They now say which number goes
+  where. More of the module’s text is translated, and the translation
+  file holds only this module’s own text.
+- **References:** every citation in the References section links to its
+  source.
+- Open TODO notes in the code were resolved or moved to the project’s
+  follow-up list.
+
+## ClinicoPathDescriptives 1.1.6 (2026-11-28)
+
 A short development build. Results that rest on random resampling are
 now reproducible and say which random seed they used, two interface and
 message defects are fixed, and the module installs one fewer package.
