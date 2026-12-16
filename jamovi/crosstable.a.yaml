@@ -3,20 +3,22 @@ name:  crosstable
 title: Cross Tables
 menuGroup: Exploration
 menuSubgroup: ClinicoPath Comparisons
-version: '1.1.6'
+version: '1.2.0'
 jas: '1.2'
+weightsSupport: none
 
 description:
-    main: |
-        Function for making Cross Tables with multiple table styles.
-
-        Currently implemented features:
-        - Multiple table styles (arsenal, finalfit, gtsummary, NEJM, Lancet, hmisc)
-        - Test selection (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis; which one
-          applies depends on the table style and on whether means or medians are shown)
-        - Multiple testing correction (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli)
-        - Variable name safety (special characters, spaces)
-        - Data quality validation warnings
+    main: >
+        Generate publication-ready cross tables comparing continuous and categorical
+        variables across groups in six styles (gtsummary, arsenal, finalfit, NEJM,
+        Lancet, and Hmisc) with style-appropriate hypothesis tests (chi-square,
+        Fisher's exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based F),
+        optional multiple-testing correction in gtsummary (Bonferroni, Holm,
+        Benjamini-Hochberg, Benjamini-Yekutieli), unweighted two-group standardized
+        mean differences, plain-language summaries, and data-quality warnings.
+        Runs unweighted per row assuming independent observations (dataset weights
+        are not applied; clustered multi-core or repeated-measure data require
+        patient-level aggregation or mixed-effects models).
     R:
         dontrun: true
         usage: |
@@ -150,14 +152,16 @@ options:
       default: false
       description:
           R: >
-            Add a standardized mean difference (SMD) column comparing the groups for each
-            variable - the standard balance diagnostic for matched, weighted, or propensity
-            cohorts. Requires exactly two groups. |SMD| < 0.1 conventionally indicates
-            negligible imbalance.
+            Add an unweighted standardized mean difference (SMD) table comparing the
+            two groups for each variable - a standard balance diagnostic for matched
+            or randomized cohorts. Requires exactly two groups; dataset weights are
+            not applied. |SMD| < 0.1 conventionally indicates negligible imbalance
+            (Austin, 2009).
           jamovi: >
-            Show a standardized mean difference (SMD) table quantifying between-group balance
-            for each variable (continuous and categorical). Requires a two-level grouping
-            variable. |SMD| below 0.1 indicates good balance.
+            Show an unweighted standardized mean difference (SMD) table quantifying
+            between-group balance for each variable (continuous and categorical).
+            Requires a two-level grouping variable; dataset weights are not applied.
+            |SMD| below 0.1 conventionally indicates negligible imbalance (Austin, 2009).
 
     - name: showSummary
       title: Plain-language summary
@@ -167,7 +171,8 @@ options:
           R: >
             Add a copy-ready paragraph below the table naming the sample size, the groups,
             the tests the chosen style applied and the variables that differed at p < 0.05
-            (q < 0.05 when a p-value adjustment is applied in the gtsummary style).
+            (adjusted p < 0.05 for Bonferroni/Holm or q < 0.05 for BH/BY when a p-value
+            adjustment is applied in the gtsummary style).
           jamovi: >
             A copy-ready paragraph below the table: sample size, groups, the tests the
             chosen style applied, and which variables differed at p < 0.05.

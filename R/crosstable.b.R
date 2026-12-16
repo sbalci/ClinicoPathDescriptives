@@ -19,13 +19,15 @@
 #'   \item Test selection (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis; which one
 #'         applies depends on the table style and on whether means or medians are shown)
 #'   \item Multiple testing correction (Bonferroni, Holm, BH, BY)
-#'   \item Variable name safety (handles spaces and special characters)
-#'   \item Data quality validation warnings
+#'   \item Standardized mean differences (SMD) balance table for two-group cohorts
+#'   \item Plain-language summary sentence naming tests applied and significant variables
+#'   \item Variable name safety (handles spaces, special characters, and R reserved words)
+#'   \item Data quality validation warnings (sample size, expected counts, skewness, unequal variances)
+#'   \item Unweighted per-row analysis assuming independent observations (\code{weightsSupport: none})
 #' }
 #'
-#' Note: Advanced features including pairwise comparisons, effect size measures,
-#' residual analysis, correspondence analysis, and mosaic plots are planned but
-#' not currently implemented.
+#' Note: Pairwise post-hoc comparisons, residual analysis, correspondence analysis,
+#' and mosaic plots are not currently implemented.
 #'
 #' @param data A data frame containing the study data.
 #' @param vars A set of variables used as the dependent variables (rows).
@@ -44,26 +46,22 @@
 #' @param p_adjust A string naming the multiple-testing correction applied across
 #'            variables ("none", "bonferroni", "holm", "BH", "BY"). Available in the
 #'            gtsummary style only.
-#' @param showSMD Logical. If TRUE, adds a standardized mean difference table
-#'            quantifying between-group balance. Requires exactly two groups.
+#' @param showSMD Logical. If TRUE, adds an unweighted standardized mean difference
+#'            table quantifying between-group balance. Requires exactly two groups.
 #' @param showSummary Logical. If TRUE, adds a copy-ready plain-language paragraph
 #'            below the table: sample size, groups, the tests the chosen style applied,
-#'            and the variables that differed at p < 0.05 (q < 0.05 under a gtsummary
-#'            p-value adjustment).
+#'            and the variables that differed at p < 0.05 (adjusted p < 0.05 for
+#'            Bonferroni/Holm or q < 0.05 for BH/BY under a gtsummary p-value adjustment).
 #'
 #' @return The function produces an HTML table output in the selected style.
 #'
-#' @importFrom R6 R6Class
 #' @import jmvcore
-#' @importFrom gtsummary tbl_summary modify_header add_n add_overall bold_labels add_p add_q bold_levels bold_p all_continuous all_categorical all_stat_cols style_pvalue as_kable_extra
-#' @importFrom gt md
-#' @importFrom labelled set_variable_labels var_label
-#' @importFrom purrr partial
+#' @importFrom gtsummary tbl_summary modify_header add_n add_overall bold_labels add_p add_q all_continuous all_categorical all_stat_cols
 #' @importFrom magrittr %>%
 #' @noRd
 NULL
 
-# Helper function to create styled HTML notice (replaces jmvcore::Notice to avoid serialization errors)
+# Helper function to create styled theme-safe HTML panels for errorNotice and dataQualityNotice
 # Security note: `message` is HTML-escaped via htmltools::htmlEscape() at the
 # interpolation site below, so a future caller passing a variable name or factor
 # label cannot inject markup. (Escaping is applied - do not remove it.)
@@ -133,16 +131,32 @@ NULL
 # it keeps numeric codes on the continuous SMD (see .populateSMD for why) and
 # labels such rows "continuous (numeric codes)" so the two never contradict.
 .crosstableIsCategorical <- function(v) {
-    is.factor(v) || is.character(v) ||
+    is.factor(v) || is.character(v) || is.logical(v) ||
         (is.numeric(v) && length(unique(stats::na.omit(v))) <= 6)
+}
+
+# Style-specific categorical-test routing: returns TRUE iff `sty` actually
+# summarizes and tests `v` as categorical (chi-square / Fisher), so assumption
+# warnings and 2x2 continuity-correction notes never fire on numeric columns
+# that the active style tests with ANOVA, Kruskal-Wallis, or rank-F.
+.crosstableUsesCatTest <- function(v, sty) {
+    if (is.factor(v) || is.character(v) || is.logical(v)) return(TRUE)
+    if (!is.numeric(v)) return(FALSE)
+    if (identical(sty, "gtsummary")) return(length(unique(stats::na.omit(v))) <= 6)
+    if (identical(sty, "finalfit")) return(dplyr::n_distinct(v) < 5)
+    FALSE
 }
 
 # Helper function to get display name from mapping
 .crosstableDisplayName <- function(cleaned_name, name_mapping) {
-    # Get original display name from mapping
+    # Guard before `[[`: name_mapping is a named character vector, where `[[` on
+    # a missing key throws "subscript out of bounds" instead of returning NULL.
+    if (is.null(name_mapping) || !(cleaned_name %in% names(name_mapping))) {
+        return(unname(cleaned_name))
+    }
     original_name <- name_mapping[[cleaned_name]]
-    if (is.null(original_name)) {
-        return(unname(cleaned_name))  # Fallback to cleaned name
+    if (is.null(original_name) || is.na(original_name)) {
+        return(unname(cleaned_name))
     }
     # unname() is load-bearing: the mapping can carry names through, and
     # jmvcore's Table$setRow() matches rowKeys with identical(), which is
@@ -167,148 +181,28 @@ NULL
         issues <- append(issues, paste0(
             "Duplicate variable names after cleaning: ",
             paste(duplicate_originals, collapse = ", "),
-            " \u{2192} ", paste(duplicate_cleaned, collapse = ", ")
+            " \u2192 ", paste(duplicate_cleaned, collapse = ", ")
         ))
     }
 
     return(list(issues = issues))
 }
 
-# Helper function to validate sample size and data quality.
-# name_mapping: optional named character vector mapping cleaned -> original variable
-# names so user-facing warnings use the labels users actually selected.
-# full_data: the data BEFORE missing-value exclusion, used only for the
-# missing-percentage check (after naOmit() there is nothing left to count).
-# sty / pcat: the selected style and categorical test, which decide whether a
-# chi-square will actually be run on a sparse table.
-# Returns typed messages (type = STRONG_WARNING/WARNING, text) so the caller
-# renders severity from data instead of parsing it back out of the wording.
-.validateAnalysisAssumptions <- function(mydata, myvars, mygroup, name_mapping = NULL,
-                                         full_data = mydata, sty = "gtsummary", pcat = "chisq") {
-    # Accumulate into an environment so the helper needs no `<<-`.
-    acc <- new.env(parent = emptyenv())
-    acc$messages <- list()
-    add <- function(type, text) acc$messages[[length(acc$messages) + 1]] <- list(type = type, text = text)
-    group_sizes <- integer(0)
-
-    .display <- function(name) {
-        if (!is.null(name_mapping) && !is.null(name_mapping[[name]]))
-            return(name_mapping[[name]])
-        name
-    }
-
-    # Check overall sample size
-    n_total <- nrow(mydata)
-    if (n_total < 20) {
-        add(if (n_total < 10) "STRONG_WARNING" else "WARNING",
-            sprintf("Very small sample size (n = %d). Results may be unreliable.", n_total))
-    }
-
-    # Check group sizes
-    if (!is.null(mygroup) && mygroup %in% names(mydata)) {
-        # Drop levels with no observations left (row filters and the
-        # missing-value setting both empty levels out) so the counts reported
-        # below describe the data actually being analysed.
-        group_sizes <- table(mydata[[mygroup]])
-        group_sizes <- group_sizes[group_sizes > 0]
-        min_group_size <- if (length(group_sizes) > 0) min(group_sizes) else 0L
-
-        if (length(group_sizes) > 0 && min_group_size < 5) {
-            add("STRONG_WARNING", paste0("Small group detected (n = ", min_group_size, "). Consider combining categories or using exact tests."))
-        }
-
-        # Check for empty cells in cross-tabulations (categorical variables only)
-        for (var in myvars) {
-            if (var %in% names(mydata)) {
-                # Only check categorical variables for empty cells
-                # Continuous variables naturally have many unique values that won't appear in all groups
-                if (.crosstableIsCategorical(mydata[[var]])) {
-                    cont_table <- table(mydata[[var]], mydata[[mygroup]])
-                    if (any(cont_table == 0)) {
-                        add("WARNING", paste0("Empty cells detected in ", .display(var), " \u{D7} ", .display(mygroup), " table. Results may be unstable."))
-                    }
-
-                    # Cochran's condition: the chi-square approximation needs
-                    # expected counts of at least 5. Which test actually runs on
-                    # this variable depends on the style: gtsummary switches to
-                    # Fisher on its own; arsenal and finalfit run whatever `pcat`
-                    # says (finalfit's R warning is invisible in jamovi); the
-                    # tangram styles (NEJM/Lancet/Hmisc) always run the uncorrected
-                    # Pearson chi-square and never switch (verified: a 2x2 with
-                    # Fisher p = 0.065 prints "P=0.03, Pearson" under NEJM).
-                    # Rows/columns with no observations are dropped first so that
-                    # empty factor levels do not manufacture a zero expected count.
-                    nz <- cont_table[rowSums(cont_table) > 0, colSums(cont_table) > 0, drop = FALSE]
-                    if (all(dim(nz) >= 2)) {
-                        expected <- tryCatch(
-                            suppressWarnings(stats::chisq.test(nz)$expected),
-                            error = function(e) NULL
-                        )
-                        fisher_selected <- sty %in% c("arsenal", "finalfit") && identical(pcat, "fisher")
-                        if (!is.null(expected) && all(is.finite(expected)) && any(expected < 5) && !fisher_selected) {
-                            where <- paste0(
-                                "Low expected counts in ", .display(var), " \u{D7} ", .display(mygroup),
-                                " table (smallest expected count ", format(round(min(expected), 2), nsmall = 2), ")."
-                            )
-                            if (identical(sty, "gtsummary")) {
-                                add("WARNING", paste0(
-                                    where,
-                                    " The gtsummary style switches this variable to Fisher's exact test automatically, so its p-value is exact; the sparse cells still make its percentages imprecise."
-                                ))
-                            } else if (sty %in% c("nejm", "lancet", "hmisc")) {
-                                add("STRONG_WARNING", paste0(
-                                    where,
-                                    " The chi-square approximation is unreliable here, and the NEJM, Lancet and Hmisc styles always apply an uncorrected Pearson chi-square and never switch to an exact test, so this variable's p-value should not be relied on. Choose the gtsummary style, which switches to Fisher's exact test automatically, or arsenal or finalfit with Fisher's exact test selected."
-                                ))
-                            } else {
-                                add("STRONG_WARNING", paste0(
-                                    where,
-                                    " The chi-square approximation is unreliable here, so this variable's chi-square p-value should not be relied on. Select Fisher's exact test in Options."
-                                ))
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    # Check for excessive missing data - on the data as selected, BEFORE any
-    # missing-value exclusion, otherwise this can never fire with `excl` on.
-    for (var in c(myvars, mygroup)) {
-        if (var %in% names(full_data)) {
-            missing_pct <- mean(is.na(full_data[[var]])) * 100
-            if (missing_pct > 20) {
-                add("WARNING", paste0("High missing data in ", .display(var), " (", round(missing_pct, 1), "%). Consider imputation or sensitivity analysis."))
-            }
-        }
-    }
-
-    return(list(
-        messages = acc$messages,
-        # Named counts of the group levels that still hold at least one row.
-        # Fewer than two means there is nothing to compare; .run() stops there.
-        group_sizes = group_sizes
-    ))
-}
-
 #' @title Cross Tables Analysis Class
 #'
 #' @description R6 class for generating cross tables for clinicopathological comparisons.
 #' @name crosstableClass
-#' @importFrom R6 R6Class
 #' @return An \code{R6} class generator object for the \code{crosstableClass} backend; used internally by the jamovi analysis wrapper and not called directly.
-crosstableClass <- if (requireNamespace('jmvcore'))
+crosstableClass <- if (requireNamespace("jmvcore"))
     R6::R6Class(
         "crosstableClass",
         inherit = crosstableBase,
         private = list(
 
             # Notice collection helpers. Two Preformatted (plain-text) output items
-            # (`notices` on top, `notes` below the tables): avoids BOTH the
-            # jmvcore::Notice serialization error from self$results$insert(999, Notice)
-            # AND any HTML in notices (project convention: notice content must be
-            # plain text). ====
+            # (`notices` on top for errors/warnings, `notes` below the tables for
+            # INFO methodology notes) keep plain-text messaging separate from styled
+            # HTML panels and avoid pushing tables off the first screen. ====
             .noticeList = list(),
 
             .addNotice = function(type, title, content) {
@@ -335,26 +229,36 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 # the tables, so a 100-word methodology note never pushes the
                 # table off the first screen. Plain text only (project
                 # convention); Preformatted renders it literally.
-                render <- function(item, list) {
-                    if (length(list) == 0) {
-                        item$setContent("")
-                        item$setVisible(FALSE)
-                        return()
-                    }
+                format_blocks <- function(list) {
                     blocks <- vapply(list, function(notice) {
-                        prefix <- switch(notice$type,
-                            ERROR          = "ERROR: ",
-                            STRONG_WARNING = "WARNING: ",
-                            WARNING        = "WARNING: ",
-                            "")
-                        paste0(prefix, notice$title, "\n", notice$content)
+                        header <- switch(notice$type,
+                            ERROR          = .fmt(.("ERROR: {title}"), title = notice$title),
+                            STRONG_WARNING = .fmt(.("Strong warning: {title}"), title = notice$title),
+                            WARNING        = .fmt(.("WARNING: {title}"), title = notice$title),
+                            notice$title)
+                        paste0(header, "\n", notice$content)
                     }, character(1))
-                    item$setContent(paste(blocks, collapse = "\n\n"))
-                    item$setVisible(TRUE)
+                    paste(blocks, collapse = "\n\n")
                 }
                 is_info <- vapply(private$.noticeList, function(n) identical(n$type, "INFO"), logical(1))
-                render(self$results$notices, private$.noticeList[!is_info])
-                render(self$results$notes,   private$.noticeList[is_info])
+                top_list <- private$.noticeList[!is_info]
+                bot_list <- private$.noticeList[is_info]
+
+                if (length(top_list) == 0) {
+                    self$results$notices$setContent("")
+                    self$results$notices$setVisible(FALSE)
+                } else {
+                    self$results$notices$setContent(format_blocks(top_list))
+                    self$results$notices$setVisible(TRUE)
+                }
+
+                if (length(bot_list) == 0) {
+                    self$results$notes$setContent("")
+                    self$results$notes$setVisible(FALSE)
+                } else {
+                    self$results$notes$setContent(format_blocks(bot_list))
+                    self$results$notes$setVisible(TRUE)
+                }
             },
 
             .htmlSafeTableData = function(data) {
@@ -397,11 +301,148 @@ crosstableClass <- if (requireNamespace('jmvcore'))
             # HTML-escaped inside .crosstableNoticeHTML().
             .reportTableError = function(e) {
                 error_html <- .crosstableNoticeHTML(
-                    paste0("Table generation failed: ", conditionMessage(e)),
+                    .fmt(.("Table generation failed: {err}"), err = conditionMessage(e)),
                     type = "ERROR"
                 )
                 self$results$errorNotice$setContent(error_html)
                 self$results$errorNotice$setVisible(TRUE)
+            },
+
+            # .validateAnalysisAssumptions ----
+            # Validate sample size, expected counts, variance equality, and missingness.
+            # Kept inside the R6 class so user-facing warnings use .() for i18n.
+            .validateAnalysisAssumptions = function(mydata, myvars, mygroup, name_mapping = NULL,
+                                                    full_data = mydata, sty = "gtsummary",
+                                                    pcat = "chisq", cont = "mean") {
+                acc <- new.env(parent = emptyenv())
+                acc$messages <- list()
+                add <- function(type, text) acc$messages[[length(acc$messages) + 1]] <- list(type = type, text = text)
+                group_sizes <- integer(0)
+
+                .display <- function(name) {
+                    if (!is.null(name_mapping) && name %in% names(name_mapping) && !is.na(name_mapping[[name]]))
+                        return(unname(name_mapping[[name]]))
+                    unname(name)
+                }
+
+                # Check overall sample size
+                n_total <- nrow(mydata)
+                if (n_total < 20) {
+                    add(if (n_total < 10) "STRONG_WARNING" else "WARNING",
+                        sprintf(.("Very small sample size (n = %d). Results may be unreliable."), n_total))
+                }
+
+                # Check group sizes and variable-specific assumptions
+                if (!is.null(mygroup) && mygroup %in% names(mydata)) {
+                    group_sizes <- table(mydata[[mygroup]])
+                    group_sizes <- group_sizes[group_sizes > 0]
+                    min_group_size <- if (length(group_sizes) > 0) min(group_sizes) else 0L
+
+                    if (length(group_sizes) > 0 && min_group_size < 5) {
+                        add("STRONG_WARNING",
+                            sprintf(.("Small group detected (n = %d). Consider combining categories or using exact tests."), min_group_size))
+                    }
+
+                    for (var in myvars) {
+                        if (var %in% names(mydata)) {
+                            if (.crosstableUsesCatTest(mydata[[var]], sty)) {
+                                cont_table <- table(mydata[[var]], mydata[[mygroup]])
+                                nz <- cont_table[rowSums(cont_table) > 0, colSums(cont_table) > 0, drop = FALSE]
+                                if (all(dim(nz) >= 2) && any(nz == 0)) {
+                                    add("WARNING", sprintf(
+                                        .("Empty cells detected in %s \u00D7 %s table. Results may be unstable."),
+                                        .display(var), .display(mygroup)
+                                    ))
+                                }
+
+                                # Cochran's condition (Cochran, 1954): expected counts >= 5.
+                                if (all(dim(nz) >= 2)) {
+                                    expected <- tryCatch(
+                                        suppressWarnings(stats::chisq.test(nz)$expected),
+                                        error = function(e) NULL
+                                    )
+                                    fisher_selected <- sty %in% c("arsenal", "finalfit") && identical(pcat, "fisher")
+                                    if (!is.null(expected) && all(is.finite(expected)) && any(expected < 5) && !fisher_selected) {
+                                        min_exp_txt <- format(round(min(expected), 2), nsmall = 2)
+                                        if (identical(sty, "gtsummary")) {
+                                            if (identical(pcat, "fisher")) {
+                                                add("WARNING", sprintf(
+                                                    .("Low expected counts in %s \u00D7 %s table (smallest expected count %s; Cochran, 1954). Fisher's exact test is selected, so its p-value is exact (or seeded Monte Carlo if exact workspace is exceeded); the sparse cells still make its percentages imprecise."),
+                                                    .display(var), .display(mygroup), min_exp_txt
+                                                ))
+                                            } else {
+                                                add("WARNING", sprintf(
+                                                    .("Low expected counts in %s \u00D7 %s table (smallest expected count %s; Cochran, 1954). The gtsummary style switches this variable to Fisher's exact test automatically, so its p-value is exact (or seeded Monte Carlo if exact workspace is exceeded); the sparse cells still make its percentages imprecise."),
+                                                    .display(var), .display(mygroup), min_exp_txt
+                                                ))
+                                            }
+                                        } else if (sty %in% c("nejm", "lancet", "hmisc")) {
+                                            add("STRONG_WARNING", sprintf(
+                                                .("Low expected counts in %s \u00D7 %s table (smallest expected count %s; Cochran, 1954). The chi-square approximation is unreliable here, and the NEJM, Lancet and Hmisc styles always apply an uncorrected Pearson chi-square and never switch to an exact test, so this variable's p-value should not be relied on. Choose the gtsummary style, which switches to Fisher's exact test automatically, or arsenal or finalfit with Fisher's exact test selected."),
+                                                .display(var), .display(mygroup), min_exp_txt
+                                            ))
+                                        } else {
+                                            add("STRONG_WARNING", sprintf(
+                                                .("Low expected counts in %s \u00D7 %s table (smallest expected count %s; Cochran, 1954). The chi-square approximation is unreliable here, so this variable's chi-square p-value should not be relied on. Select Fisher's exact test in Options."),
+                                                .display(var), .display(mygroup), min_exp_txt
+                                            ))
+                                        }
+                                    }
+                                }
+                            } else if (sty %in% c("arsenal", "finalfit") && identical(cont, "mean") &&
+                                       is.numeric(mydata[[var]])) {
+                                x <- mydata[[var]]
+                                g <- mydata[[mygroup]]
+                                ok <- is.finite(x) & !is.na(g)
+                                if (any(ok)) {
+                                    g_ok <- droplevels(as.factor(g[ok]))
+                                    x_ok <- x[ok]
+                                    g_ns <- as.numeric(table(g_ok))
+                                    g_sds <- as.numeric(tapply(x_ok, g_ok, stats::sd))
+                                    valid_g <- g_ns >= 2 & is.finite(g_sds)
+                                    if (sum(valid_g) >= 2 && min(g_sds[valid_g]) > 0) {
+                                        sds_v <- g_sds[valid_g]
+                                        ns_v  <- g_ns[valid_g]
+                                        sd_ratio <- max(sds_v) / min(sds_v)
+                                        if (sd_ratio > 2) {
+                                            n_ratio <- max(ns_v) / min(ns_v)
+                                            smaller_more_var <- (ns_v[which.max(sds_v)] < ns_v[which.min(sds_v)])
+                                            if (n_ratio > 1.5 && smaller_more_var) {
+                                                add("STRONG_WARNING", sprintf(
+                                                    .("Unequal group variances in %s (SD ratio = %.1f). The %s style uses pooled-variance ANOVA when Mean (SD) is selected, which assumes equal variances and can inflate false-positive rates substantially when the smaller group has larger variance; consider switching to Median (Q1, Q3) (Kruskal-Wallis) or using gtsummary."),
+                                                    .display(var), sd_ratio, sty
+                                                ))
+                                            } else {
+                                                add("WARNING", sprintf(
+                                                    .("Unequal group variances in %s (SD ratio = %.1f). The %s style uses pooled-variance ANOVA when Mean (SD) is selected, which assumes equal variances and can inflate false-positive rates; consider switching to Median (Q1, Q3) (Kruskal-Wallis) or using gtsummary."),
+                                                    .display(var), sd_ratio, sty
+                                                ))
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                # Check for excessive missing data before any missing-value exclusion
+                for (var in c(myvars, mygroup)) {
+                    if (var %in% names(full_data)) {
+                        missing_pct <- mean(is.na(full_data[[var]])) * 100
+                        if (missing_pct > 20) {
+                            add("WARNING", sprintf(
+                                .("High missing data in %s (%s%%). Consider imputation or sensitivity analysis."),
+                                .display(var), format(round(missing_pct, 1), trim = TRUE)
+                            ))
+                        }
+                    }
+                }
+
+                return(list(
+                    messages = acc$messages,
+                    group_sizes = group_sizes
+                ))
             },
 
             # .labelData ----
@@ -418,6 +459,22 @@ crosstableClass <- if (requireNamespace('jmvcore'))
 
                 # Clean variable names using janitor
                 mydata <- mydata %>% janitor::clean_names()
+
+                # Guard against R reserved words (e.g., "Repeat" -> "repeat",
+                # "Function" -> "function", "In" -> "in"), which cause arsenal
+                # formula parsing and finalfit joins to fail (parity with oddsratio).
+                r_reserved <- c("if", "else", "repeat", "while", "function", "for",
+                                "in", "next", "break", "TRUE", "FALSE", "NULL",
+                                "Inf", "NaN", "NA", "NA_integer_", "NA_real_",
+                                "NA_complex_", "NA_character_")
+                nm_clean <- names(mydata)
+                bad_res <- nm_clean %in% r_reserved
+                if (any(bad_res)) {
+                    nm_clean[bad_res] <- paste0(nm_clean[bad_res], "_var")
+                    nm_clean <- make.unique(nm_clean, sep = "_")
+                    names(mydata) <- nm_clean
+                }
+
                 cleaned_names <- names(mydata)
 
                 # Validate variable names and report issues
@@ -432,7 +489,7 @@ crosstableClass <- if (requireNamespace('jmvcore'))
 
                 # Mapping cleaned_name -> original_name, used to label every
                 # user-facing name in the results.
-                original_names_mapping <- setNames(original_names, cleaned_names)
+                original_names_mapping <- stats::setNames(original_names, cleaned_names)
 
                 # Apply labels to preserve original names
                 mydata <- labelled::set_variable_labels(
@@ -516,63 +573,51 @@ crosstableClass <- if (requireNamespace('jmvcore'))
 
             # .showTestInformation ----
             .showTestInformation = function(method_type = "FDR") {
-                # Generate method-specific test information
+                # Generate method-specific test information (complete sentences wrapped in .() for i18n)
                 if (method_type == "FWER") {
-                    # Family-Wise Error Rate control (Bonferroni, Holm)
                     test_info <- paste0(
                         "<div style='background-color: rgba(33, 149, 236, 0.1); padding: 15px; margin: 10px 0; border-radius: 5px; border-left: 4px solid #2196F3; color: inherit;'>",
-                        "<h4 style='margin-top: 0; color: #1976D2;'>Adjusted P-values and FWER Control</h4>",
-
-                        "<p><strong>What are Adjusted P-values?</strong><br>",
-                        "Adjusted p-values control the Family-Wise Error Rate (FWER) - the probability of making <strong>at least one</strong> false positive across all tests in the table.</p>",
-
-                        "<p><strong>Why use FWER control?</strong><br>",
-                        "When comparing multiple variables across groups, the chance of finding at least one false positive increases. FWER methods (Bonferroni/Holm) provide <strong>strong control</strong> - ensuring the probability of ANY false positive stays below \u{3B1} (typically 0.05).</p>",
-
-                        "<p><strong>Interpretation Guidelines:</strong></p>",
+                        "<h4 style='margin-top: 0; color: #1976D2;'>", .("Adjusted P-values and FWER Control"), "</h4>",
+                        "<p><strong>", .("What are Adjusted P-values?"), "</strong><br>",
+                        .("Adjusted p-values control the Family-Wise Error Rate (FWER) - the probability of making at least one false positive across all tests in the table."), "</p>",
+                        "<p><strong>", .("Why use FWER control?"), "</strong><br>",
+                        .("When comparing multiple variables across groups, the chance of finding at least one false positive increases. FWER methods (Bonferroni/Holm) provide strong control - ensuring the probability of ANY false positive stays below \u03B1 (typically 0.05)."), "</p>",
+                        "<p><strong>", .("Conventional Thresholds (context-dependent, not universal rules):"), "</strong></p>",
                         "<ul>",
-                        "<li><strong>Adjusted p < 0.05:</strong> Statistically significant - strong evidence against null hypothesis</li>",
-                        "<li><strong>Adjusted p \u{2265} 0.05:</strong> Not significant after correction for multiple testing</li>",
-                        "<li><strong>Note:</strong> Adjusted p-values are typically <em>larger</em> than raw p-values (more conservative)</li>",
+                        "<li>", .("Adjusted p < 0.05: Meets the conventional \u03B1 = 0.05 FWER threshold (Bonferroni; Holm, 1979)."), "</li>",
+                        "<li>", .("Adjusted p \u2265 0.05: Does not reach the \u03B1 = 0.05 threshold after FWER correction."), "</li>",
+                        "<li>", .("Note: Adjusted p-values are greater than or equal to raw p-values (capped at 1)."), "</li>",
                         "</ul>",
-
-                        "<p><strong>When to use FWER control:</strong></p>",
+                        "<p><strong>", .("When to use FWER control:"), "</strong></p>",
                         "<ul>",
-                        "<li> Confirmatory studies where even one false positive is unacceptable</li>",
-                        "<li> Clinical trials with regulatory requirements</li>",
-                        "<li> When you have strong prior hypotheses to test</li>",
+                        "<li>", .("Confirmatory studies where even one false positive is unacceptable."), "</li>",
+                        "<li>", .("Clinical trials with regulatory requirements."), "</li>",
+                        "<li>", .("When you have strong prior hypotheses to test."), "</li>",
                         "</ul>",
-
-                        "<p><em> FWER methods are conservative - you may miss true effects to avoid false positives. Consider FDR methods (BH/BY) for exploratory research.</em></p>",
+                        "<p><em>", .("FWER methods are conservative - you may miss true effects to avoid false positives. Consider FDR methods (BH/BY) for exploratory research."), "</em></p>",
                         "</div>"
                     )
                 } else {
-                    # False Discovery Rate control (BH, BY)
                     test_info <- paste0(
                         "<div style='background-color: rgba(33, 149, 236, 0.1); padding: 15px; margin: 10px 0; border-radius: 5px; border-left: 4px solid #2196F3; color: inherit;'>",
-                        "<h4 style='margin-top: 0; color: #1976D2;'>Q-values and FDR Control</h4>",
-
-                        "<p><strong>What are Q-values?</strong><br>",
-                        "Q-values represent the False Discovery Rate (FDR) - the expected <strong>proportion</strong> of false positives among discoveries when testing multiple variables simultaneously.</p>",
-
-                        "<p><strong>Why use FDR control?</strong><br>",
-                        "When comparing multiple variables across groups (as in this cross-table), the chance of false positives increases. Q-values (FDR control) limit the expected false discovery <em>proportion</em>, which is less conservative than FWER control (Bonferroni/Holm) that controls for ANY false positive.</p>",
-
-                        "<p><strong>Interpretation Guidelines:</strong></p>",
+                        "<h4 style='margin-top: 0; color: #1976D2;'>", .("Q-values and FDR Control"), "</h4>",
+                        "<p><strong>", .("What are Q-values?"), "</strong><br>",
+                        .("Q-values represent the False Discovery Rate (FDR) - the expected proportion of false positives among discoveries when testing multiple variables simultaneously."), "</p>",
+                        "<p><strong>", .("Why use FDR control?"), "</strong><br>",
+                        .("When comparing multiple variables across groups (as in this cross-table), the chance of false positives increases. Q-values (FDR control) limit the expected false discovery proportion, which is less conservative than FWER control (Bonferroni/Holm) that controls for ANY false positive."), "</p>",
+                        "<p><strong>", .("Conventional Screening Thresholds (exploratory conventions, not universal rules; Benjamini & Hochberg, 1995; Benjamini & Yekutieli, 2001):"), "</strong></p>",
                         "<ul>",
-                        "<li><strong>Q < 0.05:</strong> Strong evidence - under the method's assumptions, the expected false-discovery proportion is at most 5% over repeated samples</li>",
-                        "<li><strong>Q < 0.10:</strong> Moderate evidence - target FDR at most 10% over repeated samples, an exploratory convention</li>",
-                        "<li><strong>Q < 0.20:</strong> Suggestive evidence - target FDR at most 20% over repeated samples; warrants further investigation in hypothesis-generating studies</li>",
+                        "<li>", .("Q < 0.05: Stricter convention - under the method's assumptions, the expected false-discovery proportion is at most 5% over repeated samples."), "</li>",
+                        "<li>", .("Q < 0.10: Common exploratory convention - target FDR at most 10% over repeated samples."), "</li>",
+                        "<li>", .("Q < 0.20: Permissive screening convention - target FDR at most 20% over repeated samples in hypothesis-generating studies."), "</li>",
                         "</ul>",
-
-                        "<p><strong>When to use FDR control:</strong></p>",
+                        "<p><strong>", .("When to use FDR control:"), "</strong></p>",
                         "<ul>",
-                        "<li> Exploratory analyses with many comparisons</li>",
-                        "<li> Genomic/proteomic studies with thousands of tests</li>",
-                        "<li> Hypothesis-generating research where you can tolerate some false positives</li>",
+                        "<li>", .("Exploratory analyses with many comparisons."), "</li>",
+                        "<li>", .("Genomic/proteomic studies with thousands of tests."), "</li>",
+                        "<li>", .("Hypothesis-generating research where you can tolerate some false positives."), "</li>",
                         "</ul>",
-
-                        "<p><em> FDR and FWER control different error criteria. Neither guarantees a particular false-positive proportion in this table; BY can be more conservative than Bonferroni or Holm.</em></p>",
+                        "<p><em>", .("FDR and FWER control different error criteria. Neither guarantees a particular false-positive proportion in this table; BY can be more conservative than Bonferroni or Holm."), "</em></p>",
                         "</div>"
                     )
                 }
@@ -602,8 +647,10 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 for (name in c("tablestyle1", "tablestyle2", "tablestyle3", "tablestyle4",
                                "summary", "qvalueExplanation", "testInformation"))
                     self$results$get(name)$setContent(" ")
-                if (clear_method_note)
+                if (clear_method_note) {
                     self$results$todo2$setContent(" ")
+                    self$results$todo2$setVisible(FALSE)
+                }
                 self$results$qvalueExplanation$setVisible(FALSE)
                 self$results$testInformation$setVisible(FALSE)
                 tab <- self$results$smdTable
@@ -621,9 +668,10 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 value <- option$value
                 if (is.list(value)) return("")
                 if (is.character(value)) {
-                    if (identical(value, option$default)) return("")
-                    return(paste0(option$name, " = ",
-                                  paste(deparse(value), collapse = " ")))
+                    if (length(value) != 1L || is.na(value)) return("")
+                    val <- unname(value)
+                    if (identical(val, option$default)) return("")
+                    return(paste0(option$name, " = ", encodeString(val, quote = '"')))
                 }
                 super$.sourcifyOption(option)
             },
@@ -637,6 +685,18 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 self$results$dataQualityNotice$setVisible(FALSE)
 
                 sty <- self$options$sty
+                if (!is.character(sty) || length(sty) != 1L ||
+                    !(sty %in% c("arsenal", "finalfit", "gtsummary", "nejm", "lancet", "hmisc")))
+                    jmvcore::reject(.("Invalid table style selected."))
+                if (!is.character(self$options$cont) || length(self$options$cont) != 1L ||
+                    !(self$options$cont %in% c("mean", "median")))
+                    jmvcore::reject(.("Invalid continuous summary option selected."))
+                if (!is.character(self$options$pcat) || length(self$options$pcat) != 1L ||
+                    !(self$options$pcat %in% c("chisq", "fisher")))
+                    jmvcore::reject(.("Invalid categorical test option selected."))
+                if (!is.character(self$options$p_adjust) || length(self$options$p_adjust) != 1L ||
+                    !(self$options$p_adjust %in% c("none", "bonferroni", "holm", "BH", "BY")))
+                    jmvcore::reject(.("Invalid p-value adjustment method selected."))
                 # If required options are missing, show a welcome message with instructions.
                 if (length(self$options$vars) == 0 || length(self$options$group) == 0) {
                     private$.clearComputedResults()
@@ -646,33 +706,28 @@ crosstableClass <- if (requireNamespace('jmvcore'))
 
                     todo <- paste0(
                         "<div style='background-color: rgba(138, 155, 172, 0.06); padding: 20px; margin: 15px 0; border-radius: 8px; border-left: 5px solid #007bff; color: inherit;'>",
-                        "<h3 style='margin-top: 0; color: #007bff;'>Welcome to Cross Table Analysis</h3>",
-
-                        "<p><strong>Purpose:</strong> Compare distributions of clinical variables across groups with automatic test selection.</p>",
-
-                        "<h4 style='margin-top: 15px;'>Quick Start:</h4>",
+                        "<h3 style='margin-top: 0; color: #007bff;'>", .("Welcome to Cross Table Analysis"), "</h3>",
+                        "<p>", .("Purpose: Compare distributions of clinical variables across groups with automatic test selection."), "</p>",
+                        "<h4 style='margin-top: 15px;'>", .("Quick Start:"), "</h4>",
                         "<ol style='margin-left: 20px;'>",
-                        "<li>Select <strong>dependent variables</strong> (rows) - continuous or categorical measures</li>",
-                        "<li>Select <strong>grouping variable</strong> (columns) - treatment groups, disease stages, etc.</li>",
-                        "<li>Choose <strong>table style</strong> from Options (gtsummary by default; NEJM, Lancet, finalfit, arsenal and Hmisc are also available)</li>",
+                        "<li>", .("Select dependent variables (rows) - continuous or categorical measures."), "</li>",
+                        "<li>", .("Select grouping variable (columns) - treatment groups, disease stages, etc."), "</li>",
+                        "<li>", .("Choose table style from Options (gtsummary by default; NEJM, Lancet, finalfit, arsenal and Hmisc are also available)."), "</li>",
                         "</ol>",
-
-                        "<h4 style='margin-top: 15px;'>Test Selection:</h4>",
+                        "<h4 style='margin-top: 15px;'>", .("Test Selection:"), "</h4>",
                         "<ul style='margin-left: 20px;'>",
-                        "<li><strong>Categorical variables:</strong> Chi-square or Fisher's exact test, as chosen in Options (the gtsummary style switches to Fisher automatically when an expected cell count is below 5)</li>",
-                        "<li><strong>Continuous variables:</strong> ANOVA or Kruskal-Wallis, depending on the style and on whether means or medians are displayed; the gtsummary style always uses a rank-based test</li>",
-                        "<li><strong>Multiple testing correction:</strong> Benjamini-Hochberg (FDR) recommended for exploratory analysis</li>",
+                        "<li>", .("Categorical variables: Chi-square or Fisher's exact test, as chosen in Options (the gtsummary style switches to Fisher automatically when an expected cell count is below 5)."), "</li>",
+                        "<li>", .("Continuous variables: ANOVA or Kruskal-Wallis, depending on the style and on whether means or medians are displayed; the gtsummary style always uses a rank-based test."), "</li>",
+                        "<li>", .("Multiple testing correction: Benjamini-Hochberg (FDR) recommended for exploratory analysis."), "</li>",
                         "</ul>",
-
-                        "<h4 style='margin-top: 15px;'>Table Styles Available:</h4>",
+                        "<h4 style='margin-top: 15px;'>", .("Table Styles Available:"), "</h4>",
                         "<ul style='margin-left: 20px;'>",
-                        "<li><strong>gtsummary:</strong> Modern, publication-ready with q-values (recommended)</li>",
-                        "<li><strong>NEJM / Lancet:</strong> Journal-specific formatting</li>",
-                        "<li><strong>finalfit:</strong> Clinical research standard</li>",
-                        "<li><strong>arsenal:</strong> Comprehensive tables with many options</li>",
+                        "<li>", .("gtsummary: Modern, publication-ready with optional adjusted p-values / q-values (recommended)."), "</li>",
+                        "<li>", .("NEJM / Lancet: Journal-specific formatting."), "</li>",
+                        "<li>", .("finalfit: Clinical research standard."), "</li>",
+                        "<li>", .("arsenal: Comprehensive tables with many options."), "</li>",
                         "</ul>",
-
-                        "<p style='margin-top: 15px;'><em> Tip: Use gtsummary style for publication-ready tables with automatic q-values and FDR correction.</em></p>",
+                        "<p style='margin-top: 15px;'><em>", .("Tip: Use gtsummary style and enable P-value adjustment under Advanced to add FWER-adjusted p-values or FDR q-values."), "</em></p>",
                         "</div>"
                     )
                     self$results$todo$setContent(todo)
@@ -682,6 +737,7 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                     # Hide welcome message when analysis is running
                     self$results$todo$setContent("")
                     self$results$todo$setVisible(FALSE)
+                    self$results$errorNotice$setContent(" ")
                     self$results$errorNotice$setVisible(FALSE)
                 }
 
@@ -705,15 +761,17 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                     # library-audit 2026-09-16 ClinicoPathDescriptives [LOW]: one sentence block with no layout in
                     #   the msgid; the <br> and line breaks were translated along with the text.
                     todo2 <- paste0("<br>", .("<b>finalfit</b> style compares continuous variables with <em>aov</em> (one-way analysis of variance) when Mean (SD) is displayed. For two groups this is the pooled-variance t-test, so it assumes equal variances in the groups; that assumption is not checked here. When Median (IQR) is displayed, Kruskal-Wallis is used instead (equivalent to the Mann-Whitney U / Wilcoxon rank sum test in two-group settings). Categorical variables use the chi-square or Fisher's exact test selected in Options, and numeric variables with fewer than 5 distinct values, counting missing as one of them, are summarized as categories rather than as measurements. See full documentation <a href='https://finalfit.org/reference/summary_factorlist.html'>here</a>."))
+                    self$results$todo2$setVisible(TRUE)
                 } else {
                     todo2 <- ""
+                    self$results$todo2$setVisible(FALSE)
                 }
                 self$results$todo2$setContent(todo2)
 
                 # Check if data has complete rows.
                 if (nrow(self$data) == 0) {
                     private$.clearComputedResults()
-                    # Use HTML error notice instead of dynamic Notice to avoid serialization errors
+                    # Render styled error banner in errorNotice
                     error_html <- .crosstableNoticeHTML(
                         .('Dataset contains no complete rows. Please check your data and filters.'),
                         type = "ERROR"
@@ -761,6 +819,32 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 mygroup <- cleaneddata$mygroup
                 original_names_mapping <- cleaneddata$original_names_mapping
 
+                # Warn explicitly if jamovi dataset weights are attached: crosstable
+                # runs unweighted per row (weightsSupport: none) so fractional IPTW or
+                # survey weights are never silently rounded or row-duplicated.
+                if (!is.null(attr(self$data, "jmv-weights", exact = TRUE))) {
+                    private$.addNotice(
+                        "WARNING",
+                        .("Dataset weights are not applied"),
+                        .("This analysis runs unweighted per row (weightsSupport: none); active dataset weights are ignored rather than rounded or row-duplicated. Weighted or propensity-weighted cohorts require dedicated survey/weighted estimators.")
+                    )
+                }
+
+                # Refuse when the grouping variable is also selected in dependent variables.
+                if (mygroup %in% myvars) {
+                    private$.clearComputedResults()
+                    group_label <- .crosstableDisplayName(mygroup, original_names_mapping)
+                    private$.addNotice(
+                        "ERROR",
+                        .("Grouping variable also selected as a dependent variable"),
+                        sprintf(
+                            .("The grouping variable '%s' is also included in Dependent variables, so it cannot be compared against itself. Remove '%s' from Dependent variables or choose a different Grouping variable."),
+                            group_label, group_label
+                        )
+                    )
+                    return()
+                }
+
                 # Build formula using escaped variable names for safety.
                 escaped_myvars <- .crosstableEscapeVariableNames(myvars)
                 escaped_mygroup <- .crosstableEscapeVariableNames(mygroup)
@@ -773,6 +857,7 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 # so the missing-percentage check below still sees what was there.
                 data_before_exclusion <- mydata
                 n_dropped <- 0L
+                n_missing_group <- 0L
                 if (self$options$excl) {
                     mydata <- jmvcore::naOmit(mydata)
                     n_dropped <- nrow(data_before_exclusion) - nrow(mydata)
@@ -788,6 +873,29 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                             )
                         )
                     }
+                } else if (anyNA(mydata[[mygroup]])) {
+                    # Even without listwise exclusion, rows missing the grouping
+                    # variable cannot belong to any group column or test. Drop them
+                    # here so tangram's N column, summary N, and small-sample guards
+                    # agree with gtsummary, arsenal, and finalfit.
+                    n_missing_group <- sum(is.na(mydata[[mygroup]]))
+                    pct_mg <- 100 * n_missing_group / nrow(data_before_exclusion)
+                    mydata <- mydata[!is.na(mydata[[mygroup]]), , drop = FALSE]
+                    for (nm in names(mydata)) {
+                        lbl <- attr(data_before_exclusion[[nm]], "label", exact = TRUE)
+                        if (!is.null(lbl)) attr(mydata[[nm]], "label") <- lbl
+                    }
+                    private$.addNotice(
+                        if (pct_mg > 20) "WARNING" else "INFO",
+                        .("Rows excluded for missing grouping variable"),
+                        sprintf(
+                            .("%d of %d rows (%s%%) had a missing value in '%s' and were excluded from all group columns and hypothesis tests. Every statistic below is computed on the remaining %d rows."),
+                            n_missing_group, nrow(data_before_exclusion),
+                            format(round(pct_mg, 1), nsmall = 1),
+                            .crosstableDisplayName(mygroup, original_names_mapping),
+                            nrow(mydata)
+                        )
+                    )
                 }
                 
                 # Empty levels of the grouping variable would appear as an all-zero
@@ -806,15 +914,22 @@ crosstableClass <- if (requireNamespace('jmvcore'))
 
                 # Variables no engine can tabulate. An all-missing column makes
                 # arsenal and finalfit fail with an internal contrasts/dplyr error;
-                # a single-valued column makes finalfit fail the same way while the
-                # other engines show it without a p-value. Say so, and leave them
-                # out of the engines that cannot take them, instead of surfacing
-                # the engine's error as the whole table.
+                # a single-valued or single-arm column makes finalfit fail the same
+                # way while the other engines show it without a p-value. Say so, and
+                # leave them out of the engines that cannot take them, instead of
+                # surfacing the engine's error as the whole table.
                 n_distinct <- vapply(myvars, function(v) length(unique(stats::na.omit(mydata[[v]]))), integer(1))
+                n_groups_present <- vapply(myvars, function(v) {
+                    ok <- !is.na(mydata[[v]]) & !is.na(mydata[[mygroup]])
+                    length(unique(mydata[[mygroup]][ok]))
+                }, integer(1))
                 all_missing <- myvars[n_distinct == 0]
                 constant <- myvars[n_distinct == 1]
+                n_total_groups <- length(unique(stats::na.omit(mydata[[mygroup]])))
+                one_arm_only <- if (n_total_groups >= 2) myvars[n_distinct > 1 & n_groups_present < 2] else character(0)
+                smd_vars <- myvars
                 dropped_vars <- all_missing
-                if (identical(sty, "finalfit")) dropped_vars <- c(dropped_vars, constant)
+                if (identical(sty, "finalfit")) dropped_vars <- unique(c(dropped_vars, constant, one_arm_only))
                 if (length(all_missing) > 0) {
                     private$.addNotice(
                         "WARNING",
@@ -836,6 +951,17 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                             sprintf(.("These variables take a single value in the rows being analyzed, so no comparison between the groups is possible for them and their p-value is blank: %s."), constant_labels)
                     )
                 }
+                if (length(one_arm_only) > 0) {
+                    one_arm_labels <- paste(vapply(one_arm_only, function(v) .crosstableDisplayName(v, original_names_mapping), character(1)), collapse = ", ")
+                    private$.addNotice(
+                        "WARNING",
+                        .("Variables present in only one group cannot be compared"),
+                        if (identical(sty, "finalfit"))
+                            sprintf(.("These variables have non-missing values in only one group, so no between-group test can be computed: %s. The finalfit style cannot build a table that contains them, so they were left out; choose another style to see their summaries."), one_arm_labels)
+                        else
+                            sprintf(.("These variables have non-missing values in only one group, so no between-group test can be computed and their p-value is blank: %s."), one_arm_labels)
+                    )
+                }
                 if (length(dropped_vars) > 0) {
                     myvars <- setdiff(myvars, dropped_vars)
                     if (length(myvars) == 0) {
@@ -855,19 +981,20 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 # Validate analysis assumptions and data quality. The validator
                 # returns typed messages; severity is carried as data, not parsed
                 # back out of the wording.
-                validation_results <- .validateAnalysisAssumptions(
+                validation_results <- private$.validateAnalysisAssumptions(
                     mydata,
                     myvars,
                     mygroup,
                     name_mapping = original_names_mapping,
                     full_data = data_before_exclusion,
                     sty = sty,
-                    pcat = self$options$pcat
+                    pcat = self$options$pcat,
+                    cont = self$options$cont
                 )
                 validation_messages <- validation_results$messages
                 data_quality_html <- ""
                 if (length(validation_messages) > 0) {
-                    # Accumulate all warnings into HTML (avoid serialization errors from dynamic Notice inserts)
+                    # Combine all data-quality warnings into the dataQualityNotice HTML panel
                     warning_html_parts <- vapply(validation_messages, function(m) {
                         .crosstableNoticeHTML(m$text, type = m$type)
                     }, character(1))
@@ -907,9 +1034,77 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                     return()
                 }
 
-                # One typing decision, reported once, before the style branch: which
-                # numeric columns are being summarised as categories rather than as
-                # measurements. The styles do not agree on this, so say it out loud.
+                # Emit style-specific methodology INFO notes (coded categories,
+                # skewness, Hyndman-Fan quantile type, 2x2 Yates correction).
+                private$.emitStyleNotes(mydata, myvars, mygroup, original_names_mapping, sty)
+
+                # Generate table based on selected style. Each engine lives in its
+                # own method and returns the rendered HTML plus the per-variable
+                # p-values it displayed, or NULL after reporting its error.
+                private$.clearComputedResults(clear_method_note = FALSE)
+                built <- switch(sty,
+                    arsenal   = private$.tableArsenal(mydata, myvars, mygroup, original_names_mapping),
+                    finalfit  = private$.tableFinalfit(mydata, myvars, mygroup, original_names_mapping),
+                    gtsummary = private$.tableGtsummary(mydata, myvars, mygroup, original_names_mapping),
+                    private$.tableTangram(mydata, formula, myvars, mygroup, original_names_mapping)
+                )
+                if (is.null(built)) return()
+                table_item <- switch(sty, arsenal = "tablestyle1", finalfit = "tablestyle2",
+                                     gtsummary = "tablestyle3", "tablestyle4")
+                self$results$get(table_item)$setContent(built$html)
+
+                # Completion note (INFO, rendered below the tables with the other notes)
+                n_vars <- length(myvars)
+                group_display <- self$options$group
+                style_display <- switch(self$options$sty,
+                    "arsenal" = "arsenal",
+                    "finalfit" = "finalfit",
+                    "gtsummary" = "gtsummary",
+                    "nejm" = "NEJM",
+                    "lancet" = "Lancet",
+                    "hmisc" = "Hmisc",
+                    self$options$sty
+                )
+
+                data_quality_html <- private$.checkIgnoredOptions(style_display, data_quality_html)
+
+                private$.addNotice(
+                    "INFO",
+                    .("Analysis completed"),
+                    sprintf(
+                        .("%d variable(s) compared across the levels of %s using the %s style. All hypothesis tests and SMDs are unweighted and assume independent observations (one row per subject); clustered pathology data such as multiple biopsy cores, blocks, or slides per patient require patient-level aggregation or clustered/mixed-effects models."),
+                        n_vars, group_display, style_display
+                    )
+                )
+
+                # Standardized mean differences (balance diagnostic, style-independent)
+                if (isTRUE(self$options$showSMD))
+                    private$.populateSMD(
+                        data = mydata,
+                        vars = smd_vars,
+                        group = mygroup,
+                        name_mapping = original_names_mapping
+                    )
+
+                # Copy-ready plain-language summary
+                if (isTRUE(self$options$showSummary)) {
+                    self$results$summary$setContent(private$.summarySentence(
+                        mydata, myvars, mygroup, original_names_mapping,
+                        group_sizes = validation_results$group_sizes,
+                        n_dropped = n_dropped,
+                        n_missing_group = n_missing_group,
+                        style_display = style_display,
+                        pvalues = built$pvalues
+                    ))
+                }
+
+            },
+
+            # ----------------------------------------------------------------
+            # Style-specific methodology notes and ignored-options guard
+            # ----------------------------------------------------------------
+            .emitStyleNotes = function(mydata, myvars, mygroup, original_names_mapping, sty) {
+                # Numeric columns that look like coded categories
                 numeric_as_cat <- myvars[vapply(
                     mydata[myvars],
                     function(v) is.numeric(v) && .crosstableIsCategorical(v),
@@ -931,17 +1126,17 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                     )
                 }
 
-                # Mean (SD) misdescribes a long-tailed variable (Ki-67, CA-125,
-                # hospital stay). Sample skewness above 1 in absolute value is the
-                # usual "highly skewed" cut; the note lists the offenders once.
-                if (identical(self$options$cont, "mean")) {
+                # Skewness > 1 warning when Mean (SD) is shown (Bulmer, 1979)
+                if (identical(self$options$cont, "mean") && sty %in% c("arsenal", "finalfit", "gtsummary")) {
                     skewed <- myvars[vapply(myvars, function(v) {
                         x <- mydata[[v]]
-                        if (!is.numeric(x) || .crosstableIsCategorical(x)) return(FALSE)
+                        if (!is.numeric(x) || .crosstableUsesCatTest(x, sty)) return(FALSE)
                         x <- x[is.finite(x)]
                         if (length(x) < 10) return(FALSE)
-                        s <- stats::sd(x)
-                        is.finite(s) && s > 0 && abs(mean((x - mean(x))^3) / s^3) > 1
+                        mx <- mean(x)
+                        m2 <- mean((x - mx)^2)
+                        m3 <- mean((x - mx)^3)
+                        is.finite(m2) && m2 > 0 && abs(m3 / (m2^(3 / 2))) > 1
                     }, logical(1))]
                     if (length(skewed) > 0) {
                         skewed_labels <- vapply(skewed, function(v) .crosstableDisplayName(v, original_names_mapping), character(1))
@@ -949,28 +1144,43 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                             "INFO",
                             .("Skewed continuous variables shown as Mean (SD)"),
                             sprintf(
-                                .("These continuous variables look markedly skewed, with a long tail on one side (skewness coefficient above 1): %s. Mean (SD) can misrepresent such distributions; consider switching the statistic to Median (Q1, Q3) in Options."),
+                                .("These continuous variables look markedly skewed, with a long tail on one side (skewness coefficient above 1): %s. Mean (SD) can misrepresent such distributions (Bulmer, 1979); consider switching the statistic to Median (Q1, Q3) in Options."),
                                 paste(skewed_labels, collapse = ", ")
                             )
                         )
                     }
                 }
 
-                # Yates' continuity correction is not applied consistently across
-                # the three styles that honour `pcat`: finalfit's chi-square applies
-                # it on 2x2 tables, arsenal's and gtsummary's (chisq.test.no.correct)
-                # do not. Verified on neg 30/12 vs pos 30/30 (n = 102, smallest
-                # expected count 17.3, so no style auto-switches): arsenal 0.030,
-                # gtsummary 0.030, finalfit 0.050 - opposite sides of 0.05 with only
-                # the style changed. R subtracts min(0.5, |O - E|) from |O - E|, so
-                # the corrected p-value is never the smaller of the two.
+                # Disclose Hyndman-Fan quantile type whenever quartiles are displayed
+                shows_quartiles <- (sty %in% c("nejm", "lancet", "hmisc")) ||
+                    (sty %in% c("arsenal", "finalfit", "gtsummary") && identical(self$options$cont, "median"))
+                has_cont_display <- any(vapply(myvars, function(v) {
+                    is.numeric(mydata[[v]]) && !.crosstableUsesCatTest(mydata[[v]], sty)
+                }, logical(1)))
+                if (shows_quartiles && has_cont_display) {
+                    q_note <- if (identical(sty, "gtsummary")) {
+                        .("Quartiles (Q1, Q3) in the gtsummary style use Hyndman-Fan quantile type 2 (SAS default), which can differ slightly at small n from R's default type 7 used by arsenal and finalfit or type 8 used by NEJM, Lancet and Hmisc (Hyndman & Fan, 1996).")
+                    } else if (sty %in% c("arsenal", "finalfit")) {
+                        sprintf(.("Quartiles (Q1, Q3) in the %s style use Hyndman-Fan quantile type 7 (R default; Hyndman & Fan, 1996), which can differ slightly at small n from type 2 in gtsummary or type 8 in NEJM, Lancet and Hmisc."), sty)
+                    } else {
+                        .("Quartiles in the NEJM, Lancet and Hmisc styles use Hyndman-Fan quantile type 8 (Hmisc default; Hyndman & Fan, 1996), which can differ slightly at small n from type 2 in gtsummary or type 7 in arsenal and finalfit.")
+                    }
+                    private$.addNotice("INFO", .("Quartile definition (quantile type)"), q_note)
+                }
+
+                # Yates' continuity correction on 2x2 tables
                 if (identical(self$options$pcat, "chisq") &&
                     sty %in% c("arsenal", "finalfit", "gtsummary")) {
                     two_by_two <- myvars[vapply(myvars, function(v) {
-                        if (!.crosstableIsCategorical(mydata[[v]])) return(FALSE)
+                        if (!.crosstableUsesCatTest(mydata[[v]], sty)) return(FALSE)
                         tab <- table(mydata[[v]], mydata[[mygroup]])
                         tab <- tab[rowSums(tab) > 0, colSums(tab) > 0, drop = FALSE]
-                        all(dim(tab) == 2)
+                        if (!all(dim(tab) == 2)) return(FALSE)
+                        if (identical(sty, "gtsummary")) {
+                            exp_c <- tryCatch(suppressWarnings(stats::chisq.test(tab)$expected), error = function(e) NULL)
+                            if (!is.null(exp_c) && any(exp_c < 5)) return(FALSE)
+                        }
+                        TRUE
                     }, logical(1))]
                     if (length(two_by_two) > 0) {
                         two_by_two_labels <- vapply(
@@ -988,42 +1198,9 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                         )
                     }
                 }
+            },
 
-                # Generate table based on selected style. Each engine lives in its
-                # own method and returns the rendered HTML plus the per-variable
-                # p-values it displayed, or NULL after reporting its error.
-                private$.clearComputedResults(clear_method_note = FALSE)
-                built <- switch(sty,
-                    arsenal   = private$.tableArsenal(mydata, formula, original_names_mapping),
-                    finalfit  = private$.tableFinalfit(mydata, myvars, mygroup),
-                    gtsummary = private$.tableGtsummary(mydata, myvars, mygroup, original_names_mapping),
-                    private$.tableTangram(mydata, formula, myvars, mygroup, original_names_mapping)
-                )
-                if (is.null(built)) return()
-                table_item <- switch(sty, arsenal = "tablestyle1", finalfit = "tablestyle2",
-                                     gtsummary = "tablestyle3", "tablestyle4")
-                self$results$get(table_item)$setContent(built$html)
-
-
-                # Completion note (INFO, rendered below the tables with the other notes)
-                n_vars <- length(self$options$vars)
-                group_display <- self$options$group
-                style_display <- switch(self$options$sty,
-                    "arsenal" = "arsenal",
-                    "finalfit" = "finalfit",
-                    "gtsummary" = "gtsummary",
-                    "nejm" = "NEJM",
-                    "lancet" = "Lancet",
-                    "hmisc" = "Hmisc",
-                    self$options$sty
-                )
-
-                # Not every style honours every statistical option, and until now
-                # nothing said so: the tangram styles (NEJM/Lancet/Hmisc; NEJM was
-                # the default until 1.0.9) apply none of them, and p-value adjustment
-                # only exists in gtsummary. A user could set "Fisher's exact test"
-                # and "Benjamini-Hochberg", see a table, and reasonably believe both
-                # had been applied. Verified per style by comparing rendered output.
+            .checkIgnoredOptions = function(style_display, data_quality_html) {
                 sty_now <- self$options$sty
                 honours <- list(
                     arsenal   = c("pcat", "cont"),
@@ -1038,34 +1215,26 @@ crosstableClass <- if (requireNamespace('jmvcore'))
 
                 requested <- character(0)
                 if (!identical(self$options$pcat, "chisq"))
-                    requested <- c(requested, pcat = "Test for categorical variables")
+                    requested <- c(requested, pcat = .("Test for categorical variables"))
                 if (!identical(self$options$cont, "mean"))
-                    requested <- c(requested, cont = "Statistic for continuous variables")
+                    requested <- c(requested, cont = .("Statistic for continuous variables"))
                 if (!identical(self$options$p_adjust, "none"))
-                    requested <- c(requested, p_adjust = "P-value adjustment")
+                    requested <- c(requested, p_adjust = .("P-value adjustment"))
 
                 ignored <- requested[!(names(requested) %in% supported)]
                 if (length(ignored) > 0) {
-                    ignored_html <- .crosstableNoticeHTML(
+                    ignored_text <- if (sty_now %in% c("nejm", "lancet", "hmisc")) {
                         sprintf(
-                            "The %s style does not apply the following setting(s), so the table below is unchanged by them: %s. %s",
-                            style_display,
-                            paste(unname(ignored), collapse = "; "),
-                            # gtsummary honours every option in `requested`, so
-                            # `ignored` is always empty for it and only the
-                            # tangram styles and arsenal/finalfit can reach here.
-                            if (sty_now %in% c("nejm", "lancet", "hmisc"))
-                                "These styles use their own built-in tests. Choose arsenal, finalfit or gtsummary to control the test; p-value adjustment is available in gtsummary only."
-                            else
-                                "P-value adjustment is available in the gtsummary style only."),
-                        type = "WARNING")
-                    # Compose onto the data-quality warnings already written to this
-                    # same output element earlier in .run() (lines ~602 and ~799)
-                    # rather than replacing them. setContent() overwrites, and the
-                    # earlier block escalates to STRONG_WARNING for cells with n < 10 -
-                    # exactly the small-sample warning a pathologist most needs - so
-                    # replacing it silently dropped that warning whenever the user also
-                    # picked a style that ignores one of their statistical settings.
+                            .("The %s style does not apply the following setting(s), so the table below is unchanged by them: %s. These styles use their own built-in tests. Choose arsenal, finalfit or gtsummary to control the test; p-value adjustment is available in gtsummary only."),
+                            style_display, paste(unname(ignored), collapse = "; ")
+                        )
+                    } else {
+                        sprintf(
+                            .("The %s style does not apply the following setting(s), so the table below is unchanged by them: %s. P-value adjustment is available in the gtsummary style only."),
+                            style_display, paste(unname(ignored), collapse = "; ")
+                        )
+                    }
+                    ignored_html <- .crosstableNoticeHTML(ignored_text, type = "WARNING")
                     data_quality_html <- paste(
                         Filter(nzchar, c(data_quality_html, ignored_html)),
                         collapse = "\n"
@@ -1073,36 +1242,7 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                     self$results$dataQualityNotice$setContent(data_quality_html)
                     self$results$dataQualityNotice$setVisible(TRUE)
                 }
-
-                private$.addNotice(
-                    "INFO",
-                    .("Analysis completed"),
-                    sprintf(
-                        .("%d variable(s) compared across the levels of %s using the %s style."),
-                        n_vars, group_display, style_display
-                    )
-                )
-
-                # Standardized mean differences (balance diagnostic)
-                if (isTRUE(self$options$showSMD))
-                    private$.populateSMD(
-                        data = mydata,
-                        vars = myvars,
-                        group = mygroup,
-                        name_mapping = original_names_mapping
-                    )
-
-                # Copy-ready plain-language summary
-                if (isTRUE(self$options$showSummary)) {
-                    self$results$summary$setContent(private$.summarySentence(
-                        mydata, myvars, mygroup, original_names_mapping,
-                        group_sizes = validation_results$group_sizes,
-                        n_dropped = n_dropped,
-                        style_display = style_display,
-                        pvalues = built$pvalues
-                    ))
-                }
-
+                data_quality_html
             },
 
             # ----------------------------------------------------------------
@@ -1111,25 +1251,79 @@ crosstableClass <- if (requireNamespace('jmvcore'))
             # pvalues is data.frame(display, p, p_text, q): the per-variable
             # p-values the rendered table shows, consumed by .summarySentence().
             # ----------------------------------------------------------------
-            .tableArsenal = function(mydata, formula, name_mapping) {
+            .tableArsenal = function(mydata, myvars, mygroup, name_mapping) {
                 private$.checkpoint()
+                cat_test_choice <- if (self$options$pcat == "fisher") "fe" else "chisq"
                 arsenal_control <- arsenal::tableby.control(
                     test = TRUE,
                     total = TRUE,
                     numeric.test = if (self$options$cont == "mean") "anova" else "kwt",
-                    cat.test = if (self$options$pcat == "fisher") "fe" else "chisq",
+                    cat.test = cat_test_choice,
+                    # Override arsenal's default ordered.test = "trend" so jamovi
+                    # Ordinal (ordered factor) variables honour the selected pcat test
+                    # and agree with the summary sentence and other styles.
+                    ordered.test = cat_test_choice,
+                    # Allow tests on categorical variables that retain unused row
+                    # factor levels (e.g. "Grade 4: 0 (0%)"); untestable single-valued
+                    # or single-arm variables are wrapped in notest() below.
+                    test.always = TRUE,
                     numeric.stats = if (self$options$cont == "mean") c("Nmiss", "meansd") else c("Nmiss", "median", "q1q3"),
                     stats.labels = list(meansd = "Mean (SD)", median = "Median", q1q3 = "Q1, Q3")
                 )
 
+                escaped_group <- .crosstableEscapeVariableNames(mygroup)
+                ars_terms <- vapply(myvars, function(v) {
+                    ev <- .crosstableEscapeVariableNames(v)
+                    ok <- !is.na(mydata[[v]]) & !is.na(mydata[[mygroup]])
+                    n_dist <- length(unique(mydata[[v]][ok]))
+                    n_grp  <- length(unique(mydata[[mygroup]][ok]))
+                    if (n_dist < 2L || n_grp < 2L) paste0("notest(", ev, ")") else ev
+                }, character(1))
+                ars_formula <- jmvcore::asFormula(
+                    paste(escaped_group, "~", paste(ars_terms, collapse = " + ")),
+                    additional_allowed_functions = c("notest")
+                )
+
                 arsenal_data <- private$.htmlSafeTableData(mydata)
+                fexact <- new.env(parent = emptyenv())
+                fexact$failed <- FALSE
                 tablearsenal <- tryCatch(arsenal::tableby(
-                    formula = formula,
+                    formula = ars_formula,
                     data = arsenal_data,
                     control = arsenal_control,
                     digits = 1,
-                    digits.count = 1
-                ), error = function(e) { private$.reportTableError(e); NULL })
+                    digits.count = 0
+                ), error = function(e) {
+                    if (identical(cat_test_choice, "fe") && grepl("FEXACT", conditionMessage(e), fixed = TRUE)) {
+                        fexact$failed <- TRUE
+                        return(NULL)
+                    }
+                    private$.reportTableError(e)
+                    NULL
+                })
+                if (is.null(tablearsenal) && fexact$failed) {
+                    # Deterministic seeded Monte Carlo fallback with isolated RNG state
+                    mc_seed <- 20260101L
+                    arsenal_control$simulate.p.value <- TRUE
+                    arsenal_control$B <- 10000L
+                    tablearsenal <- tryCatch(
+                        withr::with_seed(mc_seed, arsenal::tableby(
+                            formula = ars_formula,
+                            data = arsenal_data,
+                            control = arsenal_control,
+                            digits = 1,
+                            digits.count = 0
+                        )),
+                        error = function(e) { private$.reportTableError(e); NULL }
+                    )
+                    if (!is.null(tablearsenal)) {
+                        private$.addNotice(
+                            "INFO",
+                            .("Monte Carlo Fisher's exact test used"),
+                            .("Exact Fisher's exact test exceeded memory workspace on a large contingency table in the arsenal style, so a deterministic seeded Monte Carlo Fisher p-value (B = 10,000) was computed instead.")
+                        )
+                    }
+                }
                 if (is.null(tablearsenal)) return(NULL)
                 # Per-variable p-values as arsenal computed them, read before
                 # the object is rendered away below.
@@ -1148,9 +1342,8 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 list(html = tablearsenal, pvalues = pvalues)
             },
 
-            .tableFinalfit = function(mydata, myvars, mygroup) {
-                myvars_term <- jmvcore::composeTerm(components = myvars)
-                myvars_term <- jmvcore::decomposeTerm(term = myvars_term)
+            .tableFinalfit = function(mydata, myvars, mygroup, name_mapping) {
+                myvars_term <- myvars
                 private$.checkpoint()
                 # Create the finalfit summary table.
                 tablefinalfit <- tryCatch(mydata %>%
@@ -1215,7 +1408,7 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                         weights = NULL
                     ), error = function(e) { private$.reportTableError(e); NULL })
                 if (is.null(tablefinalfit)) return(NULL)
-                pvalues <- private$.pvaluesFromFinalfit(tablefinalfit)
+                pvalues <- private$.pvaluesFromFinalfit(tablefinalfit, mydata, myvars, mygroup, name_mapping)
                 tablefinalfit <- kableExtra::kable(
                     tablefinalfit,
                     format = "html",
@@ -1237,9 +1430,11 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 analysis_vars <- c(myvars, mygroup)
                 mydata_subset <- mydata[, analysis_vars, drop = FALSE]
 
-                # Ensure grouping variable is a factor with labelled levels
+                # Ensure grouping variable is a factor with labelled levels, preserving label
                 if (!is.factor(mydata_subset[[mygroup]])) {
+                    grp_lbl <- attr(mydata_subset[[mygroup]], "label", exact = TRUE)
                     mydata_subset[[mygroup]] <- factor(mydata_subset[[mygroup]])
+                    if (!is.null(grp_lbl)) attr(mydata_subset[[mygroup]], "label") <- grp_lbl
                 }
 
                 # Heuristic: treat numeric variables with few unique values as categorical to avoid t/ANOVA on encoded factors
@@ -1250,7 +1445,10 @@ crosstableClass <- if (requireNamespace('jmvcore'))
 
                 mydata_subset[cat_vars] <- lapply(mydata_subset[cat_vars], function(v) {
                     if (is.factor(v)) return(v)
-                    factor(v)
+                    lbl <- attr(v, "label", exact = TRUE)
+                    out <- factor(v)
+                    if (!is.null(lbl)) attr(out, "label") <- lbl
+                    out
                 })
 
                 # Get p-value adjustment method
@@ -1270,27 +1468,51 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 # Map user options to gtsummary syntax
                 stats_cont <- if (self$options$cont == "mean") "{mean} ({sd})" else "{median} ({p25}, {p75})"
 
-                # gtsummary's default test selection: categorical uses chi-square
-                # and switches to Fisher automatically when an expected count drops
-                # below 5. Continuous is RANK-BASED - wilcox.test for two groups,
-                # kruskal.test for three or more (verified against gtsummary 2.5.1;
-                # an earlier comment here claimed Welch t-test / ANOVA, which is
-                # wrong). That holds whether the table displays means or medians, so
-                # the notice below states it rather than silently swapping in a test
-                # the user never asked for.
-                #
-                # But an EXPLICIT request for Fisher was previously ignored here, so
-                # a user who chose "Fisher's exact test" silently got chi-square.
-                # On a sparse 2x2 that is not cosmetic: 0.028 (chi-square) against
-                # 0.065 (Fisher) lands on opposite sides of 0.05.
-                #
-                # "chisq" is left as gtsummary's default rather than forced, because
-                # the automatic switch to Fisher on sparse tables is a safety feature
-                # and the user asking for chi-square is asking for the usual
-                # behaviour, not for the safeguard to be removed. The analysis note
-                # states which of the two applies.
-                gts_test <- if (identical(self$options$pcat, "fisher")) {
-                    list(gtsummary::all_categorical() ~ "fisher.test")
+                # Safe Fisher's exact test wrapper for gtsummary:
+                # 1. Drops unused zero-sum rows/columns before calling fisher.test().
+                # 2. Uses workspace = 2e7 so large 4x4 sparse tables compute exact p-values
+                #    instead of silently blanking out on FEXACT error 6.
+                # 3. If exact workspace is still exceeded on huge tables, falls back to
+                #    deterministic seeded Monte Carlo Fisher (B = 10,000), restores
+                #    .Random.seed, and records the variable for an explicit INFO notice.
+                mc_fisher_vars <- new.env(parent = emptyenv())
+                mc_fisher_vars$vars <- character(0)
+                safe_fisher <- function(data, variable, by, ...) {
+                    tab <- table(data[[variable]], data[[by]])
+                    tab <- tab[rowSums(tab) > 0, colSums(tab) > 0, drop = FALSE]
+                    if (!all(dim(tab) >= 2L)) {
+                        return(dplyr::tibble(p.value = NA_real_, method = "Fisher's exact test"))
+                    }
+                    res <- tryCatch(stats::fisher.test(tab, workspace = 2e7), error = function(e) NULL)
+                    if (!is.null(res)) {
+                        return(dplyr::tibble(p.value = res$p.value, method = "Fisher's exact test"))
+                    }
+                    mc_seed <- 20260101L
+                    res_sim <- withr::with_seed(
+                        mc_seed,
+                        stats::fisher.test(tab, simulate.p.value = TRUE, B = 10000L)
+                    )
+                    mc_fisher_vars$vars <- unique(c(mc_fisher_vars$vars, variable))
+                    dplyr::tibble(p.value = res_sim$p.value, method = "Fisher's exact test (Monte Carlo, B = 10,000)")
+                }
+
+                # Assign categorical tests per variable using ACTIVE (non-zero) rows and
+                # columns so retained unused factor levels ("Grade 4: 0 (0%)") do not
+                # trigger a false switch from Pearson chi-square to Fisher's exact test
+                # when all observed cells have expected count >= 5.
+                gts_test <- if (length(cat_vars) > 0) {
+                    stats::setNames(lapply(cat_vars, function(v) {
+                        use_fisher <- identical(self$options$pcat, "fisher")
+                        if (!use_fisher) {
+                            tab <- table(mydata_subset[[v]], mydata_subset[[mygroup]])
+                            nz <- tab[rowSums(tab) > 0, colSums(tab) > 0, drop = FALSE]
+                            if (all(dim(nz) >= 2L)) {
+                                exp_c <- tryCatch(suppressWarnings(stats::chisq.test(nz)$expected), error = function(e) NULL)
+                                if (!is.null(exp_c) && any(exp_c < 5)) use_fisher <- TRUE
+                            }
+                        }
+                        if (use_fisher) safe_fisher else "chisq.test.no.correct"
+                    }), cat_vars)
                 } else {
                     NULL
                 }
@@ -1327,6 +1549,17 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                         pvalue_fun = ~ gtsummary::style_pvalue(.x, digits = 3)),
                   error = function(e) { private$.reportTableError(e); NULL })
                 if (is.null(tablegtsummary)) return(NULL)
+                if (length(mc_fisher_vars$vars) > 0) {
+                    mc_labels <- vapply(mc_fisher_vars$vars, function(v) .crosstableDisplayName(v, name_mapping), character(1))
+                    private$.addNotice(
+                        "INFO",
+                        .("Monte Carlo Fisher's exact test used"),
+                        sprintf(
+                            .("Exact Fisher's exact test exceeded memory workspace for %s, so a deterministic seeded Monte Carlo Fisher p-value (B = 10,000) was computed instead."),
+                            paste(mc_labels, collapse = ", ")
+                        )
+                    )
+                }
 
                 # Add adjusted p-values/q-values only if adjustment method is not "none"
                 if (p_adjust_method != "none") {
@@ -1352,14 +1585,14 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                         pvalue_fun = ~ gtsummary::style_pvalue(.x, digits = 3)
                       ) %>%
                       modify_header(
-                        all_stat_cols() ~ "**{level}**\nN = {n} ({style_percent(p)})",
+                        all_stat_cols() ~ "**{level}**\nN = {n} ({style_percent(p)}%)",
                         p.value      ~ "**p-value**",
                         q.value      ~ adjusted_col_header
                       )
                 } else {
                     tablegtsummary <- tablegtsummary %>%
                       modify_header(
-                        all_stat_cols() ~ "**{level}**\nN = {n} ({style_percent(p)})",
+                        all_stat_cols() ~ "**{level}**\nN = {n} ({style_percent(p)}%)",
                         p.value      ~ "**p-value**"
                       )
                 }
@@ -1368,6 +1601,33 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                   bold_labels()
 
                 pvalues <- private$.pvaluesFromGtsummary(tablegtsummary, name_mapping)
+                # Guard against gtsummary silently swallowing a per-variable add_p() failure
+                if (!is.null(pvalues) && nrow(pvalues) > 0) {
+                    tb_lab <- tryCatch(tablegtsummary$table_body[tablegtsummary$table_body$row_type == "label", , drop = FALSE],
+                                       error = function(e) NULL)
+                    if (!is.null(tb_lab) && nrow(tb_lab) > 0) {
+                        unexpected_na <- vapply(seq_len(nrow(tb_lab)), function(i) {
+                            if (!is.na(tb_lab$p.value[i])) return(FALSE)
+                            v <- as.character(tb_lab$variable[i])
+                            if (!(v %in% names(mydata_subset))) return(FALSE)
+                            ok <- !is.na(mydata_subset[[v]]) & !is.na(mydata_subset[[mygroup]])
+                            length(unique(mydata_subset[[v]][ok])) >= 2L &&
+                                length(unique(mydata_subset[[mygroup]][ok])) >= 2L
+                        }, logical(1))
+                        if (any(unexpected_na)) {
+                            na_labels <- vapply(as.character(tb_lab$variable[unexpected_na]),
+                                                function(v) .crosstableDisplayName(v, name_mapping), character(1))
+                            private$.addNotice(
+                                "WARNING",
+                                .("Some hypothesis tests could not be computed"),
+                                sprintf(
+                                    .("The gtsummary engine returned a blank p-value for: %s. Inspect cell counts or try an alternative test option."),
+                                    paste(na_labels, collapse = ", ")
+                                )
+                            )
+                        }
+                    }
+                }
                 tablegtsummary <-
                     gtsummary::as_kable_extra(tablegtsummary)
 
@@ -1380,102 +1640,82 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                     method_type <- if (is_fdr) "FDR" else "FWER"
 
                     method_names <- list(
-                        "bonferroni" = "Bonferroni",
-                        "holm" = "Holm",
-                        "BH" = "Benjamini-Hochberg (FDR)",
-                        "BY" = "Benjamini-Yekutieli (FDR)"
+                        "bonferroni" = .("Bonferroni"),
+                        "holm" = .("Holm"),
+                        "BH" = .("Benjamini-Hochberg (FDR)"),
+                        "BY" = .("Benjamini-Yekutieli (FDR)")
                     )
 
                     method_descriptions <- list(
-                        "bonferroni" = "Conservative Family-Wise Error Rate (FWER) control. Multiplies each p-value by the number of tests. Controls probability of ANY false positive.",
-                        "holm" = "Step-down Family-Wise Error Rate (FWER) control. Less conservative than Bonferroni while maintaining strong control against ANY false positive.",
-                        "BH" = "False Discovery Rate (FDR) control. Controls the expected PROPORTION of false positives among discoveries. Less conservative than FWER methods.",
-                        "BY" = "False Discovery Rate (FDR) control with additional correction for dependent tests. More conservative than Benjamini-Hochberg but still controls FDR not FWER."
+                        "bonferroni" = .("Conservative Family-Wise Error Rate (FWER) control. Multiplies each p-value by the number of tests. Controls probability of ANY false positive."),
+                        "holm" = .("Step-down Family-Wise Error Rate (FWER) control. Less conservative than Bonferroni while maintaining strong control against ANY false positive."),
+                        "BH" = .("False Discovery Rate (FDR) control. Controls the expected PROPORTION of false positives among discoveries. Less conservative than FWER methods."),
+                        "BY" = .("False Discovery Rate (FDR) control with additional correction for dependent tests. More conservative than Benjamini-Hochberg but still controls FDR not FWER.")
                     )
 
-                    # Benjamini-Yekutieli multiplies by the harmonic sum of the
-                    # number of tests to stay valid under arbitrary dependence, so
-                    # with few variables its q-values can EXCEED Bonferroni and Holm
-                    # (p = .001, .02, .03, .20, .40 gives BY .011, .114, .114, .571,
-                    # .913 against Bonferroni .005, .100, .150, 1, 1). The blanket
-                    # "smaller than FWER-adjusted" claim only holds for BH.
                     q_vs_fwer_bullet <- if (identical(p_adjust_method, "BY")) {
-                        "<li><strong>Q-values are larger than raw p-values.</strong> Benjamini-Yekutieli corrects for arbitrary dependence between the tests, and with a small number of variables its q-values can be larger than Bonferroni- or Holm-adjusted p-values</li>"
+                        paste0("<li>", .("Q-values are larger than raw p-values. Benjamini-Yekutieli corrects for arbitrary dependence between the tests, and with a small number of variables its q-values can be larger than Bonferroni- or Holm-adjusted p-values."), "</li>")
                     } else {
-                        "<li><strong>Q-values are larger than raw p-values</strong> and generally smaller than Bonferroni- or Holm-adjusted p-values</li>"
+                        paste0("<li>", .("Q-values are larger than raw p-values and generally smaller than Bonferroni- or Holm-adjusted p-values."), "</li>")
                     }
 
                     # Generate method-specific explanation
                     if (is_fdr) {
-                        # FDR methods - use "q-values"
                         qvalue_explanation <- paste0(
                             "<div style='background-color: rgba(33, 152, 255, 0.07); padding: 15px; margin-top: 20px; border-radius: 5px; border: 1px solid #4682b4; color: inherit;'>",
-                            "<h4 style='margin-top: 0;'>Multiple Testing Correction: ", method_names[[p_adjust_method]], "</h4>",
-                            "<p><strong>Method:</strong> ", method_descriptions[[p_adjust_method]], "</p>",
-
-                            "<p><strong>What are Q-values?</strong><br>",
-                            "Q-values represent the False Discovery Rate (FDR) - the expected <strong>proportion</strong> of false positives among your discoveries. ",
-                            "Unlike FWER methods that control the probability of ANY false positive, FDR methods allow a controlled proportion of false discoveries.</p>",
-
-                            "<p><strong>How to interpret:</strong></p>",
+                            "<h4 style='margin-top: 0;'>", .fmt(.("Multiple Testing Correction: {method}"), method = method_names[[p_adjust_method]]), "</h4>",
+                            "<p>", .fmt(.("Method: {desc}"), desc = method_descriptions[[p_adjust_method]]), "</p>",
+                            "<p><strong>", .("What are Q-values?"), "</strong><br>",
+                            .("Q-values represent the False Discovery Rate (FDR) - the expected proportion of false positives among your discoveries. Unlike FWER methods that control the probability of ANY false positive, FDR methods allow a controlled proportion of false discoveries."), "</p>",
+                            "<p><strong>", .("How to interpret:"), "</strong></p>",
                             "<ul>",
-                            "<li><strong>Q-value = 0.05:</strong> At a 0.05 threshold, the expected false-discovery proportion is at most 5% over repeated samples under the method's assumptions</li>",
-                            "<li><strong>Q-value = 0.10:</strong> Target FDR at most 10% over repeated samples (an exploratory convention)</li>",
+                            "<li>", .("Q-value = 0.05: At a 0.05 threshold, the expected false-discovery proportion is at most 5% over repeated samples under the method's assumptions."), "</li>",
+                            "<li>", .("Q-value = 0.10: Target FDR at most 10% over repeated samples (an exploratory convention)."), "</li>",
                             q_vs_fwer_bullet,
                             "</ul>",
-
-                            "<p><strong>When to use FDR control:</strong></p>",
+                            "<p><strong>", .("When to use FDR control:"), "</strong></p>",
                             "<ul>",
-                            "<li> Exploratory analyses where discovering patterns is the goal</li>",
-                            "<li> Genomic/proteomic studies with hundreds or thousands of tests</li>",
-                            "<li> Screening studies to generate hypotheses for follow-up</li>",
-                            "<li> When you can tolerate a small proportion of false positives</li>",
+                            "<li>", .("Exploratory analyses where discovering patterns is the goal."), "</li>",
+                            "<li>", .("Genomic/proteomic studies with hundreds or thousands of tests."), "</li>",
+                            "<li>", .("Screening studies to generate hypotheses for follow-up."), "</li>",
+                            "<li>", .("When you can tolerate a small proportion of false positives."), "</li>",
                             "</ul>",
-
-                            "<p><strong>Important considerations:</strong></p>",
+                            "<p><strong>", .("Important considerations:"), "</strong></p>",
                             "<ul>",
-                            "<li> BH requires independence or suitable positive dependence; BY controls FDR under arbitrary dependence between tests</li>",
-                            "<li> FDR and FWER are different error criteria; BY can be more conservative than Bonferroni/Holm</li>",
-                            "<li> Should not replace careful hypothesis planning and validation</li>",
+                            "<li>", .("BH requires independence or suitable positive dependence; BY controls FDR under arbitrary dependence between tests."), "</li>",
+                            "<li>", .("FDR and FWER are different error criteria; BY can be more conservative than Bonferroni/Holm."), "</li>",
+                            "<li>", .("Should not replace careful hypothesis planning and validation."), "</li>",
                             "</ul>",
-
-                            "<p><small><em>Correction applied using ", method_names[[p_adjust_method]], " method via gtsummary::add_q()</em></small></p>",
+                            "<p><small><em>", .fmt(.("Correction applied using {method} method via gtsummary::add_q()."), method = method_names[[p_adjust_method]]), "</em></small></p>",
                             "</div>"
                         )
                     } else {
-                        # FWER methods - use "adjusted p-values"
                         qvalue_explanation <- paste0(
                             "<div style='background-color: rgba(33, 152, 255, 0.07); padding: 15px; margin-top: 20px; border-radius: 5px; border: 1px solid #4682b4; color: inherit;'>",
-                            "<h4 style='margin-top: 0;'>Multiple Testing Correction: ", method_names[[p_adjust_method]], "</h4>",
-                            "<p><strong>Method:</strong> ", method_descriptions[[p_adjust_method]], "</p>",
-
-                            "<p><strong>What are Adjusted P-values?</strong><br>",
-                            "Adjusted p-values control the Family-Wise Error Rate (FWER) - the probability of making <strong>at least one</strong> false positive across all tests. ",
-                            "This is the most conservative approach to multiple testing correction.</p>",
-
-                            "<p><strong>How to interpret:</strong></p>",
+                            "<h4 style='margin-top: 0;'>", .fmt(.("Multiple Testing Correction: {method}"), method = method_names[[p_adjust_method]]), "</h4>",
+                            "<p>", .fmt(.("Method: {desc}"), desc = method_descriptions[[p_adjust_method]]), "</p>",
+                            "<p><strong>", .("What are Adjusted P-values?"), "</strong><br>",
+                            .("Adjusted p-values control the Family-Wise Error Rate (FWER) - the probability of making at least one false positive across all tests. FWER methods (Bonferroni; Holm, 1979) provide strong control against any false positive across the tested variables."), "</p>",
+                            "<p><strong>", .("How to interpret:"), "</strong></p>",
                             "<ul>",
-                            "<li><strong>Adjusted p < 0.05:</strong> Statistically significant - strong evidence even after accounting for all tests</li>",
-                            "<li><strong>Adjusted p \u{2265} 0.05:</strong> Not significant after correction</li>",
-                            "<li><strong>Adjusted p-values are much larger than raw p-values</strong> (very conservative correction)</li>",
+                            "<li>", .("Adjusted p < 0.05: Meets the conventional \u03B1 = 0.05 FWER threshold across the tested variables."), "</li>",
+                            "<li>", .("Adjusted p \u2265 0.05: Does not reach the \u03B1 = 0.05 threshold after correction."), "</li>",
+                            "<li>", .("Adjusted p-values are greater than or equal to raw p-values (capped at 1; Holm is uniformly at least as powerful as Bonferroni, while Benjamini-Yekutieli FDR can exceed Bonferroni/Holm for small numbers of tests)."), "</li>",
                             "</ul>",
-
-                            "<p><strong>When to use FWER control:</strong></p>",
+                            "<p><strong>", .("When to use FWER control:"), "</strong></p>",
                             "<ul>",
-                            "<li> Confirmatory studies where false positives are costly</li>",
-                            "<li> Clinical trials with regulatory requirements</li>",
-                            "<li> When testing pre-specified hypotheses</li>",
-                            "<li> When even a single false positive is unacceptable</li>",
+                            "<li>", .("Confirmatory studies where false positives are costly."), "</li>",
+                            "<li>", .("Clinical trials with regulatory requirements."), "</li>",
+                            "<li>", .("When testing pre-specified hypotheses."), "</li>",
+                            "<li>", .("When even a single false positive is unacceptable."), "</li>",
                             "</ul>",
-
-                            "<p><strong>Important considerations:</strong></p>",
+                            "<p><strong>", .("Important considerations:"), "</strong></p>",
                             "<ul>",
-                            "<li> Very conservative - may miss true effects (reduced power)</li>",
-                            "<li> With many tests (>10), corrections can be extremely stringent</li>",
-                            "<li> Consider FDR methods (BH/BY) for exploratory research with many tests</li>",
+                            "<li>", .("Very conservative - may miss true effects (reduced power)."), "</li>",
+                            "<li>", .("With many tests (>10), corrections can be extremely stringent."), "</li>",
+                            "<li>", .("Consider FDR methods (BH/BY) for exploratory research with many tests."), "</li>",
                             "</ul>",
-
-                            "<p><small><em>Correction applied using ", method_names[[p_adjust_method]], " method via gtsummary::add_q()</em></small></p>",
+                            "<p><small><em>", .fmt(.("Correction applied using {method} method via gtsummary::add_q()."), method = method_names[[p_adjust_method]]), "</em></small></p>",
                             "</div>"
                         )
                     }
@@ -1488,9 +1728,9 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                     self$results$testInformation$setVisible(TRUE)
                 } else {
                     # No adjustment - hide both explanations
-                    self$results$qvalueExplanation$setContent("")
+                    self$results$qvalueExplanation$setContent(" ")
                     self$results$qvalueExplanation$setVisible(FALSE)
-                    self$results$testInformation$setContent("")
+                    self$results$testInformation$setContent(" ")
                     self$results$testInformation$setVisible(FALSE)
                 }
 
@@ -1520,9 +1760,9 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                     ),
                     fragment = TRUE,
                     style = sty_term,
-                    caption = paste0(
-                        "Cross Table for Dependent ",
-                        htmltools::htmlEscape(
+                    caption = .fmt(
+                        .("Cross Table for Dependent {group}"),
+                        group = htmltools::htmlEscape(
                             .crosstableDisplayName(mygroup, name_mapping)
                         )
                     ),
@@ -1557,10 +1797,39 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                     p = df$p.value)
             },
 
-            .pvaluesFromFinalfit = function(df) {
-                # summary_factorlist() returns the displayed frame: the label is in
-                # the first column on each variable's first row, and `p` is the
-                # printed text ("0.068" or "<0.001"), so that text is kept as-is.
+            .pvaluesFromFinalfit = function(df, mydata = NULL, myvars = NULL, mygroup = NULL, name_mapping = NULL) {
+                # summary_factorlist() returns only 3-decimal formatted strings ("0.050"),
+                # which would misclassify exact p in [0.0495, 0.05) as non-significant.
+                # Recompute unrounded p-values using finalfit's exact test branches while
+                # preserving finalfit's displayed string when available.
+                if (!is.null(mydata) && !is.null(myvars) && !is.null(mygroup)) {
+                    g <- mydata[[mygroup]]
+                    p_num <- vapply(myvars, function(v) {
+                        x <- mydata[[v]]
+                        ok <- !is.na(x) & !is.na(g)
+                        tryCatch({
+                            gg <- droplevels(factor(g[ok]))
+                            if (nlevels(gg) < 2L) return(NA_real_)
+                            is_cat <- !is.numeric(x) || (dplyr::n_distinct(x) < 5L)
+                            if (is_cat) {
+                                tab <- table(droplevels(factor(x[ok])), gg)
+                                tab <- tab[rowSums(tab) > 0, colSums(tab) > 0, drop = FALSE]
+                                if (!all(dim(tab) >= 2L)) return(NA_real_)
+                                if (identical(self$options$pcat, "fisher")) {
+                                    stats::fisher.test(tab)$p.value
+                                } else {
+                                    suppressWarnings(stats::chisq.test(tab, correct = TRUE)$p.value)
+                                }
+                            } else if (identical(self$options$cont, "mean")) {
+                                stats::anova(stats::lm(x[ok] ~ gg))[["Pr(>F)"]][1]
+                            } else {
+                                stats::kruskal.test(x[ok] ~ gg)$p.value
+                            }
+                        }, error = function(e) NA_real_)
+                    }, numeric(1))
+                    disp <- vapply(myvars, function(v) .crosstableDisplayName(v, name_mapping), character(1))
+                    return(private$.pvaluesFrame(display = disp, p = p_num))
+                }
                 if (!is.data.frame(df) || ncol(df) < 2 || !("p" %in% names(df))) return(NULL)
                 p_txt <- trimws(as.character(df$p))
                 keep <- nzchar(p_txt) & !is.na(p_txt)
@@ -1615,7 +1884,7 @@ crosstableClass <- if (requireNamespace('jmvcore'))
             # Copy-ready plain-language summary (shown when showSummary is on)
             # ----------------------------------------------------------------
             .summarySentence = function(mydata, myvars, mygroup, name_mapping, group_sizes,
-                                        n_dropped, style_display, pvalues) {
+                                        n_dropped, style_display, pvalues, n_missing_group = 0L) {
                 # Assembled as plain text and HTML-escaped ONCE at the end: that
                 # covers the user's variable names and the "<" in "p < 0.05"
                 # alike, with no double escaping.
@@ -1659,6 +1928,12 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                     parts <- c(parts, sprintf(
                         .("%d of %d rows (%s%%) were excluded for missing values in the selected variables."),
                         n_dropped, n_all, format(round(100 * n_dropped / n_all, 1), nsmall = 1)))
+                } else if (n_missing_group > 0) {
+                    n_all <- nrow(mydata) + n_missing_group
+                    parts <- c(parts, sprintf(
+                        .("%d of %d rows (%s%%) were excluded for missing values in %s."),
+                        n_missing_group, n_all, format(round(100 * n_missing_group / n_all, 1), nsmall = 1),
+                        group_label))
                 }
                 parts <- c(parts, sprintf(
                     .("Categorical variables were compared with %s and continuous variables with %s."),
@@ -1671,20 +1946,24 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                     if (use_q) {
                         method <- c(bonferroni = "Bonferroni", holm = "Holm",
                                     BH = "Benjamini-Hochberg", BY = "Benjamini-Yekutieli")[[p_adjust]]
+                        is_fdr <- p_adjust %in% c("BH", "BY")
+                        adj_sym <- if (is_fdr) "q" else "adjusted p"
+                        n_adj <- sum(!is.na(pvalues$q))
                         sig <- pvalues[!is.na(pvalues$q) & pvalues$q < 0.05, , drop = FALSE]
-                        listing <- paste(sprintf("%s (p %s, q %s)", sig$display, sig$p_text, private$.formatP(sig$q)), collapse = ", ")
+                        listing <- paste(sprintf("%s (p %s, %s %s)", sig$display, sig$p_text, adj_sym, private$.formatP(sig$q)), collapse = ", ")
                         parts <- c(parts, if (nrow(sig) > 0)
-                            sprintf(.("After %s adjustment across the %d variables, %d differed between the groups at q < 0.05: %s."),
-                                    method, nrow(pvalues), nrow(sig), listing)
+                            sprintf(.("After %s adjustment across the %d variables, %d differed between the groups at %s < 0.05: %s."),
+                                    method, n_adj, nrow(sig), adj_sym, listing)
                         else
-                            sprintf(.("After %s adjustment across the %d variables, none differed between the groups at q < 0.05."),
-                                    method, nrow(pvalues)))
+                            sprintf(.("After %s adjustment across the %d variables, none differed between the groups at %s < 0.05."),
+                                    method, n_adj, adj_sym))
                     } else {
+                        n_tested <- sum(!is.na(pvalues$p))
                         sig <- pvalues[!is.na(pvalues$p) & pvalues$p < 0.05, , drop = FALSE]
                         listing <- paste(sprintf("%s (p %s)", sig$display, sig$p_text), collapse = ", ")
                         parts <- c(parts, if (nrow(sig) > 0)
                             sprintf(.("At p < 0.05, %d of %d variables differed between the groups: %s."),
-                                    nrow(sig), nrow(pvalues), listing)
+                                    nrow(sig), n_tested, listing)
                         else
                             .("No variable differed between the groups at p < 0.05."))
                     }
@@ -1705,38 +1984,34 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 if (!is.factor(g)) g <- as.factor(g)
                 g <- droplevels(g)
                 if (nlevels(g) != 2) {
-                    tab$setNote("smd",
-                        .("Standardized mean differences require exactly two groups; the SMD table is shown only for a two-level grouping variable."))
+                    tab$setNote("smd", sprintf(
+                        .("Standardized mean differences require exactly two groups; cells are left empty because the grouping variable has %d levels."),
+                        nlevels(g)))
                     return()
                 }
                 levs <- levels(g)
-                i1 <- g == levs[1]; i2 <- g == levs[2]
+                i1 <- !is.na(g) & g == levs[1]
+                i2 <- !is.na(g) & g == levs[2]
+                any_undefined <- FALSE
 
                 for (v in vars) {
+                    private$.checkpoint()
                     x <- data[[v]]
-                    # Deliberately NOT .crosstableIsCategorical() here, unlike the
-                    # display table above. That helper calls any numeric column with
-                    # <= 6 distinct values an encoded category, which sends every
-                    # ordinal clinical code (grade 1/2/3, TStage 1-4) to the
-                    # multinomial SMD. That statistic is unusable exactly where a
-                    # balance diagnostic matters most: when a level is missing from
-                    # one arm the pooled covariance is rank-deficient, the difference
-                    # vector lies in its null space, and ginv() projects it away.
-                    # TStage {1,2} vs {3} - complete separation - then returns
-                    # 7.5e-09 ("negligible") where the mean-difference SMD returns
-                    # -4.02. It is also unsigned, so the direction of the imbalance
-                    # is lost. Numeric columns therefore keep the continuous SMD.
                     isNum <- is.numeric(x) && !is.factor(x)
                     smd <- NA_real_; vtype <- .("categorical")
                     if (isNum) {
                         # Label numeric codes so this row cannot contradict the
-                        # coded-variable note above the table.
-                        vtype <- if (.crosstableIsCategorical(x)) .("continuous (numeric codes)") else .("continuous")
+                        # coded-variable note above the table. Keep an all-missing
+                        # numeric column plain (0 distinct values is not coded categories).
+                        vtype <- if (any(!is.na(x)) && .crosstableIsCategorical(x))
+                            .("continuous (numeric codes)") else .("continuous")
                         x1 <- x[i1]; x2 <- x[i2]
                         smd <- private$.smdContinuous(x1, x2)
                     } else {
-                        smd <- private$.smdCategorical(x[i1], x[i2])
+                        parent_lv <- if (is.factor(x)) levels(x) else NULL
+                        smd <- private$.smdCategorical(x[i1], x[i2], parent_levels = parent_lv)
                     }
+                    if (is.na(smd)) any_undefined <- TRUE
                     a <- abs(smd)
                     bal <- if (is.na(a)) "-"
                            else if (a < 0.1) .("negligible (< 0.1)")
@@ -1747,9 +2022,16 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                         variable = display_name, vtype = vtype, smd = smd,
                         absSMD = a, balance = bal))
                 }
-                tab$setNote("smd", sprintf(
-                    .("SMD between '%s' and '%s'. Continuous: (m1 - m2) / sqrt((s1^2 + s2^2)/2); numeric columns with 6 or fewer distinct values are labeled 'continuous (numeric codes)' and treat the codes as an interval scale. Categorical: multinomial SMD (Yang & Dalton, 2012). |SMD| < 0.1 conventionally indicates negligible imbalance."),
-                    levs[1], levs[2]))
+                base_note <- sprintf(
+                    .("Unweighted SMD between '%s' and '%s'. Continuous: (m1 - m2) / sqrt((s1^2 + s2^2)/2); numeric columns with 6 or fewer distinct values are labeled 'continuous (numeric codes)' and assume an ordered interval scale (not suitable for unordered nominal codes). Categorical: multinomial SMD (Yang & Dalton, 2012). |SMD| < 0.1 conventionally indicates negligible imbalance (Austin, 2009); in small samples, |SMD| frequently exceeds 0.1 by sampling variation alone."),
+                    levs[1], levs[2])
+                if (any_undefined) {
+                    base_note <- paste(
+                        base_note,
+                        .("Cells marked '-' indicate an undefined SMD (zero within-group variance, rank-deficient covariance under complete separation across groups, or fewer than 2 observations in a group) - not necessarily missing data.")
+                    )
+                }
+                tab$setNote("smd", base_note)
             },
 
             .smdContinuous = function(x1, x2) {
@@ -1761,9 +2043,16 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 (mean(x1) - mean(x2)) / denom
             },
 
-            .smdCategorical = function(x1, x2) {
+            .smdCategorical = function(x1, x2, parent_levels = NULL) {
                 x1 <- x1[!is.na(x1)]; x2 <- x2[!is.na(x2)]
-                lv <- union(levels(factor(x1)), levels(factor(x2)))
+                obs_lv <- union(levels(factor(x1)), levels(factor(x2)))
+                # Preserve parent factor level ordering so a level absent from group 1
+                # does not silently reorder lv and flip the sign of a binary SMD.
+                lv <- if (!is.null(parent_levels)) {
+                    c(intersect(parent_levels, obs_lv), setdiff(obs_lv, parent_levels))
+                } else {
+                    obs_lv
+                }
                 k <- length(lv)
                 if (k < 2 || length(x1) < 1 || length(x2) < 1) return(NA_real_)
                 p1 <- as.numeric(prop.table(table(factor(x1, levels = lv))))
@@ -1782,13 +2071,6 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                 S <- (covm(P1) + covm(P2)) / 2
                 Sinv <- tryCatch(MASS::ginv(S), error = function(e) NULL)
                 if (is.null(Sinv)) return(NA_real_)
-                # A level absent from one arm makes S rank-deficient. ginv() is a
-                # pseudo-inverse, so it does not error: it silently projects the part
-                # of Tm lying in the null space away and returns a value near zero -
-                # the statistic reports "perfectly balanced" for the one situation
-                # that is maximally imbalanced. Refuse to report a number instead.
-                # Verified: Grade {1,2} vs {3} gives rank(S) = 1 where 2 is needed and
-                # yields 7.5e-09; a well-overlapped 3-level split gives full rank.
                 if (qr(S)$rank < (k - 1)) return(NA_real_)
                 val <- as.numeric(t(Tm) %*% Sinv %*% Tm)
                 if (!is.finite(val) || val < 0) return(NA_real_)
@@ -1807,12 +2089,13 @@ crosstableClass <- if (requireNamespace('jmvcore'))
                     !is.character(group) || length(group) != 1 || is.na(group))
                     return('')
 
-                # `deparse()` produces correctly quoted R literals - handles spaces,
-                # internal quotes, and backslashes, and is identical to the old output
-                # for syntactic names. (Backticks belong on bare symbols, not inside
-                # double-quoted string literals.)
-                vars_arg  <- paste0('vars = ',  paste(deparse(vars),  collapse = ' '))
-                group_arg <- paste0('group = ', deparse(group))
+                # `encodeString(unname(...), quote = '"')` strips any vector names
+                # and produces safely escaped R string literals (handles spaces,
+                # internal quotes, backslashes, and newlines).
+                vars_lit  <- encodeString(unname(vars), quote = '"')
+                vars_arg  <- if (length(vars_lit) == 1L) paste0("vars = ", vars_lit) else
+                    paste0("vars = c(", paste(vars_lit, collapse = ", "), ")")
+                group_arg <- paste0("group = ", encodeString(unname(group), quote = '"'))
 
                 # Get other arguments using base helper (if available).
                 # .asArgs re-emits every option, so strip vars/group to avoid

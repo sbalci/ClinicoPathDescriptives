@@ -1,12 +1,12 @@
 ---
 title: Descriptives Functions for Clinicopathological Research
 name: ClinicoPathDescriptives
-version: 1.1.6
+version: 1.2.0
 jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-11-23'
+date: '2026-12-05'
 type: R
 description: >-
   Descriptives Functions for Clinicopathological Research Descriptive functions
@@ -90,11 +90,13 @@ analyses:
     menuTitle: Categorize Continuous Variables
     description: >
       Converts a continuous numeric variable into an ordered set of categories
-      using equal-width intervals, sample quantiles, hand-entered break points,
-      mean +/- SD bands, a median split, or Fisher-Jenks natural breaks. Reports
-      the break points and the resulting category frequencies, draws the
-      distribution with the boundaries marked, and can add the categorized
-      variable straight to the dataset.
+      using equal-width intervals, sample quantiles (Hyndman-Fan type 7),
+      hand-entered break points, mean +/- SD bands, a median split, or
+      Fisher-Jenks natural breaks. Reports the break points and the resulting
+      category frequencies, draws the distribution with the boundaries marked,
+      and can add the categorized variable straight to the dataset. Break points
+      and frequencies treat each row as one observation; aggregate to patient
+      level first when multiple specimens per patient are present.
   - title: Chi-Square Post-Hoc Tests
     name: chisqposttest
     ns: ClinicoPathDescriptives
@@ -120,7 +122,18 @@ analyses:
     menuGroup: Exploration
     menuSubgroup: ClinicoPath Comparisons
     menuTitle: Cross Tables
-    description: Function for making Cross Tables with multiple table styles.
+    description: >
+      Generate publication-ready cross tables comparing continuous and
+      categorical variables across groups in six styles (gtsummary, arsenal,
+      finalfit, NEJM, Lancet, and Hmisc) with style-appropriate hypothesis tests
+      (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and
+      rank-based F), optional multiple-testing correction in gtsummary
+      (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli), unweighted
+      two-group standardized mean differences, plain-language summaries, and
+      data-quality warnings. Runs unweighted per row assuming independent
+      observations (dataset weights are not applied; clustered multi-core or
+      repeated-measure data require patient-level aggregation or mixed-effects
+      models).
   - title: Multi-Variable Visual Quality
     name: dataquality
     ns: ClinicoPathDescriptives
@@ -129,11 +142,10 @@ analyses:
     menuSubgroup: ClinicoPath Data Quality
     menuTitle: Multi-Variable Visual Quality
     description: >
-      This module provides data quality assessment including duplicate
-      detection,
-
-      missing value analysis, and data completeness summary (similar to sumvar's
-      dup() function).
+      This analysis provides multi-variable data quality assessment including
+      missing value summaries and Little's MCAR test, row-level and value-level
+      duplicate detection, constant-variable and outlier screening,
+      complete-case completeness reporting, and visual data quality plots.
   - title: Outlier Detection
     name: outlierdetection
     ns: ClinicoPathDescriptives
@@ -143,18 +155,13 @@ analyses:
     menuTitle: Outlier Detection
     description: >
       Outlier detection using multiple statistical methods from the easystats
-      performance package.
-
-      This module provides comprehensive outlier detection through univariate
-      methods (Z-scores, IQR, confidence intervals),
-
+      performance package. This module provides comprehensive outlier detection
+      through univariate methods (Z-scores, IQR, confidence intervals),
       multivariate methods (Mahalanobis distance, MCD, OPTICS, LOF), and
-      composite scoring across multiple algorithms.
-
-      Complements existing data quality assessment modules with state-of-the-art
-      outlier detection capabilities.
-
-      Perfect for clinical research data quality control and preprocessing.
+      composite scoring across multiple algorithms. Complements existing data
+      quality assessment modules with state-of-the-art outlier detection
+      capabilities. Perfect for clinical research data quality control and
+      preprocessing.
   - title: Summary of Categorical Variables
     name: reportcat
     ns: ClinicoPathDescriptives
@@ -175,12 +182,11 @@ analyses:
     menuSubgroup: ClinicoPath Descriptives
     menuTitle: Summary of Continuous Variables
     description: >
-      This module generates descriptive statistics for continuous variables.
-
-      It provides both a textual summary and a visually appealing summary table.
-
-      Optionally, you can enable distribution diagnostics to examine normality,
-      skewness, and kurtosis.
+      Generate unweighted per-row descriptive statistics (mean, standard
+      deviation, median, interquartile range, and observed minimum/maximum) and
+      a visual summary table for continuous variables, with optional Type-1
+      distribution diagnostics (Shapiro-Wilk test, skewness, kurtosis), 1.5 x
+      IQR outlier screening, and draft statistical summary sentences.
   - title: Table One
     name: tableone
     ns: ClinicoPathDescriptives

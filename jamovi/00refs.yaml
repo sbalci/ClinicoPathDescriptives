@@ -7,6 +7,7 @@ refs:
         title: The cost of dichotomising continuous variables.
         publisher: BMJ
         volume: 332
+        issue: "7549"
         pages: "1080"
         doi: 10.1136/bmj.332.7549.1080
         url: "https://doi.org/10.1136/bmj.332.7549.1080"
@@ -45,13 +46,22 @@ refs:
         publisher: "[R package version 1.0.12]. Retrieved from https://CRAN.R-project.org/package=DiagrammeR"
         url: "https://CRAN.R-project.org/package=DiagrammeR"
 
-    MASS:
+    DiagrammeRsvg:
         type: software
-        author: "Ripley, B., Venables W., Bates, D. M., Hornik, K., Gebhardt, A., & Firth, D."
-        year: 2018
-        title: "MASS: Support Functions and Datasets for Venables and Ripley's MASS"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=MASS"
-        url: "https://CRAN.R-project.org/package=MASS"
+        author: Richard Iannone
+        year: 2016
+        title: "DiagrammeRsvg: Export DiagrammeR Graphviz Graphs as SVG"
+        publisher: "[R package version 0.1]. Retrieved from https://CRAN.R-project.org/package=DiagrammeRsvg"
+        doi: 10.32614/CRAN.package.DiagrammeRsvg
+        url: "https://CRAN.R-project.org/package=DiagrammeRsvg"
+
+    MASS:
+        type: book
+        author: "Venables, W. N., & Ripley, B. D."
+        year: 2002
+        title: "Modern Applied Statistics with S (4th ed.)"
+        publisher: Springer
+        url: "https://www.stats.ox.ac.uk/pub/MASS4/"
 
     RColorBrewer:
         type: software
@@ -79,19 +89,21 @@ refs:
 
     arsenal:
         type: software
-        author: Heinzen, E Sinnwell, J Atkinson, E Gunderson, T Dougherty, G
-        year: 2018
+        author: "Heinzen, E., Sinnwell, J., Atkinson, E., Gunderson, T., & Dougherty, G."
+        year: 2026
         title: "arsenal: An Arsenal of 'R' Functions for Large-Scale Statistical Summaries"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=arsenal"
+        doi: 10.32614/CRAN.package.arsenal
         url: "https://CRAN.R-project.org/package=arsenal"
 
     benford.analysis:
         type: software
-        author: Carlos Cinelli
-        year: 2020
+        author: "Cinelli, C."
+        year: 2018
         title: "benford.analysis: Benford Analysis for Data Validation and Forensic Analytics"
-        publisher: "[R package]. Retrieved from http://github.com/carloscinelli/benford.analysis"
-        url: "http://github.com/carloscinelli/benford.analysis"
+        publisher: "[R package version 0.1.5]. Retrieved from https://CRAN.R-project.org/package=benford.analysis"
+        doi: 10.32614/CRAN.package.benford.analysis
+        url: "https://CRAN.R-project.org/package=benford.analysis"
 
     benjaminihochberg1995:
         type: article
@@ -107,35 +119,45 @@ refs:
 
     boot:
         type: software
-        author: Angelo Canty, Brian Ripley, Alessandra R. Brazzale
+        author: "Canty, A., & Ripley, B."
         year: 2025
-        title: "boot: R package"
+        title: "boot: Bootstrap Functions"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=boot"
+        doi: 10.32614/CRAN.package.boot
         url: "https://CRAN.R-project.org/package=boot"
 
     caret:
-        type: software
-        author: Max Kuhn
-        year: 2020
-        title: "caret: Classification and Regression Training"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=caret"
-        url: "https://CRAN.R-project.org/package=caret"
-
-    chisq.posthoc.test:
-        type: software
-        author: Daniel Ebbert
-        year: 2019
-        title: "chisq.posthoc.test: A Post Hoc Analysis for Pearson's Chi-Squared Test for Count Data"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=chisq.posthoc.test"
-        url: "https://CRAN.R-project.org/package=chisq.posthoc.test"
+        type: article
+        author: "Kuhn, M."
+        year: 2008
+        title: "Building Predictive Models in R Using the caret Package"
+        publisher: "Journal of Statistical Software"
+        volume: 28
+        issue: 5
+        pages: 1-26
+        doi: 10.18637/jss.v028.i05
+        url: "https://doi.org/10.18637/jss.v028.i05"
 
     classInt:
         type: software
         author: Bivand, R.
-        year: 2023
+        year: 2025
         title: "classInt: Choose Univariate Class Intervals"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=classInt"
+        doi: 10.32614/CRAN.package.classInt
         url: "https://CRAN.R-project.org/package=classInt"
+
+    cochran1954:
+        type: article
+        author: Cochran, W. G.
+        year: 1954
+        title: "Some Methods for Strengthening the Common Chi-Square Tests"
+        publisher: Biometrics
+        volume: 10
+        issue: 4
+        pages: 417-451
+        doi: 10.2307/3001616
+        url: "https://doi.org/10.2307/3001616"
 
     dbscan:
         type: software
@@ -159,26 +181,29 @@ refs:
 
     dplyr:
         type: software
-        author: Hadley Wickham
-        year: 2023
+        author: "Wickham, H., François, R., Henry, L., Müller, K., & Vaughan, D."
+        year: 2026
         title: "dplyr: A Grammar of Data Manipulation"
-        publisher: "[R package version 1.1.4]. Retrieved from https://CRAN.R-project.org/package=dplyr"
+        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=dplyr"
+        doi: 10.32614/CRAN.package.dplyr
         url: "https://CRAN.R-project.org/package=dplyr"
 
     easyalluvial:
         type: software
         author: Bjoern Koneswarakantha
-        year: 2019
+        year: 2026
         title: "easyalluvial: Generate Alluvial Plots with a Single Line of Code."
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=easyalluvial"
+        doi: 10.32614/CRAN.package.easyalluvial
         url: "https://CRAN.R-project.org/package=easyalluvial"
 
     finalfit:
         type: software
-        author: Ewen Harrison and Tom Drake and Riinu Ots
-        year: 2019
+        author: "Harrison, E., Drake, T., & Pius, R."
+        year: 2025
         title: "finalfit: Quickly Create Elegant Regression Results Tables and Plots when Modelling"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=finalfit"
+        doi: "10.32614/CRAN.package.finalfit"
         url: "https://CRAN.R-project.org/package=finalfit"
 
     ggVennDiagram:
@@ -191,28 +216,40 @@ refs:
 
     ggalluvial:
         type: software
-        author: Jason Cory Brunson
-        year: 2019
+        author: "Jason Cory Brunson, Quentin D. Read"
+        year: 2026
         title: "ggalluvial: Alluvial Plots in 'ggplot2'."
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=ggalluvial"
+        doi: 10.32614/CRAN.package.ggalluvial
         url: "https://CRAN.R-project.org/package=ggalluvial"
+
+    ggalluvialJOSS:
+        type: article
+        author: "Brunson, J. C."
+        year: 2020
+        title: "ggalluvial: Layered Grammar for Alluvial Plots"
+        publisher: "Journal of Open Source Software"
+        volume: 5
+        issue: 49
+        pages: "2017"
+        doi: 10.21105/joss.02017
+        url: "https://doi.org/10.21105/joss.02017"
 
     ggcharts:
         type: software
         author: Thomas Neitmann
         year: 2020
-        title: "ggcharts: R package"
+        title: "ggcharts: Shorten the Distance from Data Visualization Idea to Actual Plot"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=ggcharts"
         url: "https://CRAN.R-project.org/package=ggcharts"
 
     ggplot2:
-        type: software
-        author: "Wickham, H., Chang, W., Henry, L., Pedersen, T. L., Takahashi, K., Wilke, C., Woo, K., Yutani, H., Dunnington, D., & van den Brand, T."
-        year: 2026
-        title: "ggplot2: Create Elegant Data Visualisations Using the Grammar of Graphics"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=ggplot2"
-        doi: 10.32614/CRAN.package.ggplot2
-        url: "https://CRAN.R-project.org/package=ggplot2"
+        type: book
+        author: "Wickham, H."
+        year: 2016
+        title: "ggplot2: Elegant Graphics for Data Analysis"
+        publisher: "Springer-Verlag New York"
+        url: "https://ggplot2.tidyverse.org"
 
     ggvenn:
         type: software
@@ -227,32 +264,36 @@ refs:
         author: R Core Team and contributors worldwide
         year: 2026
         title: The R Graphics Package
-        publisher: "[R package version 4.6.0]. Retrieved from https://CRAN.R-project.org/package=graphics"
-        url: "https://CRAN.R-project.org/package=graphics"
+        publisher: "[R base package]. R Foundation for Statistical Computing, Vienna, Austria"
+        url: "https://www.R-project.org/"
 
     gt:
         type: software
         author: Richard Iannone, Joe Cheng, Barret Schloerke, Shannon Haughton, Ellis Hughes, Alexandra Lauer, Romain François, JooYoung Seo, Ken Brevoort, Olivier Roy
         year: 2026
-        title: "gt: R package"
+        title: "gt: Easily Create Presentation-Ready Display Tables"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=gt"
+        doi: 10.32614/CRAN.package.gt
         url: "https://CRAN.R-project.org/package=gt"
 
     gtExtras:
         type: software
-        author: Thomas Mock, Daniel D. Sjoberg
-        year: 2023
-        title: gtExtras
-        publisher: "[R package]. Retrieved from https://cran.r-project.org/web/packages/gtExtras/"
-        url: "https://cran.r-project.org/web/packages/gtExtras/"
+        author: Thomas Mock
+        year: 2026
+        title: "gtExtras: Extending 'gt' for Beautiful HTML Tables"
+        publisher: "[R package]. Retrieved from https://github.com/jthomasmock/gtExtras"
+        url: "https://github.com/jthomasmock/gtExtras"
 
     gtsummary:
-        type: software
-        author: Daniel D. Sjoberg, Margie Hannum, Karissa Whiting and Emily C. Zabor
-        year: 2020
-        title: "gtsummary: Presentation-Ready Data Summary and Analytic Result Tables"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=gtsummary"
-        url: "https://CRAN.R-project.org/package=gtsummary"
+        type: article
+        author: "Sjoberg, D. D., Whiting, K., Curry, M., Lavery, J. A., & Larmarange, J."
+        year: 2021
+        title: "Reproducible Summary Tables with the gtsummary Package"
+        publisher: "The R Journal"
+        volume: 13
+        pages: 570-580
+        doi: 10.32614/RJ-2021-053
+        url: "https://doi.org/10.32614/RJ-2021-053"
 
     holm1979:
         type: article
@@ -267,10 +308,11 @@ refs:
 
     janitor:
         type: software
-        author: Firke, S.
-        year: 2019
-        title: "janitor: Simple Tools for Examining and Cleaning Dirty Data."
+        author: "Firke, S."
+        year: 2024
+        title: "janitor: Simple Tools for Examining and Cleaning Dirty Data"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=janitor"
+        doi: 10.32614/CRAN.package.janitor
         url: "https://CRAN.R-project.org/package=janitor"
 
     kableExtra:
@@ -292,10 +334,11 @@ refs:
 
     labelled:
         type: software
-        author: Joseph Larmarange
-        year: 2025
-        title: "labelled: R package"
+        author: "Larmarange, J."
+        year: 2026
+        title: "labelled: Manipulating Labelled Data"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=labelled"
+        doi: "10.32614/CRAN.package.labelled"
         url: "https://CRAN.R-project.org/package=labelled"
 
     leys2013:
@@ -311,12 +354,16 @@ refs:
         url: "https://doi.org/10.1016/j.jesp.2013.03.013"
 
     mice:
-        type: software
-        author: Stef van Buuren, Karin Groothuis-Oudshoorn
-        year: 2025
-        title: "mice: R package"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=mice"
-        url: "https://CRAN.R-project.org/package=mice"
+        type: article
+        author: "van Buuren, S., & Groothuis-Oudshoorn, K."
+        year: 2011
+        title: "mice: Multivariate Imputation by Chained Equations in R"
+        publisher: "Journal of Statistical Software"
+        volume: 45
+        issue: 3
+        pages: 1-67
+        doi: 10.18637/jss.v045.i03
+        url: "https://doi.org/10.18637/jss.v045.i03"
 
     moments:
         type: software
@@ -329,7 +376,7 @@ refs:
 
     naniar:
         type: article
-        author: "Tierney, N. J., Cook, D., McBain, M., & Fay, C."
+        author: "Tierney, N. J., & Cook, D."
         year: 2023
         title: Expanding tidy data principles to facilitate missing data exploration, visualization and assessment of imputations
         publisher: Journal of Statistical Software
@@ -349,27 +396,24 @@ refs:
 
     pwr:
         type: software
-        author: Stephane Champely, Helios De Rosario
+        author: "Champely, S."
         year: 2020
-        title: "pwr: R package"
+        title: "pwr: Basic Functions for Power Analysis"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=pwr"
+        doi: "10.32614/CRAN.package.pwr"
         url: "https://CRAN.R-project.org/package=pwr"
 
-    questionr:
-        type: software
-        author: Julien Barnier , François Briatte , Joseph Larmarange
-        year: 2026
-        title: "questionr: Functions to Make Surveys Processing Easier"
-        publisher: "[R package version 0.8.2]. Retrieved from https://CRAN.R-project.org/package=questionr"
-        url: "https://CRAN.R-project.org/package=questionr"
-
-    robustbase:
-        type: software
-        author: Martin Maechler, Valentin Todorov, Andreas Ruckstuhl, Matias Salibian-Barrera, Manuel Koller, Eduardo L. T. Conceicao
-        year: 2026
-        title: "robustbase: R package"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=robustbase"
-        url: "https://CRAN.R-project.org/package=robustbase"
+    haberman1973:
+        type: article
+        author: "Haberman, S. J."
+        year: 1973
+        title: "The analysis of residuals in cross-classified tables"
+        publisher: "Biometrics"
+        volume: 29
+        issue: 1
+        pages: "205-220"
+        doi: "10.2307/2529686"
+        url: "https://doi.org/10.2307/2529686"
 
     sharpe2015:
         type: article
@@ -385,18 +429,20 @@ refs:
 
     tableone:
         type: software
-        author: Kazuki, Y.
-        year: 2019
-        title: "tableone: Create 'Table 1' to Describe Baseline Characteristics"
+        author: "Yoshida, K., & Bartel, A."
+        year: 2022
+        title: "tableone: Create 'Table 1' to Describe Baseline Characteristics with or without Propensity Score Weights"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=tableone"
+        doi: 10.32614/CRAN.package.tableone
         url: "https://CRAN.R-project.org/package=tableone"
 
     tangram:
         type: software
-        author: Garbett, S.
-        year: 2018
+        author: "Garbett, S."
+        year: 2025
         title: "tangram: The Grammar of Tables"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=tangram"
+        doi: "10.32614/CRAN.package.tangram"
         url: "https://CRAN.R-project.org/package=tangram"
 
     tukey1977:
@@ -417,20 +463,28 @@ refs:
         url: "https://sjmgarnier.github.io/viridis/"
 
     visdat:
-        type: software
-        author: Nicholas Tierney
-        year: 2023
-        title: "visdat: R package"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=visdat"
-        url: "https://CRAN.R-project.org/package=visdat"
+        type: article
+        author: "Tierney, N."
+        year: 2017
+        title: "visdat: Visualising Whole Data Frames"
+        publisher: "Journal of Open Source Software"
+        volume: 2
+        issue: 16
+        pages: 355
+        doi: 10.21105/joss.00355
+        url: "https://doi.org/10.21105/joss.00355"
 
     vtree:
-        type: software
-        author: Nick Barrowman
-        year: 2020
-        title: "vtree: Display Information About Nested Subsets of a Data Frame"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=vtree"
-        url: "https://CRAN.R-project.org/package=vtree"
+        type: article
+        author: "Barrowman, N., & Webster, R. J."
+        year: 2025
+        title: "Exploring Data Subsets with vtree"
+        publisher: "Journal of Statistical Software"
+        volume: 114
+        issue: 4
+        pages: "1-28"
+        doi: 10.18637/jss.v114.i04
+        url: "https://doi.org/10.18637/jss.v114.i04"
 
     waldwolfowitz1940:
         type: article
@@ -476,6 +530,119 @@ refs:
         pages: Paper 335-2012
         url: "https://support.sas.com/resources/papers/proceedings12/335-2012.pdf"
 
+    Peduzzi1996:
+        type: article
+        author: "Peduzzi, P., Concato, J., Kemper, E., Holford, T. R., & Feinstein, A. R."
+        year: 1996
+        title: "A simulation study of the number of events per variable in logistic regression analysis"
+        publisher: Journal of Clinical Epidemiology
+        volume: 49
+        issue: 12
+        pages: 1373-1379
+        doi: 10.1016/s0895-4356(96)00236-3
+        url: "https://doi.org/10.1016/s0895-4356(96)00236-3"
+
+    Riley2020:
+        type: article
+        author: "Riley, R. D., Ensor, J., Snell, K. I. E., Harrell, F. E., Martin, G. P., Reitsma, J. B., Moons, K. G. M., Collins, G., & van Smeden, M."
+        year: 2020
+        title: "Calculating the sample size required for developing a clinical prediction model"
+        publisher: BMJ
+        volume: 368
+        pages: m441
+        doi: 10.1136/bmj.m441
+        url: "https://doi.org/10.1136/bmj.m441"
+
+    bayestestR:
+        type: article
+        author: "Makowski, D., Ben-Shachar, M. S., & Lüdecke, D."
+        year: 2019
+        title: "bayestestR: Describing effects and their uncertainty, existence and significance within the Bayesian framework"
+        publisher: Journal of Open Source Software
+        volume: 4
+        issue: 40
+        pages: "1541"
+        doi: 10.21105/joss.01541
+        url: "https://doi.org/10.21105/joss.01541"
+
+    ShapiroWilk1965:
+        type: article
+        author: "Shapiro, S. S., & Wilk, M. B."
+        year: 1965
+        title: "An analysis of variance test for normality (complete samples)"
+        publisher: Biometrika
+        volume: 52
+        issue: 3-4
+        pages: 591-611
+        doi: 10.1093/biomet/52.3-4.591
+        url: "https://doi.org/10.1093/biomet/52.3-4.591"
+
+    Royston1995:
+        type: article
+        author: "Royston, P."
+        year: 1995
+        title: "Remark AS R94: A Remark on Algorithm AS 181: The W-test for Normality"
+        publisher: Applied Statistics
+        volume: 44
+        issue: 4
+        pages: 547-551
+        doi: 10.2307/2986146
+        url: "https://doi.org/10.2307/2986146"
+
+    HyndmanFan1996:
+        type: article
+        author: "Hyndman, R. J., & Fan, Y."
+        year: 1996
+        title: "Sample Quantiles in Statistical Packages"
+        publisher: The American Statistician
+        volume: 50
+        issue: 4
+        pages: 361-365
+        doi: 10.1080/00031305.1996.10473566
+        url: "https://doi.org/10.1080/00031305.1996.10473566"
+
+    Hoaglin1986:
+        type: article
+        author: "Hoaglin, D. C., Iglewicz, B., & Tukey, J. W."
+        year: 1986
+        title: "Performance of Some Resistant Rules for Outlier Labeling"
+        publisher: "Journal of the American Statistical Association"
+        volume: 81
+        issue: 396
+        pages: 991-999
+        doi: 10.1080/01621459.1986.10478363
+        url: "https://doi.org/10.1080/01621459.1986.10478363"
+
+    JoanesGill1998:
+        type: article
+        author: "Joanes, D. N., & Gill, C. A."
+        year: 1998
+        title: "Comparing measures of sample skewness and kurtosis"
+        publisher: The Statistician
+        volume: 47
+        issue: 1
+        pages: 183-189
+        doi: 10.1111/1467-9884.00122
+        url: "https://doi.org/10.1111/1467-9884.00122"
+
+    Nigrini2012:
+        type: book
+        author: "Nigrini, M. J."
+        year: 2012
+        title: "Benford's Law: Applications for Forensic Accounting, Auditing, and Fraud Detection"
+        publisher: "John Wiley & Sons"
+        doi: 10.1002/9781119203094
+        url: "https://doi.org/10.1002/9781119203094"
+
+    Alexander2009:
+        type: article
+        author: "Alexander, J. C."
+        year: 2009
+        title: "Remarks on the Use of Benford's Law"
+        publisher: "Case Western Reserve University, Department of Mathematics (Working Paper)"
+        doi: 10.2139/ssrn.1505147
+        url: "https://doi.org/10.2139/ssrn.1505147"
+
     iglewicz1993:
         type: book
         author: "Iglewicz, B., & Hoaglin, D. C."
@@ -519,5 +686,111 @@ refs:
         pages: 66-87
         doi: 10.1214/aoms/1177731494
         url: "https://doi.org/10.1214/aoms/1177731494"
+
+    White2011:
+        type: article
+        author: "White, I. R., Royston, P., & Wood, A. M."
+        year: 2011
+        title: "Multiple imputation using chained equations: Issues and guidance for practice"
+        publisher: "Statistics in Medicine"
+        volume: 30
+        issue: 4
+        pages: 377-399
+        doi: 10.1002/sim.4067
+        url: "https://doi.org/10.1002/sim.4067"
+
+    bigutilsr:
+        type: software
+        author: "Privé, F."
+        year: 2025
+        title: "bigutilsr: Utility Functions for Large-scale Data"
+        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=bigutilsr"
+        doi: 10.32614/CRAN.package.bigutilsr
+        url: "https://CRAN.R-project.org/package=bigutilsr"
+
+    ICS:
+        type: article
+        author: "Nordhausen, K., Oja, H., & Tyler, D. E."
+        year: 2008
+        title: "Tools for Exploring Multivariate Data: The Package ICS"
+        publisher: "Journal of Statistical Software"
+        volume: 28
+        issue: 6
+        pages: 1-31
+        doi: 10.18637/jss.v028.i06
+        url: "https://doi.org/10.18637/jss.v028.i06"
+
+    ICSOutlier:
+        type: article
+        author: "Archimbaud, A., Nordhausen, K., & Ruiz-Gazen, A."
+        year: 2018
+        title: "ICSOutlier: Unsupervised Outlier Detection for Low-Dimensional Contamination Structure"
+        publisher: "The R Journal"
+        volume: 10
+        issue: 1
+        pages: 234-250
+        doi: 10.32614/RJ-2018-034
+        url: "https://doi.org/10.32614/RJ-2018-034"
+
+    Ahmad2001:
+        type: report
+        author: "Ahmad, O. B., Boschi-Pinto, C., Lopez, A. D., Murray, C. J. L., Lozano, R., & Inoue, M."
+        year: 2001
+        title: "Age Standardization of Rates: A New WHO Standard (GPE Discussion Paper Series: No. 31)"
+        publisher: "World Health Organization"
+        url: "https://cdn.who.int/media/docs/default-source/gho-documents/global-health-estimates/gpe_discussion_paper_series_paper31_2001_age_standardization_rates.pdf"
+
+    austin2009:
+        type: article
+        author: "Austin, P. C."
+        year: 2009
+        title: "Balance diagnostics for comparing the distribution of baseline covariates between treatment groups in propensity-score matched samples"
+        publisher: "Statistics in Medicine"
+        volume: 28
+        issue: 25
+        pages: "3083-3107"
+        doi: "10.1002/sim.3697"
+        url: "https://doi.org/10.1002/sim.3697"
+
+    benjaminiyekutieli2001:
+        type: article
+        author: "Benjamini, Y., & Yekutieli, D."
+        year: 2001
+        title: "The control of the false discovery rate in multiple testing under dependency"
+        publisher: "The Annals of Statistics"
+        volume: 29
+        issue: 4
+        pages: "1165-1188"
+        doi: "10.1214/aos/1013699998"
+        url: "https://doi.org/10.1214/aos/1013699998"
+
+    bulmer1979:
+        type: book
+        author: "Bulmer, M. G."
+        year: 1979
+        title: "Principles of Statistics"
+        publisher: "Dover Publications"
+
+    Fisher1958:
+        type: article
+        author: "Fisher, W. D."
+        year: 1958
+        title: "On Grouping for Maximum Homogeneity"
+        publisher: "Journal of the American Statistical Association"
+        volume: 53
+        issue: 284
+        pages: "789-798"
+        doi: "10.1080/01621459.1958.10501479"
+        url: "https://doi.org/10.1080/01621459.1958.10501479"
+
+    Jenks1967:
+        type: article
+        author: "Jenks, G. F."
+        year: 1967
+        title: "The Data Model Concept in Statistical Mapping"
+        publisher: "International Yearbook of Cartography"
+        volume: 7
+        pages: "186-190"
+        url: "https://api.semanticscholar.org/CorpusID:215850874"
 
 ...

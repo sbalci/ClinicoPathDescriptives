@@ -27,21 +27,16 @@ importFrom(R6,R6Class)
 importFrom(RColorBrewer,brewer.pal.info)
 importFrom(UpSetR,upset)
 importFrom(arsenal,tableby)
-importFrom(benford.analysis,
-  benford,
-  getSuspects
-)
+importFrom(benford.analysis,benford)
 importFrom(boot,boot)
 importFrom(classInt,classIntervals)
 importFrom(dbscan,
   lof,
   optics
 )
-importFrom(dplyr,inner_join)
 importFrom(easyalluvial,
   add_marginal_histograms,
-  alluvial_wide,
-  plot_condensation
+  alluvial_wide
 )
 importFrom(finalfit,summary_factorlist)
 importFrom(ggVennDiagram,
@@ -62,14 +57,18 @@ importFrom(ggplot2,
   coord_flip,
   discrete_scale,
   element_text,
+  facet_wrap,
+  geom_col,
   geom_hline,
   geom_point,
   geom_text,
   ggplot,
   ggtitle,
   labs,
-  scale_color_manual,
+  position_jitter,
+  scale_fill_manual,
   scale_fill_viridis_d,
+  scale_x_discrete,
   scale_x_reverse,
   scale_y_reverse,
   theme,
@@ -113,10 +112,7 @@ importFrom(gtsummary,
   all_stat_cols,
   as_kable_extra,
   bold_labels,
-  bold_levels,
-  bold_p,
   modify_header,
-  style_pvalue,
   tbl_summary
 )
 importFrom(htmltools,
@@ -158,23 +154,33 @@ importFrom(moments,
 )
 importFrom(naniar,mcar_test)
 importFrom(performance,check_outliers)
-importFrom(purrr,partial)
 importFrom(pwr,pwr.chisq.test)
-importFrom(rlang,sym)
+importFrom(rlang,
+  .data,
+  call2,
+  new_formula,
+  sym
+)
 importFrom(scales,percent)
 importFrom(stats,
   binomial,
   chisq.test,
   cov,
+  dbinom,
   fisher.test,
   glm,
   median,
   p.adjust,
+  pchisq,
+  pnorm,
   predict,
   qbeta,
+  qchisq,
   qnorm,
   quantile,
+  rmultinom,
   sd,
+  uniroot,
   var,
   xtabs
 )
@@ -201,4 +207,7 @@ importFrom(visdat,
   vis_miss
 )
 importFrom(vtree,vtree)
-importFrom(withr,with_seed)
+importFrom(withr,
+  local_seed,
+  with_seed
+)

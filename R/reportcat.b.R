@@ -3,14 +3,53 @@
 #'
 #' @importFrom R6 R6Class
 #' @import jmvcore
-#' @importFrom magrittr %>%
-#' @importFrom gtExtras gt_plt_summary
 #'
 # Improved version of reportcatClass with enhanced messages and formatting
-reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
+reportcatClass <- if (requireNamespace("jmvcore")) R6::R6Class(
     "reportcatClass",
     inherit = reportcatBase,
+    public = list(
+        #' @description
+        #' Create a new \code{reportcatClass} analysis instance.
+        #' @param options A \code{reportcatOptions} object specifying analysis options.
+        #' @param data Optional data frame containing the variables to summarize.
+        #' @param ... Additional arguments passed to \code{super$initialize()}.
+        initialize = function(options, data = NULL, ...) {
+            # When vars is empty/NULL with any non-empty R data.frame (either
+            # nrow > 0 or ncol > 0, e.g., ClinicoPathDescriptives::reportcat(data = df)),
+            # jmvcore::select(data, character(0)) throws either
+            # "invalid 'row.names' length" or "'names' attribute [k] must be the
+            # same length as the vector [0]" before .run() can show the welcome
+            # panel. Pass a 0x0 data.frame so init() reaches .run()'s welcome
+            # branch cleanly. GUI calls pass data = NULL and are unaffected.
+            if (!is.null(data) && is.data.frame(data) &&
+                (nrow(data) > 0L || ncol(data) > 0L) && length(options$vars) == 0L) {
+                data <- data.frame()
+            }
+            super$initialize(options = options, data = data, ...)
+            # Handle integer and fractional jamovi weights directly in .run()
+            # instead of letting jmvcore:::expandWeights() round weights < 0.5
+            # to zero and distort fractional survey/IPTW proportions.
+            private$.weightsSupport <- "full"
+        }
+    ),
     private = list(
+        .sourcifyOption = function(option) {
+            if (!option$name %in% names(formals(reportcat))) return("")
+            if (option$name == "data") return("data = data")
+            value <- option$value
+            if (is.list(value)) return("")
+            if (is.character(value)) {
+                if (length(value) == 0L || any(is.na(value)) || identical(value, option$default))
+                    return("")
+                quoted <- encodeString(value, quote = '"')
+                rhs <- if (length(quoted) == 1L) quoted else paste0("c(", paste(quoted, collapse = ", "), ")")
+                return(paste0(option$name, " = ", rhs))
+            }
+            if (option$name == "vars") return("")
+            super$.sourcifyOption(option)
+        },
+
         .run = function() {
 
             # aboutAnalysis is declared visible: true, so it must be populated
@@ -54,33 +93,29 @@ reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
                 }
 
                 mydata <- self$data
+                wt <- private$.computeWeights(mydata)
 
-                # Raw, unquoted variable names: every downstream use is
-                # mydata[[myvar]], which needs the raw name. (This used to
-                # round-trip through constructFormula/decomposeFormula - an
-                # identity transform here, but it reads as if the names came back
-                # backtick-quoted, which would break the data[[ ]] lookups.)
-                myvars <- unlist(self$options$vars)
-
-                # A genuine NA factor level is missing data, even when is.na(x)
-                # sees its stored integer code as observed. Normalize the local
-                # copy before validation and every summary; keep literal "NA".
-                for (var in myvars) {
-                    x <- mydata[[var]]
-                    if (is.factor(x) && anyNA(levels(x))) {
-                        old_levels <- levels(x)
-                        values <- attr(x, "values", exact = TRUE)
-                        levels(x) <- old_levels
-                        if (!is.null(values) && length(values) == length(old_levels))
-                            attr(x, "values") <- values[!is.na(old_levels)]
-                        mydata[[var]] <- x
-                    }
+                # Raw, unquoted, deduplicated variable names: every downstream
+                # use is mydata[[myvar]], which needs the raw name. Deduplicating
+                # prevents data.frame subsetting (`mydata[myvars]`) from
+                # fabricating ".1" suffixes when an R caller repeats a name.
+                myvars <- unique(unlist(self$options$vars))
+                if (!is.character(myvars) || any(is.na(myvars))) {
+                    jmvcore::reject(
+                        .("Selected variable names must be non-missing character strings."),
+                        code = "invalid_vars"
+                    )
                 }
-
-                # No not-in-data check here: jmvcore rejects unknown variable
-                # names by name before .run() is entered (wrapper and GUI alike),
-                # so such a branch is unreachable - see the "handles missing
-                # variable names gracefully" regression test.
+                missing_cols <- setdiff(myvars, names(mydata))
+                if (length(missing_cols) > 0L) {
+                    jmvcore::reject(
+                        .fmt(
+                            .("Selected variables were not found in the dataset: {vars}."),
+                            vars = paste(missing_cols, collapse = ", ")
+                        ),
+                        code = "missing_vars"
+                    )
+                }
 
                 # Validate that selected variables are actually categorical
                 # (unreachable from the GUI - permitted: [factor] - and from the
@@ -94,12 +129,78 @@ reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
                         code = "not_categorical")
                 }
 
-                # Check for empty factor levels or all-NA variables
+                # Normalize genuine NA factor levels and blank/whitespace-only
+                # strings ("", common on R CSV imports) to missing values while
+                # preserving literal "NA" labels, ordered class, and jamovi
+                # values metadata. Matches .rocOutcomeCoding() in R/utils.R.
+                blank_recoded_vars <- character(0)
+                for (var in myvars) {
+                    x <- mydata[[var]]
+                    if (is.factor(x)) {
+                        old_levels <- levels(x)
+                        non_na_blank <- !is.na(old_levels) & !nzchar(trimws(old_levels))
+                        blank_mask <- is.na(old_levels) | non_na_blank
+                        if (any(blank_mask)) {
+                            if (any(non_na_blank) &&
+                                any(as.character(x) %in% old_levels[non_na_blank], na.rm = TRUE)) {
+                                blank_recoded_vars <- c(blank_recoded_vars, var)
+                            }
+                            values <- attr(x, "values", exact = TRUE)
+                            new_levels <- old_levels
+                            new_levels[blank_mask] <- NA_character_
+                            levels(x) <- new_levels
+                            if (!is.null(values) && length(values) == length(old_levels))
+                                attr(x, "values") <- values[!blank_mask]
+                            mydata[[var]] <- x
+                        }
+                    } else if (is.character(x)) {
+                        is_blank_char <- !is.na(x) & !nzchar(trimws(x))
+                        if (any(is_blank_char)) {
+                            blank_recoded_vars <- c(blank_recoded_vars, var)
+                            x[is_blank_char] <- NA_character_
+                            mydata[[var]] <- x
+                        }
+                    }
+                }
+
+                # Catch numeric vectors with NaN or -Inf that the generated R
+                # wrapper silently coerced via as.factor() (which turns numeric
+                # NaN into the observed level "NaN"). Only inspect OBSERVED
+                # levels without jamovi values metadata, and do not reject
+                # "Inf" alone (which can be a legitimate clinical abbreviation
+                # such as "Inferior" or "Infiltrating" - instead warn below if
+                # "Inf" appears alongside numeric-only observed levels).
+                non_finite_numeric <- character(0)
+                inf_numeric_advisory <- character(0)
+                for (var in myvars) {
+                    x <- mydata[[var]]
+                    if (!is.factor(x) || !is.null(attr(x, "values", exact = TRUE))) next
+                    obs_tbl <- table(x, useNA = "no")
+                    obs_lvs <- names(obs_tbl)[as.integer(obs_tbl) > 0L]
+                    if (length(obs_lvs) == 0L) next
+                    all_num_like <- all(obs_lvs %in% c("NaN", "Inf", "-Inf") |
+                                            !is.na(suppressWarnings(as.numeric(obs_lvs))))
+                    if (!all_num_like) next
+                    if (any(obs_lvs %in% c("NaN", "-Inf"))) {
+                        non_finite_numeric <- c(non_finite_numeric, var)
+                    } else if ("Inf" %in% obs_lvs && length(setdiff(obs_lvs, "Inf")) > 0L) {
+                        inf_numeric_advisory <- c(inf_numeric_advisory, var)
+                    }
+                }
+                if (length(non_finite_numeric) > 0) {
+                    jmvcore::reject(
+                        .fmt(
+                            .("Non-finite numeric values (NaN or -Inf) were detected in {vars}. Select only categorical (factor or character) variables, or recode non-finite numeric values to NA before summarizing."),
+                            vars = paste(non_finite_numeric, collapse = ", ")),
+                        code = "non_finite_numeric")
+                }
+
+                # Check for empty factor levels, all-NA, or zero-valid-weight variables
                 empty_vars <- myvars[sapply(mydata[myvars], function(x) {
                     if (is.factor(x)) {
-                        length(levels(x)) == 0 || all(is.na(x))
+                        length(levels(x)) == 0 || sum(wt$w[!is.na(x)]) <= 0
                     } else {
-                        all(is.na(x)) || length(unique(x[!is.na(x)])) == 0
+                        sum(wt$w[!is.na(x)]) <= 0 || length(unique(x[!is.na(x)])) == 0
                     }
                 })]
 
@@ -111,255 +212,747 @@ reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
                         code = "all_empty")
                 }
 
-                # Validation passed: hide everything written by the previous run.
-                # clearWith only reacts to OPTIONS, and `vars` is the only option
-                # here, so a change in the DATA (row filter, edited cells) does
-                # not clear anything. Hiding (not setContent("")) is the reset
-                # mechanism, so a panel that is not repopulated never renders a
-                # stray empty heading. This runs AFTER the fatal checks so that a
-                # reject() leaves the previous results in place.
+                # Validation passed: reset and hide everything written by the
+                # previous run. Runs AFTER fatal checks so a reject() leaves
+                # previous results in place in jamovi.
                 private$.resetOutputs()
 
+                warning_blocks <- character(0)
                 if (length(empty_vars) > 0) {
-                    # This is an advisory, not a failure: the analysis still runs
-                    # on whatever is left. It goes to its own panel so it is not
-                    # captioned "Error".
-                    self$results$dataWarnings$setContent(glue::glue("<div style='padding: 15px; background-color: rgba(255, 202, 33, 0.23); border: 1px solid #ffeaa7; border-radius: 4px; color: inherit;'><strong>{warning_label}:</strong> {warning_msg}: {vars}. {action}</div>",
-                        warning_label = .("Warning"),
-                        warning_msg = .("Variables with no valid levels or all missing values"),
-                        vars = paste(htmltools::htmlEscape(empty_vars), collapse = ", "),
-                        action = .("These will be excluded from analysis.")))
-                    self$results$dataWarnings$setVisible(TRUE)
-
-                    # Remove empty variables from analysis
+                    warning_blocks <- c(warning_blocks, glue::glue(
+                        "<div style='padding: 15px; background-color: rgba(255, 202, 33, 0.23); border: 1px solid #ffeaa7; border-radius: 4px; color: inherit;'><strong>{label}:</strong> {msg}</div>",
+                        label = .("Warning"),
+                        msg = glue::glue(
+                            .("Variables with no valid levels or all missing values were excluded from analysis: {vars}."),
+                            vars = paste(htmltools::htmlEscape(empty_vars), collapse = ", ")
+                        )
+                    ))
                     myvars <- myvars[!myvars %in% empty_vars]
                 }
 
-                # Function to generate a summary for a single categorical variable.
-                catsummary <- function(myvar) {
-                    # Calculate total observations, missing values, and valid (non-missing) count.
-                    total_obs <- length(mydata[[myvar]])
-                    missing_obs <- sum(is.na(mydata[[myvar]]))
-                    valid_obs <- total_obs - missing_obs
-
-                    # Count levels with table(useNA = "no"), which structurally
-                    # cannot produce a missing-value row.
-                    #
-                    # This replaces summary(as.factor(x), maxsum = Inf) followed by
-                    # dplyr::filter(level != "NA's"). summary.factor() names that
-                    # row "NAs" - no apostrophe - so the filter never matched and
-                    # the missing count was rendered as if it were a category:
-                    #
-                    #   g has 6 rows and 2 levels.
-                    #   NAs: n = 3, 100% of valid cases.   <- missing, not a level
-                    #   B:   n = 2, 67% of valid cases.
-                    #   A:   n = 1, 33% of valid cases.
-                    #
-                    # The percentage is missing/valid, so it exceeds 100% whenever
-                    # missing outnumbers observed. table() also keeps declared but
-                    # unobserved levels, which summary() did, so a level with no
-                    # cases is still shown.
-                    tbl <- table(as.factor(mydata[[myvar]]), useNA = "no")
-                    summar <- data.frame(
-                        level = names(tbl),
-                        n = as.numeric(tbl),
-                        stringsAsFactors = FALSE
-                    )
-                    # Only NOMINAL variables are re-ordered by descending count.
-                    # jamovi delivers an Ordinal column as an ordered factor
-                    # (jmvcore::columnType maps `ordered` -> "ordinal"), and its
-                    # level order is the clinical scale itself - grade, pT/pN,
-                    # stage, ISUP. Sorting those by frequency printed
-                    # G2, G1, G3, G4 for a G1<G2<G3<G4 factor.
-                    if (!is.ordered(mydata[[myvar]]))
-                        summar <- dplyr::arrange(summar, dplyr::desc(n))
-                    summar$validtotal <- valid_obs
-
-                    # Build a description for each level showing count and percentage.
-                    description <- summar %>%
-                        dplyr::mutate(
-                            percent = n / validtotal,
-                            level_description = glue::glue(
-                                .("{level}: n = {n}, {percent} of valid cases."),
-                                level = htmltools::htmlEscape(level),
-                                n = n,
-                                # accuracy is pinned so that this panel and the
-                                # copy-ready sentences never print two different
-                                # percentages for the same count. With the
-                                # default accuracy = NULL, scales re-derives the
-                                # precision from each variable's own spread: it
-                                # printed 57% here, 39.76% for the next variable
-                                # and 57.4% in the sentence below. The
-                                # copy-ready panel now calls this same formatter.
-                                percent = scales::percent(percent, accuracy = 0.1)
-                            )
-                        ) %>%
-                        dplyr::pull(level_description)
-
-                    # Create overall summary sentences with HTML tags for styling.
-                    #
-                    # The headline used to report only the OBSERVED level count while
-                    # the list below it showed every declared level, so a factor with
-                    # an unused level read "has 4 rows and 2 levels" and then listed
-                    # three. Report the number listed, and say how many of them have
-                    # no cases - a declared category with zero observations is
-                    # clinically meaningful (no G3 tumours in this cohort), so it is
-                    # worth naming rather than hiding.
-                    n_listed <- nrow(summar)
-                    n_empty <- sum(summar$n == 0)
-                    # Singular/plural is branched in R rather than left to a
-                    # single string: the source language is what users see, so
-                    # "1 levels" cannot be fixed by a translator downstream.
-                    rows_phrase <- if (total_obs == 1) .("1 row") else
-                        glue::glue(.("{n} rows"), n = total_obs)
-                    levels_phrase <- if (n_listed == 1) .("1 level") else
-                        glue::glue(.("{n} levels"), n = n_listed)
-                    sentence1 <- glue::glue(.("<strong>{var}</strong> has {rows} and {levels}."),
-                        var = htmltools::htmlEscape(myvar),
-                        rows = rows_phrase,
-                        levels = levels_phrase)
-                    if (n_empty > 0) {
-                        empty_phrase <- if (n_empty == 1)
-                            .("1 of these levels has no observations.") else
-                            glue::glue(.("{count} of these levels have no observations."),
-                                count = n_empty)
-                        sentence1 <- paste0(sentence1, " ", empty_phrase)
-                    }
-                    sentence2 <- glue::glue(
-                        .("Missing values: {count}. Percentages above are of {valid} valid cases."),
-                        count = missing_obs,
-                        valid = valid_obs
-                    )
-                    full_description <- paste(c(sentence1, description, sentence2), collapse = "<br>")
-                    return(full_description)
+                kept_blank_vars <- intersect(blank_recoded_vars, myvars)
+                if (length(kept_blank_vars) > 0) {
+                    warning_blocks <- c(warning_blocks, glue::glue(
+                        "<div style='padding: 15px; background-color: rgba(255, 202, 33, 0.23); border: 1px solid #ffeaa7; border-radius: 4px; color: inherit; margin-top: 8px;'><strong>{label}:</strong> {msg}</div>",
+                        label = .("Note"),
+                        msg = glue::glue(
+                            .("Blank or whitespace-only strings were treated as missing values (NA) in: {vars}."),
+                            vars = paste(htmltools::htmlEscape(kept_blank_vars), collapse = ", ")
+                        )
+                    ))
                 }
 
-                # Generate summaries for all selected variables and combine them.
-                summaries <- purrr::map(.x = myvars, .f = catsummary)
+                kept_inf_vars <- intersect(inf_numeric_advisory, myvars)
+                if (length(kept_inf_vars) > 0) {
+                    warning_blocks <- c(warning_blocks, glue::glue(
+                        "<div style='padding: 15px; background-color: rgba(255, 202, 33, 0.23); border: 1px solid #ffeaa7; border-radius: 4px; color: inherit; margin-top: 8px;'><strong>{label}:</strong> {msg}</div>",
+                        label = .("Note"),
+                        msg = glue::glue(
+                            .("Observed level 'Inf' appeared alongside numeric-only levels in {vars}; if these originated from numeric infinity, recode non-finite values before summarizing."),
+                            vars = paste(htmltools::htmlEscape(kept_inf_vars), collapse = ", ")
+                        )
+                    ))
+                }
+
+                if (length(warning_blocks) > 0) {
+                    self$results$dataWarnings$setContent(paste(warning_blocks, collapse = ""))
+                    self$results$dataWarnings$setVisible(TRUE)
+                }
+
+                # Generate variable-by-variable text summaries
+                summaries <- purrr::map(
+                    .x = myvars,
+                    .f = function(v) private$.summarizeVariable(v, mydata, wt)
+                )
                 summary_text <- paste(summaries, collapse = "<br><br>")
                 self$results$text$setContent(summary_text)
                 self$results$text$setVisible(TRUE)
 
-                # The gt/gtExtras render below is the one expensive step; let
-                # jamovi poll for option/data changes before committing to it.
+                # The gt render below is the heavier HTML step; let jamovi poll
+                # for option/data changes before committing to it.
                 private$.checkpoint()
 
-                # Use gtExtras as intended - it works with categorical data too
-                plot_dataset <- tryCatch({
-                    # DISPLAY copy of the selected columns (all factor/character
-                    # after the validation above). gtExtras::gt_plt_summary()
-                    # injects column names and factor levels into the overview as
-                    # raw HTML - gt's body-cell escaping does not apply there -
-                    # so both are escaped BEFORE the pipe. The raw names stay in
-                    # `myvars`/`mydata` for every data[[ ]] lookup. `clean_data[] <-`
-                    # keeps the original column names; as.data.frame(lapply())
-                    # mangled "Tumor Grade" to "Tumor.Grade" via check.names.
-                    clean_data <- mydata[myvars]
-                    clean_data[] <- lapply(clean_data, function(x) {
-                        if (is.character(x)) x <- as.factor(x)
-                        levels(x) <- htmltools::htmlEscape(levels(x))
-                        x
-                    })
-                    names(clean_data) <- htmltools::htmlEscape(names(clean_data))
-
-                    # Use gtExtras::gt_plt_summary with proper configuration for categorical data
-                    gt_table <- clean_data %>%
-                        gtExtras::gt_plt_summary() %>%
-                        gt::tab_header(
-                            title = gt::md(glue::glue("**{title}**", title = .("Categorical Variables Summary"))),
-                            subtitle = .("Distribution and missing value analysis")
-                        ) %>%
-                        gt::tab_options(
-                            table.font.size = 12,
-                            heading.title.font.size = 14,
-                            heading.subtitle.font.size = 11,
-                            table.width = gt::pct(100)
-                        )
-
-                    # Convert to HTML using proper gt method
-                    html_output <- gt::as_raw_html(gt_table)
-                    htmltools::HTML(html_output)
-                }, error = function(e) {
-                    # The primary error is the reason the visual summary was
-                    # replaced; both fallbacks print it in their prefix.
-                    reason <- conditionMessage(e)
-                    tryCatch({
-                        private$.gtExtras_style_fallback_cat(mydata, myvars, reason)
-                    }, error = function(e2) {
-                        # Final fallback to simple table. It is wrapped too: this
-                        # handler runs OUTSIDE the tryCatch above, so an error
-                        # raised here would escape .run() as a raw R error.
-                        tryCatch({
-                            private$.create_simple_cat_summary_table(mydata, myvars, reason)
-                        }, error = function(e3) {
-                            htmltools::HTML(glue::glue(
-                                "<div style='padding: 15px; background-color: rgba(255, 202, 33, 0.23); border: 1px solid #ffeaa7; border-radius: 4px; color: inherit;'><strong>{label}:</strong> {msg} ({detail})</div>",
-                                label = .("Summary table unavailable"),
-                                msg = .("The summary table could not be produced. The variable summaries above are unaffected."),
-                                detail = htmltools::htmlEscape(conditionMessage(e3))))
-                        })
-                    })
-                })
-                
-                self$results$text1$setContent(plot_dataset)
+                # Build visual summary table with pure functional fallback capture (no super-assignment)
+                table_res <- private$.buildSummaryTableWithFallback(mydata, myvars, wt)
+                self$results$text1$setContent(table_res$html)
                 self$results$text1$setVisible(TRUE)
 
-                # Add clinical interpretation
-                clinical_interpretation <- private$.generateClinicalInterpretation(myvars, mydata)
+                # Add clinical interpretation (disclosing any excluded all-missing variables)
+                clinical_interpretation <- private$.generateClinicalInterpretation(
+                    myvars, mydata, excluded_vars = empty_vars, wt = wt
+                )
                 self$results$clinicalSummary$setContent(clinical_interpretation)
                 self$results$clinicalSummary$setVisible(TRUE)
 
                 # Add copy-ready report sentences
-                report_sentences <- private$.generateReportSentences(myvars, mydata)
+                report_sentences <- private$.generateReportSentences(myvars, mydata, wt = wt)
                 self$results$reportSentences$setContent(report_sentences)
                 self$results$reportSentences$setVisible(TRUE)
 
-                # (aboutAnalysis is populated at the top of .run(), before the
-                # early-return branches, because it is declared visible: true.)
-
                 # Add assumptions and data quality guidance
                 assumptions_content <- private$.generateAssumptionsContent()
-                
+
                 # Add misuse detection
-                misuse_warnings <- private$.detectMisusePatterns(mydata, myvars)
-                if (length(misuse_warnings) > 0) {
+                misuse <- private$.detectMisusePatterns(mydata, myvars, wt = wt)
+                if (length(misuse$warnings) > 0) {
                     warning_content <- glue::glue(
                         "<div style='padding: 15px; background-color: rgba(255, 202, 33, 0.23); border: 1px solid #ffeaa7; border-radius: 4px; color: inherit; margin-top: 10px;'>
                         <strong>{title}:</strong><br>{warnings}</div>",
                         title = .("Statistical Guidance"),
-                        warnings = paste(misuse_warnings, collapse = "<br>")
+                        warnings = paste(misuse$warnings, collapse = "<br>")
                     )
                     assumptions_content <- paste(assumptions_content, warning_content, sep = "<br>")
                 }
-                
+
                 self$results$assumptions$setContent(assumptions_content)
                 self$results$assumptions$setVisible(TRUE)
+
+                # Publish concise single-line native jmvcore::Notice banners at
+                # the top of results in priority order (STRONG_WARNING ->
+                # WARNING -> INFO).
+                notices <- private$.buildNotices(
+                    empty_vars = empty_vars,
+                    kept_blank_vars = kept_blank_vars,
+                    kept_inf_vars = kept_inf_vars,
+                    misuse = misuse,
+                    fallback_reason = table_res$fallback_reason,
+                    wt = wt,
+                    raw_n = nrow(mydata)
+                )
+                private$.publishNotices(notices)
             }
         },
 
-        # Hide every managed panel. Result items are only auto-cleared by
-        # clearWith, which watches OPTIONS - and `vars` is the only option this
-        # analysis has. Without an explicit reset, editing the data or applying
-        # a row filter leaves the previous run's summaries on screen.
-        # Visibility is the whole mechanism: every panel is declared
-        # `visible: false` in the .r.yaml, is hidden here, and is shown only by
-        # a populate path that has just called setContent() with fresh content
-        # - so nothing stale and no stray empty heading can ever render.
-        # Called from the welcome branch and after the fatal validation passes;
-        # fatal conditions use jmvcore::reject() and leave the pane as it was.
-        # (`visible: (!vars)` is not an option: a leading `!` fails jmvcore's
-        # visible-expression routing and the item becomes ALWAYS visible.)
+        # Summarize a single categorical variable as formatted HTML lines
+        .summarizeVariable = function(myvar, mydata, wt) {
+            x <- mydata[[myvar]]
+            total_obs <- wt$total
+            missing_obs <- sum(wt$w[is.na(x)])
+            valid_obs <- total_obs - missing_obs
+
+            tbl_w <- private$.weightedTable(x, wt$w)
+            summar <- data.frame(
+                level = names(tbl_w),
+                n = as.numeric(tbl_w),
+                stringsAsFactors = FALSE
+            )
+            # Only NOMINAL variables are re-ordered by descending count
+            # (stable on ties by declared level order). Ordered factors
+            # preserve their declared clinical scale order.
+            if (!is.ordered(x) && nrow(summar) > 1L) {
+                summar <- summar[order(-summar$n, seq_len(nrow(summar))), , drop = FALSE]
+                rownames(summar) <- NULL
+            }
+            summar$validtotal <- valid_obs
+
+            count_formatted <- vapply(
+                summar$n,
+                function(val) private$.formatCount(val, is_int = wt$is_int),
+                character(1)
+            )
+            pct_formatted <- vapply(
+                summar$n / summar$validtotal,
+                function(p) private$.formatProp(p, html = TRUE),
+                character(1)
+            )
+            description <- glue::glue(
+                .("{level}: n = {n}, {percent} of valid cases."),
+                level = htmltools::htmlEscape(summar$level),
+                n = count_formatted,
+                percent = pct_formatted
+            )
+
+            n_listed <- nrow(summar)
+            n_empty <- sum(summar$n <= 0)
+            esc_var <- htmltools::htmlEscape(myvar)
+            lv_str <- private$.formatCount(n_listed, is_int = TRUE)
+
+            if (!wt$weighted || wt$is_int) {
+                row_str <- private$.formatCount(total_obs, is_int = TRUE)
+                one_row <- (round(total_obs) == 1)
+                sentence1 <- if (one_row && n_listed == 1L) {
+                    glue::glue(.("<strong>{var}</strong> has 1 row and 1 level."), var = esc_var)
+                } else if (one_row) {
+                    glue::glue(.("<strong>{var}</strong> has 1 row and {levels} levels."), var = esc_var, levels = lv_str)
+                } else if (n_listed == 1L) {
+                    glue::glue(.("<strong>{var}</strong> has {rows} rows and 1 level."), var = esc_var, rows = row_str)
+                } else {
+                    glue::glue(.("<strong>{var}</strong> has {rows} rows and {levels} levels."), var = esc_var, rows = row_str, levels = lv_str)
+                }
+            } else {
+                raw_n <- nrow(mydata)
+                raw_str <- private$.formatCount(raw_n, is_int = TRUE)
+                wt_str <- private$.formatCount(total_obs, is_int = FALSE)
+                sentence1 <- if (raw_n == 1L && n_listed == 1L) {
+                    glue::glue(.("<strong>{var}</strong> has 1 row (weighted total {wt_total}) and 1 level."), var = esc_var, wt_total = wt_str)
+                } else if (raw_n == 1L) {
+                    glue::glue(.("<strong>{var}</strong> has 1 row (weighted total {wt_total}) and {levels} levels."), var = esc_var, wt_total = wt_str, levels = lv_str)
+                } else if (n_listed == 1L) {
+                    glue::glue(.("<strong>{var}</strong> has {rows} rows (weighted total {wt_total}) and 1 level."), var = esc_var, rows = raw_str, wt_total = wt_str)
+                } else {
+                    glue::glue(.("<strong>{var}</strong> has {rows} rows (weighted total {wt_total}) and {levels} levels."), var = esc_var, rows = raw_str, wt_total = wt_str, levels = lv_str)
+                }
+            }
+
+            if (n_empty > 0L) {
+                empty_phrase <- if (n_empty == 1L) {
+                    .("1 of these levels has no observations.")
+                } else {
+                    glue::glue(
+                        .("{count} of these levels have no observations."),
+                        count = private$.formatCount(n_empty, is_int = TRUE)
+                    )
+                }
+                sentence1 <- paste0(sentence1, " ", empty_phrase)
+            }
+
+            if (!wt$weighted || wt$is_int) {
+                miss_str <- private$.formatCount(missing_obs, is_int = TRUE)
+                sentence2 <- if (round(valid_obs) == 1) {
+                    glue::glue(
+                        .("Missing values: {count}. Percentages above are of 1 valid case."),
+                        count = miss_str
+                    )
+                } else {
+                    glue::glue(
+                        .("Missing values: {count}. Percentages above are of {valid} valid cases."),
+                        count = miss_str,
+                        valid = private$.formatCount(valid_obs, is_int = TRUE)
+                    )
+                }
+            } else {
+                sentence2 <- glue::glue(
+                    .("Missing values: {count} (weighted). Percentages above are of {valid} weighted valid cases."),
+                    count = private$.formatCount(missing_obs, is_int = FALSE),
+                    valid = private$.formatCount(valid_obs, is_int = FALSE)
+                )
+            }
+
+            paste(c(sentence1, description, sentence2), collapse = "<br>")
+        },
+
+        # Build the visual categorical summary table with 2-tier fallback cascade
+        # and pure return of any fallback reason (no super-assignment).
+        .buildSummaryTableWithFallback = function(mydata, myvars, wt) {
+            tryCatch({
+                list(
+                    html = private$.buildCategoricalSummaryTable(mydata, myvars, wt = wt),
+                    fallback_reason = NULL
+                )
+            }, error = function(e) {
+                if (!is.null(e$code)) stop(e)
+                reason <- conditionMessage(e)
+                html <- tryCatch({
+                    private$.gtExtras_style_fallback_cat(mydata, myvars, reason, wt = wt)
+                }, error = function(e2) {
+                    if (!is.null(e2$code)) stop(e2)
+                    tryCatch({
+                        private$.create_simple_cat_summary_table(mydata, myvars, reason, wt = wt)
+                    }, error = function(e3) {
+                        if (!is.null(e3$code)) stop(e3)
+                        htmltools::HTML(glue::glue(
+                            "<div style='padding: 15px; background-color: rgba(255, 202, 33, 0.23); border: 1px solid #ffeaa7; border-radius: 4px; color: inherit;'><strong>{label}:</strong> {msg}</div>",
+                            label = .("Summary table unavailable"),
+                            msg = glue::glue(
+                                .("The summary table could not be produced ({detail}). The variable summaries above are unaffected."),
+                                detail = htmltools::htmlEscape(conditionMessage(e3))
+                            )
+                        ))
+                    })
+                })
+                list(html = html, fallback_reason = reason)
+            })
+        },
+
+        # Assemble priority-ordered single-line plain-text native Notices
+        # (STRONG_WARNING -> WARNING -> INFO).
+        .buildNotices = function(empty_vars, kept_blank_vars, kept_inf_vars,
+                                 misuse, fallback_reason, wt, raw_n) {
+            notices <- list()
+            if (length(empty_vars) > 0L) {
+                excl_msg <- if (length(empty_vars) == 1L) {
+                    .fmt(
+                        .("1 selected variable was empty or all-missing and was excluded: {vars}."),
+                        vars = empty_vars
+                    )
+                } else {
+                    .fmt(
+                        .("{n} selected variables were empty or all-missing and were excluded: {vars}."),
+                        n = length(empty_vars),
+                        vars = paste(empty_vars, collapse = ", ")
+                    )
+                }
+                notices[[length(notices) + 1L]] <- list(
+                    name = "excludedVars",
+                    type = jmvcore::NoticeType$STRONG_WARNING,
+                    content = excl_msg
+                )
+            }
+            if (length(misuse$decimal_vars) > 0L) {
+                dec_msg <- if (length(misuse$decimal_vars) == 1L) {
+                    .fmt(
+                        .("Variable '{vars}' contains numeric decimal values that appear continuous; consider continuous summary statistics instead."),
+                        vars = misuse$decimal_vars
+                    )
+                } else {
+                    .fmt(
+                        .("Variables ({vars}) contain numeric decimal values that appear continuous; consider continuous summary statistics instead."),
+                        vars = paste(misuse$decimal_vars, collapse = ", ")
+                    )
+                }
+                notices[[length(notices) + 1L]] <- list(
+                    name = "continuousDecimals",
+                    type = jmvcore::NoticeType$STRONG_WARNING,
+                    content = dec_msg
+                )
+            }
+            if (length(kept_inf_vars) > 0L) {
+                notices[[length(notices) + 1L]] <- list(
+                    name = "infAdvisory",
+                    type = jmvcore::NoticeType$WARNING,
+                    content = .fmt(
+                        .("Observed level 'Inf' appeared alongside numeric-only levels in {vars}; verify whether non-finite numeric values need recoding."),
+                        vars = paste(kept_inf_vars, collapse = ", ")
+                    )
+                )
+            }
+            if (length(misuse$high_missing_vars) > 0L) {
+                max_rate_plain <- private$.formatThresholdRate(
+                    misuse$max_missing_rate, threshold = 0.2, html = FALSE
+                )
+                hm_msg <- if (length(misuse$high_missing_vars) == 1L) {
+                    .fmt(
+                        .("Variable '{vars}' has {rate} missing data (above the 20% rule-of-thumb threshold); review Data Quality & Assumptions."),
+                        vars = misuse$high_missing_vars,
+                        rate = max_rate_plain
+                    )
+                } else {
+                    .fmt(
+                        .("{n} variables exceed 20% missing data (up to {rate}: {vars}); review Data Quality & Assumptions."),
+                        n = length(misuse$high_missing_vars),
+                        rate = max_rate_plain,
+                        vars = paste(misuse$high_missing_vars, collapse = ", ")
+                    )
+                }
+                notices[[length(notices) + 1L]] <- list(
+                    name = "highMissing",
+                    type = jmvcore::NoticeType$WARNING,
+                    content = hm_msg
+                )
+            }
+            if (length(misuse$sparse_vars) > 0L) {
+                sp_msg <- if (length(misuse$sparse_vars) == 1L) {
+                    .fmt(
+                        .("Variable '{vars}' has observed categories with fewer than 5 cases; consider exact tests or penalized models for downstream analyses (Cochran, 1954)."),
+                        vars = misuse$sparse_vars
+                    )
+                } else {
+                    .fmt(
+                        .("{n} variables ({vars}) have observed categories with fewer than 5 cases; consider exact tests or penalized models for downstream analyses (Cochran, 1954)."),
+                        n = length(misuse$sparse_vars),
+                        vars = paste(misuse$sparse_vars, collapse = ", ")
+                    )
+                }
+                notices[[length(notices) + 1L]] <- list(
+                    name = "sparseCategories",
+                    type = jmvcore::NoticeType$WARNING,
+                    content = sp_msg
+                )
+            }
+            if (!is.null(fallback_reason)) {
+                notices[[length(notices) + 1L]] <- list(
+                    name = "summaryTableFallback",
+                    type = jmvcore::NoticeType$WARNING,
+                    content = .fmt(
+                        .("The visual summary table could not be produced ({reason}); a simplified counts table is shown below."),
+                        reason = gsub("[[:space:]]+", " ", trimws(fallback_reason))
+                    )
+                )
+            }
+            if (isTRUE(wt$weighted)) {
+                raw_str <- private$.formatCount(raw_n, is_int = TRUE)
+                wt_str <- private$.formatCount(wt$total, is_int = wt$is_int)
+                has_wname <- !is.null(wt$name) && nzchar(wt$name)
+                wt_msg <- if (has_wname && raw_n == 1L) {
+                    .fmt(
+                        .("Counts and percentages are weighted by '{name}' (1 row; total weight {total})."),
+                        name = wt$name, total = wt_str
+                    )
+                } else if (has_wname) {
+                    .fmt(
+                        .("Counts and percentages are weighted by '{name}' ({rows} rows; total weight {total})."),
+                        name = wt$name, rows = raw_str, total = wt_str
+                    )
+                } else if (raw_n == 1L) {
+                    .fmt(
+                        .("Counts and percentages are weighted (1 row; total weight {total})."),
+                        total = wt_str
+                    )
+                } else {
+                    .fmt(
+                        .("Counts and percentages are weighted ({rows} rows; total weight {total})."),
+                        rows = raw_str, total = wt_str
+                    )
+                }
+                notices[[length(notices) + 1L]] <- list(
+                    name = ".weights",
+                    type = jmvcore::NoticeType$INFO,
+                    content = wt_msg
+                )
+            }
+            if (length(kept_blank_vars) > 0L) {
+                notices[[length(notices) + 1L]] <- list(
+                    name = "blankRecoded",
+                    type = jmvcore::NoticeType$INFO,
+                    content = .fmt(
+                        .("Blank or whitespace-only strings were treated as missing values (NA) in: {vars}."),
+                        vars = paste(kept_blank_vars, collapse = ", ")
+                    )
+                )
+            }
+            notices
+        },
+
+        # Extract and validate jamovi row weights (integer or fractional).
+        .computeWeights = function(data) {
+            raw_w <- attr(data, "jmv-weights", exact = TRUE)
+            if (is.null(raw_w)) {
+                return(list(
+                    weighted = FALSE,
+                    w = rep(1, nrow(data)),
+                    is_int = TRUE,
+                    total = as.numeric(nrow(data)),
+                    name = NULL
+                ))
+            }
+            if (!is.numeric(raw_w) || length(raw_w) != nrow(data)) {
+                jmvcore::reject(
+                    .("The weight variable is invalid or does not match the number of dataset rows."),
+                    code = "invalid_weights"
+                )
+            }
+            if (any(!is.na(raw_w) & (!is.finite(raw_w) | raw_w < 0))) {
+                jmvcore::reject(
+                    .("Weights must be finite and non-negative. Check the weight variable for negative or infinite values."),
+                    code = "invalid_weights"
+                )
+            }
+            w <- ifelse(is.na(raw_w), 0, as.numeric(raw_w))
+            total <- sum(w)
+            if (!is.finite(total) || total <= 0) {
+                jmvcore::reject(
+                    .("The total weight is zero (all weights are zero or missing). Check the weight variable."),
+                    code = "zero_weights"
+                )
+            }
+            is_int <- all(abs(w - round(w)) < 1e-9)
+            list(
+                weighted = TRUE,
+                w = w,
+                is_int = is_int,
+                total = total,
+                name = attr(data, "jmv-weights-name", exact = TRUE)
+            )
+        },
+
+        # Compute (weighted) counts over all declared levels in declared order.
+        .weightedTable = function(x, w) {
+            x_fac <- if (is.factor(x)) x else as.factor(x)
+            lvs <- levels(x_fac)
+            counts <- numeric(length(lvs))
+            names(counts) <- lvs
+            if (length(lvs) == 0L) return(counts)
+            obs <- !is.na(x_fac)
+            if (any(obs)) {
+                sums <- tapply(w[obs], x_fac[obs], sum)
+                sums[is.na(sums)] <- 0
+                counts[names(sums)] <- as.numeric(sums)
+            }
+            counts
+        },
+
+        # Format counts without scientific notation (e.g., 100000 never "1e+05").
+        # Uses base::sprintf() rather than format() because @import jmvcore
+        # masks base::format() with jmvcore::format().
+        .formatCount = function(x, is_int = TRUE) {
+            if (!is.finite(x)) return("NA")
+            if (is_int) {
+                sprintf("%.0f", round(x))
+            } else {
+                sub("\\.?0+$", "", sprintf("%.2f", x))
+            }
+        },
+
+        # Preserve caller RNG state around gt rendering (gt draws random IDs /
+        # internal tokens that would otherwise advance .Random.seed).
+        .withPreservedSeed = function(expr) {
+            has_seed <- exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
+            if (has_seed) {
+                old_seed <- get(".Random.seed", envir = .GlobalEnv, inherits = FALSE)
+            }
+            on.exit({
+                if (has_seed) {
+                    assign(".Random.seed", old_seed, envir = .GlobalEnv)
+                } else if (exists(".Random.seed", envir = .GlobalEnv, inherits = FALSE)) {
+                    rm(".Random.seed", envir = .GlobalEnv)
+                }
+            }, add = TRUE)
+            force(expr)
+        },
+
+        # Unified proportion-to-percentage formatter across every panel.
+        # Input p is a proportion in [0, 1]. Always prints 1 decimal place
+        # (with "%") so Variable Summaries, Summary Table, Clinical Interpretation,
+        # Copy-Ready Sentences, and Statistical Guidance never disagree:
+        #   - exact 0 -> "0.0%"
+        #   - 0 < p < 0.001 -> "&lt;0.1%" (HTML) or "<0.1%" (plain)
+        #   - 0.999 < p < 1 -> "&gt;99.9%" (HTML) or ">99.9%" (plain)
+        #   - exact 1 -> "100.0%"
+        #   - otherwise -> sprintf("%.1f%%", round(p * 100, 1))
+        .formatProp = function(p, html = TRUE) {
+            if (!is.finite(p)) return("NA")
+            if (p <= 0) return("0.0%")
+            if (p >= 1) return("100.0%")
+            if (p < 0.001) return(if (html) "&lt;0.1%" else "<0.1%")
+            if (p > 0.999) return(if (html) "&gt;99.9%" else ">99.9%")
+            sprintf("%.1f%%", round(p * 100, 1))
+        },
+
+        # Format a proportion strictly exceeding a guard threshold (e.g. > 0.20)
+        # so values like 2001/10000 = 20.01% never round down to "20.0%" beside
+        # an "over 20%" rule.
+        .formatThresholdRate = function(p, threshold = 0.2, html = TRUE) {
+            if (!is.finite(p)) return("NA")
+            if (p > threshold && round(p * 100, 1) <= threshold * 100) {
+                pct2 <- sprintf("%.2f%%", p * 100)
+                if (as.numeric(sub("%$", "", pct2)) <= threshold * 100) {
+                    gt_sym <- if (html) "&gt;" else ">"
+                    return(sprintf("%s%.1f%%", gt_sym, threshold * 100))
+                }
+                return(pct2)
+            }
+            private$.formatProp(p, html = html)
+        },
+
+        # Deterministic HTML table ID derived from variable names (avoids both
+        # RNG calls and duplicate fixed IDs across analyses with distinct vars).
+        .tableDomId = function(prefix, var_list) {
+            codes <- utf8ToInt(paste(var_list, collapse = "|"))
+            sig <- if (length(codes) > 0L) sum(codes * seq_along(codes)) %% 999983L else 0L
+            sprintf("%s-%d-%d", prefix, length(var_list), sig)
+        },
+
+        # Build an inline SVG stacked horizontal distribution bar for one variable.
+        # Ordered factors preserve their natural declared level order left to right;
+        # nominal factors are ordered by descending count (stable on ties).
+        .buildCategorySvg = function(obs_levels, obs_counts, n_declared, is_ord, is_int = TRUE) {
+            k_obs <- length(obs_counts)
+            valid_total <- sum(obs_counts)
+            props <- obs_counts / valid_total
+
+            bar_x0 <- 1.00
+            bar_total_w <- 139.74
+            widths <- bar_total_w * props
+            xs <- bar_x0 + c(0, utils::head(cumsum(widths), -1L))
+
+            pal <- scales::seq_gradient_pal(low = "#3181bd", high = "#ddeaf7", space = "Lab")
+            fills <- if (k_obs == 1L) pal(0) else pal(seq(0, 1, length.out = k_obs))
+
+            pcts_plain <- vapply(props, function(p) private$.formatProp(p, html = FALSE), character(1))
+            cnts_plain <- vapply(obs_counts, function(v) private$.formatCount(v, is_int = is_int), character(1))
+            rects <- vapply(seq_len(k_obs), function(i) {
+                tip <- htmltools::htmlEscape(sprintf("%s: n = %s (%s)", obs_levels[i], cnts_plain[i], pcts_plain[i]))
+                sprintf(
+                    "<rect x='%.2f' y='3.93' width='%.2f' height='18.75' style='stroke: none; fill: %s;'><title>%s</title></rect>",
+                    xs[i], widths[i], fills[i], tip
+                )
+            }, character(1))
+
+            # Reconcile observed vs declared counts explicitly in the SVG caption
+            caption <- if (k_obs < n_declared) {
+                if (is_ord) {
+                    as.character(glue::glue(.("{obs} of {decl} levels observed, ordered"), obs = k_obs, decl = n_declared))
+                } else {
+                    as.character(glue::glue(.("{obs} of {decl} levels observed"), obs = k_obs, decl = n_declared))
+                }
+            } else if (k_obs == 1L) {
+                if (is_ord) .("1 category, ordered") else .("1 category")
+            } else {
+                if (is_ord) {
+                    as.character(glue::glue(.("{k} categories, ordered"), k = k_obs))
+                } else {
+                    as.character(glue::glue(.("{k} categories"), k = k_obs))
+                }
+            }
+
+            paste0(
+                "<svg xmlns='http://www.w3.org/2000/svg' width='141.73pt' height='34.02pt' viewBox='0 0 141.73 34.02'>",
+                paste(rects, collapse = ""),
+                sprintf(
+                    "<text x='1.00' y='30.18' style='font-size: 8.00px; font-family: Arial, sans-serif; fill: currentColor;'>%s</text>",
+                    htmltools::htmlEscape(caption)
+                ),
+                "</svg>"
+            )
+        },
+
+        # Primary Summary Table rendered directly with gt + pure-R SVG bars.
+        .buildCategoricalSummaryTable = function(dataset, var_list, wt = NULL) {
+            if (is.null(wt)) wt <- private$.computeWeights(dataset)
+            list_icon <- "<svg aria-hidden='true' role='img' viewBox='0 0 512 512' style='height:18px;width:18px;vertical-align:-0.125em;fill:#4e79a7;'><path d='M40 48C26.7 48 16 58.7 16 72v48c0 13.3 10.7 24 24 24H88c13.3 0 24-10.7 24-24V72c0-13.3-10.7-24-24-24H40zM192 64c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H192zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H192zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32H480c17.7 0 32-14.3 32-32s-14.3-32-32-32H192zM16 232v48c0 13.3 10.7 24 24 24H88c13.3 0 24-10.7 24-24V232c0-13.3-10.7-24-24-24H40c-13.3 0-24 10.7-24 24zM40 368c-13.3 0-24 10.7-24 24v48c0 13.3 10.7 24 24 24H88c13.3 0 24-10.7 24-24V392c0-13.3-10.7-24-24-24H40z'/></svg>"
+
+            n_vars <- length(var_list)
+            type_col <- rep(list_icon, n_vars)
+            name_col <- character(n_vars)
+            val_col <- character(n_vars)
+            miss_col <- character(n_vars)
+
+            for (i in seq_len(n_vars)) {
+                var <- var_list[i]
+                x <- dataset[[var]]
+                is_ord <- is.ordered(x)
+                x_fac <- if (is.factor(x)) x else as.factor(x)
+
+                n_miss <- sum(wt$w[is.na(x_fac)])
+                n_declared <- nlevels(x_fac)
+
+                tbl_w <- private$.weightedTable(x_fac, wt$w)
+                obs_idx <- which(tbl_w > 0)
+                obs_levels <- names(tbl_w)[obs_idx]
+                obs_counts <- as.numeric(tbl_w)[obs_idx]
+
+                # Nominal variables sort by descending count (stable on ties);
+                # ordered factors strictly preserve their declared level order.
+                if (!is_ord && length(obs_counts) > 1L) {
+                    ord_i <- order(-obs_counts, seq_along(obs_counts))
+                    obs_levels <- obs_levels[ord_i]
+                    obs_counts <- obs_counts[ord_i]
+                }
+
+                escaped_var <- htmltools::htmlEscape(var)
+                escaped_levels <- htmltools::htmlEscape(obs_levels)
+                k_lvs <- length(escaped_levels)
+                joined_levels <- if (k_lvs == 0L) {
+                    ""
+                } else if (k_lvs == 1L) {
+                    escaped_levels[1L]
+                } else {
+                    as.character(glue::glue(
+                        .("{items} and {last}"),
+                        items = paste(escaped_levels[-k_lvs], collapse = ", "),
+                        last = escaped_levels[k_lvs]
+                    ))
+                }
+
+                name_col[i] <- paste0(
+                    "<div style='max-width: 180px;'>",
+                    "<details style='font-weight: normal !important;'>",
+                    "<summary style='font-weight: bold !important;'>", escaped_var, "</summary>",
+                    joined_levels,
+                    "</details></div>"
+                )
+                val_col[i] <- private$.buildCategorySvg(
+                    obs_levels, obs_counts, n_declared, is_ord, is_int = wt$is_int
+                )
+                miss_col[i] <- private$.formatProp(n_miss / wt$total, html = TRUE)
+            }
+
+            sum_df <- data.frame(
+                type = type_col,
+                name = name_col,
+                value = val_col,
+                n_missing = miss_col,
+                stringsAsFactors = FALSE
+            )
+
+            dom_id <- private$.tableDomId("reportcat-summary", var_list)
+            html_output <- private$.withPreservedSeed({
+                gt_table <- sum_df |>
+                    gt::gt(id = dom_id) |>
+                    gt::fmt_passthrough(
+                        columns = c("type", "name", "value", "n_missing"),
+                        escape = FALSE
+                    ) |>
+                    gt::cols_label(
+                        type = "",
+                        name = .("Column"),
+                        value = .("Plot Overview"),
+                        n_missing = .("Missing")
+                    ) |>
+                    gt::cols_align(align = "left", columns = c("type", "name")) |>
+                    gt::cols_align(align = "center", columns = "value") |>
+                    gt::cols_align(align = "right", columns = "n_missing") |>
+                    gtExtras::gt_theme_espn() |>
+                    gt::tab_header(
+                        title = gt::md(glue::glue("**{title}**", title = .("Categorical Variables Summary"))),
+                        subtitle = .("Distribution and missing value analysis")
+                    ) |>
+                    gt::tab_source_note(
+                        .("Distribution bars reflect non-missing (valid) cases; Missing is the percentage of all rows. Ordinal variables follow their declared level order left to right; nominal variables are ordered by descending frequency.")
+                    ) |>
+                    gt::tab_options(
+                        table.font.size = 12,
+                        heading.title.font.size = 14,
+                        heading.subtitle.font.size = 11,
+                        table.width = gt::pct(100)
+                    )
+
+                gt::as_raw_html(gt_table)
+            })
+
+            htmltools::HTML(html_output)
+        },
+
+        # Clear and hide every managed panel and any previously inserted dynamic
+        # notices (for reused R6 instances). Emptying content before hiding
+        # prevents stale text from persisting in memory, while setVisible(FALSE)
+        # prevents stray empty headings in jamovi.
         .resetOutputs = function() {
             for (item in c("todo", "text", "text1", "clinicalSummary",
                            "reportSentences", "assumptions", "dataWarnings")) {
+                self$results[[item]]$setContent("")
                 self$results[[item]]$setVisible(FALSE)
+            }
+            existing_names <- names(self$results)
+            for (nm in c("excludedVars", "continuousDecimals", "infAdvisory",
+                         "highMissing", "sparseCategories", "summaryTableFallback",
+                         ".weights", "blankRecoded")) {
+                if (nm %in% existing_names) {
+                    n_item <- self$results$get(nm)
+                    n_item$setContent("")
+                    n_item$setVisible(FALSE)
+                }
             }
         },
 
+        # Insert concise single-line native jmvcore::Notice banners at bounded
+        # top positions (1, 2, ...) in priority order. Reused R6 instances
+        # update existing notice items in place to avoid duplicate names.
+        .publishNotices = function(notices) {
+            if (length(notices) == 0L) return(invisible(NULL))
+            pos <- 1L
+            for (spec in notices) {
+                if (spec$name %in% names(self$results)) {
+                    existing <- self$results$get(spec$name)
+                    existing$setContent(spec$content)
+                    existing$setVisible(TRUE)
+                } else {
+                    notice <- jmvcore::Notice$new(
+                        options = self$options,
+                        name = spec$name,
+                        type = spec$type
+                    )
+                    notice$setContent(spec$content)
+                    self$results$insert(pos, notice)
+                    pos <- pos + 1L
+                }
+            }
+            invisible(NULL)
+        },
+
         # Prefix for both fallback tables: they carry the same title as the
-        # gtExtras output but different columns and no distribution plots, so
-        # say plainly that this is the reduced version - and why. (The primary
-        # gtExtras error used to be discarded unread.)
+        # primary output but different columns and no distribution plots, so
+        # say plainly that this is the reduced version - and why.
         .fallbackNotice = function(reason = NULL) {
             msg <- .("The visual distribution summary could not be produced; counts only are shown below.")
             if (!is.null(reason) && nzchar(reason))
@@ -368,36 +961,48 @@ reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
             glue::glue("<p style='margin: 0 0 8px 0;'><em>{msg}</em></p>", msg = msg)
         },
 
-        # Simple categorical summary table without resource-intensive operations
-        .create_simple_cat_summary_table = function(dataset, var_list, reason = NULL) {
-            # Filter to categorical/factor variables only
+        # Simple categorical summary list without resource-intensive gt rendering
+        .create_simple_cat_summary_table = function(dataset, var_list, reason = NULL, wt = NULL) {
+            if (is.null(wt)) wt <- private$.computeWeights(dataset)
             cat_vars <- var_list[sapply(dataset[var_list], function(x) is.factor(x) || is.character(x))]
-            
+
             if (length(cat_vars) == 0) {
-                return(htmltools::HTML(glue::glue("<p>{msg}</p>", 
+                return(htmltools::HTML(glue::glue("<p>{msg}</p>",
                     msg = .("No categorical variables available for summary table."))))
             }
-            
-            # library-audit 2026-10-23 meddecide [HIGH] DONE (same class): fallback summary uses semantic <ul> matching umbrella (guide §26)
+
             rows <- character(length(cat_vars))
             for (i in seq_along(cat_vars)) {
                 var <- cat_vars[i]
                 data_col <- dataset[[var]]
+                var_type <- if (is.ordered(data_col)) .("ordinal") else .("nominal")
                 if (is.character(data_col)) {
                     data_col <- factor(data_col)
                 }
-                levels_count <- length(levels(data_col))
-                n_valid <- sum(!is.na(data_col))
-                n_missing <- sum(is.na(data_col))
+
+                tbl_w <- private$.weightedTable(data_col, wt$w)
+                n_decl <- length(levels(data_col))
+                n_obs <- sum(tbl_w > 0)
+                levels_str <- if (n_obs < n_decl) sprintf("%d / %d", n_obs, n_decl) else as.character(n_decl)
+                n_valid <- sum(wt$w[!is.na(data_col)])
+                n_missing <- sum(wt$w[is.na(data_col)])
+                miss_str <- sprintf(
+                    "%s (%s)",
+                    private$.formatCount(n_missing, is_int = wt$is_int),
+                    private$.formatProp(n_missing / wt$total, html = TRUE)
+                )
+
                 rows[i] <- paste0(
                     "<li style='padding: 6px 0; border-bottom: 1px solid rgba(138, 155, 172, 0.25);'>",
-                    "<strong>", htmltools::htmlEscape(var), "</strong> - ",
-                    .("Levels"), ": ", levels_count, "; ",
-                    .("N"), ": ", n_valid, "; ",
-                    .("Missing"), ": ", n_missing,
+                    "<strong>", htmltools::htmlEscape(var), "</strong>",
+                    " (", var_type, ") - ",
+                    .("Levels (Obs / Decl)"), ": ", levels_str, "; ",
+                    .("Valid N"), ": ", private$.formatCount(n_valid, is_int = wt$is_int), "; ",
+                    .("Missing"), ": ", miss_str,
                     "</li>"
                 )
             }
+
             html <- paste0(
                 private$.fallbackNotice(reason),
                 "<div style='padding: 12px 16px; background-color: rgba(138, 155, 172, 0.06); border: 1px solid rgba(138, 155, 172, 0.25); border-radius: 4px; color: inherit; margin: 10px 0;'>",
@@ -407,39 +1012,104 @@ reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
             )
             return(htmltools::HTML(html))
         },
-        
-        # Format a percentage (already on the 0-100 scale) for display. A rate
-        # that is non-zero but rounds to 0.0 is printed as "<0.1", never as "0":
-        # printing "0%" beside a non-zero missing count is a contradiction.
-        .fmtPercent = function(x) {
-            if (is.finite(x) && x > 0 && round(x, 1) == 0)
-                "<0.1"
-            else
-                as.character(round(x, 1))
-        },
 
         # Generate clinical interpretation content
-        .generateClinicalInterpretation = function(variables, data) {
+        .generateClinicalInterpretation = function(variables, data, excluded_vars = character(0), wt = NULL) {
+            if (is.null(wt)) wt <- private$.computeWeights(data)
             n_vars <- length(variables)
-            n_patients <- nrow(data)
-            
-            # Data completeness. Report the WORST variable, not just the mean:
-            # averaging hides a single 90%-missing column behind 20 complete ones,
-            # and the panel below (Data Quality) would then contradict this one.
-            missing_summary <- sapply(data[variables], function(x) sum(is.na(x)) / length(x) * 100)
-            # Test the UNROUNDED maximum. round(0.033, 1) is 0, so rounding before
-            # the zero test made 1 missing value in 3000 rows render "No missing
-            # values in any of the selected variables" directly under a Variable
-            # Summaries panel reading "Missing values: 1".
-            raw_max <- max(missing_summary)
-            avg_missing <- private$.fmtPercent(mean(missing_summary))
-            min_missing <- private$.fmtPercent(min(missing_summary))
-            max_missing <- private$.fmtPercent(raw_max)
+            n_patients <- wt$total
+            n_excluded <- length(excluded_vars)
+
+            # Data completeness over analyzed variables (proportions in [0, 1]).
+            # Report the WORST variable alongside range and mean so averaging
+            # never hides a heavily missing column.
+            missing_props <- sapply(data[variables], function(x) sum(wt$w[is.na(x)]) / wt$total)
+            raw_max <- max(missing_props)
+            avg_missing <- private$.formatProp(mean(missing_props), html = TRUE)
+            min_missing <- private$.formatProp(min(missing_props), html = TRUE)
+            max_missing <- private$.formatProp(raw_max, html = TRUE)
             worst_var <- paste(htmltools::htmlEscape(
-                names(missing_summary)[missing_summary == max(missing_summary)]),
+                names(missing_props)[missing_props == raw_max]),
                 collapse = ", ")
-            
-            # High-level clinical interpretation
+
+            if (!wt$weighted) {
+                one_case <- (round(n_patients) == 1)
+                pat_str <- private$.formatCount(n_patients, is_int = TRUE)
+                base_desc <- if (n_vars == 1L && one_case) {
+                    .("Analysis of 1 categorical variable from 1 case.")
+                } else if (n_vars == 1L) {
+                    glue::glue(.("Analysis of 1 categorical variable from {patients} cases."), patients = pat_str)
+                } else if (one_case) {
+                    glue::glue(.("Analysis of {n} categorical variables from 1 case."), n = n_vars)
+                } else {
+                    glue::glue(.("Analysis of {n} categorical variables from {patients} cases."), n = n_vars, patients = pat_str)
+                }
+            } else {
+                raw_n <- nrow(data)
+                raw_str <- private$.formatCount(raw_n, is_int = TRUE)
+                wt_str <- private$.formatCount(n_patients, is_int = wt$is_int)
+                base_desc <- if (n_vars == 1L && raw_n == 1L) {
+                    glue::glue(.("Analysis of 1 categorical variable from 1 row (weighted total {wt_total})."), wt_total = wt_str)
+                } else if (n_vars == 1L) {
+                    glue::glue(.("Analysis of 1 categorical variable from {raw_n} rows (weighted total {wt_total})."), raw_n = raw_str, wt_total = wt_str)
+                } else if (raw_n == 1L) {
+                    glue::glue(.("Analysis of {n} categorical variables from 1 row (weighted total {wt_total})."), n = n_vars, wt_total = wt_str)
+                } else {
+                    glue::glue(.("Analysis of {n} categorical variables from {raw_n} rows (weighted total {wt_total})."), n = n_vars, raw_n = raw_str, wt_total = wt_str)
+                }
+            }
+            if (n_excluded > 0L) {
+                excl_phrase <- if (n_excluded == 1L) {
+                    glue::glue(.("1 selected variable was excluded as empty or all-missing: {vars}."),
+                               vars = htmltools::htmlEscape(excluded_vars))
+                } else {
+                    glue::glue(.("{n} selected variables were excluded as empty or all-missing: {vars}."),
+                               n = n_excluded,
+                               vars = paste(htmltools::htmlEscape(excluded_vars), collapse = ", "))
+                }
+                base_desc <- paste(base_desc, excl_phrase)
+            }
+
+            quality_desc <- if (raw_max == 0 && n_excluded == 0L) {
+                .("No missing values in any of the selected variables.")
+            } else if (raw_max == 0 && n_excluded > 0L) {
+                if (n_excluded == 1L) {
+                    .("No missing values in the analyzed variable(s); however, 1 selected variable was 100.0% missing and was excluded (see Data Warnings).")
+                } else {
+                    glue::glue(
+                        .("No missing values in the analyzed variable(s); however, {n} selected variables were 100.0% missing and were excluded (see Data Warnings)."),
+                        n = n_excluded
+                    )
+                }
+            } else if (n_vars == 1L) {
+                base_q <- glue::glue(.("Missing values: {rate} of cases."), rate = max_missing)
+                if (n_excluded > 0L) {
+                    excl_note <- if (n_excluded == 1L) {
+                        .("1 additional selected variable was 100.0% missing and excluded (see Data Warnings).")
+                    } else {
+                        glue::glue(.("{n} additional selected variables were 100.0% missing and excluded (see Data Warnings)."), n = n_excluded)
+                    }
+                    paste(base_q, excl_note)
+                } else {
+                    base_q
+                }
+            } else {
+                base_q <- glue::glue(
+                    .("Missing values range from {min} to {max} across the analyzed variables (mean {avg}); highest: {var}."),
+                    min = min_missing, max = max_missing, avg = avg_missing,
+                    var = worst_var)
+                if (n_excluded > 0L) {
+                    excl_note <- if (n_excluded == 1L) {
+                        .("1 additional selected variable was 100.0% missing and excluded (see Data Warnings).")
+                    } else {
+                        glue::glue(.("{n} additional selected variables were 100.0% missing and excluded (see Data Warnings)."), n = n_excluded)
+                    }
+                    paste(base_q, excl_note)
+                } else {
+                    base_q
+                }
+            }
+
             interpretation <- glue::glue(
                 "<div style='padding: 20px; background-color: rgba(33, 159, 33, 0.1); border-left: 4px solid #28a745; margin: 10px 0; color: inherit;'>
                 <h4 style='margin-top: 0;'>{title}</h4>
@@ -449,89 +1119,122 @@ reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
                 </div>",
                 title = .("Clinical Summary"),
                 summary = .("Dataset Overview"),
-                desc = if (n_vars == 1) {
-                    glue::glue(.("Analysis of 1 categorical variable from {patients} cases."),
-                               patients = n_patients)
-                } else {
-                    glue::glue(.("Analysis of {n} categorical variables from {patients} cases."),
-                               n = n_vars, patients = n_patients)
-                },
+                desc = base_desc,
                 quality = .("Data Completeness"),
-                # State what was measured instead of grading it. "Excellent" is an
-                # unsupported judgement on someone's patient data, and it was
-                # driven by the MEAN, so it stayed green while one variable was
-                # 90% missing.
-                quality_desc = if (raw_max == 0) {
-                    .("No missing values in any of the selected variables.")
-                } else if (n_vars == 1) {
-                    glue::glue(.("Missing values: {rate}% of cases."), rate = max_missing)
-                } else {
-                    glue::glue(
-                        .("Missing values range from {min}% to {max}% across the selected variables (mean {avg}%); highest: {var}."),
-                        min = min_missing, max = max_missing, avg = avg_missing,
-                        var = worst_var)
-                },
+                quality_desc = quality_desc,
                 clinical_use = .("Clinical Applications"),
-                use_desc = .("These summaries are suitable for baseline characteristics tables, data quality assessment, and descriptive analysis in clinical research.")
+                use_desc = .("These descriptive summaries are suitable for baseline characteristics tables, data quality assessment, and exploratory reporting in clinical research (point counts and percentages only; compute Wilson or exact confidence intervals separately where precision bounds are required).")
             )
-            
+
             return(interpretation)
         },
-        
+
         # Generate copy-ready clinical report sentences
-        .generateReportSentences = function(variables, data) {
+        .generateReportSentences = function(variables, data, wt = NULL) {
+            if (is.null(wt)) wt <- private$.computeWeights(data)
             sentences <- c()
-            
+
             for (var in variables) {
                 var_data <- data[[var]]
-                n_total <- length(var_data)
-                n_missing <- sum(is.na(var_data))
+                n_total <- wt$total
+                n_missing <- sum(wt$w[is.na(var_data)])
                 n_valid <- n_total - n_missing
-                
-                if (n_valid > 0) {
-                    # Get frequency distribution.
-                    # which.max() silently returns the FIRST maximum, so a 50/50
-                    # split used to be published as "the most common category was
-                    # 'A'". These sentences are meant to be pasted into
-                    # manuscripts, so a tie has to be named as a tie.
-                    freq_table <- table(var_data, useNA = "no")
-                    most_common_n <- max(freq_table)
-                    most_common <- names(freq_table)[freq_table == most_common_n]
-                    most_common_pct <- scales::percent(most_common_n / n_valid, accuracy = 0.1)
 
-                    sentence <- if (length(most_common) > 1) {
-                        glue::glue(
-                            .("For {variable}, {categories} were equally the most frequent categories (n = {n} of {valid} valid cases each, {percent} each)."),
-                            variable = htmltools::htmlEscape(var),
-                            categories = paste0("'", htmltools::htmlEscape(most_common), "'", collapse = ", "),
-                            n = most_common_n,
-                            valid = n_valid,
-                            percent = most_common_pct
-                        )
+                if (n_valid > 0) {
+                    freq_table <- private$.weightedTable(var_data, wt$w)
+                    obs_freq <- freq_table[freq_table > 0]
+                    most_common_n <- max(obs_freq)
+                    most_common <- names(obs_freq)[abs(obs_freq - most_common_n) < 1e-12]
+                    most_common_pct <- private$.formatProp(most_common_n / n_valid, html = TRUE)
+                    n_str <- private$.formatCount(most_common_n, is_int = wt$is_int)
+                    valid_str <- private$.formatCount(n_valid, is_int = wt$is_int)
+                    esc_var <- htmltools::htmlEscape(var)
+                    is_frac_wt <- isTRUE(wt$weighted) && !isTRUE(wt$is_int)
+                    one_valid <- !is_frac_wt && (round(n_valid) == 1)
+
+                    sentence <- if (length(obs_freq) == 1L) {
+                        esc_cat <- htmltools::htmlEscape(most_common)
+                        if (one_valid) {
+                            glue::glue(
+                                .("For {variable}, all observed cases fell in '{category}' (n = {n} of 1 valid case, {percent})."),
+                                variable = esc_var, category = esc_cat, n = n_str, percent = most_common_pct
+                            )
+                        } else if (is_frac_wt) {
+                            glue::glue(
+                                .("For {variable}, all observed cases fell in '{category}' (n = {n} of {valid} weighted valid cases, {percent})."),
+                                variable = esc_var, category = esc_cat, n = n_str, valid = valid_str, percent = most_common_pct
+                            )
+                        } else {
+                            glue::glue(
+                                .("For {variable}, all observed cases fell in '{category}' (n = {n} of {valid} valid cases, {percent})."),
+                                variable = esc_var, category = esc_cat, n = n_str, valid = valid_str, percent = most_common_pct
+                            )
+                        }
+                    } else if (length(most_common) > 1L) {
+                        esc_cats <- paste0("'", htmltools::htmlEscape(most_common), "'", collapse = ", ")
+                        if (one_valid) {
+                            glue::glue(
+                                .("For {variable}, {categories} were equally the most frequent categories (n = {n} of 1 valid case each, {percent} each)."),
+                                variable = esc_var, categories = esc_cats, n = n_str, percent = most_common_pct
+                            )
+                        } else if (is_frac_wt) {
+                            glue::glue(
+                                .("For {variable}, {categories} were equally the most frequent categories (n = {n} of {valid} weighted valid cases each, {percent} each)."),
+                                variable = esc_var, categories = esc_cats, n = n_str, valid = valid_str, percent = most_common_pct
+                            )
+                        } else {
+                            glue::glue(
+                                .("For {variable}, {categories} were equally the most frequent categories (n = {n} of {valid} valid cases each, {percent} each)."),
+                                variable = esc_var, categories = esc_cats, n = n_str, valid = valid_str, percent = most_common_pct
+                            )
+                        }
                     } else {
-                        glue::glue(
-                            .("For {variable}, the most common category was '{category}' (n = {n} of {valid} valid cases, {percent})."),
-                            variable = htmltools::htmlEscape(var),
-                            category = htmltools::htmlEscape(most_common),
-                            n = most_common_n,
-                            valid = n_valid,
-                            percent = most_common_pct
-                        )
+                        esc_cat <- htmltools::htmlEscape(most_common)
+                        if (one_valid) {
+                            glue::glue(
+                                .("For {variable}, the most common category was '{category}' (n = {n} of 1 valid case, {percent})."),
+                                variable = esc_var, category = esc_cat, n = n_str, percent = most_common_pct
+                            )
+                        } else if (is_frac_wt) {
+                            glue::glue(
+                                .("For {variable}, the most common category was '{category}' (n = {n} of {valid} weighted valid cases, {percent})."),
+                                variable = esc_var, category = esc_cat, n = n_str, valid = valid_str, percent = most_common_pct
+                            )
+                        } else {
+                            glue::glue(
+                                .("For {variable}, the most common category was '{category}' (n = {n} of {valid} valid cases, {percent})."),
+                                variable = esc_var, category = esc_cat, n = n_str, valid = valid_str, percent = most_common_pct
+                            )
+                        }
                     }
-                    
+
                     if (n_missing > 0) {
-                        # "{n} of {total} cases" also removes the "1 cases" plural
-                        # bug without needing a singular/plural branch.
-                        missing_pct <- private$.fmtPercent(n_missing / n_total * 100)
-                        sentence <- paste(sentence,
-                                        glue::glue(.("Missing data: {n} of {total} cases ({percent}%)."),
-                                                 n = n_missing, total = n_total, percent = missing_pct))
+                        missing_pct <- private$.formatProp(n_missing / n_total, html = TRUE)
+                        miss_str <- private$.formatCount(n_missing, is_int = wt$is_int)
+                        total_str <- private$.formatCount(n_total, is_int = wt$is_int)
+                        miss_sentence <- if (!is_frac_wt && round(n_total) == 1) {
+                            glue::glue(
+                                .("Missing data: {n} of 1 case ({percent})."),
+                                n = miss_str, percent = missing_pct
+                            )
+                        } else if (is_frac_wt) {
+                            glue::glue(
+                                .("Missing data: {n} of {total} weighted cases ({percent})."),
+                                n = miss_str, total = total_str, percent = missing_pct
+                            )
+                        } else {
+                            glue::glue(
+                                .("Missing data: {n} of {total} cases ({percent})."),
+                                n = miss_str, total = total_str, percent = missing_pct
+                            )
+                        }
+                        sentence <- paste(sentence, miss_sentence)
                     }
-                    
+
                     sentences <- c(sentences, sentence)
                 }
             }
-            
+
             if (length(sentences) > 0) {
                 report_content <- glue::glue(
                     "<div style='padding: 15px; background-color: rgba(138, 155, 172, 0.06); border: 1px solid #dee2e6; border-radius: 4px; color: inherit;'>
@@ -543,7 +1246,7 @@ reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
                     </div>",
                     title = .("Copy-Ready Clinical Summary"),
                     content = paste(sentences, collapse = "<br><br>"),
-                    note = .("Copy these sentences directly into clinical reports or manuscripts.")
+                    note = .("Copy these sentences directly into clinical reports or manuscripts. Point proportions are shown without confidence intervals.")
                 )
             } else {
                 report_content <- glue::glue(
@@ -553,19 +1256,19 @@ reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
                     msg = .("No valid categorical data available for report generation.")
                 )
             }
-            
+
             return(report_content)
         },
-        
+
         # Generate about content explaining the analysis
         .generateAboutContent = function() {
             about_content <- glue::glue(
                 "<div style='padding: 20px; background-color: rgba(33, 152, 239, 0.13); border-left: 4px solid #2196f3; margin: 10px 0; color: inherit;'>
                 <h4 style='margin-top: 0;'>{title}</h4>
-                
+
                 <h5>{what_title}</h5>
                 <p>{what_desc}</p>
-                
+
                 <h5>{when_title}</h5>
                 <ul>
                 <li>{when_1}</li>
@@ -573,20 +1276,20 @@ reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
                 <li>{when_3}</li>
                 <li>{when_4}</li>
                 </ul>
-                
+
                 <h5>{how_title}</h5>
                 <ol>
                 <li>{how_1}</li>
                 <li>{how_2}</li>
                 <li>{how_3}</li>
                 </ol>
-                
+
                 <h5>{output_title}</h5>
                 <p>{output_desc}</p>
                 </div>",
                 title = .("About Categorical Variable Analysis"),
                 what_title = .("What This Analysis Does"),
-                what_desc = .("This tool generates comprehensive frequency distributions and descriptive statistics for categorical (nominal/ordinal) variables, including counts, percentages, missing value patterns, and data quality metrics."),
+                what_desc = .("This tool generates descriptive frequency distributions for categorical (nominal and ordinal) variables, including counts, valid-case percentages, missing value counts and rates, and data quality checks. It reports point counts and percentages without confidence intervals."),
                 when_title = .("When to Use This Analysis"),
                 when_1 = .("Creating baseline characteristics tables for research papers"),
                 when_2 = .("Assessing data quality and completeness before main analysis"),
@@ -597,26 +1300,27 @@ reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
                 how_2 = .("Review the variable summaries and data quality metrics"),
                 how_3 = .("Use the copy-ready sentences for clinical reports if needed"),
                 output_title = .("Outputs Provided"),
-                output_desc = .("Variable-by-variable summaries with counts and percentages, visual summary table, clinical interpretation, and copy-ready report sentences.")
+                output_desc = .("Variable-by-variable summaries with counts and valid-case percentages, visual summary table, clinical interpretation, data quality guidance, and copy-ready report sentences (for uncertainty intervals on proportions, compute Wilson or exact binomial CIs separately).")
             )
-            
+
             return(about_content)
         },
-        
+
         # Generate assumptions and data quality content
         # (static guidance; dynamic checks live in .detectMisusePatterns)
         .generateAssumptionsContent = function() {
             assumptions_content <- glue::glue(
                 "<div style='padding: 20px; background-color: rgba(255, 169, 33, 0.14); border-left: 4px solid #ff9800; margin: 10px 0; color: inherit;'>
                 <h4 style='margin-top: 0;'>{title}</h4>
-                
+
                 <h5>{data_title}</h5>
                 <ul>
                 <li>{data_1}</li>
                 <li>{data_2}</li>
                 <li>{data_3}</li>
+                <li>{data_4}</li>
                 </ul>
-                
+
                 <h5>{consider_title}</h5>
                 <ul>
                 <li>{consider_1}</li>
@@ -628,152 +1332,226 @@ reportcatClass <- if (requireNamespace('jmvcore')) R6::R6Class(
                 title = .("Data Quality & Statistical Considerations"),
                 data_title = .("Data Requirements"),
                 data_1 = .("Variables should be truly categorical (nominal or ordinal)"),
-                data_2 = .("Each category should have sufficient sample size for reliable percentages"),
-                data_3 = .("Missing data patterns should be examined for potential bias"),
-                consider_title = .("Important Considerations"),
-                consider_1 = .("Variables with more than 20 categories may need recoding for analysis"),
-                consider_2 = .("Very sparse categories (fewer than 5 cases) may need combination"),
-                consider_3 = .("High missing data rates (over 20%) require careful interpretation"),
-                consider_4 = .("Ordinal variables should maintain their natural ordering")
+                data_2 = .("Each row is counted as one independent case; if the dataset contains multiple biopsies, blocks, slides, or lesions per patient, aggregate to the patient level before reporting patient prevalence"),
+                data_3 = .("Each category should have sufficient sample size for reliable percentages (report exact counts alongside percentages, and consider confidence intervals for small cohorts)"),
+                data_4 = .("Missing data patterns should be examined for potential selection or reporting bias"),
+                consider_title = .("Important Considerations (Rule-of-Thumb Conventions)"),
+                consider_1 = .("As a convention, variables with more than 20 observed categories may benefit from recoding or grouping for readable summary tables"),
+                consider_2 = .("Observed categories with fewer than 5 cases are flagged as a rule of thumb; downstream chi-square validity depends on expected contingency cell counts (Cochran, 1954), and exact tests or penalized models are alternatives to collapsing biologically distinct categories"),
+                consider_3 = .("Missing data rates above 20% are flagged as a conventional threshold requiring careful interpretation of missingness mechanisms"),
+                consider_4 = .("Ordinal variables should maintain their natural ordering (preserved in both Variable Summaries and the Summary Table)")
             )
-            
+
             return(assumptions_content)
         },
-        
-        # Detect common misuse patterns
-        .detectMisusePatterns = function(data, variables) {
-            warnings <- c()
+
+        # Detect common misuse / data-quality patterns (returns HTML warnings
+        # plus structured variable lists for top-level jmvcore::Notice banners)
+        .detectMisusePatterns = function(data, variables, wt = NULL) {
+            if (is.null(wt)) wt <- private$.computeWeights(data)
+            warnings <- character(0)
+            decimal_vars <- character(0)
+            high_missing_vars <- character(0)
+            max_missing_rate <- 0
+            sparse_vars <- character(0)
 
             for (var in variables) {
                 var_data <- data[[var]]
+                pos_mask <- wt$w > 0
+                obs_data <- var_data[pos_mask & !is.na(var_data)]
+                n_valid_unwt <- length(obs_data)
+                n_valid_wt <- sum(wt$w[!is.na(var_data)])
+                n_levels <- length(unique(obs_data))
 
-                # Check for too many levels
-                n_levels <- length(unique(var_data[!is.na(var_data)]))
-                if (n_levels > 20) {
+                # Detect decimal numeric values coerced to factor via R wrapper
+                if (is.factor(var_data) && !is.ordered(var_data) &&
+                    is.null(attr(var_data, "values", exact = TRUE)) && n_levels > 1L) {
+                    obs_lvs <- unique(as.character(obs_data))
+                    parsed_num <- suppressWarnings(as.numeric(obs_lvs))
+                    if (all(!is.na(parsed_num) & is.finite(parsed_num)) &&
+                        any(grepl("\\.", obs_lvs))) {
+                        decimal_vars <- c(decimal_vars, var)
+                        warnings <- c(warnings, glue::glue(
+                            .("Variable '{var}' contains numeric decimal values that appear continuous. Categorical summaries treat each distinct number as a separate category; for continuous measurements, use continuous summary statistics instead."),
+                            var = htmltools::htmlEscape(var)
+                        ))
+                    }
+                }
+
+                # Check for too many levels (> 20 observed categories convention)
+                if (n_levels > 20L) {
                     warnings <- c(warnings, glue::glue(
-                        .("Variable '{var}' has {n} observed categories. Variables with more than 20 categories are usually easier to interpret after recoding."),
+                        .("Variable '{var}' has {n} observed categories. As a convention, variables with more than 20 categories are usually easier to interpret after recoding."),
                         var = htmltools::htmlEscape(var), n = n_levels
                     ))
                 }
-                
-                # Check for sparse categories
-                if (n_levels > 1) {
-                    # Count only categories that were actually OBSERVED but rare.
-                    # table() keeps declared-but-unused levels at 0, and 0 < 5, so a
-                    # factor with five declared levels of which only two occur (30
-                    # cases each - nothing rare at all) produced "3 categories with
-                    # <5 cases. Consider combining rare categories." Empty categories
-                    # cannot be combined, so the advice was unactionable.
-                    #
-                    # The count is reported against the number of observed
-                    # categories. There used to be an additional
-                    # sparse/observed > 0.3 gate that the message said nothing
-                    # about, so 2 singletons among 7 categories - two cells that
-                    # will break any chi-square or logistic model - produced no
-                    # guidance at all, and the user could not tell that apart
-                    # from having no sparse categories.
-                    freq_table <- table(var_data, useNA = "no")
+
+                # Check for constant / zero-variance variable (only 1 observed category)
+                if (n_levels == 1L) {
+                    esc_var <- htmltools::htmlEscape(var)
+                    unwt_str <- private$.formatCount(n_valid_unwt, is_int = TRUE)
+                    const_msg <- if (isTRUE(wt$weighted)) {
+                        wt_n_str <- private$.formatCount(n_valid_wt, is_int = wt$is_int)
+                        if (n_valid_unwt == 1L) {
+                            glue::glue(
+                                .("Variable '{var}' has only 1 observed category (1 unweighted valid row; weighted total {wt_n}). A constant (zero-variance) variable cannot stratify or serve as a predictor in downstream analyses."),
+                                var = esc_var, wt_n = wt_n_str
+                            )
+                        } else {
+                            glue::glue(
+                                .("Variable '{var}' has only 1 observed category ({n} unweighted valid rows; weighted total {wt_n}). A constant (zero-variance) variable cannot stratify or serve as a predictor in downstream analyses."),
+                                var = esc_var, n = unwt_str, wt_n = wt_n_str
+                            )
+                        }
+                    } else if (n_valid_unwt == 1L) {
+                        glue::glue(
+                            .("Variable '{var}' has only 1 observed category (1 valid case). A constant (zero-variance) variable cannot stratify or serve as a predictor in downstream analyses."),
+                            var = esc_var
+                        )
+                    } else {
+                        glue::glue(
+                            .("Variable '{var}' has only 1 observed category ({n} valid cases). A constant (zero-variance) variable cannot stratify or serve as a predictor in downstream analyses."),
+                            var = esc_var, n = unwt_str
+                        )
+                    }
+                    warnings <- c(warnings, const_msg)
+                }
+
+                # Check for sparse observed categories (< 5 unweighted cases rule of thumb)
+                if (n_levels > 1L) {
+                    freq_table <- table(obs_data, useNA = "no")
                     observed <- freq_table[freq_table > 0]
                     sparse_categories <- sum(observed < 5)
-                    if (sparse_categories > 0) {
+                    if (sparse_categories > 0L) {
+                        sparse_vars <- c(sparse_vars, var)
                         warnings <- c(warnings, glue::glue(
-                            .("Variable '{var}' has {n} of {total} observed categories with fewer than 5 cases. Sparse cells make chi-square and regression estimates unstable; consider combining rare categories."),
+                            .("Variable '{var}' has {n} of {total} observed categories with fewer than 5 cases. Sparse cells can lead to low expected cell counts in downstream chi-square tests (Cochran, 1954) or unstable regression estimates; consider exact tests, penalized models, or combining rare categories where clinically appropriate."),
                             var = htmltools::htmlEscape(var),
                             n = sparse_categories,
                             total = length(observed)
                         ))
                     }
                 }
-                
-                # Check missing data rate
-                missing_rate <- sum(is.na(var_data)) / length(var_data)
+
+                # Check missing data rate (> 20% rule-of-thumb threshold)
+                missing_rate <- sum(wt$w[is.na(var_data)]) / wt$total
                 if (missing_rate > 0.2) {
+                    high_missing_vars <- c(high_missing_vars, var)
+                    if (missing_rate > max_missing_rate) max_missing_rate <- missing_rate
                     warnings <- c(warnings, glue::glue(
-                        .("Variable '{var}' has {rate}% missing data. High missing rates may indicate data quality issues."),
-                        var = htmltools::htmlEscape(var), rate = round(missing_rate * 100, 1)
+                        .("Variable '{var}' has {rate} missing data (above the 20% rule-of-thumb threshold). High missing rates may indicate data quality issues or selection bias."),
+                        var = htmltools::htmlEscape(var),
+                        rate = private$.formatThresholdRate(missing_rate, threshold = 0.2, html = TRUE)
                     ))
                 }
             }
-            
-            return(warnings)
+
+            list(
+                warnings = warnings,
+                decimal_vars = decimal_vars,
+                high_missing_vars = high_missing_vars,
+                max_missing_rate = max_missing_rate,
+                sparse_vars = sparse_vars
+            )
         },
 
 
-        # Fallback with gtExtras-style appearance for categorical data
-        .gtExtras_style_fallback_cat = function(dataset, var_list, reason = NULL) {
-            # Get categorical variables only
+        # Fallback with gt-styled appearance for categorical data
+        .gtExtras_style_fallback_cat = function(dataset, var_list, reason = NULL, wt = NULL) {
+            if (is.null(wt)) wt <- private$.computeWeights(dataset)
             cat_vars <- var_list[sapply(dataset[var_list], function(x) is.factor(x) || is.character(x))]
-            
+
             if (length(cat_vars) == 0) {
-                return(htmltools::HTML(glue::glue("<p>{msg}</p>", 
+                return(htmltools::HTML(glue::glue("<p>{msg}</p>",
                     msg = .("No categorical variables available for summary table."))))
             }
-            
-            # Calculate comprehensive summary statistics for categorical data.
-            # Variable names and level labels are html-escaped here, and the
-            # two columns are passed through gt with escape = FALSE below, so
-            # the escaping is this module's own (not gt's version-dependent
-            # body-cell behaviour) and is never applied twice.
+
+            n_v <- length(cat_vars)
+            type_vec <- character(n_v)
+            valid_vec <- character(n_v)
+            miss_vec <- character(n_v)
+            levels_vec <- character(n_v)
+            mode_vec <- character(n_v)
+            mode_n_vec <- character(n_v)
+
+            for (i in seq_len(n_v)) {
+                x <- dataset[[cat_vars[i]]]
+                type_vec[i] <- if (is.ordered(x)) .("ordinal") else .("nominal")
+                x_fac <- if (is.factor(x)) x else as.factor(x)
+                tbl_w <- private$.weightedTable(x_fac, wt$w)
+
+                n_valid <- sum(wt$w[!is.na(x_fac)])
+                n_miss <- sum(wt$w[is.na(x_fac)])
+                n_decl <- nlevels(x_fac)
+                n_obs <- sum(tbl_w > 0)
+
+                valid_vec[i] <- private$.formatCount(n_valid, is_int = wt$is_int)
+                miss_vec[i] <- sprintf(
+                    "%s (%s)",
+                    private$.formatCount(n_miss, is_int = wt$is_int),
+                    private$.formatProp(n_miss / wt$total, html = TRUE)
+                )
+                levels_vec[i] <- if (n_obs < n_decl) sprintf("%d / %d", n_obs, n_decl) else as.character(n_decl)
+
+                if (length(tbl_w) == 0L || max(tbl_w) <= 0) {
+                    mode_vec[i] <- ""
+                    mode_n_vec[i] <- "0"
+                } else {
+                    mx <- max(tbl_w)
+                    mode_vec[i] <- paste(
+                        htmltools::htmlEscape(names(tbl_w)[abs(tbl_w - mx) < 1e-12]),
+                        collapse = ", "
+                    )
+                    mode_n_vec[i] <- private$.formatCount(mx, is_int = wt$is_int)
+                }
+            }
+
             summary_stats <- data.frame(
                 Variable = htmltools::htmlEscape(cat_vars),
-                Type = rep(.("categorical"), length(cat_vars)),
-                N = sapply(dataset[cat_vars], function(x) sum(!is.na(x))),
-                Missing = sapply(dataset[cat_vars], function(x) sum(is.na(x))),
-                # Declared levels, matching catsummary (nrow of table(as.factor(x)))
-                # and .create_simple_cat_summary_table (length(levels(x))). This
-                # column used to count OBSERVED levels only, so a factor with an
-                # unused level read "3 levels" in the headline and "2" here.
-                Levels = sapply(dataset[cat_vars], function(x) nlevels(as.factor(x))),
-                Most_Common = sapply(dataset[cat_vars], function(x) {
-                    tbl <- table(x, useNA = "no")
-                    if (length(tbl) == 0) return("")
-                    # Name every tied mode rather than letting which.max pick the
-                    # first level in factor order and present it as the winner.
-                    paste(htmltools::htmlEscape(names(tbl)[tbl == max(tbl)]), collapse = ", ")
-                }),
-                Most_Common_N = sapply(dataset[cat_vars], function(x) {
-                    tbl <- table(x, useNA = "no")
-                    if (length(tbl) > 0) max(tbl) else 0
-                }),
+                Type = type_vec,
+                N = valid_vec,
+                Missing = miss_vec,
+                Levels = levels_vec,
+                Most_Common = mode_vec,
+                Most_Common_N = mode_n_vec,
                 stringsAsFactors = FALSE
             )
-            
-            # Create gtExtras-style table for categorical data
-            gt_table <- summary_stats %>%
-                gt::gt() %>%
-                gt::fmt_passthrough(columns = c("Variable", "Most_Common"), escape = FALSE) %>%
-                gt::tab_header(
-                    title = gt::md(glue::glue("**{title}**", title = .("Categorical Variables Summary"))),
-                    subtitle = gt::md(glue::glue("*{subtitle}*", subtitle = .("Comprehensive statistics for categorical variables")))
-                ) %>%
-                gt::cols_label(
-                    Variable = .("Variable"),
-                    Type = .("Type"),
-                    N = .("N"),
-                    Missing = .("Missing"),
-                    Levels = .("Levels"),
-                    Most_Common = .("Most Common"),
-                    Most_Common_N = .("Count")
-                ) %>%
-                gt::tab_style(
-                    style = gt::cell_fill(color = "#f8f9fa"),
-                    locations = gt::cells_column_labels()
-                ) %>%
-                gt::tab_style(
-                    style = gt::cell_text(weight = "bold"),
-                    locations = gt::cells_column_labels()
-                ) %>%
-                gt::opt_stylize(style = 6, color = "blue") %>%
-                gt::tab_options(
-                    table.font.size = 12,
-                    heading.title.font.size = 16,
-                    heading.subtitle.font.size = 12
-                )
-            
-            # Convert to HTML using the documented gt API (same as primary path),
-            # prefixed with the fallback notice.
-            return(htmltools::HTML(paste0(private$.fallbackNotice(reason), gt::as_raw_html(gt_table))))
+
+            dom_id <- private$.tableDomId("reportcat-fallback", cat_vars)
+            html_raw <- private$.withPreservedSeed({
+                gt_table <- summary_stats |>
+                    gt::gt(id = dom_id) |>
+                    gt::fmt_passthrough(columns = c("Variable", "Missing", "Most_Common"), escape = FALSE) |>
+                    gt::tab_header(
+                        title = gt::md(glue::glue("**{title}**", title = .("Categorical Variables Summary"))),
+                        subtitle = gt::md(glue::glue("*{subtitle}*", subtitle = .("Comprehensive statistics for categorical variables")))
+                    ) |>
+                    gt::cols_label(
+                        Variable = .("Variable"),
+                        Type = .("Type"),
+                        N = .("Valid N"),
+                        Missing = .("Missing"),
+                        Levels = .("Levels (Obs / Decl)"),
+                        Most_Common = .("Most Common"),
+                        Most_Common_N = .("Count")
+                    ) |>
+                    gt::tab_source_note(
+                        .("Valid N counts non-missing cases; Missing shows count and percentage of all rows. Levels reports observed / declared levels when unobserved levels are present.")
+                    ) |>
+                    gt::opt_stylize(style = 6, color = "blue") |>
+                    gt::tab_style(
+                        style = gt::cell_text(weight = "bold"),
+                        locations = gt::cells_column_labels()
+                    ) |>
+                    gt::tab_options(
+                        table.font.size = 12,
+                        heading.title.font.size = 16,
+                        heading.subtitle.font.size = 12
+                    )
+                gt::as_raw_html(gt_table)
+            })
+
+            return(htmltools::HTML(paste0(private$.fallbackNotice(reason), html_raw)))
         }
     )
 )
-

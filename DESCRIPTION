@@ -1,8 +1,8 @@
 Type: Package
 Package: ClinicoPathDescriptives
 Title: Descriptive Analysis for Clinicopathological Research
-Version: 1.1.6
-Date: 2026-11-23
+Version: 1.2.0
+Date: 2026-12-05
 Authors@R: person(given = "Serdar", family = "Balci", role = c("aut",
  "cre", "cph"), email = "serdarbalci@serdarbalci.com", comment =
  c(ORCID = "0000-0002-7852-3851"))
@@ -79,7 +79,8 @@ Imports:
     viridis,
     visdat,
     vtree,
-    withr
+    withr,
+    patchwork
 Suggests: 
     testthat,
     yaml

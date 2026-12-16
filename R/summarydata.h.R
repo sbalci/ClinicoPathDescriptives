@@ -97,7 +97,12 @@ summarydataResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                     "ClinicoPathJamoviModule",
                     "gt",
                     "gtExtras",
-                    "moments"))
+                    "moments",
+                    "ShapiroWilk1965",
+                    "Royston1995",
+                    "tukey1977",
+                    "HyndmanFan1996",
+                    "JoanesGill1998"))
             self$add(jmvcore::Preformatted$new(
                 options=options,
                 name="notices",
@@ -105,6 +110,7 @@ summarydataResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 clearWith=list(
                     "vars",
                     "distr",
+                    "outliers",
                     "decimal_places")))
             self$add(jmvcore::Html$new(
                 options=options,
@@ -149,7 +155,7 @@ summarydataResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 options=options,
                 name="outlierReport",
                 title="Outlier Detection Results",
-                visible="(outliers)",
+                visible="(length(vars) > 0 && outliers)",
                 clearWith=list(
                     "vars",
                     "outliers",
@@ -158,7 +164,7 @@ summarydataResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                 options=options,
                 name="reportSentences",
                 title="Draft Statistical Summary",
-                visible="(report_sentences)",
+                visible="(length(vars) > 0 && report_sentences)",
                 clearWith=list(
                     "vars",
                     "report_sentences",
@@ -183,7 +189,7 @@ summarydataBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "ClinicoPathDescriptives",
                 name = "summarydata",
-                version = c(1,1,6),
+                version = c(1,2,0),
                 options = options,
                 results = summarydataResults$new(options=options),
                 data = data,
@@ -193,15 +199,16 @@ summarydataBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 pause = NULL,
                 completeWhenFilled = FALSE,
                 requiresMissings = FALSE,
-                weightsSupport = 'auto')
+                weightsSupport = 'none')
         }))
 
 #' Summary of Continuous Variables
 #'
-#' This module generates descriptive statistics for continuous variables.
-#' It provides both a textual summary and a visually appealing summary table.
-#' Optionally, you can enable distribution diagnostics to examine normality, 
-#' skewness, and kurtosis.
+#' Generate unweighted per-row descriptive statistics (mean, standard 
+#' deviation, median, interquartile range, and observed minimum/maximum) and a 
+#' visual summary table for continuous variables, with optional Type-1 
+#' distribution diagnostics (Shapiro-Wilk test, skewness, kurtosis), 1.5 x IQR 
+#' outlier screening, and draft statistical summary sentences.
 #' 
 #'
 #' @examples
@@ -216,16 +223,20 @@ summarydataBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'}
 #' @param data The data as a data frame.
 #' @param vars A character vector naming the numeric variables from
-#'   \code{data} to summarize. Until at least one variable is selected, the
-#'   analysis shows a welcome panel with instructions instead of results.
+#'   \code{data} to summarize. In jamovi, an empty selection shows a welcome
+#'   panel with instructions; in programmatic R calls with a non-empty data
+#'   frame, supply at least one numeric variable name (jmvcore rejects a
+#'   zero-column selection on non-empty data; call with \code{data =
+#'   data.frame(), vars = NULL} to inspect the welcome state).
 #' @param distr If TRUE, additional distribution diagnostics (Shapiro-Wilk
 #'   test, skewness, and kurtosis) will be computed and explained.
 #' @param decimal_places Number of decimal places to display for statistical
-#'   measures. Default of 2 aligns with standard laboratory reporting. Governs
-#'   the text summary, the skewness and kurtosis values, the visual summary
-#'   table, the outlier report and the draft statistical summary. P-values are
-#'   normally shown to 3 decimal places; additional digits are retained near
-#'   0.05 when needed to preserve the test decision.
+#'   measures. Default of 2 is a general-purpose starting value; adjust to match
+#'   measurement precision (typically one decimal place beyond raw
+#'   measurements). Governs the text summary, the skewness and kurtosis values,
+#'   the visual summary table, the outlier report and the draft statistical
+#'   summary. P-values are normally shown to 3 decimal places; additional digits
+#'   are retained near 0.05 when needed to preserve the test decision.
 #' @param outliers If TRUE, flag observations outside the 1.5 x IQR fences as
 #'   potential outliers. Helpful for quality control and identifying possible
 #'   data entry errors or genuine extreme values that need contextual review.
