@@ -11,10 +11,6 @@ msgstr ""
 "Language: en\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
 
-#: R/dataquality.b.R
-msgid "- may represent true biological variation"
-msgstr ""
-
 #: R/benford.b.R
 msgid "... and {more} more (showing the first {shown} of {total})"
 msgstr ""
@@ -292,10 +288,6 @@ msgid "{label}; not reliable at N={n}"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "{label}: {pct}% unique values ({nuniq}/{ncomp})"
-msgstr ""
-
-#: R/checkdata.b.R
 msgid "{level} - appropriate for ratio scale data"
 msgstr ""
 
@@ -303,14 +295,6 @@ msgstr ""
 msgid ""
 "{level} - caution: negative values present; CV assumes a ratio scale with a "
 "true zero"
-msgstr ""
-
-#: R/checkdata.b.R
-msgid "{level} outlier rate: {n} outliers ({pct}% of complete cases)"
-msgstr ""
-
-#: R/summarydata.b.R
-msgid "{level}: {title}: {content}"
 msgstr ""
 
 #: R/reportcat.b.R
@@ -790,36 +774,6 @@ msgstr "{percent} of cases have at least one missing value"
 msgid "{rest}, and {last}"
 msgstr ""
 
-#: R/checkdata.b.R
-msgid ""
-"{severity} (flagged by {k} of {m} capable methods; magnitude by {basis} on "
-"the {trans} scale)"
-msgstr ""
-
-#: R/checkdata.b.R
-msgid "{severity} (flagged by {k} of {m} capable methods; magnitude by {basis})"
-msgstr ""
-
-#: R/checkdata.b.R
-msgid ""
-"{severity} (flagged by {k} of {m} methods; magnitude by {basis} on the "
-"{trans} scale)"
-msgstr ""
-
-#: R/checkdata.b.R
-msgid "{severity} (flagged by {k} of {m} methods; magnitude by {basis})"
-msgstr ""
-
-#: R/checkdata.b.R
-msgid ""
-"{severity} (flagged by {k} of 1 capable method; magnitude by {basis} on the "
-"{trans} scale)"
-msgstr ""
-
-#: R/checkdata.b.R
-msgid "{severity} (flagged by {k} of 1 capable method; magnitude by {basis})"
-msgstr ""
-
 #: R/outlierdetection.b.R
 msgid "{specificMethod} (analyzing each variable independently)"
 msgstr ""
@@ -838,8 +792,8 @@ msgid ""
 "nothing to list here."
 msgstr ""
 
-#: R/summarydata.b.R
-msgid "{title}: {content}"
+#: R/utils-native-notices.R
+msgid "{title}: {detail}"
 msgstr ""
 
 #: R/alluvial.b.R
@@ -1408,8 +1362,8 @@ msgstr ""
 #: R/outlierdetection.b.R
 msgid ""
 "<strong>About Robust Mahalanobis Distance (OGK):</strong> this method "
-"computes Orthogonalized Gnanadesikan-Kettenring (OGK) distances on "
-"standardized singular vectors via bigutilsr against a chi-square cut-off, "
+"computes Orthogonalized Gnanadesikan-Kettenring (OGK) distances (Maronna & "
+"Zamar, 2002) on standardized singular vectors against a chi-square cut-off, "
 "without a tail-truncation consistency correction. On clean multivariate "
 "normal data it flags more false positives than classical Mahalanobis "
 "distance (roughly 6-7 times the nominal 0.1% rate at n = 200) and is not "
@@ -1743,15 +1697,6 @@ msgstr ""
 msgid ""
 "<strong>Method Documentation:</strong> Detailed interpretation and citation "
 "guidance"
-msgstr ""
-
-#: R/outlierdetection.b.R
-msgid ""
-"<strong>Method Not Available:</strong> Robust Mahalanobis distance is "
-"computed through the bigutilsr package, which is not available in this "
-"session, so this run cannot produce a result. Choose <em>Minimum covariance "
-"determinant (MCD)</em> for a robust multivariate distance, or "
-"<em>Mahalanobis distance</em> for the classical one."
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -2347,6 +2292,10 @@ msgstr ""
 msgid "About Categorical Variable Analysis"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "About Data Quality Assessment"
+msgstr ""
+
 #: R/tableone.b.R
 msgid "About Table One"
 msgstr ""
@@ -2499,6 +2448,10 @@ msgstr ""
 msgid "Additional Outputs"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Additional recommendations"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "Address cumulative missingness:"
 msgstr ""
@@ -2595,6 +2548,10 @@ msgstr ""
 #: alluvial/ui[3].label
 #: crosstable/ui[2].label
 msgid "Advanced"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Advanced Options"
 msgstr ""
 
 #: checkdata/ui[2].label
@@ -2915,11 +2872,6 @@ msgstr ""
 msgid "Analysis Interpretation Guide"
 msgstr ""
 
-#: R/outlierdetection.b.R
-#: outlierdetection/results/warnings.title
-msgid "Analysis Messages"
-msgstr ""
-
 #: R/reportcat.b.R
 msgid "Analysis of {n} categorical variables from {patients} cases."
 msgstr ""
@@ -3040,6 +2992,20 @@ msgstr ""
 msgid "Annotated UpSet Plot"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Applies hard-coded plausibility ranges for five implemented clinical "
+"measurements (age, weight, height, hemoglobin, creatinine); units use "
+"explicit unit labels in the variable name when present or are otherwise "
+"inferred from the data median"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Apply log or square root transformations before outlier detection for "
+"right-skewed distributions (common in lab values)"
+msgstr ""
+
 #: alluvial/options/sankeyStyle.description.jamovi
 msgid "Apply Sankey diagram styling (narrow nodes, sigmoid curves)."
 msgstr ""
@@ -3082,14 +3048,6 @@ msgstr ""
 msgid ""
 "Arrange variables in logical order (e.g., temporal sequence: Grade, Stage, "
 "Response)"
-msgstr ""
-
-#: crosstable/options/sty/arsenal.title
-msgid "arsenal"
-msgstr ""
-
-#: tableone/options/sty/t3.title
-msgid "arsenal (Comprehensive descriptive table)"
 msgstr ""
 
 #: R/tableone.b.R
@@ -3136,7 +3094,19 @@ msgid "Assessment"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid "Assessment Components"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Assessment Date: {date}"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "Assessment Dimensions:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Assumes approximate normality:"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -3649,6 +3619,10 @@ msgstr ""
 msgid "Calculate unique members per set."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Cannot definitively prove MCAR/MAR/MNAR:"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "Cannot predict outcomes if predictor doesn't vary"
 msgstr ""
@@ -3727,6 +3701,10 @@ msgstr ""
 msgid "categorical"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Categorical data assessment"
+msgstr ""
+
 #: R/agepyramid.b.R
 msgid "Categorical variable (typically binary: Male/Female)"
 msgstr ""
@@ -3764,6 +3742,10 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Categorical: {kind}"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Categorical/Factor"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -3814,6 +3796,18 @@ msgid ""
 "categories; balance and category-count labels are descriptive rules of thumb."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Category Balance: Good"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Category Balance: Moderate imbalance detected"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Category Balance: Severe imbalance detected"
+msgstr ""
+
 #: categorize/results/freqTable.title
 msgid "Category Frequencies"
 msgstr ""
@@ -3852,6 +3846,10 @@ msgid ""
 "rejections (heavy tails or multimodality can also inflate rejections)."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Caution: Analysis may produce unreliable results"
+msgstr ""
+
 #: checkdata/results/caveatsAssumptions.title
 msgid "Caveats & Assumptions"
 msgstr ""
@@ -3883,6 +3881,10 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Central tendency (SD non-finite)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Central Tendency: Mean = {mean}, Median = {median}"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -4245,6 +4247,21 @@ msgstr ""
 msgid "Clinical applications:"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Clinical Checks"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Clinical checks use whole-word matching on variable names for five "
+"implemented rules ('age', 'weight', 'height', 'hemoglobin', 'creatinine'); "
+"non-standard naming may skip a check"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "CLINICAL CHECKS: Hard-coded plausibility ranges may not suit all populations."
+msgstr ""
+
 #: R/venn.b.R
 msgid "Clinical Considerations:"
 msgstr ""
@@ -4271,6 +4288,12 @@ msgstr ""
 
 #: checkdata/options/clinicalValidation.title
 msgid "Clinical plausibility checks"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Clinical plausibility checks raised {n} flag(s) - one per check that failed, "
+"not one per value."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -4322,6 +4345,7 @@ msgid "Clinical Summary"
 msgstr ""
 
 #: chisqposttest/options/showClinicalSummary.title
+#: crosstable/options/sty/finalfit.title
 #: venn/options/clinicalSummary.title
 msgid "Clinical summary"
 msgstr ""
@@ -4339,7 +4363,27 @@ msgid "Clinical Use Cases"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid "Clinical Validation Limitations"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Clinical Validation:"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "Clinical Validation: {kind}"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "CLINICAL VALIDATION: Review data collection procedures"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "CLINICAL VALIDATION: Verify measurement units and clinical plausibility"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Clinical/domain expertise for context"
 msgstr ""
 
 #: package/analyses/chisqposttest.menuSubgroup
@@ -4403,6 +4447,12 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Coefficient of Variation (%)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Coefficient of variation only appropriate for ratio-scale data with "
+"meaningful zero; suppressed when |mean| < threshold to avoid instability"
 msgstr ""
 
 #: R/agepyramid.b.R
@@ -4577,6 +4627,10 @@ msgstr ""
 msgid "Complete cases: {complete}/{total} ({pct}%)"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Complete Cases: {n} ({pct}%)"
+msgstr ""
+
 #: R/tableone.b.R
 msgid "Complete data were available for all cases."
 msgstr ""
@@ -4587,6 +4641,14 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid "Complete-case analysis:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Completeness assessment"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Completeness Grade:"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -4621,8 +4683,16 @@ msgstr ""
 msgid "Composite score threshold"
 msgstr ""
 
+#: crosstable/options/sty/arsenal.title
+msgid "Comprehensive comparison"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "Comprehensive data quality analysis with visual exploration capabilities"
+msgstr ""
+
+#: tableone/options/sty/t3.title
+msgid "Comprehensive descriptive table"
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -4756,6 +4826,12 @@ msgid ""
 msgstr ""
 
 #: R/checkdata.b.R
+msgid ""
+"Consensus outlier detection identified {n} potential outliers ({pct}% of "
+"non-missing cases)."
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "Consensus outliers (>=2 methods)"
 msgstr ""
 
@@ -4773,12 +4849,20 @@ msgstr ""
 msgid "Consider alternative data quality checks for small samples"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Consider as baseline for quality monitoring"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "Consider case series or qualitative analysis instead"
 msgstr ""
 
 #: R/venn.b.R
 msgid "Consider clinical context when interpreting patterns"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "consider collecting additional data"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -4843,12 +4927,20 @@ msgstr ""
 msgid "Consider sampling strategy or analysis method"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Consider sensitivity analyses for robust conclusions"
+msgstr ""
+
 #: R/outlierdetection.b.R
 msgid "Consider sensitivity analyses with/without outliers"
 msgstr ""
 
 #: R/chisqposttest.b.R
 msgid "Consider using Fisher's exact test for more reliable results."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Consider whether data can be salvaged or need re-collection"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -4871,8 +4963,14 @@ msgstr ""
 msgid "Constant (Zero-Variance) Variables"
 msgstr ""
 
+#: R/outlierdetection.b.R
+msgid ""
+"Constant or non-finite variable prevents standardization for OGK robust "
+"Mahalanobis distance."
+msgstr ""
+
 #: R/checkdata.b.R
-msgid "Constant value detected"
+msgid "Constant value detected: {pct}% unique values ({nuniq}/{ncomp})"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -4881,6 +4979,22 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Constant: 1 distinct value across {n} complete observations"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Consult with data management or statistician"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Consult with senior investigator before proceeding"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Context matters:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Context-specific ranges:"
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -5182,6 +5296,12 @@ msgstr ""
 msgid "Critical limitations:"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"CRITICAL REMINDER: This is an automated SCREENING tool to identify potential "
+"issues."
+msgstr ""
+
 #: R/chisqposttest.b.R
 msgid "Critical Value"
 msgstr ""
@@ -5198,6 +5318,13 @@ msgstr ""
 
 #: R/chisqposttest.b.R
 msgid "Critical: %.0f%% of cells have expected counts < 1"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"CRITICAL: Automated quality assessment is a starting point, not a substitute "
+"for statistical and clinical judgment. Always combine algorithmic screening "
+"with expert review before making data cleaning decisions."
 msgstr ""
 
 #: R/crosstable.b.R
@@ -5336,12 +5463,24 @@ msgstr ""
 msgid "Customizable bin width:"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "CV calculation:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "CV CALCULATION: Suppressed when |mean| < {min_mean} to avoid instability."
+msgstr ""
+
 #: alluvial/options/colorPalette/dark2.title
 msgid "Dark2"
 msgstr ""
 
 #: venn/options/edgeLineType/dashed.title
 msgid "Dashed"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Data appears suitable for planned analyses"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -5383,6 +5522,10 @@ msgstr ""
 
 #: R/chisqposttest.b.R
 msgid "Data Input Options:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Data likely suitable for analysis with documented limitations"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -5434,6 +5577,10 @@ msgstr ""
 msgid "Data Quality Assessment"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Data quality assessment for '{var}'"
+msgstr ""
+
 #: R/tableone.b.R
 #: package/datasets/DataQualityCheck.name
 msgid "Data Quality Check"
@@ -5443,6 +5590,11 @@ msgstr ""
 msgid "Data quality check not performed"
 msgstr "Data quality check not performed"
 
+#: R/checkdata.b.R
+msgid "Data quality issues may affect analysis validity"
+msgstr ""
+
+#: R/checkdata.b.R
 #: dataquality/results/text.title
 msgid "Data Quality Summary"
 msgstr ""
@@ -5508,10 +5660,6 @@ msgstr ""
 
 #: R/outlierdetection.b.R
 msgid "Data validation passed. Analysis can proceed."
-msgstr ""
-
-#: R/outlierdetection.b.R
-msgid "Data Validation Summary"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -5663,6 +5811,14 @@ msgstr ""
 msgid "Definition:"
 msgstr ""
 
+#: R/outlierdetection.b.R
+msgid "Degenerate robust scale in OGK distance computation."
+msgstr ""
+
+#: R/outlierdetection.b.R
+msgid "Degenerate robust scale in OGK estimation."
+msgstr ""
+
 #: venn/options/sortBy/degree.title
 msgid "Degree"
 msgstr ""
@@ -5715,6 +5871,18 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
+#: package.description
+msgid ""
+"Descriptive analysis and data quality functions from the ClinicoPath jamovi "
+"module for clinicopathological research. Helps researchers generate natural "
+"language summaries, Table One summaries, cross tables with statistical "
+"tests, data-quality and outlier diagnostics, continuous-variable "
+"categorizations, and descriptive plots (age pyramids, alluvial diagrams, "
+"variable trees, and Venn/UpSet diagrams). For comments, suggestions, feature "
+"requests or reporting bugs, please open an issue at "
+"<https://github.com/sbalci/ClinicoPathJamoviModule/issues/>."
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "Descriptive only; avoid complex inference"
 msgstr ""
@@ -5726,22 +5894,11 @@ msgid ""
 msgstr ""
 
 #: tableone/results/tablestyle3.title
-msgid "Descriptive Table (arsenal)"
+msgid "Descriptive Table (Comprehensive)"
 msgstr ""
 
 #: package.title
 msgid "Descriptives Functions for Clinicopathological Research"
-msgstr ""
-
-#: package.description
-msgid ""
-"Descriptives Functions for Clinicopathological Research Descriptive "
-"functions from ClinicoPath jamovi module. ClinicoPath help researchers to "
-"generate natural language summaries of their dataset, generate cross tables "
-"with statistical tests, and survival analysis with survival tables, survival "
-"plots, and natural language summaries. For comments, suggestions, feature "
-"requests or reporting bugs, please open an issue at "
-"<https://github.com/sbalci/ClinicoPathJamoviModule/issues/>."
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -5922,8 +6079,16 @@ msgstr ""
 msgid "Distribution analysis"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Distribution Analysis:"
+msgstr ""
+
 #: R/reportcat.b.R
 msgid "Distribution and missing value analysis"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Distribution assessment"
 msgstr ""
 
 #: R/reportcat.b.R
@@ -5959,6 +6124,20 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
+"Distribution shape is summarized by the moment coefficient of skewness with "
+"rule-of-thumb bands (|skew| < 0.5 approximately symmetric, < 1 moderately "
+"skewed, otherwise highly skewed). These bands are descriptive, not a test, "
+"and a value inside a band is not evidence that the distribution is normal. "
+"Use Q-Q plots, a formal test elsewhere in jamovi, and domain knowledge when "
+"normality actually matters"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Distribution Shape:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
 "Distribution statistics are computed for numeric and for factor/character "
 "variables only."
 msgstr ""
@@ -5983,6 +6162,14 @@ msgstr ""
 msgid "Do not delete automatically:"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Document all cleaning decisions and rationale"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Document all quality decisions and cleaning actions with justification"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "Document any data transformations or exclusions in your analysis plan"
 msgstr ""
@@ -5999,6 +6186,10 @@ msgstr ""
 msgid "Document outlier handling procedures for transparency"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Document this quality assessment in study methods"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "Document:"
 msgstr ""
@@ -6008,7 +6199,7 @@ msgid "Dominance Warning (% in modal category)"
 msgstr ""
 
 #: R/dataquality.b.R
-msgid "Don't automatically delete outliers"
+msgid "Don't automatically delete outliers:"
 msgstr ""
 
 #: venn/options/edgeLineType/dotdash.title
@@ -6235,16 +6426,16 @@ msgid ""
 "group), not total row count N"
 msgstr ""
 
-#: R/checkdata.b.R
-msgid "Elevated"
-msgstr ""
-
 #: R/dataquality.b.R
 msgid "Elevated Outlier Proportion (>5% Outside Tukey 1.5×IQR Fences)"
 msgstr ""
 
 #: R/checkdata.b.R
 msgid "elevated outlier rate (5-10%)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Elevated outlier rate: {n} outliers ({pct}% of complete cases)"
 msgstr ""
 
 #: venn/options/shapeType/ellipse.title
@@ -6372,11 +6563,7 @@ msgstr ""
 msgid "Equal-Tailed Interval method"
 msgstr ""
 
-#: R/benford.b.R
-#: R/categorize.b.R
 #: R/dataquality.b.R
-#: R/summarydata.b.R
-#: R/vartree.b.R
 #: crosstable/results/errorNotice.title
 msgid "Error"
 msgstr ""
@@ -6416,19 +6603,6 @@ msgstr ""
 msgid "Error:"
 msgstr ""
 
-#: R/alluvial.b.R
-#: R/crosstable.b.R
-msgid "ERROR: {title}"
-msgstr ""
-
-#: R/agepyramid.b.R
-msgid "Error: {title}"
-msgstr ""
-
-#: R/venn.b.R
-msgid "ERROR: %s"
-msgstr ""
-
 #: R/benford.b.R
 msgid ""
 "Error: Insufficient data for Benford's Law analysis. This test requires at "
@@ -6442,12 +6616,14 @@ msgid ""
 "analyzed. Please ensure your selected variable contains valid numeric data."
 msgstr ""
 
-#: R/outlierdetection.b.R
-msgid "Errors (Analysis Stopped)"
-msgstr ""
-
 #: R/dataquality.b.R
 msgid "estimates may be unstable"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Even low missing percentages can bias results if missingness is related to "
+"outcome (MNAR)"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -6523,7 +6699,9 @@ msgid "Exact matches across many variables may indicate copy-paste errors"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "exact runs test"
+msgid ""
+"Examines completeness, missing data patterns, and heuristic assessment of "
+"potential mechanisms (MCAR/MAR/MNAR) using runs test when sample size permits"
 msgstr ""
 
 #: package/datasets/HistopathologyDataIncludingAnalysis.description
@@ -6585,7 +6763,15 @@ msgid "Excellent - Complete data"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid "Excellent (90-100)"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "Excellent completeness"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Excellent quality - minimal issues, suitable for standard analysis"
 msgstr ""
 
 #: tableone/options/excl.description.jamovi
@@ -6799,6 +6985,10 @@ msgstr ""
 msgid "Factor variables: {count} (categorical analysis ready)"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Fair (70-79)"
+msgstr ""
+
 #: venn/results/summary.columns.title
 msgid "False Count"
 msgstr ""
@@ -6872,6 +7062,10 @@ msgstr ""
 msgid "Few observations behind each band"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Few quality concerns based on automated checks"
+msgstr ""
+
 #: R/summarydata.b.R
 msgid ""
 "Fewer than 4 non-missing observations, so the IQR fences could not be "
@@ -6937,12 +7131,12 @@ msgstr ""
 msgid "Filter data:"
 msgstr ""
 
-#: R/agepyramid.b.R
-msgid "Final observations"
+#: R/checkdata.b.R
+msgid "Final data quality decisions MUST incorporate:"
 msgstr ""
 
-#: crosstable/options/sty/finalfit.title
-msgid "finalfit"
+#: R/agepyramid.b.R
+msgid "Final observations"
 msgstr ""
 
 #: R/crosstable.b.R
@@ -7059,6 +7253,64 @@ msgstr ""
 
 #: chisqposttest/options/residualsCriterion/fixed.title
 msgid "Fixed cutoff"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Flag categories occurring in <X% of observations (important for chi-squared "
+"test assumptions and modeling stability)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "flagged by {k} of {m} capable methods; magnitude by modified Z"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"flagged by {k} of {m} capable methods; magnitude by modified Z on the "
+"{trans} scale"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "flagged by {k} of {m} capable methods; magnitude by Z"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "flagged by {k} of {m} capable methods; magnitude by Z on the {trans} scale"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "flagged by {k} of {m} methods; magnitude by modified Z"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "flagged by {k} of {m} methods; magnitude by modified Z on the {trans} scale"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "flagged by {k} of {m} methods; magnitude by Z"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "flagged by {k} of {m} methods; magnitude by Z on the {trans} scale"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "flagged by {k} of 1 capable method; magnitude by modified Z"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"flagged by {k} of 1 capable method; magnitude by modified Z on the {trans} "
+"scale"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "flagged by {k} of 1 capable method; magnitude by Z"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "flagged by {k} of 1 capable method; magnitude by Z on the {trans} scale"
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -7265,6 +7517,12 @@ msgstr ""
 msgid "For continuous variables:"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"For detailed methodology and usage guides, see ClinicoPath module "
+"documentation at {url}"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "For factors in regression:"
 msgstr ""
@@ -7320,7 +7578,7 @@ msgid "Frequency Table for '{variable}'"
 msgstr ""
 
 #: tableone/results/tablestyle4.title
-msgid "Frequency Tables (janitor)"
+msgid "Frequency Tables"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -7402,6 +7660,10 @@ msgid ""
 "outlier screening, and draft statistical summary sentences."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Generated by ClinicoPath Data Quality Assessment Module"
+msgstr ""
+
 #: package/analyses/reportcat.description
 #: reportcat/options.description.main
 msgid ""
@@ -7414,6 +7676,13 @@ msgstr ""
 #: package/analyses/agepyramid.description
 #: agepyramid/options.description.main
 msgid "Generates an age pyramid from an age variable and a gender variable."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Generates heuristic composite score (0-100) based on completeness, outlier "
+"prevalence, variability, clinical plausibility checks, and complete sample "
+"size"
 msgstr ""
 
 #: R/reportcat.b.R
@@ -7479,7 +7748,35 @@ msgid "Good - Minimal missing data"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid "Good (80-89)"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "Good completeness"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Good quality - minor issues requiring documentation but analysis can proceed"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Grade {grade}"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Grade A (90-100):"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Grade B (80-89):"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Grade C (70-79):"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Grade D (<70):"
 msgstr ""
 
 #: alluvial/options/themeStyle/grey.title
@@ -7507,14 +7804,6 @@ msgstr ""
 msgid "Grouping variable also selected as a dependent variable"
 msgstr ""
 
-#: crosstable/options/sty/gtsummary.title
-msgid "gtsummary"
-msgstr ""
-
-#: tableone/options/sty/t2.title
-msgid "gtsummary (Publication-ready descriptives)"
-msgstr ""
-
 #: R/tableone.b.R
 msgid ""
 "gtsummary: continuous variables as median (Q1, Q3) using type-2 quartiles "
@@ -7539,6 +7828,10 @@ msgstr ""
 msgid "Guidelines"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Hard-coded reference ranges:"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid ""
 "Heuristic conventions (assuming independent patients; repeated slides, "
@@ -7551,8 +7844,24 @@ msgid ""
 "results under MNAR or in rare subgroups):"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Heuristic grade"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "Heuristic interpretation:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Heuristic quality"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "heuristic scoring"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Heuristic-Based Assessment"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -7572,20 +7881,41 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"HEURISTIC: Missing data alternates ({test} p{p}, {runs} vs {expected} "
+"HEURISTIC: Missing data alternates (exact runs test p{p}, {runs} vs "
+"{expected} expected; assumes chronological row order) - check data "
+"collection pattern"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"HEURISTIC: Missing data alternates (runs test p{p}, {runs} vs {expected} "
 "expected; assumes chronological row order) - check data collection pattern"
 msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"HEURISTIC: Missing data appears clustered ({test} p{p}, {runs} vs {expected} "
-"expected; assumes chronological row order) - possible systematic cause"
+"HEURISTIC: Missing data appears clustered (exact runs test p{p}, {runs} vs "
+"{expected} expected; assumes chronological row order) - possible systematic "
+"cause"
 msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"HEURISTIC: Missing pattern consistent with randomness ({test} p{p}; assumes "
-"chronological row order)"
+"HEURISTIC: Missing data appears clustered (runs test p{p}, {runs} vs "
+"{expected} expected; assumes chronological row order) - possible systematic "
+"cause"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"HEURISTIC: Missing pattern consistent with randomness (exact runs test p{p}; "
+"assumes chronological row order)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"HEURISTIC: Missing pattern consistent with randomness (runs test p{p}; "
+"assumes chronological row order)"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -7662,6 +7992,10 @@ msgid "high outlier rate (10-15%)"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid "High outlier rate: {n} outliers ({pct}% of complete cases)"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid ""
 "High outlier rate: %.1f%% of complete cases flagged as outliers. Review each "
 "outlier for data entry errors and clinical plausibility."
@@ -7698,7 +8032,11 @@ msgid "Highest Density Interval method"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "Highly {direction} distribution (skewness: {skew})"
+msgid "Highly left-skewed distribution (skewness: {skew})"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Highly right-skewed distribution (skewness: {skew})"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -7871,6 +8209,10 @@ msgstr ""
 msgid "Important Assumptions:"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Important Caveats & Assumptions"
+msgstr ""
+
 #: R/reportcat.b.R
 msgid "Important Considerations (Rule-of-Thumb Conventions)"
 msgstr ""
@@ -7879,21 +8221,10 @@ msgstr ""
 msgid "Important considerations:"
 msgstr ""
 
-#: agepyramid/results/notices.title
-#: alluvial/results/notices.title
-#: benford/results/notices.title
-#: checkdata/results/notices.title
-#: chisqposttest/results/notices.title
-#: crosstable/results/notices.title
-#: dataquality/results/notices.title
-#: summarydata/results/notices.title
-#: vartree/results/notices.title
-#: venn/results/notices.title
-msgid "Important Information"
-msgstr ""
-
 #: R/checkdata.b.R
-msgid "Important Warning"
+msgid ""
+"IMPORTANT: This is a HEURISTIC (rule-of-thumb) assessment, NOT a validated "
+"metric."
 msgstr ""
 
 #: R/vartree.b.R
@@ -7995,6 +8326,10 @@ msgid ""
 "an arbitrary minimum row count"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Independence assumption:"
+msgstr ""
+
 #: R/agepyramid.b.R
 msgid "Independent subjects:"
 msgstr ""
@@ -8017,12 +8352,8 @@ msgid ""
 "missing; they are included in the missing count."
 msgstr ""
 
-#: R/vartree.b.R
-msgid "Info"
-msgstr ""
-
-#: R/outlierdetection.b.R
-msgid "Information"
+#: R/checkdata.b.R
+msgid "Informative missingness:"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -8033,6 +8364,12 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "INFORMATIVE ONLY (n<10): Single-method flags shown, not statistically robust"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Informative-only outlier screening (single-method flags, not scored in the "
+"grade) identified {n} potential outliers ({pct}% of non-missing cases)."
 msgstr ""
 
 #: R/summarydata.b.R
@@ -8070,6 +8407,10 @@ msgstr ""
 
 #: R/benford.b.R
 msgid "Insufficient Data"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Insufficient data (n < 4) for any outlier detection"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -8125,8 +8466,25 @@ msgstr ""
 msgid "Interpretation Note:"
 msgstr ""
 
+#: R/checkdata.b.R
 #: R/dataquality.b.R
 msgid "Interpretation:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "INTERPRETATION: Good Quality with Minor Issues (by heuristic rules)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "INTERPRETATION: High-Quality Data (by heuristic rules)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "INTERPRETATION: Quality Concerns Detected (by heuristic rules)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "INTERPRETATION: Significant Quality Issues (by heuristic rules)"
 msgstr ""
 
 #: R/summarydata.b.R
@@ -8267,12 +8625,30 @@ msgstr ""
 msgid "Investigate missing data mechanisms"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "investigate missing data mechanisms"
+msgstr ""
+
 #: R/summarydata.b.R
 msgid "Investigate outliers before proceeding with inferential statistics"
 msgstr ""
 
 #: R/dataquality.b.R
 msgid "Investigate root cause:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Investigate root causes (data entry errors, measurement issues, true "
+"biological variation)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Investigate root causes of quality problems"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "investigate why all complete observations hold a single constant value"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -8330,10 +8706,6 @@ msgstr ""
 #: alluvial/options/colorPalette/jamovi.title
 #: alluvial/options/themeStyle/jamovi.title
 msgid "jamovi (follow global)"
-msgstr ""
-
-#: tableone/options/sty/t4.title
-msgid "janitor (Simple frequency tables)"
 msgstr ""
 
 #: R/tableone.b.R
@@ -8548,10 +8920,6 @@ msgid ""
 "not 60-64)."
 msgstr ""
 
-#: R/checkdata.b.R
-msgid "left-skewed"
-msgstr ""
-
 #: vartree/options/legend.title
 msgid "Legend"
 msgstr ""
@@ -8605,6 +8973,10 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid "Limit to descriptive statistics only"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Limitations of this assessment"
 msgstr ""
 
 #: R/benford.b.R
@@ -8750,6 +9122,12 @@ msgid ""
 "ran on the raw values instead."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Log/sqrt transforms reduce false positives in skewed data but complicate "
+"interpretation of flagged values on original scale"
+msgstr ""
+
 #: R/tableone.b.R
 msgid "Logical"
 msgstr ""
@@ -8812,7 +9190,7 @@ msgid "Low relative variability"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "Low uniqueness"
+msgid "Low uniqueness: {pct}% unique values ({nuniq}/{ncomp})"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -8888,6 +9266,10 @@ msgstr ""
 msgid "Mahalanobis distance"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Major data quality concerns may threaten validity"
+msgstr ""
+
 #: R/agepyramid.b.R
 msgid "Male"
 msgstr ""
@@ -8937,6 +9319,18 @@ msgstr ""
 msgid ""
 "Manual breaks only. Keep the break points exactly as entered and drop values "
 "outside them, instead of extending the outer breaks to cover the data."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Manual verification of flagged values"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Manually verify all flagged observations with clinical/domain expertise"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "manually verify flagged outliers"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -9012,16 +9406,30 @@ msgstr ""
 msgid "May need to collapse categories (e.g., group age into bands)"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "May over-flag: pediatric, ICU, elite athletes, or diverse ethnic populations."
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "May still be useful for descriptive statistics or subgroup identification"
 msgstr ""
 
-#: R/checkdata.b.R
-msgid "MCAR Not Applicable"
-msgstr ""
-
 #: checkdata/options/mcarTest.title
 msgid "MCAR testability explanation"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "MCAR testability explanation:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"MCAR: Little's MCAR test is multivariate and cannot be computed from a "
+"single variable - it compares means across missingness patterns using the "
+"OTHER variables in the dataset. The runs and dropout results reported here "
+"are heuristics about WHERE the missing values sit, not a test of the "
+"missingness mechanism. To test MCAR formally, run naniar::mcar_test() on the "
+"full dataset."
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -9122,7 +9530,7 @@ msgid "Median (Q1, Q3) for continuous variables"
 msgstr ""
 
 #: tableone/ui[2]/nonnormal.label
-msgid "Median (Q1, Q3) for continuous variables (tableone style)"
+msgid "Median (Q1, Q3) for continuous variables (standard medical format)"
 msgstr ""
 
 #: vartree/options/summarystat/medianiqr.title
@@ -9225,7 +9633,7 @@ msgid ""
 msgstr ""
 
 #: crosstable/results/todo2.title
-msgid "Method Note (finalfit)"
+msgid "Method Note (Clinical summary)"
 msgstr ""
 
 #: agepyramid/results/explanations.title
@@ -9429,6 +9837,10 @@ msgstr ""
 msgid "Missing = percentage of cases with a missing value for that variable."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Missing Data"
+msgstr ""
+
 #: R/tableone.b.R
 msgid "Missing data (original)"
 msgstr ""
@@ -9436,6 +9848,14 @@ msgstr ""
 #: R/dataquality.b.R
 #: checkdata/results/missingVals.title
 msgid "Missing Data Analysis"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Data Analysis:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Data Assessment Limitations"
 msgstr ""
 
 #: vartree/ui[4][0][1][0].label
@@ -9446,10 +9866,21 @@ msgstr ""
 msgid "Missing data is handled by exclusion"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Missing data mechanisms often involve relationships between variables; "
+"multivariate approaches (Little's MCAR test with multiple variables) provide "
+"stronger evidence"
+msgstr ""
+
 #: R/reportcat.b.R
 msgid ""
 "Missing data patterns should be examined for potential selection or "
 "reporting bias"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Data Rate: {pct}% ({nmiss}/{ntot} observations)"
 msgstr ""
 
 #: R/reportcat.b.R
@@ -9478,8 +9909,60 @@ msgstr ""
 msgid "Missing data: {n} of 1 case ({percent})."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Missing Data: Alternating"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Data: Clustering"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "MISSING DATA: Consider multiple imputation methods for sensitivity analysis"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Data: Dropout"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Data: Extensive"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Data: Insufficient"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "MISSING DATA: Investigate missing data mechanisms (MCAR/MAR/MNAR)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Data: MCAR Not Applicable"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Data: Possible Dropout"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Data: Random"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Data: Severe"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Data: Substantial"
+msgstr ""
+
 #: R/outlierdetection.b.R
 msgid "Missing Package"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Missing Pattern:"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -9685,6 +10168,22 @@ msgid "Missing: {missing}/{n} ({pct}%)"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid ""
+"MISSINGNESS: Pattern tests are HEURISTIC (assume chronological row order); "
+"cannot definitively prove MCAR vs MAR vs MNAR mechanisms."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"MISSINGNESS: Pattern tests are HEURISTIC (assume chronological row order); "
+"insufficient data (n_miss={nmiss}, n_complete={ncomp}) for runs test."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Mixed scales when a transform is applied:"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "Modal Category (frequency)"
 msgstr ""
 
@@ -9746,11 +10245,11 @@ msgid "Moderately skewed"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "modified Z"
+msgid "Modified Z-score (MAD)"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "Modified Z-score (MAD)"
+msgid "Monitor quality trends in ongoing data collection"
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -10161,10 +10660,6 @@ msgid "No Complete Data"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "no complete observations"
-msgstr ""
-
-#: R/checkdata.b.R
 msgid "No complete observations"
 msgstr ""
 
@@ -10276,6 +10771,10 @@ msgstr ""
 msgid "No group selected"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "No immediate actions required. Proceed with standard analysis protocols."
+msgstr ""
+
 #: R/venn.b.R
 msgid "No intersections could be formed from the selected sets."
 msgstr ""
@@ -10312,6 +10811,10 @@ msgstr ""
 msgid ""
 "No nodes met the minimum-size threshold, so no continuous summaries were "
 "displayed."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "No normality test is performed:"
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -10382,12 +10885,6 @@ msgstr ""
 
 #: R/chisqposttest.b.R
 msgid "no pairwise sub-comparisons for this table shape"
-msgstr ""
-
-#: R/checkdata.b.R
-msgid ""
-"no plausibility rule matches this variable name (implemented rules: age, "
-"weight, height, hemoglobin, creatinine)"
 msgstr ""
 
 #: R/venn.b.R
@@ -10735,6 +11232,12 @@ msgid ""
 "distinct values by construction, which is why the flag is not raised for them"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Normal ranges vary by measurement method, population demographics, and "
+"clinical context; verify against study-specific protocols"
+msgstr ""
+
 #: R/summarydata.b.R
 msgid ""
 "Normality was not assessed: the Shapiro-Wilk test could not be computed for "
@@ -10753,15 +11256,45 @@ msgid "Not assessable"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "Not assessed - {reason}"
+msgid "Not assessed"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "NOT ASSESSED - categorical variable"
+msgid "Not assessed - categorical variable"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "NOT ASSESSED - no complete observations"
+msgid "Not assessed - no complete observations"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Not assessed - no plausibility rule matches this variable name (implemented "
+"rules: age, weight, height, hemoglobin, creatinine)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Not assessed - only single-method informative flags are available (n={n} or "
+"<2 capable methods), so they are reported but not scored"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Not assessed - outlier detection needs at least 4 complete values and this "
+"variable has {n}"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Not assessed - the Clinical plausibility checks option is switched off"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Not assessed - the Outlier analysis option is switched off"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Not assessed - this is not a numeric variable"
 msgstr ""
 
 #: R/benford.b.R
@@ -10825,6 +11358,14 @@ msgstr ""
 msgid "not statistically significant at α = %g"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "NOT suitable for regulatory submissions or as standalone quality metric."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Not suitable for regulatory submissions:"
+msgstr ""
+
 #: R/tableone.b.R
 msgid "Not tabulated"
 msgstr ""
@@ -10839,13 +11380,13 @@ msgid ""
 "with included cases to assess potential bias."
 msgstr ""
 
-#: R/benford.b.R
-#: R/categorize.b.R
-#: R/checkdata.b.R
 #: R/reportcat.b.R
-#: R/summarydata.b.R
 #: checkdata/results/outlierMethodSummary.columns.title
 msgid "Note"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Note identified issues in study methods section"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -10853,7 +11394,6 @@ msgid "Note on the clinical penalty"
 msgstr ""
 
 #: R/benford.b.R
-#: R/chisqposttest.b.R
 msgid "Note:"
 msgstr ""
 
@@ -10861,14 +11401,6 @@ msgstr ""
 msgid ""
 "Note: {nonpos} of those values are zero or negative, leaving {pos} strictly "
 "positive observations."
-msgstr ""
-
-#: R/alluvial.b.R
-msgid "NOTE: {title}"
-msgstr ""
-
-#: R/agepyramid.b.R
-msgid "Note: {title}"
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -10945,7 +11477,12 @@ msgid ""
 "patient level."
 msgstr ""
 
-#: categorize/results/notices.title
+#: R/checkdata.b.R
+msgid ""
+"Note: This assessment uses heuristic quality rules and should be combined "
+"with clinical/domain expertise for final data quality decisions."
+msgstr ""
+
 #: crosstable/results/notes.title
 msgid "Notes"
 msgstr ""
@@ -10998,6 +11535,10 @@ msgstr ""
 
 #: categorize/options/nbins.description.jamovi
 msgid "Number of categories to create (2-20)."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Number of Categories: {n}"
 msgstr ""
 
 #: R/benford.b.R
@@ -11054,6 +11595,10 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid "Numeric variables: {count} (ready for analysis)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Numeric/Continuous"
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -11262,12 +11807,6 @@ msgid ""
 "only; not applied to UpSetR)."
 msgstr ""
 
-#: R/checkdata.b.R
-msgid ""
-"only single-method informative flags are available (n={n} or <2 capable "
-"methods), so they are reported but not scored"
-msgstr ""
-
 #: R/alluvial.b.R
 msgid ""
 "Only the first {shown} of {selected} selected variables are plotted, because "
@@ -11346,10 +11885,6 @@ msgstr ""
 msgid "Ordered factor"
 msgstr "Ordered factor"
 
-#: R/benford.b.R
-msgid "orders of magnitude"
-msgstr ""
-
 #: R/reportcat.b.R
 msgid "ordinal"
 msgstr ""
@@ -11379,6 +11914,7 @@ msgstr ""
 msgid "Original Row Index"
 msgstr ""
 
+#: R/checkdata.b.R
 #: R/tableone.b.R
 msgid "Other"
 msgstr ""
@@ -11459,6 +11995,12 @@ msgid ""
 "of the observations analyzed)."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Outlier detection assumes independent observations; this may be violated in "
+"clustered or longitudinal data"
+msgstr ""
+
 #: R/outlierdetection.b.R
 msgid ""
 "Outlier detection could not be computed: {}. Check for infinite or extremely "
@@ -11467,12 +12009,12 @@ msgid ""
 msgstr ""
 
 #: R/checkdata.b.R
-#: checkdata/results/outlierMethodSummary.title
-msgid "Outlier Detection Method Summary (Heuristic)"
+msgid "Outlier Detection Limitations"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "outlier detection needs at least 4 complete values and this variable has {n}"
+#: checkdata/results/outlierMethodSummary.title
+msgid "Outlier Detection Method Summary (Heuristic)"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -11510,6 +12052,10 @@ msgid ""
 "Perfect for clinical research data quality control and preprocessing."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Outlier Detection:"
+msgstr ""
+
 #: outlierdetection/options/save_outlier_flag.title
 msgid "Outlier flag"
 msgstr ""
@@ -11545,8 +12091,42 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
+"Outlier screening did not run (outlier detection needs at least 4 complete "
+"values and this variable has {n}), so the quality grade excludes outliers "
+"and says nothing about extreme values."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Outlier screening did not run (the Outlier analysis option is switched off), "
+"so the quality grade excludes outliers and says nothing about extreme values."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Outlier screening did not run (this is not a numeric variable), so the "
+"quality grade excludes outliers and says nothing about extreme values."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
 "Outlier screening did not run for this variable, so the grade excludes it "
 "and says nothing about extreme values."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Outlier screening did not run, so the quality grade excludes outliers and "
+"says nothing about extreme values."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Outlier screening requires at least n=4 complete values. Below n=10 (or when "
+"fewer than 2 capable methods remain because Z-score |z|>3 is unreachable "
+"below n=11 by Shiffler's bound and MAD is zero), single-method flags are "
+"shown as informative-only and excluded from the grade. For 10 ≤ n < 30, "
+"consensus flags are scored in the grade but sample estimates remain noisy"
 msgstr ""
 
 #: R/categorize.b.R
@@ -11561,6 +12141,14 @@ msgstr ""
 msgid "Outlier summary table"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Outlier transform"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Outlier Transformation:"
+msgstr ""
+
 #: outlierdetection/options/show_visualization.title
 msgid "Outlier visualization"
 msgstr ""
@@ -11569,6 +12157,7 @@ msgstr ""
 msgid "Outlier-detection transformation"
 msgstr ""
 
+#: R/checkdata.b.R
 #: dataquality/results/qualitySummary.columns.title
 msgid "Outliers"
 msgstr ""
@@ -11577,9 +12166,35 @@ msgstr ""
 msgid "Outliers (>5%):"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"OUTLIERS (n={n}, <2 capable methods): Informative only, NOT statistically "
+"robust."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "OUTLIERS (n={n}): Informative only, NOT statistically robust."
+msgstr ""
+
 #: R/outlierdetection.b.R
 #: outlierdetection/results/method_comparison.columns.title
 msgid "Outliers Detected"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Outliers Detected (raw scale): {n} ({raw}% raw vs {log}% after log "
+"transform; skewness-confounded, penalty suppressed - switch to Log transform)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Outliers Detected: {n} ({pct}% of complete cases; informative-only, not "
+"scored)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Outliers Detected: {n} ({pct}% of complete cases)"
 msgstr ""
 
 #: checkdata/results/outlierMethodSummary.columns.title
@@ -11593,6 +12208,50 @@ msgid ""
 "biomarkers), symmetric 1.5{times}IQR fences routinely flag genuine "
 "upper-tail observations. Review outliers in clinical context before "
 "exclusion."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Outliers:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"OUTLIERS: Consensus detection on {trans}-transformed scale; assumes "
+"approximate normality."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "OUTLIERS: Consensus detection; assumes approximate normality."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "OUTLIERS: Consider robust analysis methods (e.g., rank-based tests)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"OUTLIERS: Enable Log transform under Outlier-detection transformation to "
+"separate true outliers from right skewness"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Outliers: no value flagged by {k} or more of the {m} capable methods "
+"(Z-score unreachable at n<=10)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Outliers: no value flagged by {k} or more of the {m} methods that ran"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Outliers: no value flagged by the 1 capable method (Z-score unreachable at "
+"n<=10 and MAD is zero)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "OUTLIERS: Review each outlier for data entry errors and clinical plausibility"
 msgstr ""
 
 #: alluvial/ui[1][0][0][0].label
@@ -11657,6 +12316,10 @@ msgstr ""
 
 #: R/chisqposttest.b.R
 msgid "Overall Chi-Square Test:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Overall Quality Grade:"
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -12084,6 +12747,16 @@ msgstr ""
 msgid "Perfect For:"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Perform sensitivity analyses comparing results with/without flagged "
+"observations"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Perform sensitivity analyses to assess impact"
+msgstr ""
+
 #: R/outlierdetection.b.R
 msgid "Performance Optimization"
 msgstr ""
@@ -12124,6 +12797,12 @@ msgstr ""
 
 #: venn/options/colorPalette/plasma.title
 msgid "Plasma (Perceptually Uniform)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Plausibility bounds are based on general population norms and may not suit "
+"all contexts (pediatric, ICU, elite athletes, diverse ethnic populations)"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -12272,7 +12951,17 @@ msgid "Poor - Severe missing data"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid "Poor (<70)"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "Poor completeness"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Poor quality - major validity threats, consider data cleaning or "
+"re-collection"
 msgstr ""
 
 #: R/agepyramid.b.R
@@ -12370,6 +13059,13 @@ msgstr ""
 msgid "proportion"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Provides descriptive statistics, robust spread (MAD, IQR), coefficient of "
+"variation and the moment coefficient of skewness for numeric variables. No "
+"normality test is computed"
+msgstr ""
+
 #: R/vartree.b.R
 msgid "Prune / Follow Below Last Variable Has No Effect"
 msgstr ""
@@ -12418,8 +13114,24 @@ msgstr ""
 msgid "Pruning:"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "pts"
+msgstr ""
+
+#: crosstable/options/sty/gtsummary.title
+msgid "Publication-ready"
+msgstr ""
+
+#: tableone/options/sty/t2.title
+msgid "Publication-ready descriptives"
+msgstr ""
+
 #: venn/options/colorPalette/PuBu.title
 msgid "Purple-Blue (Sequential)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Purpose"
 msgstr ""
 
 #: R/vartree.b.R
@@ -12539,6 +13251,16 @@ msgstr ""
 msgid "Quality Assessment Summary"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Quality concerns - significant issues requiring review and sensitivity "
+"analyses"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Quality concerns identified"
+msgstr ""
+
 #: R/summarydata.b.R
 msgid "Quality control and outlier detection"
 msgstr ""
@@ -12548,7 +13270,31 @@ msgid "Quality flags raised - see Recommended Actions below"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid "Quality Grade Interpretation"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "Quality Grading:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"QUALITY SCORE: Based on ARBITRARY thresholds and penalties, NOT externally "
+"validated."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Quality scores and grades are NOT externally validated:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Quality Scoring:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Quality thresholds appropriate for clinical trials may differ from "
+"observational studies, pilot studies, or exploratory analyses"
 msgstr ""
 
 #: R/categorize.b.R
@@ -12692,6 +13438,10 @@ msgid "Rare category threshold (%)"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid "Rare Category Threshold:"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid ""
 "Raw outlier rate {raw}% ({n} values) is confounded by right skewness (drops "
 "to {log}% after log transform); raw-scale penalty suppressed"
@@ -12709,6 +13459,18 @@ msgstr ""
 msgid ""
 "Raw rate {raw}% confounded by right skew ({log}% after log transform; "
 "penalty suppressed - use Log transform)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Raw-scale outlier detection flagged {n} values ({pct}% of non-missing "
+"cases), but this rate appears confounded by right skewness (dropping to "
+"{log}% after log transformation); the raw-scale outlier penalty was "
+"suppressed - switch to Log transform to screen this variable properly."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "re-run outlier screening with Log transform for this right-skewed variable"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -12742,11 +13504,13 @@ msgstr ""
 msgid "Recommendation"
 msgstr "Recommendation"
 
+#: R/checkdata.b.R
 #: R/tableone.b.R
 msgid "Recommendations"
 msgstr ""
 
 #: R/benford.b.R
+#: R/checkdata.b.R
 #: R/chisqposttest.b.R
 #: R/dataquality.b.R
 #: R/outlierdetection.b.R
@@ -12778,6 +13542,10 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid "Recommended standard:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Recommended Workflow"
 msgstr ""
 
 #: R/benford.b.R
@@ -12870,6 +13638,10 @@ msgstr ""
 
 #: R/outlierdetection.b.R
 msgid "Report number and percentage of outliers detected"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Report quality assessment and handling in study methods section"
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -13032,6 +13804,10 @@ msgstr ""
 msgid "Review patient identifiers:"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Review specific issues below and consider cleaning"
+msgstr ""
+
 #: R/outlierdetection.b.R
 msgid ""
 "Review the {nOutliers} flagged observation(s) below against source records "
@@ -13110,10 +13886,6 @@ msgid ""
 "WHO/UN conventions."
 msgstr ""
 
-#: R/checkdata.b.R
-msgid "right-skewed"
-msgstr ""
-
 #: R/venn.b.R
 msgid "Risk factor associations"
 msgstr ""
@@ -13132,14 +13904,8 @@ msgstr ""
 
 #: R/outlierdetection.b.R
 msgid ""
-"Robust Mahalanobis distance is computed through the bigutilsr package, which "
-"is not installed with this module, so no result can be produced for this "
-"method. Choose Minimum covariance determinant (MCD) for a robust "
-"multivariate distance, or Mahalanobis distance for the classical one."
-msgstr ""
-
-#: R/outlierdetection.b.R
-msgid "robust Mahalanobis distance, which needs bigutilsr"
+"Robust Mahalanobis distance (OGK) requires at least 2 variables and more "
+"observations than variables."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -13293,7 +14059,13 @@ msgid "Run sensitivity analysis with/without outliers"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "runs test"
+msgid ""
+"Runs test (exact discrete Swed-Eisenhart at small n) and last-quarter "
+"dropout test (last-quarter missing rate Wilson 95% CI + one-sided exact "
+"hypergeometric test) provide heuristic pattern assessments that assume "
+"chronological/entry row order; sorting by ID or outcome can create "
+"artificial patterns, and formal distinction of MCAR/MAR/MNAR requires "
+"specialized methods"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -13312,6 +14084,7 @@ msgid "Sample quantiles computed using R's default Hyndman-Fan type 7 definition
 msgstr ""
 
 #: R/benford.b.R
+#: R/checkdata.b.R
 msgid "Sample Size"
 msgstr ""
 
@@ -13327,6 +14100,14 @@ msgstr ""
 msgid ""
 "Sample size: %s | Expected counts < 5: %d/%d cells | Expected counts < 1: %d "
 "cells"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "SAMPLE SIZE: Consider collecting additional data for robust analysis"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "SAMPLE SIZE: Use appropriate methods for small sample sizes"
 msgstr ""
 
 #: R/benford.b.R
@@ -13371,6 +14152,10 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid "Scope:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Scoring breakdown"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -13849,6 +14634,10 @@ msgid ""
 "informative-only in the table title and excluded from the quality grade."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "shows penalty applied / maximum penalty"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid ""
 "Shows where values are missing in the dataset's current row order, with "
@@ -13896,6 +14685,10 @@ msgstr ""
 msgid "Simple dichotomization at median"
 msgstr ""
 
+#: tableone/options/sty/t4.title
+msgid "Simple frequency tables"
+msgstr ""
+
 #: alluvial/options/curveType/sine.title
 msgid "Sine"
 msgstr ""
@@ -13916,8 +14709,16 @@ msgstr ""
 msgid "Single-gender ({level})"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Single-method flags shown for early QC; manually verify before taking action."
+msgstr ""
+
 #: R/crosstable.b.R
 msgid "Single-valued variables cannot be compared"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Single-variable limitation:"
 msgstr ""
 
 #: venn/options/var6.description.jamovi
@@ -13947,6 +14748,10 @@ msgstr ""
 #: R/checkdata.b.R
 #: R/summarydata.b.R
 msgid "Skewness"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "skewness = {skew}"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -14010,6 +14815,10 @@ msgstr ""
 
 #: R/venn.b.R
 msgid "Small Sample"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Small sample sensitivity:"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -14131,6 +14940,10 @@ msgstr ""
 msgid "Sparse categories:"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Specific actions"
+msgstr ""
+
 #: R/categorize.b.R
 msgid "Specify your own cut points"
 msgstr ""
@@ -14180,6 +14993,10 @@ msgstr ""
 
 #: R/summarydata.b.R
 msgid "Standard Deviation (SD)"
+msgstr ""
+
+#: tableone/options/sty/t1.title
+msgid "Standard medical format"
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -14270,6 +15087,14 @@ msgid ""
 "control"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"States why the missingness mechanism cannot be tested formally from a single "
+"variable. Little's MCAR test is multivariate, and the runs and dropout "
+"results reported here are heuristics about where the missing values sit, not "
+"a test of the mechanism. No formal MCAR test is performed by this analysis"
+msgstr ""
+
 #: benford/results/summary.columns.title
 #: chisqposttest/results/chisqTable.columns.title
 msgid "Statistic"
@@ -14277,6 +15102,10 @@ msgstr ""
 
 #: R/crosstable.b.R
 msgid "Statistic for continuous variables"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Statistical Assumptions"
 msgstr ""
 
 #: R/venn.b.R
@@ -14300,6 +15129,16 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid "Statistical Guidance"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Statistical judgment for analysis planning"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Statistical outliers may represent valid extreme values (e.g., elite "
+"athletes, rare diseases); clinical judgment required"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -14398,20 +15237,38 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Step 1:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Step 2:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Step 3:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Step 4:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Step 5:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Step 6:"
+msgstr ""
+
 #: R/crosstable.b.R
 msgid ""
 "Step-down Family-Wise Error Rate (FWER) control. Less conservative than "
 "Bonferroni while maintaining strong control against ANY false positive."
 msgstr ""
 
-#: R/categorize.b.R
-#: R/summarydata.b.R
-#: R/vartree.b.R
-msgid "Strong warning"
-msgstr ""
-
-#: R/crosstable.b.R
-msgid "Strong warning: {title}"
+#: R/checkdata.b.R
+msgid "Study-specific quality requirements"
 msgstr ""
 
 #: alluvial/ui[2].label
@@ -14509,7 +15366,7 @@ msgid "Summary Table"
 msgstr ""
 
 #: tableone/results/tablestyle2.title
-msgid "Summary Table (gtsummary)"
+msgid "Summary Table (Publication-ready)"
 msgstr ""
 
 #: R/reportcat.b.R
@@ -14589,7 +15446,7 @@ msgid "Table One"
 msgstr ""
 
 #: tableone/results/tablestyle1.title
-msgid "Table One Output (tableone)"
+msgid "Table One (Standard medical format)"
 msgstr ""
 
 #: R/tableone.b.R
@@ -14652,10 +15509,6 @@ msgstr ""
 msgid "Table with counts and percentages"
 msgstr ""
 
-#: tableone/options/sty/t1.title
-msgid "tableone (Standard medical format)"
-msgstr ""
-
 #: R/tableone.b.R
 msgid ""
 "tableone: continuous variables as mean (SD), or median (Q1, Q3) using R "
@@ -14669,12 +15522,6 @@ msgstr ""
 "pair); categorical variables as N (percent). Missingness is shown as a "
 "percentage column. Only the second level of a binary factor is displayed, "
 "with that level named."
-
-#: R/checkdata.b.R
-msgid ""
-"taken from explicit unit labels in the variable name when present, or "
-"otherwise inferred from the data median"
-msgstr ""
 
 #: R/agepyramid.b.R
 msgid "Technical detail: {message}"
@@ -14973,10 +15820,6 @@ msgid ""
 "count was below 5"
 msgstr ""
 
-#: R/checkdata.b.R
-msgid "the Clinical plausibility checks option is switched off"
-msgstr ""
-
 #: R/venn.b.R
 msgid ""
 "The co-occurrence figure covers %s and %s alone, whereas \"only\" means "
@@ -15151,6 +15994,34 @@ msgid ""
 msgstr ""
 "The data quality check was withheld because some frequency tables could not "
 "be produced; the Frequency Tables panel below explains why."
+
+#: R/checkdata.b.R
+msgid ""
+"The data show excellent quality with minimal issues detected. The variable "
+"appears suitable for standard statistical analysis without major concerns."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"The data show good quality with minor issues that should be documented but "
+"do not prevent analysis. Review specific flagged observations and note any "
+"limitations in study methods."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"The data show quality concerns that may affect analysis validity. Careful "
+"review of specific issues is recommended, and sensitivity analyses should be "
+"performed to assess impact on study conclusions."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"The data show significant quality issues that may threaten analysis "
+"validity. Major concerns include high missing data rates or numerous "
+"outliers/implausible values. Consider whether data cleaning or re-collection "
+"is necessary before proceeding with analysis."
+msgstr ""
 
 #: R/dataquality.b.R
 msgid ""
@@ -15506,7 +16377,9 @@ msgid ""
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "the Outlier analysis option is switched off"
+msgid ""
+"The Outliers component of the grade above therefore carries no penalty, and "
+"the grade says nothing about extreme values in this variable."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -15635,6 +16508,12 @@ msgstr ""
 msgid ""
 "The same variable is selected more than once ({}). Each set in a Venn "
 "diagram must be a different variable."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"The score uses arbitrary thresholds. Apply clinical judgment, not automated "
+"rules."
 msgstr ""
 
 #: R/benford.b.R
@@ -15903,6 +16782,10 @@ msgid ""
 "your research domain."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "These flags do not contribute to the Outliers component of the grade above."
+msgstr ""
+
 #: R/dataquality.b.R
 msgid ""
 "These recommendations are based on general statistical best practices. "
@@ -16000,6 +16883,10 @@ msgid ""
 "another style to see their row."
 msgstr ""
 
+#: R/dataquality.b.R
+msgid "they may represent true biological variation"
+msgstr ""
+
 #: R/tableone.b.R
 msgid ""
 "This analysis describes the overall cohort only. It does not compare groups "
@@ -16008,6 +16895,14 @@ msgstr ""
 
 #: R/benford.b.R
 msgid "This analysis may not be meaningful because:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"This analysis performs comprehensive quality assessment for single variables "
+"to identify potential data issues before statistical analysis. It helps "
+"researchers detect missing data patterns, outliers, clinical implausibility, "
+"and other quality concerns that may affect study validity."
 msgstr ""
 
 #: package/analyses/dataquality.description
@@ -16028,12 +16923,20 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
+"This categorical variable contains {n} observations across {nuniq} unique "
+"categories with {pct}% missing data ({nmiss}/{ntot} cases)."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
 "This component cost {points} points. Plausibility bounds are "
 "general-population rules of thumb, not validated reference ranges, so they "
 "may not suit paediatric, ICU, oncology or athlete populations. Which checks "
 "run is decided by matching the variable NAME, so non-standard naming can "
-"skip a check or apply the wrong one, and units were {units}. Confirm each "
-"flag against your study protocol before acting on it."
+"skip a check or apply the wrong one, and units were taken from explicit unit "
+"labels in the variable name when present, or otherwise inferred from the "
+"data median. Confirm each flag against your study protocol before acting on "
+"it."
 msgstr ""
 
 #: R/summarydata.b.R
@@ -16047,6 +16950,13 @@ msgstr ""
 msgid ""
 "This does not by itself establish conformity to Benford's Law; see the MAD "
 "and chi-square results in the summary table."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"This does not establish that the variable is free of erroneous values; these "
+"methods find isolated extreme values, not miscoded values inside the "
+"observed range."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -16076,7 +16986,22 @@ msgid ""
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "this is not a numeric variable"
+msgid ""
+"This is a screening tool for research workflows, not a validated quality "
+"metric for FDA/EMA submissions"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"This non-numeric variable (date, date-time, or logical) contains {n} "
+"observations ({nuniq} distinct values) with {pct}% missing data "
+"({nmiss}/{ntot} cases)."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"This numeric variable contains {n} observations with {pct}% missing data "
+"({nmiss}/{ntot} cases)."
 msgstr ""
 
 #: R/crosstable.b.R
@@ -16164,6 +17089,12 @@ msgid "Threshold Settings (Advanced)"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid ""
+"Thresholds and penalty weights are based on statistical rules of thumb, not "
+"empirical validation studies"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid "Tied most frequent categories: {cat} ({freq} of {total}, {pct}% each)"
 msgstr ""
 
@@ -16209,10 +17140,6 @@ msgstr ""
 msgid "Title for the split-panel pyramid plot."
 msgstr ""
 
-#: R/benford.b.R
-msgid "to"
-msgstr ""
-
 #: R/outlierdetection.b.R
 msgid ""
 "To analyze every row, raise <strong>Subsample above (rows)</strong> under "
@@ -16226,6 +17153,12 @@ msgstr ""
 #: reportcat/results/todo.title
 #: vartree/results/todo.title
 msgid "To Do"
+msgstr ""
+
+#: R/outlierdetection.b.R
+msgid ""
+"Too few central observations to estimate the reweighted OGK covariance "
+"matrix."
 msgstr ""
 
 #: R/agepyramid.b.R
@@ -16282,6 +17215,10 @@ msgstr ""
 msgid "Total observations: {n}"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Total Observations: {n}"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "Total rows: {n}"
 msgstr ""
@@ -16296,6 +17233,10 @@ msgstr ""
 
 #: R/benford.b.R
 msgid "Transform data:"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Transformation trade-offs:"
 msgstr ""
 
 #: alluvial/options/enhancedGradients.title
@@ -16348,6 +17289,10 @@ msgstr ""
 #: venn/options/var6true.title
 #: venn/options/var7true.title
 msgid "True level"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "True outliers vs errors:"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -16516,6 +17461,10 @@ msgstr ""
 msgid "Unique Values"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Unique Values: {n} ({pct}% of complete cases)"
+msgstr ""
+
 #: R/venn.b.R
 msgid "Unique-member calculations produced no result for these sets."
 msgstr ""
@@ -16529,11 +17478,21 @@ msgid "Unique: {unique}, Duplicates: {dups} (N/A - no non-missing values)"
 msgstr ""
 
 #: R/checkdata.b.R
+msgid "Unit inference is heuristic:"
+msgstr ""
+
+#: R/checkdata.b.R
 msgid ""
 "Units are taken from explicit unit labels in the variable name when present, "
 "or otherwise inferred from the data median (centimetres against metres, g/dL "
 "against g/L, mg/dL against {mu}mol/L); a misread unit will flag correct "
 "values as implausible."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Units use explicit column-name unit tags when present, otherwise inferred "
+"from the data median; manually verify flagged values."
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -16648,6 +17607,12 @@ msgstr ""
 msgid "Use a different variable with more observations"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Use as initial screening tool only; review component breakdown for specific "
+"issues."
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "Use caution with complex models:"
 msgstr ""
@@ -16684,6 +17649,12 @@ msgid ""
 "boundary starts the band named for it."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Use MAD or IQR for spread when CV not reported. CV only appropriate for "
+"ratio-scale data."
+msgstr ""
+
 #: R/categorize.b.R
 msgid "Use mean and standard deviation"
 msgstr ""
@@ -16705,6 +17676,10 @@ msgid ""
 "Use this text as a draft only. Add the measurement units, study population, "
 "time point, and missing-data handling before using it in a manuscript or "
 "clinical document."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Use this tool for initial automated screening"
 msgstr ""
 
 #: R/benford.b.R
@@ -16746,6 +17721,13 @@ msgid ""
 "as text, or mixed value formats within a column."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"Uses consensus approach requiring agreement from ≥2 capable methods (Z-score "
+"|z|>3 reachable at n≥11, IQR 1.5×rule, Modified Z-score MAD-based |M|>3.5 "
+"when MAD>0) to minimize false positives"
+msgstr ""
+
 #: R/reportcat.b.R
 msgid "Valid N"
 msgstr ""
@@ -16767,6 +17749,10 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid "Validate data types match analysis requirements"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Validation warnings"
 msgstr ""
 
 #: benford/results/summary.columns.title
@@ -16828,6 +17814,35 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid "Values strictly outside these bounds are flagged as outliers"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Variability"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"VARIABILITY: Investigate why all complete observations share a single "
+"constant value; constant predictors cannot be used in regression or "
+"correlation models"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Variability: SD = {sd}, MAD = {mad} (CV suppressed: |mean| < {min_mean})"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Variability: SD = {sd}, MAD = {mad} (CV suppressed: mean is zero)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Variability: SD = {sd}, MAD = {mad}, CV = {cv}%"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Variability: SD = {sd}, MAD = {mad}, CV = {cv}% (caution: negative values; "
+"non-ratio scale)"
 msgstr ""
 
 #: R/reportcat.b.R
@@ -17147,6 +18162,10 @@ msgstr ""
 msgid "Variable central tendency"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Variable characteristics"
+msgstr ""
+
 #: R/venn.b.R
 msgid "Variable Contains Only Missing Values"
 msgstr ""
@@ -17179,6 +18198,10 @@ msgstr ""
 
 #: R/crosstable.b.R
 msgid "Variable name issues detected: {}"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Variable name matching:"
 msgstr ""
 
 #: vartree/options/varnames.title
@@ -17260,6 +18283,10 @@ msgstr ""
 msgid "Variable trees help identify subgroups and treatment patterns"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Variable Type:"
+msgstr ""
+
 #: R/tableone.b.R
 msgid "Variable types"
 msgstr ""
@@ -17277,6 +18304,7 @@ msgid ""
 msgstr ""
 
 #: R/categorize.b.R
+#: R/checkdata.b.R
 msgid "Variable:"
 msgstr ""
 
@@ -17488,6 +18516,10 @@ msgstr ""
 msgid "Verify clinical plausibility and measurement units"
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "verify clinical plausibility of flagged values"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid ""
 "Verify data types match intended analysis (factors for categorical, numeric "
@@ -17533,10 +18565,6 @@ msgid "Very Few Positive Cases"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "Very high"
-msgstr ""
-
-#: R/checkdata.b.R
 msgid "Very High"
 msgstr ""
 
@@ -17550,6 +18578,10 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "very high outlier rate (>15%)"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid "Very high outlier rate: {n} outliers ({pct}% of complete cases)"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -17571,7 +18603,7 @@ msgid "Very high variability"
 msgstr ""
 
 #: R/checkdata.b.R
-msgid "Very low uniqueness"
+msgid "Very low uniqueness: {pct}% unique values ({nuniq}/{ncomp})"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -17737,43 +18769,34 @@ msgstr ""
 msgid "Waiting for a True Level"
 msgstr ""
 
-#: R/benford.b.R
-#: R/categorize.b.R
-#: R/checkdata.b.R
-#: R/dataquality.b.R
 #: R/reportcat.b.R
-#: R/summarydata.b.R
-#: R/vartree.b.R
 msgid "Warning"
 msgstr ""
 
-#: R/chisqposttest.b.R
 #: R/dataquality.b.R
 msgid "Warning:"
-msgstr ""
-
-#: R/alluvial.b.R
-#: R/crosstable.b.R
-msgid "WARNING: {title}"
-msgstr ""
-
-#: R/agepyramid.b.R
-msgid "Warning: {title}"
 msgstr ""
 
 #: R/chisqposttest.b.R
 msgid "Warning: %.0f%% of cells have expected counts < 5"
 msgstr ""
 
-#: R/venn.b.R
-msgid "WARNING: %s"
-msgstr ""
-
 #: R/benford.b.R
 msgid "Warning: Data spans less than two orders of magnitude."
 msgstr ""
 
-#: R/outlierdetection.b.R
+#: R/checkdata.b.R
+msgid ""
+"WARNING: High missingness ({pct}%) may bias complete-case analysis; consider "
+"imputation."
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"WARNING: Severe skewness ({skew}) without transform may cause Z-score false "
+"positives."
+msgstr ""
+
 #: R/tableone.b.R
 msgid "Warnings"
 msgstr ""
@@ -18024,6 +19047,14 @@ msgstr ""
 msgid "When even a single false positive is unacceptable."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"When no explicit unit label appears in the variable name, units are inferred "
+"from the data median and may be misclassified in edge cases (e.g., height in "
+"meters vs cm, hemoglobin in g/dL vs g/L, creatinine in mg/dL vs µmol/L); "
+"verify the units of flagged values"
+msgstr ""
+
 #: R/chisqposttest.b.R
 msgid ""
 "When several tests are performed, the chance of at least one false positive "
@@ -18196,6 +19227,14 @@ msgstr ""
 msgid "Width of boundary lines."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid ""
+"With a log or square-root transform, flagged values are shown on the "
+"original scale while the z-scores and the IQR fence are computed and "
+"reported on the transformed scale. Do not compare a reported bound directly "
+"against a reported value; the severity label states which scale it used"
+msgstr ""
+
 #: R/dataquality.b.R
 msgid ""
 "With fewer than 20 complete cases, multivariable regression estimates are "
@@ -18290,6 +19329,12 @@ msgstr ""
 
 #: R/outlierdetection.b.R
 msgid "Z-score analysis"
+msgstr ""
+
+#: R/checkdata.b.R
+msgid ""
+"Z-score and MAD methods work best for symmetric distributions; severely "
+"skewed data may produce false positives"
 msgstr ""
 
 #: outlierdetection/options/zscore_threshold.title

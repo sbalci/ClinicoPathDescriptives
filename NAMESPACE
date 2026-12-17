@@ -22,6 +22,8 @@ importFrom(ComplexUpset,
   intersection_size
 )
 importFrom(DiagrammeRsvg,export_svg)
+importFrom(ICS,ics.components)
+importFrom(ICSOutlier,ics.outlier)
 importFrom(MASS,ginv)
 importFrom(R6,R6Class)
 importFrom(RColorBrewer,brewer.pal.info)
@@ -153,7 +155,9 @@ importFrom(moments,
   skewness
 )
 importFrom(naniar,mcar_test)
+importFrom(patchwork,plot_annotation)
 importFrom(performance,check_outliers)
+importFrom(purrr,map)
 importFrom(pwr,pwr.chisq.test)
 importFrom(rlang,
   .data,

@@ -1,22 +1,40 @@
-# ClinicoPathDescriptives (development version)
+# ClinicoPathDescriptives 1.2.0 (2026-12-05)
 
-## Fixed -- library review of 2026-09-16
+## Fixed
 
 - **`checkdata` is back in this module.** It had been held in a test module while it was being
-  rewritten. In the rewrite, every sentence in its summary is translated as one whole sentence; the
-  "complete cases" note and the per-grade quality sentences are no longer built from pieces.
+  rewritten. Every summary sentence, quality report line, educational panel, skip reason, clinical
+  penalty note, outlier severity note, and data-quality pattern is now translated as a whole
+  sentence with consistent casing rather than pieced together from fragments.
+- **Consistent native jamovi notices across all analyses.** Errors, warnings, and notes across
+  `agepyramid`, `alluvial`, `benford`, `categorize`, `checkdata`, `chisqposttest`, `crosstable`,
+  `dataquality`, `outlierdetection`, `reportcat`, `summarydata`, `vartree`, and `venn` now render
+  as standard jamovi notice banners ordered by severity instead of mixed HTML and plain-text boxes.
+- **`tableone` and `crosstable`: descriptive table style labels.** Style dropdown labels and result
+  headings now describe the table format directly (for example, *Standard medical format*,
+  *Publication-ready*, *Comprehensive comparison*) instead of naming internal R packages, while
+  preserving compatibility with saved `.omv` files.
 - **`dataquality`: the three data overview plots no longer save a copy of your data in the `.omv`
   file.** Each plot remembers only which variables it shows and redraws from the dataset, so saved
-  files stay small however many rows you have.
+  files stay small however many rows you have. The educational explanations panel also cleans up a
+  leading dash inside a translatable list item.
+- **`outlierdetection`: Robust Mahalanobis distance (OGK) now runs directly in base R** without
+  needing the `bigutilsr` package (removing `bigutilsr`, `bigparallelr`, and `RhpcBLASctl` from the
+  module bundle while keeping every multivariate and all-methods option working out of the box),
+  and the outlier plot keeps original spreadsheet row numbers while staying compact in `.omv` files
+  and redrawing without re-reading the dataset.
+- **`vartree`: the Pattern Table now runs only when Pattern view is enabled**, matching the user
+  interface toggle and result visibility.
 - **`venn` and `benford`: plots no longer re-read the dataset** when they are resized or exported;
   they redraw from the results the analysis already computed.
 - **`chisqposttest`: the residual heatmap is drawn from the residuals the analysis already
   computed.** Resizing or exporting it no longer rebuilds the table and reruns the chi-square test.
 - **Turkish:** eight Turkish messages in `chisqposttest`, `crosstable` and `venn` put their numbers
   in a different order than the English, which stopped the analysis in Turkish. They now say which
-  number goes where. More of the module's text is translated, and the translation file holds only
-  this module's own text.
-- **References:** every citation in the References section links to its source.
+  number goes where. More of the module's text is translated, commented fragments no longer enter
+  the translation catalog, and the translation file holds only this module's own text.
+- **References:** every citation in the References section (including Bulmer, 1979) links to its
+  source.
 - Open TODO notes in the code were resolved or moved to the project's follow-up list.
 
 # ClinicoPathDescriptives 1.1.6 (2026-11-28)

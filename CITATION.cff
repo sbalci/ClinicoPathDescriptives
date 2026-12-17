@@ -29,7 +29,7 @@ identifiers:
     description: webpage
   - type: url
     value: >-
-      https://github.com/sbalci/ClinicoPathDescriptives/issues/
+      https://github.com/sbalci/ClinicoPathJamoviModule/issues/
     description: BugReports
   - type: url
     value: 'https://github.com/sbalci/ClinicoPathDescriptives/'

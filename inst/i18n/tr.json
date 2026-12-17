@@ -7,9 +7,6 @@
                 "lang": "tr",
                 "plural_forms": "nplurals=2; plural=(n != 1)"
             },
-            "- may represent true biological variation": [
-                ""
-            ],
             "... and {more} more (showing the first {shown} of {total})": [
                 "... ve {more} tane daha ({total} taneden ilk {shown} tanesi gösteriliyor)"
             ],
@@ -163,20 +160,11 @@
             "{label}; not reliable at N={n}": [
                 "{label}; N={n} düzeyinde güvenilir değil"
             ],
-            "{label}: {pct}% unique values ({nuniq}/{ncomp})": [
-                ""
-            ],
             "{level} - appropriate for ratio scale data": [
                 ""
             ],
             "{level} - caution: negative values present; CV assumes a ratio scale with a true zero": [
                 "{level} - dikkat: negatif değerler var; CV, gerçek sıfırı olan bir oran ölçeği varsayar"
-            ],
-            "{level} outlier rate: {n} outliers ({pct}% of complete cases)": [
-                "{level} aykırı değer oranı: {n} aykırı değer (tam olguların %{pct} kadarı)"
-            ],
-            "{level}: {title}: {content}": [
-                "{level}: {title}: {content}"
             ],
             "{level}: n = {n}, {percent} of valid cases.": [
                 "{level}: n = {n}, geçerli vakaların %{percent}'i."
@@ -439,24 +427,6 @@
             "{rest}, and {last}": [
                 "{rest} ve {last}"
             ],
-            "{severity} (flagged by {k} of {m} capable methods; magnitude by {basis} on the {trans} scale)": [
-                "{severity} ({m} çalışabilen yöntemden {k} tanesi tarafından işaretlendi; büyüklük {trans} ölçeğinde {basis} ile)"
-            ],
-            "{severity} (flagged by {k} of {m} capable methods; magnitude by {basis})": [
-                "{severity} ({m} çalışabilen yöntemden {k} tanesi tarafından işaretlendi; büyüklük {basis} ile)"
-            ],
-            "{severity} (flagged by {k} of {m} methods; magnitude by {basis} on the {trans} scale)": [
-                ""
-            ],
-            "{severity} (flagged by {k} of {m} methods; magnitude by {basis})": [
-                ""
-            ],
-            "{severity} (flagged by {k} of 1 capable method; magnitude by {basis} on the {trans} scale)": [
-                "{severity} (1 çalışabilen yöntemden {k} tanesi tarafından işaretlendi; büyüklük {trans} ölçeğinde {basis} ile)"
-            ],
-            "{severity} (flagged by {k} of 1 capable method; magnitude by {basis})": [
-                "{severity} (1 çalışabilen yöntemden {k} tanesi tarafından işaretlendi; büyüklük {basis} ile)"
-            ],
             "{specificMethod} (analyzing each variable independently)": [
                 "{specificMethod} (her değişken bağımsız olarak analiz edilerek)"
             ],
@@ -469,8 +439,8 @@
             "{summaryNote} No observation reached the outlier threshold, so there is nothing to list here.": [
                 "{summaryNote} Hiçbir gözlem aykırı değer eşiğine ulaşmadığından burada listelenecek kayıt yoktur."
             ],
-            "{title}: {content}": [
-                "{title}: {content}"
+            "{title}: {detail}": [
+                "{title}: {detail}"
             ],
             "{total_w} row(s) had no value for the weight variable '{weight}' ({both} also had a missing plotted variable) and were removed.": [
                 "'{weight}' ağırlık değişkeninde değeri olmayan {total_w} satır ({both} satırda çizilen bir değişken de eksikti) kaldırıldı."
@@ -757,8 +727,8 @@
             "<strong>About OPTICS Clustering:</strong> OPTICS treats outliers as points left unassigned to any density cluster (extractXi with minPts = 2 x variables). On unimodal data without distinct density valleys, or when outliers form a small group of their own, it can silently return zero outliers even when extreme values are present, while flagging boundary points erratically on clean data. Cross-check results against MCD or Mahalanobis distance.": [
                 "<strong>OPTICS Kümeleme Hakkında:</strong> OPTICS, herhangi bir yoğunluk kümesine atanmamış noktaları aykırı değer olarak değerlendirir (minPts = 2 x değişken ile extractXi). Belirgin yoğunluk vadileri olmayan tek modlu verilerde veya aykırı değerler kendi küçük kümelerini oluşturduğunda, aşırı değerler mevcut olsa bile sessizce sıfır aykırı değer döndürebilir; temiz verilerde ise sınır noktalarını düzensiz biçimde işaretleyebilir. Sonuçları MCD veya Mahalanobis uzaklığı ile çapraz kontrol edin."
             ],
-            "<strong>About Robust Mahalanobis Distance (OGK):</strong> this method computes Orthogonalized Gnanadesikan-Kettenring (OGK) distances on standardized singular vectors via bigutilsr against a chi-square cut-off, without a tail-truncation consistency correction. On clean multivariate normal data it flags more false positives than classical Mahalanobis distance (roughly 6-7 times the nominal 0.1% rate at n = 200) and is not invariant to general linear transformations. Cross-check flagged observations with MCD or classical Mahalanobis distance.": [
-                "<strong>Dayanıklı Mahalanobis Uzaklığı (OGK) Hakkında:</strong> Bu yöntem, kuyruk kesme tutarlılık düzeltmesi olmaksızın ki-kare kesim noktasına karşı bigutilsr aracılığıyla standartlaştırılmış tekil vektörler üzerinde Ortogonalize Gnanadesikan-Kettenring (OGK) uzaklıklarını hesaplar. Temiz çok değişkenli normal verilerde klasik Mahalanobis uzaklığına göre daha fazla yanlış pozitif işaretler (n = 200 için nominal %0,1 oranının yaklaşık 6-7 katı) ve genel doğrusal dönüşümlere göre değişmez değildir. İşaretlenen gözlemleri MCD veya klasik Mahalanobis uzaklığı ile çapraz kontrol edin."
+            "<strong>About Robust Mahalanobis Distance (OGK):</strong> this method computes Orthogonalized Gnanadesikan-Kettenring (OGK) distances (Maronna & Zamar, 2002) on standardized singular vectors against a chi-square cut-off, without a tail-truncation consistency correction. On clean multivariate normal data it flags more false positives than classical Mahalanobis distance (roughly 6-7 times the nominal 0.1% rate at n = 200) and is not invariant to general linear transformations. Cross-check flagged observations with MCD or classical Mahalanobis distance.": [
+                "<strong>Dayanıklı Mahalanobis Uzaklığı (OGK) Hakkında:</strong> bu yöntem, kuyruk kesme tutarlılık düzeltmesi olmadan ki-kare kesim noktasına karşı standartlaştırılmış tekil vektörler üzerinde Ortogonalize Gnanadesikan-Kettenring (OGK) uzaklıklarını (Maronna & Zamar, 2002) hesaplar. Temiz çok değişkenli normal verilerde klasik Mahalanobis uzaklığından daha fazla yanlış pozitif işaretler (n = 200 için nominal %0,1 oranının yaklaşık 6-7 katı) ve genel doğrusal dönüşümlere karşı değişmez değildir. İşaretlenen gözlemleri MCD veya klasik Mahalanobis uzaklığı ile çapraz kontrol edin."
             ],
             "<strong>Accuracy:</strong> Outlier detection and range validation": [
                 ""
@@ -921,9 +891,6 @@
             ],
             "<strong>Method Documentation:</strong> Detailed interpretation and citation guidance": [
                 "<strong>Yöntem Belgelendirmesi:</strong> Ayrıntılı yorumlama ve kaynak gösterimi rehberliği"
-            ],
-            "<strong>Method Not Available:</strong> Robust Mahalanobis distance is computed through the bigutilsr package, which is not available in this session, so this run cannot produce a result. Choose <em>Minimum covariance determinant (MCD)</em> for a robust multivariate distance, or <em>Mahalanobis distance</em> for the classical one.": [
-                "<strong>Yöntem Kullanılamıyor:</strong> Dayanıklı Mahalanobis uzaklığı bu oturumda mevcut olmayan bigutilsr paketi üzerinden hesaplanır; bu nedenle bu çalıştırma sonuç üretemez. Dayanıklı çok değişkenli uzaklık için <em>Minimum kovaryans determinantı (MCD)</em> veya klasik uzaklık için <em>Mahalanobis uzaklığı</em> seçin."
             ],
             "<strong>Method(s) Failed to Classify:</strong> %s returned NA for all %d observations (for example, duplicate or tied values producing infinite LOF) and were excluded from the composite proportion and method-agreement count.": [
                 "<strong>Sınıflandırma Yapamayan Yöntem(ler):</strong> %s tüm %d gözlem için NA döndürdü (örneğin, sonsuz LOF üreten yinelenen veya eşit değerler nedeniyle) ve bileşik oran ile yöntem uyumu sayımından hariç tutuldu."
@@ -1231,6 +1198,9 @@
             "About Categorical Variable Analysis": [
                 "Kategorik Değişken Analizi Hakkında"
             ],
+            "About Data Quality Assessment": [
+                "Veri Kalitesi Değerlendirmesi Hakkında"
+            ],
             "About Table One": [
                 "Tablo Bir Hakkında"
             ],
@@ -1321,6 +1291,9 @@
             "Additional Outputs": [
                 "Ek Çıktılar"
             ],
+            "Additional recommendations": [
+                "Ek öneriler"
+            ],
             "Address cumulative missingness:": [
                 ""
             ],
@@ -1377,6 +1350,9 @@
             ],
             "Advanced": [
                 "Gelişmiş"
+            ],
+            "Advanced Options": [
+                "Gelişmiş Seçenekler"
             ],
             "Advanced Settings": [
                 "Gelişmiş Ayarlar"
@@ -1570,9 +1546,6 @@
             "Analysis Interpretation Guide": [
                 "Analiz Yorumlama Kılavuzu"
             ],
-            "Analysis Messages": [
-                "Analiz Mesajları"
-            ],
             "Analysis of {n} categorical variables from {patients} cases.": [
                 "{patients} vakadan {n} kategorik değişkenin analizi."
             ],
@@ -1654,6 +1627,12 @@
             "Annotated UpSet Plot": [
                 ""
             ],
+            "Applies hard-coded plausibility ranges for five implemented clinical measurements (age, weight, height, hemoglobin, creatinine); units use explicit unit labels in the variable name when present or are otherwise inferred from the data median": [
+                "Uygulanan beş klinik ölçüm (yaş, kilo, boy, hemoglobin, kreatinin) için sabit makullük aralıkları uygular; birimler varsa değişken adındaki açık birim etiketlerinden alınır, yoksa veri medyanından çıkarılır"
+            ],
+            "Apply log or square root transformations before outlier detection for right-skewed distributions (common in lab values)": [
+                "Sağa çarpık dağılımlar (laboratuvar değerlerinde yaygın) için aykırı değer tespitinden önce log veya karekök dönüşümü uygulayın"
+            ],
             "Apply Sankey diagram styling (narrow nodes, sigmoid curves).": [
                 "Sankey diyagramı biçemini uygula (dar düğümler, sigmoid eğriler)."
             ],
@@ -1684,12 +1663,6 @@
             "Arrange variables in logical order (e.g., temporal sequence: Grade, Stage, Response)": [
                 "Değişkenleri mantıksal sırada dizin (örn. zaman sırası: Derece, Evre, Yanıt)"
             ],
-            "arsenal": [
-                "arsenal"
-            ],
-            "arsenal (Comprehensive descriptive table)": [
-                "arsenal (Kapsamlı betimsel tablo)"
-            ],
             "Arsenal reports mean (SD); gtsummary may report N (percent) per level. Convert the variable to nominal or ordinal if the numbers are category codes rather than measurements.": [
                 "Arsenal ortalama (SS) bildirir; gtsummary her düzey için N (yüzde) bildirebilir. Sayılar ölçüm değil kategori koduysa değişkeni nominal veya ordinal olarak tanımlayın."
             ],
@@ -1717,8 +1690,17 @@
             "Assessment": [
                 "Değerlendirme"
             ],
+            "Assessment Components": [
+                "Değerlendirme Bileşenleri"
+            ],
+            "Assessment Date: {date}": [
+                "Değerlendirme Tarihi: {date}"
+            ],
             "Assessment Dimensions:": [
                 ""
+            ],
+            "Assumes approximate normality:": [
+                "Yaklaşık normallik varsayar:"
             ],
             "Assumes multivariate normality within each missing-data pattern and has low power when patterns contain few cases. {code} uses the MLE covariance (denominator n), so test statistics differ by factor n/(n-1) from SPSS MVA in small samples": [
                 ""
@@ -2023,6 +2005,9 @@
             "Calculate unique members per set.": [
                 "Küme başına benzersiz üyeleri hesaplayın."
             ],
+            "Cannot definitively prove MCAR/MAR/MNAR:": [
+                "MCAR/MAR/MNAR kesin olarak kanıtlanamaz:"
+            ],
             "Cannot predict outcomes if predictor doesn't vary": [
                 ""
             ],
@@ -2068,6 +2053,9 @@
             "categorical": [
                 "kategorik"
             ],
+            "Categorical data assessment": [
+                "Kategorik veri değerlendirmesi"
+            ],
             "Categorical variable (typically binary: Male/Female)": [
                 "Kategorik değişken (genellikle iki düzeyli: Erkek/Kadın)"
             ],
@@ -2094,6 +2082,9 @@
             ],
             "Categorical: {kind}": [
                 ""
+            ],
+            "Categorical/Factor": [
+                "Kategorik/Faktör"
             ],
             "Categories reasonably balanced": [
                 ""
@@ -2122,6 +2113,15 @@
             "Category balance is normalized Shannon entropy H / log2(K) over non-empty categories; balance and category-count labels are descriptive rules of thumb.": [
                 "Kategori dengesi, boş olmayan kategoriler üzerinden normalleştirilmiş Shannon entropisidir (H / log2(K)); denge ve kategori sayısı etiketleri tanımlayıcı pratik kurallardır."
             ],
+            "Category Balance: Good": [
+                "Kategori Dengesi: İyi"
+            ],
+            "Category Balance: Moderate imbalance detected": [
+                "Kategori Dengesi: Orta düzeyde dengesizlik tespit edildi"
+            ],
+            "Category Balance: Severe imbalance detected": [
+                "Kategori Dengesi: Ciddi dengesizlik tespit edildi"
+            ],
             "Category Frequencies": [
                 "Kategori Frekansları"
             ],
@@ -2139,6 +2139,9 @@
             ],
             "Caution: {names} show(s) pronounced skewness (|G1| > 2), which violates Little's multivariate normality assumption and may inflate false-positive rejections (heavy tails or multimodality can also inflate rejections).": [
                 ""
+            ],
+            "Caution: Analysis may produce unreliable results": [
+                "Dikkat: Analiz güvenilir olmayan sonuçlar üretebilir"
             ],
             "Caveats & Assumptions": [
                 "Uyarılar ve Varsayımlar"
@@ -2160,6 +2163,9 @@
             ],
             "Central tendency (SD non-finite)": [
                 "Merkezi eğilim (SS sonlu değil)"
+            ],
+            "Central Tendency: Mean = {mean}, Median = {median}": [
+                "Merkezi Eğilim: Ortalama = {mean}, Medyan = {median}"
             ],
             "Character variables: {count} (may need conversion)": [
                 ""
@@ -2395,6 +2401,15 @@
             "Clinical applications:": [
                 ""
             ],
+            "Clinical Checks": [
+                "Klinik Kontroller"
+            ],
+            "Clinical checks use whole-word matching on variable names for five implemented rules ('age', 'weight', 'height', 'hemoglobin', 'creatinine'); non-standard naming may skip a check": [
+                "Klinik kontroller, uygulanan beş kural ('age', 'weight', 'height', 'hemoglobin', 'creatinine') için değişken adlarında tam sözcük eşleştirmesi kullanır; standart dışı adlandırma bir kontrolü atlayabilir"
+            ],
+            "CLINICAL CHECKS: Hard-coded plausibility ranges may not suit all populations.": [
+                "KLİNİK KONTROLLER: Sabit makullük aralıkları tüm popülasyonlara uygun olmayabilir."
+            ],
             "Clinical Considerations:": [
                 "Klinik Hususlar:"
             ],
@@ -2412,6 +2427,9 @@
             ],
             "Clinical plausibility checks": [
                 "Klinik akla yatkınlık kontrolleri"
+            ],
+            "Clinical plausibility checks raised {n} flag(s) - one per check that failed, not one per value.": [
+                "Klinik makullük kontrolleri {n} uyarı verdi - değer başına değil, başarısız olan kontrol başına bir uyarı."
             ],
             "clinical plausibility issue (1 check failed)": [
                 "klinik akla yatkınlık sorunu (1 kontrol başarısız oldu)"
@@ -2455,8 +2473,23 @@
             "Clinical Use Cases": [
                 "Klinik Kullanım Örnekleri"
             ],
+            "Clinical Validation Limitations": [
+                "Klinik Doğrulama Kısıtlılıkları"
+            ],
+            "Clinical Validation:": [
+                "Klinik Doğrulama:"
+            ],
             "Clinical Validation: {kind}": [
                 ""
+            ],
+            "CLINICAL VALIDATION: Review data collection procedures": [
+                "KLİNİK DOĞRULAMA: Veri toplama prosedürlerini gözden geçirin"
+            ],
+            "CLINICAL VALIDATION: Verify measurement units and clinical plausibility": [
+                "KLİNİK DOĞRULAMA: Ölçüm birimlerini ve klinik makullüğü doğrulayın"
+            ],
+            "Clinical/domain expertise for context": [
+                "Bağlam için klinik/alan uzmanlığı"
             ],
             "ClinicoPath Comparisons": [
                 "ClinicoPath Karşılaştırmaları"
@@ -2487,6 +2520,9 @@
             ],
             "Coefficient of Variation (%)": [
                 "Varyasyon Katsayısı (%)"
+            ],
+            "Coefficient of variation only appropriate for ratio-scale data with meaningful zero; suppressed when |mean| < threshold to avoid instability": [
+                "Varyasyon katsayısı yalnızca anlamlı sıfıra sahip oran ölçekli veriler için uygundur; kararsızlıktan kaçınmak için |ortalama| < eşik olduğunda gizlenir"
             ],
             "Cohort type": [
                 "Kohort türü"
@@ -2593,6 +2629,9 @@
             "Complete cases: {complete}/{total} ({pct}%)": [
                 ""
             ],
+            "Complete Cases: {n} ({pct}%)": [
+                "Tam Gözlemler: {n} (%{pct})"
+            ],
             "Complete data were available for all cases.": [
                 "Tüm olguların verileri tamdı."
             ],
@@ -2601,6 +2640,12 @@
             ],
             "Complete-case analysis:": [
                 ""
+            ],
+            "Completeness assessment": [
+                "Tamlık değerlendirmesi"
+            ],
+            "Completeness Grade:": [
+                "Tamlık Derecesi:"
             ],
             "Complex models may be feasible if event counts and predictor complexity satisfy formal sample-size criteria": [
                 ""
@@ -2623,8 +2668,14 @@
             "Composite score threshold": [
                 "Bileşik puan eşiği"
             ],
+            "Comprehensive comparison": [
+                "Kapsamlı karşılaştırma"
+            ],
             "Comprehensive data quality analysis with visual exploration capabilities": [
                 ""
+            ],
+            "Comprehensive descriptive table": [
+                "Kapsamlı tanımlayıcı tablo"
             ],
             "Comprehensive outlier detection using easystats performance package": [
                 "easystats performance paketi ile kapsamlı aykırı değer tespiti"
@@ -2710,6 +2761,9 @@
             "Conformity: {label} - not reliable at N={n} for {digits}-digit analysis (sampling noise alone gives MAD ~ {floor}; needs N >= {needed})": [
                 "Uyum: {label} - {digits} basamaklı analiz için N={n} düzeyinde güvenilir değil (yalnızca örnekleme gürültüsü MAD ~ {floor} verir; N >= {needed} gerekir)"
             ],
+            "Consensus outlier detection identified {n} potential outliers ({pct}% of non-missing cases).": [
+                "Uzlaşı aykırı değer tespiti {n} olası aykırı değer belirledi (eksik olmayan gözlemlerin %{pct}'i)."
+            ],
             "Consensus outliers (>=2 methods)": [
                 ""
             ],
@@ -2722,11 +2776,17 @@
             "Consider alternative data quality checks for small samples": [
                 "Küçük örneklemler için alternatif veri kalitesi kontrollerini düşünün"
             ],
+            "Consider as baseline for quality monitoring": [
+                "Kalite izleme için başlangıç değeri olarak değerlendirin"
+            ],
             "Consider case series or qualitative analysis instead": [
                 ""
             ],
             "Consider clinical context when interpreting patterns": [
                 "Desenleri yorumlarken klinik bağlamı göz önünde bulundurun"
+            ],
+            "consider collecting additional data": [
+                "ek veri toplamayı değerlendirin"
             ],
             "Consider collecting additional data or interpreting results cautiously": [
                 ""
@@ -2770,11 +2830,17 @@
             "Consider sampling strategy or analysis method": [
                 ""
             ],
+            "Consider sensitivity analyses for robust conclusions": [
+                "Sağlam sonuçlar için duyarlılık analizlerini değerlendirin"
+            ],
             "Consider sensitivity analyses with/without outliers": [
                 "Aykırı değerlerle ve aykırı değerler olmadan duyarlılık analizlerini değerlendirin"
             ],
             "Consider using Fisher's exact test for more reliable results.": [
                 "Daha güvenilir sonuçlar için Fisher'in kesin testini kullanmayı düşünün."
+            ],
+            "Consider whether data can be salvaged or need re-collection": [
+                "Verilerin kurtarılıp kurtarılamayacağını veya yeniden toplanması gerekip gerekmediğini değerlendirin"
             ],
             "Consider:": [
                 ""
@@ -2791,14 +2857,29 @@
             "Constant (Zero-Variance) Variables": [
                 ""
             ],
-            "Constant value detected": [
-                "Sabit değer tespit edildi"
+            "Constant or non-finite variable prevents standardization for OGK robust Mahalanobis distance.": [
+                "Sabit veya sonlu olmayan değişken, OGK dayanıklı Mahalanobis uzaklığı için standartlaştırmayı engelliyor."
+            ],
+            "Constant value detected: {pct}% unique values ({nuniq}/{ncomp})": [
+                "Sabit değer tespit edildi: %{pct} benzersiz değer ({nuniq}/{ncomp})"
             ],
             "Constant Variables:": [
                 ""
             ],
             "Constant: 1 distinct value across {n} complete observations": [
                 ""
+            ],
+            "Consult with data management or statistician": [
+                "Veri yönetimi veya istatistikçi ile görüşün"
+            ],
+            "Consult with senior investigator before proceeding": [
+                "Devam etmeden önce kıdemli araştırmacı ile görüşün"
+            ],
+            "Context matters:": [
+                "Bağlam önemlidir:"
+            ],
+            "Context-specific ranges:": [
+                "Bağlama özgü aralıklar:"
             ],
             "Contingency Table": [
                 "Kontenjans Tablosu"
@@ -2968,6 +3049,9 @@
             "Critical limitations:": [
                 ""
             ],
+            "CRITICAL REMINDER: This is an automated SCREENING tool to identify potential issues.": [
+                "KRİTİK HATIRLATMA: Bu, olası sorunları belirlemek için otomatik bir TARAMA aracıdır."
+            ],
             "Critical Value": [
                 "Kritik Değer"
             ],
@@ -2979,6 +3063,9 @@
             ],
             "Critical: %.0f%% of cells have expected counts < 1": [
                 "Kritik: Hücrelerin %%%.0f'inde beklenen sayılar < 1"
+            ],
+            "CRITICAL: Automated quality assessment is a starting point, not a substitute for statistical and clinical judgment. Always combine algorithmic screening with expert review before making data cleaning decisions.": [
+                "KRİTİK: Otomatik kalite değerlendirmesi bir başlangıç noktasıdır; istatistiksel ve klinik yargının yerini tutmaz. Veri temizleme kararları almadan önce algoritmik taramayı her zaman uzman incelemesiyle birleştirin."
             ],
             "Cross Table Analysis - Grouped by {group}": [
                 "Çapraz Tablo Analizi - Gruplayan: {group}"
@@ -3070,11 +3157,20 @@
             "Customizable bin width:": [
                 "Özelleştirilebilir aralık genişliği:"
             ],
+            "CV calculation:": [
+                "VK hesabı:"
+            ],
+            "CV CALCULATION: Suppressed when |mean| < {min_mean} to avoid instability.": [
+                "VK HESABI: Kararsızlıktan kaçınmak için |ortalama| < {min_mean} olduğunda gizlenir."
+            ],
             "Dark2": [
                 "Dark2"
             ],
             "Dashed": [
                 "Kesikli"
+            ],
+            "Data appears suitable for planned analyses": [
+                "Veriler planlanan analizler için uygun görünmektedir"
             ],
             "Data appears suitable for standard statistical analysis": [
                 "Veriler standart istatistiksel analiz için uygun görünmektedir"
@@ -3102,6 +3198,9 @@
             ],
             "Data Input Options:": [
                 "Veri Giriş Seçenekleri:"
+            ],
+            "Data likely suitable for analysis with documented limitations": [
+                "Veriler belgelenmiş kısıtlılıklarla analiz için muhtemelen uygundur"
             ],
             "Data Overview": [
                 "Veri Genel Bakışı"
@@ -3136,11 +3235,17 @@
             "Data Quality Assessment": [
                 "Veri Kalitesi Değerlendirmesi"
             ],
+            "Data quality assessment for '{var}'": [
+                "'{var}' için veri kalitesi değerlendirmesi"
+            ],
             "Data Quality Check": [
                 "Veri Kalitesi Kontrolü"
             ],
             "Data quality check not performed": [
                 "Veri kalitesi kontrolü yapılmadı"
+            ],
+            "Data quality issues may affect analysis validity": [
+                "Veri kalitesi sorunları analiz geçerliliğini etkileyebilir"
             ],
             "Data Quality Summary": [
                 "Veri Kalitesi Özeti"
@@ -3189,9 +3294,6 @@
             ],
             "Data validation passed. Analysis can proceed.": [
                 "Veri doğrulama başarılı. Analiz devam edebilir."
-            ],
-            "Data Validation Summary": [
-                "Veri Doğrulama Özeti"
             ],
             "Data Validation Warning": [
                 "Veri Doğrulama Uyarısı"
@@ -3286,6 +3388,12 @@
             "Definition:": [
                 ""
             ],
+            "Degenerate robust scale in OGK distance computation.": [
+                "OGK uzaklık hesaplamasında dejenere dayanıklı ölçek."
+            ],
+            "Degenerate robust scale in OGK estimation.": [
+                "OGK kestiriminde dejenere dayanıklı ölçek."
+            ],
             "Degree": [
                 "Derece"
             ],
@@ -3322,19 +3430,19 @@
             "Description": [
                 "Açıklama"
             ],
+            "Descriptive analysis and data quality functions from the ClinicoPath jamovi module for clinicopathological research. Helps researchers generate natural language summaries, Table One summaries, cross tables with statistical tests, data-quality and outlier diagnostics, continuous-variable categorizations, and descriptive plots (age pyramids, alluvial diagrams, variable trees, and Venn/UpSet diagrams). For comments, suggestions, feature requests or reporting bugs, please open an issue at <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.": [
+                "Klinikopatolojik araştırmalar için ClinicoPath jamovi modülünden tanımlayıcı analiz ve veri kalitesi işlevleri. Araştırmacıların doğal dil özetleri, Tablo Bir özetleri, istatistiksel testlerle çapraz tablolar, veri kalitesi ve aykırı değer tanılamaları, sürekli değişken kategorileştirmeleri ve tanımlayıcı grafikler (yaş piramitleri, alüvyon diyagramları, değişken ağaçları ve Venn/UpSet diyagramları) oluşturmasına yardımcı olur. Yorumlar, öneriler, özellik istekleri veya hata bildirimleri için lütfen <https://github.com/sbalci/ClinicoPathJamoviModule/issues/> adresinde bir kayıt açın."
+            ],
             "Descriptive only; avoid complex inference": [
                 ""
             ],
             "Descriptive statistics: mean, standard deviation, median, interquartile range (IQR: Q1 to Q3), and observed minimum/maximum": [
                 ""
             ],
-            "Descriptive Table (arsenal)": [
-                "Betimsel Tablo (arsenal)"
+            "Descriptive Table (Comprehensive)": [
+                "Tanımlayıcı Tablo (Kapsamlı)"
             ],
             "Descriptives Functions for Clinicopathological Research": [
-                ""
-            ],
-            "Descriptives Functions for Clinicopathological Research Descriptive functions from ClinicoPath jamovi module. ClinicoPath help researchers to generate natural language summaries of their dataset, generate cross tables with statistical tests, and survival analysis with survival tables, survival plots, and natural language summaries. For comments, suggestions, feature requests or reporting bugs, please open an issue at <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.": [
                 ""
             ],
             "Design prerequisite (not verifiable from counts): Observations must be independent (one observation per independent subject; avoid repeated slides, cores, or paired measures per patient). Categories are treated as unordered; consider a trend test for ordered variables.": [
@@ -3460,8 +3568,14 @@
             "Distribution analysis": [
                 "Dağılım analizi"
             ],
+            "Distribution Analysis:": [
+                "Dağılım Analizi:"
+            ],
             "Distribution and missing value analysis": [
                 "Dağılım ve eksik değer analizi"
+            ],
+            "Distribution assessment": [
+                "Dağılım değerlendirmesi"
             ],
             "Distribution bars reflect non-missing (valid) cases; Missing is the percentage of all rows. Ordinal variables follow their declared level order left to right; nominal variables are ordered by descending frequency.": [
                 ""
@@ -3484,6 +3598,12 @@
             "Distribution Shape": [
                 "Dağılım Şekli"
             ],
+            "Distribution shape is summarized by the moment coefficient of skewness with rule-of-thumb bands (|skew| < 0.5 approximately symmetric, < 1 moderately skewed, otherwise highly skewed). These bands are descriptive, not a test, and a value inside a band is not evidence that the distribution is normal. Use Q-Q plots, a formal test elsewhere in jamovi, and domain knowledge when normality actually matters": [
+                "Dağılım şekli, kurala dayalı aralıklarla moment çarpıklık katsayısı kullanılarak özetlenir (|çarpıklık| < 0.5 yaklaşık simetrik, < 1 orta düzeyde çarpık, aksi halde yüksek düzeyde çarpık). Bu aralıklar bir test değil tanımlayıcıdır ve bir aralık içindeki değer dağılımın normal olduğuna dair kanıt değildir. Normalliğin gerçekten önemli olduğu durumlarda Q-Q grafikleri, jamovi'deki resmi bir test ve alan bilgisini kullanın"
+            ],
+            "Distribution Shape:": [
+                "Dağılım Şekli:"
+            ],
             "Distribution statistics are computed for numeric and for factor/character variables only.": [
                 "Dağılım istatistikleri yalnızca sayısal ve faktör/karakter değişkenleri için hesaplanır."
             ],
@@ -3499,6 +3619,12 @@
             "Do not delete automatically:": [
                 ""
             ],
+            "Document all cleaning decisions and rationale": [
+                "Tüm temizleme kararlarını ve gerekçelerini belgeleyin"
+            ],
+            "Document all quality decisions and cleaning actions with justification": [
+                "Tüm kalite kararlarını ve temizleme işlemlerini gerekçeleriyle belgeleyin"
+            ],
             "Document any data transformations or exclusions in your analysis plan": [
                 ""
             ],
@@ -3511,14 +3637,17 @@
             "Document outlier handling procedures for transparency": [
                 "Şeffaflık için aykırı değer işleme süreçlerini belgeleyin"
             ],
+            "Document this quality assessment in study methods": [
+                "Bu kalite değerlendirmesini çalışma yöntemlerinde belgeleyin"
+            ],
             "Document:": [
                 ""
             ],
             "Dominance Warning (% in modal category)": [
                 ""
             ],
-            "Don't automatically delete outliers": [
-                ""
+            "Don't automatically delete outliers:": [
+                "Aykırı değerleri otomatik olarak silmeyin:"
             ],
             "Dot-dash": [
                 "Nokta-çizgi"
@@ -3658,14 +3787,14 @@
             "Effective information depends on the number of events (or smaller outcome group), not total row count N": [
                 ""
             ],
-            "Elevated": [
-                "Yükselmiş"
-            ],
             "Elevated Outlier Proportion (>5% Outside Tukey 1.5×IQR Fences)": [
                 ""
             ],
             "elevated outlier rate (5-10%)": [
                 ""
+            ],
+            "Elevated outlier rate: {n} outliers ({pct}% of complete cases)": [
+                "Artmış aykırı değer oranı: {n} aykırı değer (tam olguların %{pct} kadarı)"
             ],
             "Ellipse": [
                 "Elips"
@@ -3766,26 +3895,17 @@
             "Error:": [
                 "Hata:"
             ],
-            "ERROR: {title}": [
-                "HATA: {title}"
-            ],
-            "Error: {title}": [
-                "Hata: {title}"
-            ],
-            "ERROR: %s": [
-                ""
-            ],
             "Error: Insufficient data for Benford's Law analysis. This test requires at least 30 valid observations. Consider combining data or using a different variable.": [
                 "Hata: Benford Yasası analizi için yetersiz veri. Bu test en az 30 geçerli gözlem gerektirir. Verileri birleştirmeyi veya farklı bir değişken kullanmayı düşünün."
             ],
             "Error: Variable contains missing or non-numeric values that cannot be analyzed. Please ensure your selected variable contains valid numeric data.": [
                 "Hata: Değişken analiz edilemeyen eksik veya sayısal olmayan değerler içeriyor. Lütfen seçtiğiniz değişkenin geçerli sayısal veriler içerdiğinden emin olun."
             ],
-            "Errors (Analysis Stopped)": [
-                "Hatalar (Analiz Durduruldu)"
-            ],
             "estimates may be unstable": [
                 ""
+            ],
+            "Even low missing percentages can bias results if missingness is related to outcome (MNAR)": [
+                "Eksiklik sonuçla ilişkiliyse (MNAR) düşük eksiklik yüzdeleri bile sonuçları yanlı hale getirebilir"
             ],
             "Even when MCAR is plausible, deleting cases reduces power and should be reported": [
                 ""
@@ -3823,8 +3943,8 @@
             "Exact matches across many variables may indicate copy-paste errors": [
                 ""
             ],
-            "exact runs test": [
-                "kesin dizi testi"
+            "Examines completeness, missing data patterns, and heuristic assessment of potential mechanisms (MCAR/MAR/MNAR) using runs test when sample size permits": [
+                "Tamlığı, eksik veri örüntülerini ve örneklem büyüklüğü izin verdiğinde koşu testi kullanarak olası mekanizmaların (MCAR/MAR/MNAR) sezgisel değerlendirmesini inceler"
             ],
             "Example analysis for descriptive functions.": [
                 ""
@@ -3868,8 +3988,14 @@
             "Excellent - Complete data": [
                 ""
             ],
+            "Excellent (90-100)": [
+                "Mükemmel (90-100)"
+            ],
             "Excellent completeness": [
                 ""
+            ],
+            "Excellent quality - minimal issues, suitable for standard analysis": [
+                "Mükemmel kalite - minimal sorun, standart analiz için uygun"
             ],
             "Exclude cases missing any included variable. This is listwise deletion, not imputation; all retained variables use the same complete-case denominator.": [
                 "Dahil edilen herhangi bir değişkeninde eksik değer bulunan olguları dışla. Bu işlem eksik değer ataması değil, tam olgu analizidir; korunan tüm değişkenler aynı tam olgu paydasını kullanır."
@@ -3991,6 +4117,9 @@
             "Factor variables: {count} (categorical analysis ready)": [
                 ""
             ],
+            "Fair (70-79)": [
+                "Orta (70-79)"
+            ],
             "False Count": [
                 "Yanlış Sayısı"
             ],
@@ -4036,6 +4165,9 @@
             "Few observations behind each band": [
                 "Her aralığın ardında az gözlem var"
             ],
+            "Few quality concerns based on automated checks": [
+                "Otomatik kontrollere göre az sayıda kalite kaygısı"
+            ],
             "Fewer than 4 non-missing observations, so the IQR fences could not be computed.": [
                 "Eksik olmayan gözlem sayısı 4'ten az olduğu için AAD sınırları hesaplanamadı."
             ],
@@ -4075,11 +4207,11 @@
             "Filter data:": [
                 "Verileri filtreleyin:"
             ],
+            "Final data quality decisions MUST incorporate:": [
+                "Nihai veri kalitesi kararları ŞUNLARI İÇERMELİDİR:"
+            ],
             "Final observations": [
                 "Kalan gözlem"
-            ],
-            "finalfit": [
-                "finalfit"
             ],
             "finalfit: Clinical research standard.": [
                 ""
@@ -4146,6 +4278,45 @@
             ],
             "Fixed cutoff": [
                 "Sabit kesme değeri"
+            ],
+            "Flag categories occurring in <X% of observations (important for chi-squared test assumptions and modeling stability)": [
+                "Gözlemlerin yüzde X'inden azında görülen kategorileri işaretle (ki-kare testi varsayımları ve modelleme kararlılığı için önemlidir)"
+            ],
+            "flagged by {k} of {m} capable methods; magnitude by modified Z": [
+                "{m} çalışabilen yöntemden {k} tanesi tarafından işaretlendi; büyüklük düzeltilmiş Z ile"
+            ],
+            "flagged by {k} of {m} capable methods; magnitude by modified Z on the {trans} scale": [
+                "{m} çalışabilen yöntemden {k} tanesi tarafından işaretlendi; büyüklük {trans} ölçeğinde düzeltilmiş Z ile"
+            ],
+            "flagged by {k} of {m} capable methods; magnitude by Z": [
+                "{m} çalışabilen yöntemden {k} tanesi tarafından işaretlendi; büyüklük Z ile"
+            ],
+            "flagged by {k} of {m} capable methods; magnitude by Z on the {trans} scale": [
+                "{m} çalışabilen yöntemden {k} tanesi tarafından işaretlendi; büyüklük {trans} ölçeğinde Z ile"
+            ],
+            "flagged by {k} of {m} methods; magnitude by modified Z": [
+                "{m} yöntemden {k} tanesi tarafından işaretlendi; büyüklük düzeltilmiş Z ile"
+            ],
+            "flagged by {k} of {m} methods; magnitude by modified Z on the {trans} scale": [
+                "{m} yöntemden {k} tanesi tarafından işaretlendi; büyüklük {trans} ölçeğinde düzeltilmiş Z ile"
+            ],
+            "flagged by {k} of {m} methods; magnitude by Z": [
+                "{m} yöntemden {k} tanesi tarafından işaretlendi; büyüklük Z ile"
+            ],
+            "flagged by {k} of {m} methods; magnitude by Z on the {trans} scale": [
+                "{m} yöntemden {k} tanesi tarafından işaretlendi; büyüklük {trans} ölçeğinde Z ile"
+            ],
+            "flagged by {k} of 1 capable method; magnitude by modified Z": [
+                "1 çalışabilen yöntemden {k} tanesi tarafından işaretlendi; büyüklük düzeltilmiş Z ile"
+            ],
+            "flagged by {k} of 1 capable method; magnitude by modified Z on the {trans} scale": [
+                "1 çalışabilen yöntemden {k} tanesi tarafından işaretlendi; büyüklük {trans} ölçeğinde düzeltilmiş Z ile"
+            ],
+            "flagged by {k} of 1 capable method; magnitude by Z": [
+                "1 çalışabilen yöntemden {k} tanesi tarafından işaretlendi; büyüklük Z ile"
+            ],
+            "flagged by {k} of 1 capable method; magnitude by Z on the {trans} scale": [
+                "1 çalışabilen yöntemden {k} tanesi tarafından işaretlendi; büyüklük {trans} ölçeğinde Z ile"
             ],
             "flagged by at least {v1}% of the methods used": [
                 "kullanılan yöntemlerin en az %{v1} kadarı tarafından işaretlenenler"
@@ -4261,6 +4432,9 @@
             "For continuous variables:": [
                 ""
             ],
+            "For detailed methodology and usage guides, see ClinicoPath module documentation at {url}": [
+                "Ayrıntılı metodoloji ve kullanım kılavuzları için {url} adresindeki ClinicoPath modül belgelerine bakın"
+            ],
             "For factors in regression:": [
                 ""
             ],
@@ -4300,8 +4474,8 @@
             "Frequency Table for '{variable}'": [
                 "'{variable}' için Frekans Tablosu"
             ],
-            "Frequency Tables (janitor)": [
-                "Frekans Tabloları (janitor)"
+            "Frequency Tables": [
+                "Frekans Tabloları"
             ],
             "From {min} to {max}": [
                 ""
@@ -4342,11 +4516,17 @@
             "Generate unweighted per-row descriptive statistics (mean, standard deviation, median, interquartile range, and observed minimum/maximum) and a visual summary table for continuous variables, with optional Type-1 distribution diagnostics (Shapiro-Wilk test, skewness, kurtosis), 1.5 x IQR outlier screening, and draft statistical summary sentences.": [
                 ""
             ],
+            "Generated by ClinicoPath Data Quality Assessment Module": [
+                "ClinicoPath Veri Kalitesi Değerlendirme Modülü tarafından oluşturulmuştur"
+            ],
             "Generates a detailed summary of categorical variables including counts, percentages, and missing value information. The output is presented in both textual and visual formats, making it easy to interpret the distribution of your data.": [
                 "Sayılar, yüzdeler ve eksik değer bilgileri dahil olmak üzere kategorik değişkenlerin ayrıntılı bir özetini oluşturur. Çıktı hem metin hem de görsel formatlarda sunularak verilerinizin dağılımını yorumlamayı kolaylaştırır."
             ],
             "Generates an age pyramid from an age variable and a gender variable.": [
                 "Bir yaş değişkeni ve cinsiyet değişkeninden yaş piramidi oluşturur."
+            ],
+            "Generates heuristic composite score (0-100) based on completeness, outlier prevalence, variability, clinical plausibility checks, and complete sample size": [
+                "Tamlık, aykırı değer yaygınlığı, değişkenlik, klinik makullük kontrolleri ve tam örneklem büyüklüğüne dayalı sezgisel birleşik puan (0-100) üretir"
             ],
             "Generating descriptive statistics for pathology or clinical reports": [
                 "Patoloji veya klinik raporlar için tanımlayıcı istatistikler oluşturma"
@@ -4393,8 +4573,29 @@
             "Good - Minimal missing data": [
                 ""
             ],
+            "Good (80-89)": [
+                "İyi (80-89)"
+            ],
             "Good completeness": [
                 ""
+            ],
+            "Good quality - minor issues requiring documentation but analysis can proceed": [
+                "İyi kalite - belgelenmesi gereken küçük sorunlar var ancak analiz devam edebilir"
+            ],
+            "Grade {grade}": [
+                "Derece {grade}"
+            ],
+            "Grade A (90-100):": [
+                "Derece A (90-100):"
+            ],
+            "Grade B (80-89):": [
+                "Derece B (80-89):"
+            ],
+            "Grade C (70-79):": [
+                "Derece C (70-79):"
+            ],
+            "Grade D (<70):": [
+                "Derece D (<70):"
             ],
             "Gray": [
                 "Gri"
@@ -4414,12 +4615,6 @@
             "Grouping variable also selected as a dependent variable": [
                 ""
             ],
-            "gtsummary": [
-                "gtsummary"
-            ],
-            "gtsummary (Publication-ready descriptives)": [
-                "gtsummary (Yayına hazır betimsel istatistikler)"
-            ],
             "gtsummary: continuous variables as median (Q1, Q3) using type-2 quartiles and adaptive precision; categorical variables as N (percent); missing counts on an Unknown row. Dichotomous row labels name the counted level, such as TRUE, 1 or yes. Because tableone uses type-7 and gtsummary uses type-2 quartiles, small-sample quartiles can differ slightly between styles.": [
                 "gtsummary: sürekli değişkenler tip-2 çeyreklikleri ve uyarlamalı hassasiyetle medyan (Q1, Q3); kategorik değişkenler N (yüzde) olarak gösterilir. Eksik sayıları Unknown satırında yer alır. İkili değişken satır etiketleri TRUE, 1 veya yes gibi sayılan düzeyi belirtir. tableone tip-7, gtsummary ise tip-2 çeyreklikleri kullandığından küçük örneklemlerde çeyreklikler stiller arasında hafifçe farklılık gösterebilir."
             ],
@@ -4429,14 +4624,29 @@
             "Guidelines": [
                 "Kılavuzlar"
             ],
+            "Hard-coded reference ranges:": [
+                "Sabit referans aralıkları:"
+            ],
             "Heuristic conventions (assuming independent patients; repeated slides, cores, blocks, or visits reduce effective sample size):": [
                 ""
             ],
             "Heuristic conventions (context-dependent; even <5% missingness can bias results under MNAR or in rare subgroups):": [
                 ""
             ],
+            "Heuristic grade": [
+                "Sezgisel derece"
+            ],
             "Heuristic interpretation:": [
                 ""
+            ],
+            "Heuristic quality": [
+                "Sezgisel kalite"
+            ],
+            "heuristic scoring": [
+                "sezgisel puanlama"
+            ],
+            "Heuristic-Based Assessment": [
+                "Sezgisel Tabanlı Değerlendirme"
             ],
             "HEURISTIC: Insufficient data (n_miss={nmiss}, n_complete={ncomp}) for runs test (need >=5 each)": [
                 ""
@@ -4444,14 +4654,23 @@
             "HEURISTIC: Likely dropout pattern ({pct}% of missing values fall in the last quarter of rows; last-quarter missing rate {lq}%, 95% CI: {lo}%-{hi}%, vs {early}% in earlier rows; {expected}% share expected if unrelated to row position; one-sided exact hypergeometric p{ph}; assumes chronological row order)": [
                 "SEZGİSEL: Muhtemel ayrılma (dropout) örüntüsü (eksik değerlerin %{pct} kadarı satırların son çeyreğinde; son çeyrek eksiklik oranı %{lq}, %95 GA: %{lo}-%{hi}, önceki satırlarda %{early}; satır konumuyla ilişkisizse beklenen pay %{expected}; tek yönlü kesin hipergeometrik p{ph}; kronolojik satır sırası varsayılır)"
             ],
-            "HEURISTIC: Missing data alternates ({test} p{p}, {runs} vs {expected} expected; assumes chronological row order) - check data collection pattern": [
-                "SEZGİSEL: Eksik veriler dönüşümlü sıralanıyor ({test} p{p}, {runs} dizi, beklenen {expected}; kronolojik satır sırası varsayılır) - veri toplama örüntüsünü kontrol edin"
+            "HEURISTIC: Missing data alternates (exact runs test p{p}, {runs} vs {expected} expected; assumes chronological row order) - check data collection pattern": [
+                "SEZGİSEL: Eksik veriler dönüşümlü sıralanıyor (kesin dizi testi p{p}, {runs} dizi, beklenen {expected}; kronolojik satır sırası varsayılır) - veri toplama örüntüsünü kontrol edin"
             ],
-            "HEURISTIC: Missing data appears clustered ({test} p{p}, {runs} vs {expected} expected; assumes chronological row order) - possible systematic cause": [
-                "SEZGİSEL: Eksik veriler kümelenmiş görünüyor ({test} p{p}, {runs} dizi, beklenen {expected}; kronolojik satır sırası varsayılır) - olası sistematik neden"
+            "HEURISTIC: Missing data alternates (runs test p{p}, {runs} vs {expected} expected; assumes chronological row order) - check data collection pattern": [
+                "SEZGİSEL: Eksik veriler dönüşümlü sıralanıyor (dizi testi p{p}, {runs} dizi, beklenen {expected}; kronolojik satır sırası varsayılır) - veri toplama örüntüsünü kontrol edin"
             ],
-            "HEURISTIC: Missing pattern consistent with randomness ({test} p{p}; assumes chronological row order)": [
-                "SEZGİSEL: Eksiklik örüntüsü rastgelelikle uyumlu ({test} p{p}; kronolojik satır sırası varsayılır)"
+            "HEURISTIC: Missing data appears clustered (exact runs test p{p}, {runs} vs {expected} expected; assumes chronological row order) - possible systematic cause": [
+                "SEZGİSEL: Eksik veriler kümelenmiş görünüyor (kesin dizi testi p{p}, {runs} dizi, beklenen {expected}; kronolojik satır sırası varsayılır) - olası sistematik neden"
+            ],
+            "HEURISTIC: Missing data appears clustered (runs test p{p}, {runs} vs {expected} expected; assumes chronological row order) - possible systematic cause": [
+                "SEZGİSEL: Eksik veriler kümelenmiş görünüyor (dizi testi p{p}, {runs} dizi, beklenen {expected}; kronolojik satır sırası varsayılır) - olası sistematik neden"
+            ],
+            "HEURISTIC: Missing pattern consistent with randomness (exact runs test p{p}; assumes chronological row order)": [
+                "SEZGİSEL: Eksiklik örüntüsü rastgelelikle uyumlu (kesin dizi testi p{p}; kronolojik satır sırası varsayılır)"
+            ],
+            "HEURISTIC: Missing pattern consistent with randomness (runs test p{p}; assumes chronological row order)": [
+                "SEZGİSEL: Eksiklik örüntüsü rastgelelikle uyumlu (dizi testi p{p}; kronolojik satır sırası varsayılır)"
             ],
             "HEURISTIC: Possible dropout pattern ({pct}% of missing values fall in the last quarter of rows; last-quarter missing rate {lq}%, 95% CI: {lo}%-{hi}%, vs {early}% in earlier rows; {expected}% share expected if unrelated to row position; one-sided exact hypergeometric p{ph}, not statistically significant at alpha = 0.05; assumes chronological row order)": [
                 "SEZGİSEL: Olası ayrılma (dropout) örüntüsü (eksik değerlerin %{pct} kadarı satırların son çeyreğinde; son çeyrek eksiklik oranı %{lq}, %95 GA: %{lo}-%{hi}, önceki satırlarda %{early}; satır konumuyla ilişkisizse beklenen pay %{expected}; tek yönlü kesin hipergeometrik p{ph}, alfa = 0.05 düzeyinde istatistiksel olarak anlamlı değil; kronolojik satır sırası varsayılır)"
@@ -4501,6 +4720,9 @@
             "high outlier rate (10-15%)": [
                 ""
             ],
+            "High outlier rate: {n} outliers ({pct}% of complete cases)": [
+                "Yüksek aykırı değer oranı: {n} aykırı değer (tam olguların %{pct} kadarı)"
+            ],
             "High outlier rate: %.1f%% of complete cases flagged as outliers. Review each outlier for data entry errors and clinical plausibility.": [
                 "Yüksek aykırı değer oranı: tam olguların %%%.1f kadarı aykırı değer olarak işaretlendi. Her aykırı değeri veri giriş hataları ve klinik akla yatkınlık açısından inceleyin."
             ],
@@ -4525,8 +4747,11 @@
             "Highest Density Interval method": [
                 "En Yüksek Yoğunluk Aralığı yöntemi"
             ],
-            "Highly {direction} distribution (skewness: {skew})": [
-                ""
+            "Highly left-skewed distribution (skewness: {skew})": [
+                "Aşırı sola çarpık dağılım (çarpıklık: {skew})"
+            ],
+            "Highly right-skewed distribution (skewness: {skew})": [
+                "Aşırı sağa çarpık dağılım (çarpıklık: {skew})"
             ],
             "Highly skewed": [
                 ""
@@ -4639,17 +4864,17 @@
             "Important Assumptions:": [
                 "Önemli Varsayımlar:"
             ],
+            "Important Caveats & Assumptions": [
+                "Önemli Uyarılar ve Varsayımlar"
+            ],
             "Important Considerations (Rule-of-Thumb Conventions)": [
                 ""
             ],
             "Important considerations:": [
                 ""
             ],
-            "Important Information": [
-                "Önemli Bilgi"
-            ],
-            "Important Warning": [
-                "Önemli Uyarı"
+            "IMPORTANT: This is a HEURISTIC (rule-of-thumb) assessment, NOT a validated metric.": [
+                "ÖNEMLİ: Bu, doğrulanmış bir ölçüt DEĞİL, SEZGİSEL (kurala dayalı) bir değerlendirmedir."
             ],
             "In multi-variable pattern/sequence mode, every pattern (including combinations with missing values) carries a percentage of the total sample size (N={n}), regardless of the 'Valid percentages' setting. Percentages are rounded to {d} decimal place(s).": [
                 "Çok değişkenli örüntü/sıra kipinde, 'Geçerli yüzdeler' ayarından bağımsız olarak her örüntü (eksik değer içeren kombinasyonlar dahil) toplam örneklem büyüklüğü (N={n}) üzerinden yüzde alır. Yüzdeler {d} ondalık basamağa yuvarlanır."
@@ -4702,6 +4927,9 @@
             "Increase sample size if possible, guided by a formal sample-size calculation for the planned analysis or prediction model (Riley et al. 2020) rather than an arbitrary minimum row count": [
                 ""
             ],
+            "Independence assumption:": [
+                "Bağımsızlık varsayımı:"
+            ],
             "Independent subjects:": [
                 "Bağımsız bireyler:"
             ],
@@ -4717,17 +4945,17 @@
             "Infinite values: {n} observation(s) are Inf or -Inf and were treated as missing; they are included in the missing count.": [
                 "Sonsuz değerler: {n} gözlem Inf veya -Inf değerindedir ve eksik olarak işlendi; bunlar eksik sayısına dahildir."
             ],
-            "Info": [
-                "Bilgi"
-            ],
-            "Information": [
-                "Bilgi"
+            "Informative missingness:": [
+                "Bilgilendirici eksiklik:"
             ],
             "INFORMATIVE ONLY (<2 capable methods: Z-score unreachable at n<=10 and MAD is zero)": [
                 "YALNIZCA BİLGİLENDİRME AMAÇLI (<2 çalışabilen yöntem: n<=10 iken Z-puanı ulaşılamaz ve MAD sıfır)"
             ],
             "INFORMATIVE ONLY (n<10): Single-method flags shown, not statistically robust": [
                 ""
+            ],
+            "Informative-only outlier screening (single-method flags, not scored in the grade) identified {n} potential outliers ({pct}% of non-missing cases).": [
+                "Yalnızca bilgilendirme amaçlı aykırı değer taraması (tek yöntem uyarıları, derecede puanlanmaz) {n} olası aykırı değer belirledi (eksik olmayan gözlemlerin %{pct}'i)."
             ],
             "Initial data exploration and quality assessment": [
                 "İlk veri keşfi ve kalite değerlendirmesi"
@@ -4752,6 +4980,9 @@
             ],
             "Insufficient Data": [
                 "Yetersiz Veri"
+            ],
+            "Insufficient data (n < 4) for any outlier detection": [
+                "Herhangi bir aykırı değer tespiti için yetersiz veri (n < 4)"
             ],
             "Insufficient data for outlier detection": [
                 ""
@@ -4788,6 +5019,18 @@
             ],
             "Interpretation:": [
                 "Yorum:"
+            ],
+            "INTERPRETATION: Good Quality with Minor Issues (by heuristic rules)": [
+                "YORUM: Küçük Sorunlarla İyi Kalite (sezgisel kurallara göre)"
+            ],
+            "INTERPRETATION: High-Quality Data (by heuristic rules)": [
+                "YORUM: Yüksek Kaliteli Veri (sezgisel kurallara göre)"
+            ],
+            "INTERPRETATION: Quality Concerns Detected (by heuristic rules)": [
+                "YORUM: Kalite Kaygıları Tespit Edildi (sezgisel kurallara göre)"
+            ],
+            "INTERPRETATION: Significant Quality Issues (by heuristic rules)": [
+                "YORUM: Önemli Kalite Sorunları (sezgisel kurallara göre)"
             ],
             "Interquartile Range (IQR, Q1 to Q3)": [
                 ""
@@ -4885,11 +5128,23 @@
             "Investigate missing data mechanisms": [
                 ""
             ],
+            "investigate missing data mechanisms": [
+                "eksik veri mekanizmalarını araştırın"
+            ],
             "Investigate outliers before proceeding with inferential statistics": [
                 "Çıkarımsal istatistiklere geçmeden önce aykırı değerleri inceleyin"
             ],
             "Investigate root cause:": [
                 ""
+            ],
+            "Investigate root causes (data entry errors, measurement issues, true biological variation)": [
+                "Kök nedenleri araştırın (veri giriş hataları, ölçüm sorunları, gerçek biyolojik varyasyon)"
+            ],
+            "Investigate root causes of quality problems": [
+                "Kalite sorunlarının kök nedenlerini araştırın"
+            ],
+            "investigate why all complete observations hold a single constant value": [
+                "tüm tam gözlemlerin neden tek bir sabit değer taşıdığını araştırın"
             ],
             "Investigate:": [
                 ""
@@ -4926,9 +5181,6 @@
             ],
             "jamovi (follow global)": [
                 "jamovi (genel ayarı izle)"
-            ],
-            "janitor (Simple frequency tables)": [
-                "janitor (Basit frekans tabloları)"
             ],
             "Janitor tabulates categorical, ordinal, text and logical variables with at most 20 recorded categories. Numeric measurements are not converted to categories automatically. Use another style for measurements; set numeric category codes to Nominal or Ordinal in jamovi, or convert them with factor() in R. Omitted variables do not enter missing-value exclusion or the analysis summary.": [
                 "Janitor en fazla 20 gözlenen kategorisi olan kategorik, ordinal, metin ve mantıksal değişkenleri tablolar. Sayısal ölçümler otomatik olarak kategoriye dönüştürülmez. Ölçümler için başka bir stil kullanın; sayısal kategori kodlarını jamovi'de Nominal veya Ordinal yapın ya da R'de factor() ile dönüştürün. Atlanan değişkenler eksik değer dışlamaya veya analiz özetine girmez."
@@ -5053,9 +5305,6 @@
             "Left-closed intervals [lower, upper) are active (WHO/UN standard): an age on a boundary starts the band named for it (for example, age 65 enters 65-69, not 60-64).": [
                 "Sol-kapalı [alt, üst) aralıkları etkindir (DSÖ/BM standardı): sınırdaki bir yaş kendi adıyla başlayan aralığa girer (örneğin 65 yaş 60-64'e değil 65-69'a girer)."
             ],
-            "left-skewed": [
-                "sola çarpık"
-            ],
             "Legend": [
                 "Gösterge"
             ],
@@ -5091,6 +5340,9 @@
             ],
             "Limit to descriptive statistics only": [
                 ""
+            ],
+            "Limitations of this assessment": [
+                "Bu değerlendirmenin kısıtlılıkları"
             ],
             "Limited Data Range": [
                 "Sınırlı Veri Aralığı"
@@ -5164,6 +5416,9 @@
             "Log transform requested but not applied: {nbad} of {ntotal} complete values are zero or negative, where the logarithm is undefined. Outlier detection ran on the raw values instead.": [
                 ""
             ],
+            "Log/sqrt transforms reduce false positives in skewed data but complicate interpretation of flagged values on original scale": [
+                "Log/karekök dönüşümleri çarpık verilerde yanlış pozitifleri azaltır ancak işaretlenen değerlerin özgün ölçekte yorumlanmasını zorlaştırır"
+            ],
             "Logical": [
                 "Mantıksal"
             ],
@@ -5194,8 +5449,8 @@
             "Low relative variability": [
                 ""
             ],
-            "Low uniqueness": [
-                "Düşük benzersizlik"
+            "Low uniqueness: {pct}% unique values ({nuniq}/{ncomp})": [
+                "Düşük benzersizlik: %{pct} benzersiz değer ({nuniq}/{ncomp})"
             ],
             "Low variability": [
                 "Düşük değişkenlik"
@@ -5242,6 +5497,9 @@
             "Mahalanobis distance": [
                 "Mahalanobis uzaklığı"
             ],
+            "Major data quality concerns may threaten validity": [
+                "Büyük veri kalitesi kaygıları geçerliliği tehdit edebilir"
+            ],
             "Male": [
                 "Erkek"
             ],
@@ -5274,6 +5532,15 @@
             ],
             "Manual breaks only. Keep the break points exactly as entered and drop values outside them, instead of extending the outer breaks to cover the data.": [
                 "Yalnızca manuel kesme noktaları. Dış kesmeleri verileri kapsayacak şekilde genişletmek yerine, kesme noktalarını tam olarak girildiği gibi tutun ve dışındaki değerleri bırakın."
+            ],
+            "Manual verification of flagged values": [
+                "İşaretlenen değerlerin elle doğrulanması"
+            ],
+            "Manually verify all flagged observations with clinical/domain expertise": [
+                "İşaretlenen tüm gözlemleri klinik/alan uzmanlığıyla elle doğrulayın"
+            ],
+            "manually verify flagged outliers": [
+                "işaretlenen aykırı değerleri elle doğrulayın"
             ],
             "Many categories - consider grouping": [
                 ""
@@ -5323,14 +5590,20 @@
             "May need to collapse categories (e.g., group age into bands)": [
                 ""
             ],
+            "May over-flag: pediatric, ICU, elite athletes, or diverse ethnic populations.": [
+                "Aşırı işaretleme yapabilir: pediyatrik, yoğun bakım, elit sporcular veya farklı etnik popülasyonlar."
+            ],
             "May still be useful for descriptive statistics or subgroup identification": [
                 ""
             ],
-            "MCAR Not Applicable": [
-                "MCAR Uygulanamaz"
-            ],
             "MCAR testability explanation": [
                 "MCAR test edilebilirlik açıklaması"
+            ],
+            "MCAR testability explanation:": [
+                "MCAR test edilebilirlik açıklaması:"
+            ],
+            "MCAR: Little's MCAR test is multivariate and cannot be computed from a single variable - it compares means across missingness patterns using the OTHER variables in the dataset. The runs and dropout results reported here are heuristics about WHERE the missing values sit, not a test of the missingness mechanism. To test MCAR formally, run naniar::mcar_test() on the full dataset.": [
+                "MCAR: Little'ın MCAR testi çok değişkenlidir ve tek bir değişkenden hesaplanamaz - veri setindeki DİĞER değişkenleri kullanarak eksiklik örüntüleri boyunca ortalamaları karşılaştırır. Burada bildirilen koşu ve ayrılma sonuçları, eksiklik mekanizmasının bir testi değil, eksik değerlerin NEREDE bulunduğuna ilişkin sezgisel göstergelerdir. MCAR'ı resmi olarak test etmek için tam veri seti üzerinde naniar::mcar_test() çalıştırın."
             ],
             "MCD": [
                 "MCD"
@@ -5389,8 +5662,8 @@
             "Median (Q1, Q3) for continuous variables": [
                 ""
             ],
-            "Median (Q1, Q3) for continuous variables (tableone style)": [
-                ""
+            "Median (Q1, Q3) for continuous variables (standard medical format)": [
+                "Sürekli değişkenler için medyan (Q1, Q3) (standart tıbbi format)"
             ],
             "Median and IQR": [
                 "Medyan ve IQR"
@@ -5452,8 +5725,8 @@
             "Method for p-value adjustment in post-hoc tests. IMPORTANT: Selecting 'None' DISABLES all pairwise comparisons entirely (not just adjustment). Unadjusted pairwise testing is not supported to prevent inappropriate multiple testing. Choose Bonferroni (most conservative), Holm (less conservative), or FDR (controls false discovery rate) for pairwise testing.": [
                 "Post-hoc testlerde p-değeri düzeltme yöntemi. ÖNEMLİ: 'Hiçbiri' seçeneği tüm ikili karşılaştırmaları tamamen DEVRE DIŞI BIRAKIR (yalnızca düzeltmeyi değil). Uygunsuz çoklu testleri önlemek için düzeltilmemiş ikili test desteklenmez. İkili test için Bonferroni (en muhafazakar), Holm (daha az muhafazakar) veya FDR (yanlış keşif oranını kontrol eder) seçin."
             ],
-            "Method Note (finalfit)": [
-                "Yöntem Notu (finalfit)"
+            "Method Note (Clinical summary)": [
+                "Yöntem Notu (Klinik özet)"
             ],
             "Method Notes & Caveats": [
                 "Yöntem Notları ve Uyarılar"
@@ -5578,11 +5851,20 @@
             "Missing = percentage of cases with a missing value for that variable.": [
                 "Missing = ilgili değişkeninde eksik değer bulunan olguların yüzdesi."
             ],
+            "Missing Data": [
+                "Eksik Veri"
+            ],
             "Missing data (original)": [
                 "Eksik veri (başlangıç)"
             ],
             "Missing Data Analysis": [
                 "Eksik Veri Analizi"
+            ],
+            "Missing Data Analysis:": [
+                "Eksik Veri Analizi:"
+            ],
+            "Missing Data Assessment Limitations": [
+                "Eksik Veri Değerlendirme Kısıtlılıkları"
             ],
             "Missing Data Handling": [
                 "Eksik Veri İşleme"
@@ -5590,8 +5872,14 @@
             "Missing data is handled by exclusion": [
                 "Eksik veriler hariç tutularak işlenir"
             ],
+            "Missing data mechanisms often involve relationships between variables; multivariate approaches (Little's MCAR test with multiple variables) provide stronger evidence": [
+                "Eksik veri mekanizmaları genellikle değişkenler arası ilişkileri içerir; çok değişkenli yaklaşımlar (birden fazla değişkenle Little'ın MCAR testi) daha güçlü kanıt sağlar"
+            ],
             "Missing data patterns should be examined for potential selection or reporting bias": [
                 ""
+            ],
+            "Missing Data Rate: {pct}% ({nmiss}/{ntot} observations)": [
+                "Eksik Veri Oranı: %{pct} ({nmiss}/{ntot} gözlem)"
             ],
             "Missing data rates above 20% are flagged as a conventional threshold requiring careful interpretation of missingness mechanisms": [
                 ""
@@ -5611,8 +5899,47 @@
             "Missing data: {n} of 1 case ({percent}).": [
                 ""
             ],
+            "Missing Data: Alternating": [
+                "Eksik Veri: Dönüşümlü"
+            ],
+            "Missing Data: Clustering": [
+                "Eksik Veri: Kümelenme"
+            ],
+            "MISSING DATA: Consider multiple imputation methods for sensitivity analysis": [
+                "EKSİK VERİ: Duyarlılık analizi için çoklu atama yöntemlerini değerlendirin"
+            ],
+            "Missing Data: Dropout": [
+                "Eksik Veri: Ayrılma (Dropout)"
+            ],
+            "Missing Data: Extensive": [
+                "Eksik Veri: Yaygın"
+            ],
+            "Missing Data: Insufficient": [
+                "Eksik Veri: Yetersiz"
+            ],
+            "MISSING DATA: Investigate missing data mechanisms (MCAR/MAR/MNAR)": [
+                "EKSİK VERİ: Eksik veri mekanizmalarını (MCAR/MAR/MNAR) araştırın"
+            ],
+            "Missing Data: MCAR Not Applicable": [
+                "Eksik Veri: MCAR Uygulanamaz"
+            ],
+            "Missing Data: Possible Dropout": [
+                "Eksik Veri: Olası Ayrılma (Dropout)"
+            ],
+            "Missing Data: Random": [
+                "Eksik Veri: Rastgele"
+            ],
+            "Missing Data: Severe": [
+                "Eksik Veri: Ciddi"
+            ],
+            "Missing Data: Substantial": [
+                "Eksik Veri: Önemli"
+            ],
             "Missing Package": [
                 "Eksik Paket"
+            ],
+            "Missing Pattern:": [
+                "Eksiklik Örüntüsü:"
             ],
             "Missing Patterns": [
                 "Eksiklik Desenleri"
@@ -5734,6 +6061,15 @@
             "Missing: {missing}/{n} ({pct}%)": [
                 ""
             ],
+            "MISSINGNESS: Pattern tests are HEURISTIC (assume chronological row order); cannot definitively prove MCAR vs MAR vs MNAR mechanisms.": [
+                "EKSİKLİK: Örüntü testleri SEZGİSELDİR (kronolojik satır sırası varsayar); MCAR, MAR ve MNAR mekanizmalarını kesin olarak kanıtlayamaz."
+            ],
+            "MISSINGNESS: Pattern tests are HEURISTIC (assume chronological row order); insufficient data (n_miss={nmiss}, n_complete={ncomp}) for runs test.": [
+                "EKSİKLİK: Örüntü testleri SEZGİSELDİR (kronolojik satır sırası varsayar); koşu testi için yetersiz veri (n_miss={nmiss}, n_complete={ncomp})."
+            ],
+            "Mixed scales when a transform is applied:": [
+                "Dönüşüm uygulandığında karma ölçekler:"
+            ],
             "Modal Category (frequency)": [
                 ""
             ],
@@ -5776,11 +6112,11 @@
             "Moderately skewed": [
                 ""
             ],
-            "modified Z": [
-                ""
-            ],
             "Modified Z-score (MAD)": [
                 ""
+            ],
+            "Monitor quality trends in ongoing data collection": [
+                "Devam eden veri toplamada kalite eğilimlerini izleyin"
             ],
             "Monte Carlo exact p-value floor limits multiple-testing power": [
                 "Monte Carlo kesin p-değeri alt sınırı çoklu test gücünü kısıtlıyor"
@@ -6025,9 +6361,6 @@
             "No Complete Data": [
                 "Tam Veri Yok"
             ],
-            "no complete observations": [
-                "tam gözlem yok"
-            ],
             "No complete observations": [
                 "Tam gözlem yok"
             ],
@@ -6085,6 +6418,9 @@
             "No group selected": [
                 "Grup seçilmedi"
             ],
+            "No immediate actions required. Proceed with standard analysis protocols.": [
+                "Acil işlem gerekmiyor. Standart analiz protokolleriyle devam edin."
+            ],
             "No intersections could be formed from the selected sets.": [
                 ""
             ],
@@ -6108,6 +6444,9 @@
             ],
             "No nodes met the minimum-size threshold, so no continuous summaries were displayed.": [
                 "Hiçbir düğüm en küçük boyut eşiğini karşılamadığı için sürekli özet istatistikleri gösterilmedi."
+            ],
+            "No normality test is performed:": [
+                "Normallik testi yapılmaz:"
             ],
             "No observations exceeded the detection thresholds applied.": [
                 "Hiçbir gözlem uygulanan tespit eşiklerini aşmadı."
@@ -6150,9 +6489,6 @@
             ],
             "no pairwise sub-comparisons for this table shape": [
                 "bu tablo şekli için ikili alt karşılaştırma yok"
-            ],
-            "no plausibility rule matches this variable name (implemented rules: age, weight, height, hemoglobin, creatinine)": [
-                "bu değişken adıyla eşleşen akla yatkınlık kuralı yok (uygulanan kurallar: age, weight, height, hemoglobin, creatinine)"
             ],
             "No plot type is selected and more than 4 variables are chosen (exceeding the 4-set limit of the classic Venn diagram), so the advanced Venn diagram below is drawn by default. Tick Classic UpSet plot or Annotated UpSet plot in Plot Selection for matrix-style intersection plots.": [
                 ""
@@ -6346,6 +6682,9 @@
             "Normal and expected - a tumor size in mm or an age in years has many distinct values by construction, which is why the flag is not raised for them": [
                 ""
             ],
+            "Normal ranges vary by measurement method, population demographics, and clinical context; verify against study-specific protocols": [
+                "Normal aralıklar ölçüm yöntemine, popülasyon demografisine ve klinik bağlama göre değişir; çalışmaya özgü protokollere göre doğrulayın"
+            ],
             "Normality was not assessed: the Shapiro-Wilk test could not be computed for this variable. Inspect the distribution visually instead.": [
                 "Normallik değerlendirilmedi: Shapiro-Wilk testi bu değişken için hesaplanamadı. Bunun yerine dağılımı görsel olarak inceleyin."
             ],
@@ -6355,14 +6694,32 @@
             "Not assessable": [
                 "Değerlendirilemez"
             ],
-            "Not assessed - {reason}": [
-                ""
+            "Not assessed": [
+                "Değerlendirilmedi"
             ],
-            "NOT ASSESSED - categorical variable": [
-                ""
+            "Not assessed - categorical variable": [
+                "Değerlendirilmedi - kategorik değişken"
             ],
-            "NOT ASSESSED - no complete observations": [
-                ""
+            "Not assessed - no complete observations": [
+                "Değerlendirilmedi - tam gözlem yok"
+            ],
+            "Not assessed - no plausibility rule matches this variable name (implemented rules: age, weight, height, hemoglobin, creatinine)": [
+                "Değerlendirilmedi - bu değişken adıyla eşleşen akla yatkınlık kuralı yok (uygulanan kurallar: age, weight, height, hemoglobin, creatinine)"
+            ],
+            "Not assessed - only single-method informative flags are available (n={n} or <2 capable methods), so they are reported but not scored": [
+                "Değerlendirilmedi - yalnızca tek yöntemli bilgilendirici işaretler mevcut (n={n} veya <2 çalışabilen yöntem), bu nedenle bildirilir ancak puanlanmaz"
+            ],
+            "Not assessed - outlier detection needs at least 4 complete values and this variable has {n}": [
+                "Değerlendirilmedi - aykırı değer tespiti en az 4 tam değer gerektirir ve bu değişkende {n} tane var"
+            ],
+            "Not assessed - the Clinical plausibility checks option is switched off": [
+                "Değerlendirilmedi - Klinik akla yatkınlık kontrolleri seçeneği kapalı"
+            ],
+            "Not assessed - the Outlier analysis option is switched off": [
+                "Değerlendirilmedi - Aykırı değer analizi seçeneği kapalı"
+            ],
+            "Not assessed - this is not a numeric variable": [
+                "Değerlendirilmedi - bu sayısal bir değişken değil"
             ],
             "not available for this digit setting": [
                 "bu basamak ayarı için mevcut değil"
@@ -6403,6 +6760,12 @@
             "not statistically significant at α = %g": [
                 "α = %g düzeyinde istatistiksel olarak anlamlı değildi"
             ],
+            "NOT suitable for regulatory submissions or as standalone quality metric.": [
+                "Düzenleyici başvurular için veya tek başına kalite ölçütü olarak UYGUN DEĞİLDİR."
+            ],
+            "Not suitable for regulatory submissions:": [
+                "Düzenleyici başvurular için uygun değildir:"
+            ],
             "Not tabulated": [
                 "Tablolanmadı"
             ],
@@ -6415,6 +6778,9 @@
             "Note": [
                 "Not"
             ],
+            "Note identified issues in study methods section": [
+                "Belirlenen sorunları çalışma yöntemleri bölümünde belirtin"
+            ],
             "Note on the clinical penalty": [
                 "Klinik ceza puanı üzerine not"
             ],
@@ -6423,12 +6789,6 @@
             ],
             "Note: {nonpos} of those values are zero or negative, leaving {pos} strictly positive observations.": [
                 "Not: Bu değerlerin {nonpos} tanesi sıfır veya negatiftir; geriye kesin olarak pozitif {pos} gözlem kalmaktadır."
-            ],
-            "NOTE: {title}": [
-                "NOT: {title}"
-            ],
-            "Note: {title}": [
-                "Not: {title}"
             ],
             "Note: %d cell(s) have expected counts < 5": [
                 "Not: %d hücrede beklenen sayılar < 5"
@@ -6462,6 +6822,9 @@
             ],
             "Note: Statistics use each variable's available observations per row (unweighted). If rows are repeated blocks, cores, specimens, or visits per patient, aggregate to one row per patient before interpreting results at the patient level.": [
                 ""
+            ],
+            "Note: This assessment uses heuristic quality rules and should be combined with clinical/domain expertise for final data quality decisions.": [
+                "Not: Bu değerlendirme sezgisel kalite kuralları kullanır ve nihai veri kalitesi kararları için klinik/alan uzmanlığıyla birleştirilmelidir."
             ],
             "Notes": [
                 "Notlar"
@@ -6498,6 +6861,9 @@
             ],
             "Number of categories to create (2-20).": [
                 "Oluşturulacak kategori sayısı (2-20)."
+            ],
+            "Number of Categories: {n}": [
+                "Kategori Sayısı: {n}"
             ],
             "Number of combinations analyzed: {bins}": [
                 "Analiz edilen kombinasyon sayısı: {bins}"
@@ -6537,6 +6903,9 @@
             ],
             "Numeric variables: {count} (ready for analysis)": [
                 ""
+            ],
+            "Numeric/Continuous": [
+                "Sayısal/Sürekli"
             ],
             "Observation Index": [
                 "Gözlem indeksi"
@@ -6649,9 +7018,6 @@
             "Only show intersections with at least this many members (ComplexUpset engine only; not applied to UpSetR).": [
                 "Yalnızca en az bu kadar üyeye sahip kesişimleri gösterin (yalnızca ComplexUpset motoru; UpSetR'a uygulanmaz)."
             ],
-            "only single-method informative flags are available (n={n} or <2 capable methods), so they are reported but not scored": [
-                "yalnızca tek yöntemli bilgilendirici işaretler mevcut (n={n} veya <2 çalışabilen yöntem), bu nedenle bildirilir ancak puanlanmaz"
-            ],
             "Only the first {shown} of {selected} selected variables are plotted, because 'Maximum variables' is set to {max}.": [
                 "'En fazla değişken' {max} olarak ayarlı olduğundan seçilen {selected} değişkenin yalnızca ilk {shown} tanesi çizildi."
             ],
@@ -6702,9 +7068,6 @@
             ],
             "Ordered factor": [
                 "Sıralı faktör"
-            ],
-            "orders of magnitude": [
-                "büyüklük dereceleri"
             ],
             "ordinal": [
                 "sıralı"
@@ -6769,14 +7132,17 @@
             "Outlier detection analysis was performed on a random subsample of {nTotal} observations from a dataset of {originalN} across {nVars} variable(s) using {methodDesc}. A total of {nOutliers} outlier(s) were identified ({pctReport} of the observations analyzed).": [
                 "Aykırı değer tespit analizi {nVars} değişkende {originalN} gözlemlik veri setinden alınan {nTotal} gözlemlik rastgele bir alt örneklem üzerinde {methodDesc} kullanılarak yapıldı. Toplam {nOutliers} aykırı değer saptandı (analiz edilen gözlemlerin {pctReport} kadarı)."
             ],
+            "Outlier detection assumes independent observations; this may be violated in clustered or longitudinal data": [
+                "Aykırı değer tespiti bağımsız gözlemler varsayar; bu varsayım kümelenmiş veya boylamsal verilerde ihlal edilebilir"
+            ],
             "Outlier detection could not be computed: {}. Check for infinite or extremely large values, or choose another method; for multivariate methods, try fewer variables.": [
                 "Aykırı değer tespiti hesaplanamadı: {}. Sonsuz veya aşırı büyük değerleri kontrol edin ya da başka bir yöntem seçin; çok değişkenli yöntemler için daha az değişken deneyin."
             ],
+            "Outlier Detection Limitations": [
+                "Aykırı Değer Tespiti Kısıtlılıkları"
+            ],
             "Outlier Detection Method Summary (Heuristic)": [
                 "Aykırı Değer Tespit Yöntemi Özeti (Sezgisel)"
-            ],
-            "outlier detection needs at least 4 complete values and this variable has {n}": [
-                "aykırı değer tespiti en az 4 tam değer gerektirir ve bu değişkende {n} tane var"
             ],
             "Outlier detection not applicable": [
                 ""
@@ -6795,6 +7161,9 @@
             ],
             "Outlier detection using multiple statistical methods from the easystats performance package. This module provides comprehensive outlier detection through univariate methods (Z-scores, IQR, confidence intervals), multivariate methods (Mahalanobis distance, MCD, OPTICS, LOF), and composite scoring across multiple algorithms. Complements existing data quality assessment modules with state-of-the-art outlier detection capabilities. Perfect for clinical research data quality control and preprocessing.": [
                 "easystats performance paketindeki çoklu istatistiksel yöntemlerle aykırı değer tespiti. Bu modül tek değişkenli yöntemler (Z-puanları, IQR, güven aralıkları), çok değişkenli yöntemler (Mahalanobis uzaklığı, MCD, OPTICS, LOF) ve birden fazla algoritma üzerinden bileşik puanlama ile kapsamlı aykırı değer tespiti sunar. Mevcut veri kalitesi değerlendirme modüllerini güncel aykırı değer tespit yetenekleriyle tamamlar. Klinik araştırma veri kalite kontrolü ve ön işlemesi için idealdir."
+            ],
+            "Outlier Detection:": [
+                "Aykırı Değer Tespiti:"
             ],
             "Outlier flag": [
                 "Aykırı değer işareti"
@@ -6820,14 +7189,35 @@
             "Outlier score": [
                 "Aykırı değer puanı"
             ],
+            "Outlier screening did not run (outlier detection needs at least 4 complete values and this variable has {n}), so the quality grade excludes outliers and says nothing about extreme values.": [
+                "Aykırı değer taraması çalıştırılmadı (aykırı değer tespiti en az 4 tam değer gerektirir ve bu değişkende {n} tane var); bu nedenle kalite derecesi aykırı değerleri kapsamaz ve uç değerler hakkında bir şey söylemez."
+            ],
+            "Outlier screening did not run (the Outlier analysis option is switched off), so the quality grade excludes outliers and says nothing about extreme values.": [
+                "Aykırı değer taraması çalıştırılmadı (Aykırı değer analizi seçeneği kapalı); bu nedenle kalite derecesi aykırı değerleri kapsamaz ve uç değerler hakkında bir şey söylemez."
+            ],
+            "Outlier screening did not run (this is not a numeric variable), so the quality grade excludes outliers and says nothing about extreme values.": [
+                "Aykırı değer taraması çalıştırılmadı (bu sayısal bir değişken değil); bu nedenle kalite derecesi aykırı değerleri kapsamaz ve uç değerler hakkında bir şey söylemez."
+            ],
             "Outlier screening did not run for this variable, so the grade excludes it and says nothing about extreme values.": [
                 " Bu değişken için aykırı değer taraması çalıştırılmadı, bu nedenle not bunu hariç tutar ve aşırı değerler hakkında hiçbir şey söylemez."
+            ],
+            "Outlier screening did not run, so the quality grade excludes outliers and says nothing about extreme values.": [
+                "Aykırı değer taraması çalıştırılmadı; bu nedenle kalite derecesi aykırı değerleri kapsamaz ve uç değerler hakkında bir şey söylemez."
+            ],
+            "Outlier screening requires at least n=4 complete values. Below n=10 (or when fewer than 2 capable methods remain because Z-score |z|>3 is unreachable below n=11 by Shiffler's bound and MAD is zero), single-method flags are shown as informative-only and excluded from the grade. For 10 ≤ n < 30, consensus flags are scored in the grade but sample estimates remain noisy": [
+                "Aykırı değer taraması en az n=4 tam değer gerektirir. n=10 altında (veya Shiffler sınırına göre n=11 altında Z-puanı |z|>3 erişilemez olduğundan ve MAD sıfır olduğundan 2'den az uygulanabilir yöntem kaldığında), tek yöntem uyarıları yalnızca bilgilendirme amaçlı gösterilir ve dereceden hariç tutulur. 10 ≤ n < 30 için uzlaşı uyarıları derecede puanlanır ancak örneklem tahminleri gürültülü kalır"
             ],
             "Outlier sensitivity: detected {n} extreme outlier(s) beyond Tukey's outer fence (3 x IQR outside Q1/Q3). Mean +/- SD binning is sensitive to outliers, which can create poorly distributed categories. Consider using quantile or natural breaks methods.": [
                 "Aykırı değer duyarlılığı: Tukey dış çitinin (Q1/Q3 dışında 3 x Çeyrekler Arası Aralık) ötesinde {n} aşırı aykırı değer tespit edildi. Ortalama +/- SS gruplaması aykırı değerlere duyarlıdır ve dengesiz kategoriler oluşturabilir. Kantil veya doğal kırılmalar yöntemlerini kullanmayı düşünün."
             ],
             "Outlier summary table": [
                 "Aykırı değer özet tablosu"
+            ],
+            "Outlier transform": [
+                "Aykırı değer dönüşümü"
+            ],
+            "Outlier Transformation:": [
+                "Aykırı Değer Dönüşümü:"
             ],
             "Outlier visualization": [
                 "Aykırı değer görselleştirmesi"
@@ -6841,14 +7231,56 @@
             "Outliers (>5%):": [
                 ""
             ],
+            "OUTLIERS (n={n}, <2 capable methods): Informative only, NOT statistically robust.": [
+                "AYKIRI DEĞERLER (n={n}, <2 uygulanabilir yöntem): Yalnızca bilgilendiricidir, istatistiksel olarak sağlam DEĞİLDİR."
+            ],
+            "OUTLIERS (n={n}): Informative only, NOT statistically robust.": [
+                "AYKIRI DEĞERLER (n={n}): Yalnızca bilgilendiricidir, istatistiksel olarak sağlam DEĞİLDİR."
+            ],
             "Outliers Detected": [
                 "Saptanan Aykırı Değerler"
+            ],
+            "Outliers Detected (raw scale): {n} ({raw}% raw vs {log}% after log transform; skewness-confounded, penalty suppressed - switch to Log transform)": [
+                "Tespit Edilen Aykırı Değerler (ham ölçek): {n} (ham %{raw}, log dönüşümü sonrası %{log}; çarpıklıkla karıştırılmış, ceza bastırıldı - Log dönüşümüne geçin)"
+            ],
+            "Outliers Detected: {n} ({pct}% of complete cases; informative-only, not scored)": [
+                "Tespit Edilen Aykırı Değerler: {n} (tam gözlemlerin %{pct}'i; yalnızca bilgilendirici, puanlanmaz)"
+            ],
+            "Outliers Detected: {n} ({pct}% of complete cases)": [
+                "Tespit Edilen Aykırı Değerler: {n} (tam gözlemlerin %{pct}'i)"
             ],
             "Outliers Found": [
                 "Bulunan Aykırı Değerler"
             ],
             "Outliers may indicate data entry errors, measurement issues, or genuine extreme values. For right-skewed distributions (such as many clinical biomarkers), symmetric 1.5{times}IQR fences routinely flag genuine upper-tail observations. Review outliers in clinical context before exclusion.": [
                 ""
+            ],
+            "Outliers:": [
+                "Aykırı Değerler:"
+            ],
+            "OUTLIERS: Consensus detection on {trans}-transformed scale; assumes approximate normality.": [
+                "AYKIRI DEĞERLER: {trans} dönüştürülmüş ölçekte uzlaşı tespiti; yaklaşık normallik varsayar."
+            ],
+            "OUTLIERS: Consensus detection; assumes approximate normality.": [
+                "AYKIRI DEĞERLER: Uzlaşı tespiti; yaklaşık normallik varsayar."
+            ],
+            "OUTLIERS: Consider robust analysis methods (e.g., rank-based tests)": [
+                "AYKIRI DEĞERLER: Sağlam analiz yöntemlerini (ör. sıra tabanlı testler) değerlendirin"
+            ],
+            "OUTLIERS: Enable Log transform under Outlier-detection transformation to separate true outliers from right skewness": [
+                "AYKIRI DEĞERLER: Gerçek aykırı değerleri sağa çarpıklıktan ayırmak için Aykırı değer tespiti dönüşümü altında Log dönüşümünü etkinleştirin"
+            ],
+            "Outliers: no value flagged by {k} or more of the {m} capable methods (Z-score unreachable at n<=10)": [
+                "Aykırı değerler: {m} uygulanabilir yöntemden {k} veya daha fazlası tarafından işaretlenen değer yok (n<=10 için Z-puanı erişilemez)"
+            ],
+            "Outliers: no value flagged by {k} or more of the {m} methods that ran": [
+                "Aykırı değerler: çalıştırılan {m} yöntemden {k} veya daha fazlası tarafından işaretlenen değer yok"
+            ],
+            "Outliers: no value flagged by the 1 capable method (Z-score unreachable at n<=10 and MAD is zero)": [
+                "Aykırı değerler: 1 uygulanabilir yöntem tarafından işaretlenen değer yok (n<=10 için Z-puanı erişilemez ve MAD sıfır)"
+            ],
+            "OUTLIERS: Review each outlier for data entry errors and clinical plausibility": [
+                "AYKIRI DEĞERLER: Her aykırı değeri veri giriş hataları ve klinik makullük açısından inceleyin"
             ],
             "Output": [
                 "Çıktı"
@@ -6894,6 +7326,9 @@
             ],
             "Overall Chi-Square Test:": [
                 "Genel Ki-Kare Testi:"
+            ],
+            "Overall Quality Grade:": [
+                "Genel Kalite Derecesi:"
             ],
             "Overall Test": [
                 "Genel Test"
@@ -7156,6 +7591,12 @@
             "Perfect For:": [
                 "Şu Alanlar İçin İdealdir:"
             ],
+            "Perform sensitivity analyses comparing results with/without flagged observations": [
+                "İşaretlenen gözlemlerle ve gözlemler olmadan sonuçları karşılaştıran duyarlılık analizleri yapın"
+            ],
+            "Perform sensitivity analyses to assess impact": [
+                "Etkiyi değerlendirmek için duyarlılık analizleri yapın"
+            ],
             "Performance Optimization": [
                 "Performans İyileştirmesi"
             ],
@@ -7176,6 +7617,9 @@
             ],
             "Plasma (Perceptually Uniform)": [
                 ""
+            ],
+            "Plausibility bounds are based on general population norms and may not suit all contexts (pediatric, ICU, elite athletes, diverse ethnic populations)": [
+                "Makullük sınırları genel popülasyon normlarına dayanır ve tüm bağlamlara (pediyatrik, yoğun bakım, elit sporcular, farklı etnik popülasyonlar) uygun olmayabilir"
             ],
             "Plausibility bounds come from general-population rules of thumb rather than validated reference ranges, and may not suit paediatric, ICU, oncology or athlete populations, or differing measurement methods and demographics.": [
                 "Akla yatkınlık sınırları doğrulanmış referans aralıklarından ziyade genel popülasyon kurallarına dayanır ve pediatrik, ICU, onkoloji veya sporcu popülasyonlarına veya farklı ölçüm yöntemlerine ve demografik özelliklere uymayabilir."
@@ -7270,8 +7714,14 @@
             "Poor - Severe missing data": [
                 "Zayıf - Ciddi eksik veri"
             ],
+            "Poor (<70)": [
+                "Zayıf (<70)"
+            ],
             "Poor completeness": [
                 ""
+            ],
+            "Poor quality - major validity threats, consider data cleaning or re-collection": [
+                "Zayıf kalite - büyük geçerlilik tehditleri, veri temizleme veya yeniden toplamayı değerlendirin"
             ],
             "Population": [
                 "Nüfus"
@@ -7336,6 +7786,9 @@
             "proportion": [
                 ""
             ],
+            "Provides descriptive statistics, robust spread (MAD, IQR), coefficient of variation and the moment coefficient of skewness for numeric variables. No normality test is computed": [
+                "Sayısal değişkenler için tanımlayıcı istatistikler, sağlam yayılım (MAD, IQR), varyasyon katsayısı ve moment çarpıklık katsayısını sağlar. Normallik testi hesaplanmaz"
+            ],
             "Prune / Follow Below Last Variable Has No Effect": [
                 "Son Değişkenin Altını Budama / İzleme Etkisizdir"
             ],
@@ -7369,8 +7822,20 @@
             "Pruning:": [
                 "Budama:"
             ],
+            "pts": [
+                "puan"
+            ],
+            "Publication-ready": [
+                "Yayına hazır"
+            ],
+            "Publication-ready descriptives": [
+                "Yayına hazır tanımlayıcılar"
+            ],
             "Purple-Blue (Sequential)": [
                 ""
+            ],
+            "Purpose": [
+                "Amaç"
             ],
             "Purpose:": [
                 "Amaç:"
@@ -7432,14 +7897,35 @@
             "Quality Assessment Summary": [
                 "Kalite Değerlendirmesi Özeti"
             ],
+            "Quality concerns - significant issues requiring review and sensitivity analyses": [
+                "Kalite kaygıları - inceleme ve duyarlılık analizleri gerektiren önemli sorunlar"
+            ],
+            "Quality concerns identified": [
+                "Kalite kaygıları belirlendi"
+            ],
             "Quality control and outlier detection": [
                 "Kalite kontrolü ve aykırı değer saptama"
             ],
             "Quality flags raised - see Recommended Actions below": [
                 ""
             ],
+            "Quality Grade Interpretation": [
+                "Kalite Derecesi Yorumu"
+            ],
             "Quality Grading:": [
                 ""
+            ],
+            "QUALITY SCORE: Based on ARBITRARY thresholds and penalties, NOT externally validated.": [
+                "KALİTE PUANI: KEYFİ eşiklere ve cezalara dayanır, dışsal olarak doğrulanmamıştır."
+            ],
+            "Quality scores and grades are NOT externally validated:": [
+                "Kalite puanları ve dereceleri dışsal olarak DOĞRULANMAMIŞTIR:"
+            ],
+            "Quality Scoring:": [
+                "Kalite Puanlaması:"
+            ],
+            "Quality thresholds appropriate for clinical trials may differ from observational studies, pilot studies, or exploratory analyses": [
+                "Klinik çalışmalar için uygun kalite eşikleri gözlemsel çalışmalardan, pilot çalışmalardan veya keşifsel analizlerden farklı olabilir"
             ],
             "Quantile binning cannot split tied values: {pct}% of the observations equal {value}. Use fewer categories or a clinically defined cut-off.": [
                 "Kantil gruplaması eşit (bağlı) değerleri ayıramaz: gözlemlerin %{pct}'si {value} değerine eşittir. Daha az kategori veya klinik olarak tanımlanmış bir kesme değeri kullanın."
@@ -7525,6 +8011,9 @@
             "Rare category threshold (%)": [
                 "Nadir kategori eşiği (%)"
             ],
+            "Rare Category Threshold:": [
+                "Nadir Kategori Eşiği:"
+            ],
             "Raw outlier rate {raw}% ({n} values) is confounded by right skewness (drops to {log}% after log transform); raw-scale penalty suppressed": [
                 "Ham aykırı değer oranı %{raw} ({n} değer) sağa çarpıklıkla karışmıştır (log dönüşümünden sonra %{log} değerine düşer); ham ölçek cezası uygulanmadı"
             ],
@@ -7536,6 +8025,12 @@
             ],
             "Raw rate {raw}% confounded by right skew ({log}% after log transform; penalty suppressed - use Log transform)": [
                 "Ham oran %{raw} sağa çarpıklıkla karışmış (log dönüşümünden sonra %{log}; ceza uygulanmadı - Log dönüşümünü kullanın)"
+            ],
+            "Raw-scale outlier detection flagged {n} values ({pct}% of non-missing cases), but this rate appears confounded by right skewness (dropping to {log}% after log transformation); the raw-scale outlier penalty was suppressed - switch to Log transform to screen this variable properly.": [
+                "Ham ölçekte aykırı değer tespiti {n} değeri işaretledi (eksik olmayan gözlemlerin %{pct}'i), ancak bu oran sağa çarpıklıktan etkilenmiş görünmektedir (log dönüşümü sonrası %{log}'e düşmektedir); ham ölçek aykırı değer cezası bastırıldı - bu değişkeni düzgün taramak için Log dönüşümüne geçin."
+            ],
+            "re-run outlier screening with Log transform for this right-skewed variable": [
+                "bu sağa çarpık değişken için aykırı değer taramasını Log dönüşümüyle yeniden çalıştırın"
             ],
             "Read %Outliers rather than the raw count: under Tukey's 1.5{times}IQR rule (computed with Hyndman-Fan type-7 quartiles, which can differ from boxplot hinges in small samples), the asymptotic Normal outside rate is 0.698% (n -> Inf), whereas finite Normal samples have higher expected rates (~2% at n=30 and ~3.5% at n=11; Hoaglin, Iglewicz & Tukey, 1986). The rule is not applied to variables with 10 or fewer non-missing values, and the >5% summary warning requires at least 2 flagged values and IQR > 0.": [
                 ""
@@ -7578,6 +8073,9 @@
             ],
             "Recommended standard:": [
                 ""
+            ],
+            "Recommended Workflow": [
+                "Önerilen İş Akışı"
             ],
             "Recording patterns that produce leading-digit departures include systematic rounding, preferred or repeated values, truncation at a detection limit, and a subset of records entered differently. This test does not distinguish among them, and a departure can also arise where the variable simply does not follow Benford's Law. The leading-digit bin listing below shows which digit combinations carry the deviation.": [
                 "Baştaki basamak sapmalarını üreten kayıt desenleri arasında sistematik yuvarlama, tercih edilen veya tekrarlanan değerler, bir tespit sınırında kesilme ve farklı girilmiş bir kayıt alt kümesi yer alır. Bu test bunlar arasında ayrım yapmaz ve değişkenin Benford Yasasını basitçe takip etmediği durumlarda da bir sapma ortaya çıkabilir. Aşağıdaki baştaki basamak aralık listesi hangi basamak kombinasyonlarının sapmayı taşıdığını gösterir."
@@ -7638,6 +8136,9 @@
             ],
             "Report number and percentage of outliers detected": [
                 "Saptanan aykırı değer sayısını ve yüzdesini raporlayın"
+            ],
+            "Report quality assessment and handling in study methods section": [
+                "Kalite değerlendirmesini ve ele alış biçimini çalışma yöntemleri bölümünde bildirin"
             ],
             "Report Sentence": [
                 "Rapor Cümlesi"
@@ -7753,6 +8254,9 @@
             "Review patient identifiers:": [
                 ""
             ],
+            "Review specific issues below and consider cleaning": [
+                "Aşağıdaki özel sorunları inceleyin ve temizlemeyi değerlendirin"
+            ],
             "Review the {nOutliers} flagged observation(s) below against source records before considering exclusion, and compare individual methods in Method Comparison where available.": [
                 "Dışlamayı düşünmeden önce aşağıda işaretlenen {nOutliers} gözlemi kaynak kayıtlarla doğrulayın ve mümkünse Yöntem Karşılaştırması tablosunda tekil yöntemleri karşılaştırın."
             ],
@@ -7798,9 +8302,6 @@
             "Right-closed intervals (lower, upper] are active for custom grouping: an age on a boundary closes the band below it, and the lowest band includes both its lower and upper endpoints. Switch to left-closed [lower, upper) to match WHO/UN conventions.": [
                 "Özel gruplandırma için sağ-kapalı (alt, üst] aralıkları etkindir: sınırdaki bir yaş kendisinden önceki aralığı kapatır ve en alt aralık hem alt hem de üst sınır değerlerini içerir. DSÖ/BM standardına uymak için sol-kapalı [alt, üst) seçeneğine geçin."
             ],
-            "right-skewed": [
-                "sağa çarpık"
-            ],
             "Risk factor associations": [
                 "Risk faktörü ilişkileri"
             ],
@@ -7813,11 +8314,8 @@
             "Robust Mahalanobis distance (OGK)": [
                 "Dayanıklı Mahalanobis uzaklığı (OGK)"
             ],
-            "Robust Mahalanobis distance is computed through the bigutilsr package, which is not installed with this module, so no result can be produced for this method. Choose Minimum covariance determinant (MCD) for a robust multivariate distance, or Mahalanobis distance for the classical one.": [
-                "Dayanıklı Mahalanobis uzaklığı, bu modülle birlikte kurulu olmayan bigutilsr paketi üzerinden hesaplanır, bu nedenle bu yöntem için sonuç üretilemez. Dayanıklı çok değişkenli uzaklık için Minimum kovaryans determinantını (MCD) veya klasik olan için Mahalanobis uzaklığını seçin."
-            ],
-            "robust Mahalanobis distance, which needs bigutilsr": [
-                "bigutilsr gerektiren dayanıklı Mahalanobis uzaklığı"
+            "Robust Mahalanobis distance (OGK) requires at least 2 variables and more observations than variables.": [
+                "Dayanıklı Mahalanobis uzaklığı (OGK) en az 2 değişken ve değişken sayısından fazla gözlem gerektirir."
             ],
             "Robust spread measure (resistant to outliers)": [
                 ""
@@ -7903,8 +8401,8 @@
             "Run sensitivity analysis with/without outliers": [
                 ""
             ],
-            "runs test": [
-                "dizi testi"
+            "Runs test (exact discrete Swed-Eisenhart at small n) and last-quarter dropout test (last-quarter missing rate Wilson 95% CI + one-sided exact hypergeometric test) provide heuristic pattern assessments that assume chronological/entry row order; sorting by ID or outcome can create artificial patterns, and formal distinction of MCAR/MAR/MNAR requires specialized methods": [
+                "Koşu testi (küçük n'de kesin kesikli Swed-Eisenhart) ve son çeyrek ayrılma testi (son çeyrek eksiklik oranı Wilson %95 GA + tek yönlü kesin hipergeometrik test), kronolojik/giriş satır sırası varsayan sezgisel örüntü değerlendirmeleri sağlar; kimlik veya sonuca göre sıralama yapay örüntüler oluşturabilir ve MCAR/MAR/MNAR'ın resmi ayrımı özel yöntemler gerektirir"
             ],
             "Runs test uses the exact discrete Swed-Eisenhart two-sided distance-from-mean p-value when min(n_missing, n_complete) <= 20, and the uncorrected asymptotic Wald-Wolfowitz normal approximation above 20.": [
                 "Dizi testi, min(n_missing, n_complete) <= 20 olduğunda ortalamadan uzaklığa dayalı kesin kesikli Swed-Eisenhart iki yönlü p-değerini, 20'nin üzerinde ise düzeltilmemiş asimptotik Wald-Wolfowitz normal yaklaşımını kullanır."
@@ -7926,6 +8424,12 @@
             ],
             "Sample size: %s | Expected counts < 5: %d/%d cells | Expected counts < 1: %d cells": [
                 "Örneklem büyüklüğü: %s | Beklenen sayı < 5: %d/%d hücre | Beklenen sayı < 1: %d hücre"
+            ],
+            "SAMPLE SIZE: Consider collecting additional data for robust analysis": [
+                "ÖRNEKLEM BÜYÜKLÜĞÜ: Sağlam analiz için ek veri toplamayı değerlendirin"
+            ],
+            "SAMPLE SIZE: Use appropriate methods for small sample sizes": [
+                "ÖRNEKLEM BÜYÜKLÜĞÜ: Küçük örneklem büyüklükleri için uygun yöntemler kullanın"
             ],
             "Sample small: only a very large departure would be detected": [
                 "Örneklem küçük: yalnızca çok büyük bir sapma tespit edilebilir"
@@ -7953,6 +8457,9 @@
             ],
             "Scope:": [
                 "Kapsam:"
+            ],
+            "Scoring breakdown": [
+                "Puanlama dökümü"
             ],
             "Screen for outliers that may influence results": [
                 ""
@@ -8251,6 +8758,9 @@
             "Shows outliers detected by at least 2 of the capable methods that ran (requires at least 4 complete values): Z-score (|z|>3, mathematically unreachable below n = 11 by Shiffler's bound), IQR (1.5x IQR rule), Modified Z-score (MAD-based |M|>3.5, unavailable when MAD is zero). Points flagged by only 1 method are not shown, except below n = 10 or when fewer than 2 capable methods remain, where single-method flags are shown, labeled informative-only in the table title and excluded from the quality grade.": [
                 "Çalışabilen yöntemlerden en az 2'si tarafından tespit edilen aykırı değerleri gösterir (en az 4 tam değer gerektirir): Z-puanı (|z|>3, Shiffler sınırı gereği n = 11'in altında matematiksel olarak ulaşılamaz), IQR (1.5x IQR kuralı), Değiştirilmiş Z-puanı (MAD tabanlı |M|>3.5, MAD sıfır olduğunda kullanılamaz). Yalnızca 1 yöntemin işaretlediği noktalar gösterilmez; ancak n = 10'un altında ya da 2'den az çalışabilen yöntem kaldığında tek yöntemli işaretler gösterilir, tablo başlığında yalnızca bilgilendirme amaçlı olarak etiketlenir ve kalite notundan hariç tutulur."
             ],
+            "shows penalty applied / maximum penalty": [
+                "uygulanan ceza / en yüksek cezayı gösterir"
+            ],
             "Shows where values are missing in the dataset's current row order, with variables sorted by missingness; the subtitle quotes the flag threshold used in the report. Useful for spotting co-missingness across columns or block gaps (e.g., after a protocol change), though random-looking scatter in unsorted row order does not prove MCAR (sort by key predictors or inspect Little's test and subgroup tables to evaluate MAR/MNAR).": [
                 ""
             ],
@@ -8281,6 +8791,9 @@
             "Simple dichotomization at median": [
                 "Medyanda basit ikiye bölme (dikotomi)"
             ],
+            "Simple frequency tables": [
+                "Basit frekans tabloları"
+            ],
             "Sine": [
                 "Sinüs"
             ],
@@ -8293,8 +8806,14 @@
             "Single-gender ({level})": [
                 "Tek cinsiyet ({level})"
             ],
+            "Single-method flags shown for early QC; manually verify before taking action.": [
+                "Erken kalite kontrol için tek yöntem uyarıları gösterilmektedir; işlem yapmadan önce elle doğrulayın."
+            ],
             "Single-valued variables cannot be compared": [
                 "Tek değerli değişkenler karşılaştırılamaz"
+            ],
+            "Single-variable limitation:": [
+                "Tek değişken kısıtlılığı:"
             ],
             "Sixth variable for 6+ set analysis (enable ggVennDiagram, UpSetR, or ComplexUpset).": [
                 ""
@@ -8313,6 +8832,9 @@
             ],
             "Skewness": [
                 "Çarpıklık"
+            ],
+            "skewness = {skew}": [
+                "çarpıklık = {skew}"
             ],
             "Skewness is the unadjusted population moment coefficient g1 (differs from jamovi Descriptives bias-adjusted G1 by sqrt(n*(n-1))/(n-2)); quartiles/IQR use R Type 7 linear interpolation; CV and skewness interpretation labels are descriptive rules of thumb (skewness bands per Bulmer, 1979).": [
                 "Çarpıklık, düzeltilmemiş popülasyon moment katsayısı g1'dir (jamovi Tanımlayıcı İstatistikler'deki yanlılık düzeltmeli G1'den sqrt(n*(n-1))/(n-2) çarpanı kadar farklıdır); çeyrekler/IQR R Tip 7 doğrusal enterpolasyonunu kullanır; CV ve çarpıklık yorum etiketleri tanımlayıcı pratik kurallardır (çarpıklık aralıkları Bulmer, 1979'a göre)."
@@ -8346,6 +8868,9 @@
             ],
             "Small Sample": [
                 "Küçük Örneklem"
+            ],
+            "Small sample sensitivity:": [
+                "Küçük örneklem duyarlılığı:"
             ],
             "Small sample size": [
                 "Küçük örneklem büyüklüğü"
@@ -8428,6 +8953,9 @@
             "Sparse categories:": [
                 ""
             ],
+            "Specific actions": [
+                "Özel eylemler"
+            ],
             "Specify your own cut points": [
                 "Kendi kesme noktalarınızı belirtin"
             ],
@@ -8460,6 +8988,9 @@
             ],
             "Standard Deviation (SD)": [
                 "Standart Sapma (SS)"
+            ],
+            "Standard medical format": [
+                "Standart tıbbi format"
             ],
             "standard statistical methods": [
                 "standart istatistiksel yöntemler"
@@ -8512,11 +9043,17 @@
             "State-of-the-art outlier detection for clinical research and data quality control": [
                 "Klinik araştırmalar ve veri kalite kontrolü için güncel aykırı değer tespiti"
             ],
+            "States why the missingness mechanism cannot be tested formally from a single variable. Little's MCAR test is multivariate, and the runs and dropout results reported here are heuristics about where the missing values sit, not a test of the mechanism. No formal MCAR test is performed by this analysis": [
+                "Eksiklik mekanizmasının tek bir değişkenden neden resmi olarak test edilemeyeceğini açıklar. Little'ın MCAR testi çok değişkenlidir ve burada bildirilen koşu ve ayrılma sonuçları mekanizmanın bir testi değil, eksik değerlerin nerede bulunduğuna ilişkin sezgisel göstergelerdir. Bu analiz tarafından resmi bir MCAR testi yapılmaz"
+            ],
             "Statistic": [
                 "İstatistik"
             ],
             "Statistic for continuous variables": [
                 ""
+            ],
+            "Statistical Assumptions": [
+                "İstatistiksel Varsayımlar"
             ],
             "Statistical Considerations": [
                 "İstatistiksel Hususlar"
@@ -8532,6 +9069,12 @@
             ],
             "Statistical Guidance": [
                 "İstatistiksel Rehberlik"
+            ],
+            "Statistical judgment for analysis planning": [
+                "Analiz planlaması için istatistiksel yargı"
+            ],
+            "Statistical outliers may represent valid extreme values (e.g., elite athletes, rare diseases); clinical judgment required": [
+                "İstatistiksel aykırı değerler geçerli uç değerleri (ör. elit sporcular, nadir hastalıklar) temsil edebilir; klinik yargı gereklidir"
             ],
             "Statistical power:": [
                 ""
@@ -8593,14 +9136,29 @@
             "Status": [
                 "Durum"
             ],
+            "Step 1:": [
+                "Adım 1:"
+            ],
+            "Step 2:": [
+                "Adım 2:"
+            ],
+            "Step 3:": [
+                "Adım 3:"
+            ],
+            "Step 4:": [
+                "Adım 4:"
+            ],
+            "Step 5:": [
+                "Adım 5:"
+            ],
+            "Step 6:": [
+                "Adım 6:"
+            ],
             "Step-down Family-Wise Error Rate (FWER) control. Less conservative than Bonferroni while maintaining strong control against ANY false positive.": [
                 ""
             ],
-            "Strong warning": [
-                "Güçlü uyarı"
-            ],
-            "Strong warning: {title}": [
-                ""
+            "Study-specific quality requirements": [
+                "Çalışmaya özgü kalite gereksinimleri"
             ],
             "Styling": [
                 "Biçem"
@@ -8659,8 +9217,8 @@
             "Summary Table": [
                 "Özet Tablo"
             ],
-            "Summary Table (gtsummary)": [
-                "Özet Tablo (gtsummary)"
+            "Summary Table (Publication-ready)": [
+                "Özet Tablo (Yayına hazır)"
             ],
             "Summary table unavailable": [
                 "Özet tablo kullanılamıyor"
@@ -8710,8 +9268,8 @@
             "Table One": [
                 "Tablo Bir"
             ],
-            "Table One Output (tableone)": [
-                "Tablo Bir Çıktısı (tableone)"
+            "Table One (Standard medical format)": [
+                "Tablo Bir (Standart tıbbi format)"
             ],
             "Table One summarizes baseline characteristics of {n} case. Variables included {variables}. {missing}": [
                 "Tablo Bir, {n} olgunun başlangıç özelliklerini özetlemektedir. Dahil edilen değişkenler: {variables}. {missing}"
@@ -8743,14 +9301,8 @@
             "Table with counts and percentages": [
                 "Sayı ve yüzdeleri içeren tablo"
             ],
-            "tableone (Standard medical format)": [
-                "tableone (Standart tıbbi biçim)"
-            ],
             "tableone: continuous variables as mean (SD), or median (Q1, Q3) using R type-7 quartiles when requested (row header prints IQR for the quartile pair); categorical variables as N (percent). Missingness is shown as a percentage column. Only the second level of a binary factor is displayed, with that level named.": [
                 "tableone: sürekli değişkenler ortalama (SS) veya istendiğinde R tip-7 çeyreklikleriyle medyan (Q1, Q3) (satır başlığı çeyreklik çifti için IQR yazar); kategorik değişkenler N (yüzde) olarak gösterilir. Eksiklik bir yüzde sütununda gösterilir. İkili faktörün yalnızca ikinci düzeyi, düzey adıyla birlikte gösterilir."
-            ],
-            "taken from explicit unit labels in the variable name when present, or otherwise inferred from the data median": [
-                "varsa değişken adındaki açık birim etiketlerinden alınır, yoksa veri medyanından çıkarılır"
             ],
             "Technical detail: {message}": [
                 "Teknik ayrıntı: {message}"
@@ -8887,9 +9439,6 @@
             "the chi-square test, switching to Fisher's exact test where an expected count was below 5": [
                 "beklenen sayının 5'in altında olduğu yerlerde Fisher kesin testine geçen ki-kare testi"
             ],
-            "the Clinical plausibility checks option is switched off": [
-                "Klinik akla yatkınlık kontrolleri seçeneği kapalı"
-            ],
             "The co-occurrence figure covers %s and %s alone, whereas \"only\" means meeting that condition and not the other %d selected variables; the remaining variable(s) (%s) and the higher-order intersections are shown in the diagram and, if enabled, in the Set Calculations panel.": [
                 ""
             ],
@@ -8964,6 +9513,18 @@
             ],
             "The data quality check was withheld because some frequency tables could not be produced; the Frequency Tables panel below explains why.": [
                 "Bazı frekans tabloları oluşturulamadığından veri kalitesi kontrolü gösterilmedi; aşağıdaki Frekans Tabloları paneli nedenini açıklamaktadır."
+            ],
+            "The data show excellent quality with minimal issues detected. The variable appears suitable for standard statistical analysis without major concerns.": [
+                "Veriler minimum sorunla mükemmel kalite göstermektedir. Değişken büyük bir kaygı olmadan standart istatistiksel analiz için uygun görünmektedir."
+            ],
+            "The data show good quality with minor issues that should be documented but do not prevent analysis. Review specific flagged observations and note any limitations in study methods.": [
+                "Veriler, belgelenmesi gereken ancak analizi engellemeyen küçük sorunlarla iyi kalite göstermektedir. İşaretlenen belirli gözlemleri inceleyin ve çalışma yöntemlerinde kısıtlılıkları belirtin."
+            ],
+            "The data show quality concerns that may affect analysis validity. Careful review of specific issues is recommended, and sensitivity analyses should be performed to assess impact on study conclusions.": [
+                "Veriler analiz geçerliliğini etkileyebilecek kalite kaygıları göstermektedir. Belirli sorunların dikkatle incelenmesi ve çalışma sonuçları üzerindeki etkiyi değerlendirmek için duyarlılık analizlerinin yapılması önerilir."
+            ],
+            "The data show significant quality issues that may threaten analysis validity. Major concerns include high missing data rates or numerous outliers/implausible values. Consider whether data cleaning or re-collection is necessary before proceeding with analysis.": [
+                "Veriler analiz geçerliliğini tehdit edebilecek önemli kalite sorunları göstermektedir. Başlıca kaygılar yüksek eksik veri oranlarını veya çok sayıda aykırı/makul olmayan değeri içerir. Analize devam etmeden önce veri temizlemenin veya yeniden toplamanın gerekli olup olmadığını değerlendirin."
             ],
             "The data types plot could not be drawn for the {n} selected variable(s). The 'Type' column of the Variable Quality Summary table above still reports each variable's storage type - only this value-by-value guess is missing. Guessing types cell by cell is also slow on large tables, so this can fail on very wide or very long data. Try selecting fewer variables, or turn off 'Data types plot' and use the summary table instead. Technical detail: {detail}": [
                 ""
@@ -9118,8 +9679,8 @@
             "The observed flag rate (%s) is consistent with or near the large-sample normal-distribution expectation (~%s%% across %d independent variable(s) at %s). Flagged values may reflect normal tail variation or genuine extreme values; review them individually against source records.": [
                 "Gözlenen işaretleme oranı (%s), büyük örneklem normal dağılım beklentisiyle (~%s%%, %d bağımsız değişkende %s eşiğinde) uyumlu veya ona yakındır. İşaretlenen değerler normal kuyruk değişkenliğini veya gerçek uç değerleri yansıtabilir; bunları kaynak kayıtlarla tek tek inceleyin."
             ],
-            "the Outlier analysis option is switched off": [
-                ""
+            "The Outliers component of the grade above therefore carries no penalty, and the grade says nothing about extreme values in this variable.": [
+                "Bu nedenle yukarıdaki derecenin Aykırı Değerler bileşeni ceza taşımaz ve derece bu değişkendeki uç değerler hakkında bir şey söylemez."
             ],
             "The Outliers component of the quality grade below carries no penalty as a result.": [
                 ""
@@ -9177,6 +9738,9 @@
             ],
             "The same variable is selected more than once ({}). Each set in a Venn diagram must be a different variable.": [
                 "Aynı değişken birden fazla kez seçildi ({}). Bir Venn diyagramındaki her küme farklı bir değişken olmalıdır."
+            ],
+            "The score uses arbitrary thresholds. Apply clinical judgment, not automated rules.": [
+                "Puan keyfi eşikler kullanır. Otomatik kurallar değil klinik yargı uygulayın."
             ],
             "The selected variable contains {zeros} zero and {negatives} negative values. A leading digit is undefined for these, so nothing below was computed. Filter them out, analyze increases and decreases separately if the variable is a change score, or choose a naturally positive measurement.": [
                 "Seçilen değişken {zeros} sıfır ve {negatives} negatif değer içeriyor. Bunlar için baştaki basamak tanımsızdır, bu nedenle aşağıda hiçbir şey hesaplanmadı. Bunları filtreleyin, değişken bir değişim puanıysa artışları ve azalışları ayrı analiz edin veya doğal olarak pozitif bir ölçüm seçin."
@@ -9316,6 +9880,9 @@
             "These explanations provide general guidance for clinical researchers. For detailed statistical consultation, work with a biostatistician familiar with your research domain.": [
                 ""
             ],
+            "These flags do not contribute to the Outliers component of the grade above.": [
+                "Bu uyarılar yukarıdaki derecenin Aykırı Değerler bileşenine katkıda bulunmaz."
+            ],
             "These recommendations are based on general statistical best practices. Consult with a biostatistician for guidance specific to your research question and study design.": [
                 ""
             ],
@@ -9352,11 +9919,17 @@
             "These variables take a single value in the rows being analyzed, so no comparison between the groups is possible for them: %s. The finalfit style cannot build a table that contains them, so they were left out; choose another style to see their row.": [
                 "Bu değişkenler analiz edilen satırlarda tek bir değer almaktadır, bu nedenle onlar için gruplar arasında karşılaştırma yapılamaz: %s. finalfit stili bunları içeren bir tablo oluşturamaz, bu nedenle hariç tutulmuşlardır; satırlarını görmek için başka bir stil seçin."
             ],
+            "they may represent true biological variation": [
+                "gerçek biyolojik varyasyonu temsil edebilirler"
+            ],
             "This analysis describes the overall cohort only. It does not compare groups or compute p-values, confidence intervals or standardized mean differences.": [
                 "Bu analiz yalnızca tüm kohortu betimler. Grupları karşılaştırmaz; p-değeri, güven aralığı veya standartlaştırılmış ortalama farkı hesaplamaz."
             ],
             "This analysis may not be meaningful because:": [
                 "Bu analiz şu nedenlerle anlamlı olmayabilir:"
+            ],
+            "This analysis performs comprehensive quality assessment for single variables to identify potential data issues before statistical analysis. It helps researchers detect missing data patterns, outliers, clinical implausibility, and other quality concerns that may affect study validity.": [
+                "Bu analiz, istatistiksel analiz öncesinde olası veri sorunlarını belirlemek için tek değişkenlerde kapsamlı kalite değerlendirmesi gerçekleştirir. Araştırmacıların eksik veri örüntülerini, aykırı değerleri, klinik makullük dışı değerleri ve çalışma geçerliliğini etkileyebilecek diğer kalite kaygılarını tespit etmesine yardımcı olur."
             ],
             "This analysis provides multi-variable data quality assessment including missing value summaries and Little's MCAR test, row-level and value-level duplicate detection, constant-variable and outlier screening, complete-case completeness reporting, and visual data quality plots.": [
                 ""
@@ -9364,14 +9937,20 @@
             "This analysis runs unweighted per row (weightsSupport: none); active dataset weights are ignored rather than rounded or row-duplicated. Weighted or propensity-weighted cohorts require dedicated survey/weighted estimators.": [
                 ""
             ],
-            "This component cost {points} points. Plausibility bounds are general-population rules of thumb, not validated reference ranges, so they may not suit paediatric, ICU, oncology or athlete populations. Which checks run is decided by matching the variable NAME, so non-standard naming can skip a check or apply the wrong one, and units were {units}. Confirm each flag against your study protocol before acting on it.": [
-                "Bu bileşen {points} puana mal oldu. Akla yatkınlık sınırları doğrulanmış referans aralıkları değil genel popülasyon pratik kurallarıdır, bu nedenle pediatrik, ICU, onkoloji veya sporcu popülasyonlarına uymayabilir. Hangi kontrollerin çalıştırılacağına değişken ADI eşleştirilerek karar verilir; dolayısıyla standart dışı adlandırma bir kontrolü atlayabilir veya yanlış olanı uygulayabilir ve birimler {units}. Harekete geçmeden önce her işareti çalışma protokolünüze göre doğrulayın."
+            "This categorical variable contains {n} observations across {nuniq} unique categories with {pct}% missing data ({nmiss}/{ntot} cases).": [
+                "Bu kategorik değişken, %{pct} eksik veri ({nmiss}/{ntot} gözlem) ile {nuniq} benzersiz kategoride {n} gözlem içerir."
+            ],
+            "This component cost {points} points. Plausibility bounds are general-population rules of thumb, not validated reference ranges, so they may not suit paediatric, ICU, oncology or athlete populations. Which checks run is decided by matching the variable NAME, so non-standard naming can skip a check or apply the wrong one, and units were taken from explicit unit labels in the variable name when present, or otherwise inferred from the data median. Confirm each flag against your study protocol before acting on it.": [
+                "Bu bileşen {points} puana mal oldu. Akla yatkınlık sınırları doğrulanmış referans aralıkları değil genel popülasyon pratik kurallarıdır, bu nedenle pediatrik, ICU, onkoloji veya sporcu popülasyonlarına uymayabilir. Hangi kontrollerin çalıştırılacağına değişken ADI eşleştirilerek karar verilir; dolayısıyla standart dışı adlandırma bir kontrolü atlayabilir veya yanlış olanı uygulayabilir ve birimler varsa değişken adındaki açık birim etiketlerinden alınır, yoksa veri medyanından çıkarılır. Harekete geçmeden önce her işareti çalışma protokolünüze göre doğrulayın."
             ],
             "This descriptive analysis does not establish or verify clinical reference intervals and does not by itself verify the assumptions of a later statistical model.": [
                 "Bu tanımlayıcı analiz klinik referans aralıklarını oluşturmaz veya doğrulamaz ve daha sonraki bir istatistiksel modelin varsayımlarını tek başına doğrulamaz."
             ],
             "This does not by itself establish conformity to Benford's Law; see the MAD and chi-square results in the summary table.": [
                 "Bu durum tek başına Benford Yasasına uyumu kanıtlamaz; özet tablosundaki MAD ve ki-kare sonuçlarına bakın."
+            ],
+            "This does not establish that the variable is free of erroneous values; these methods find isolated extreme values, not miscoded values inside the observed range.": [
+                "Bu, değişkenin hatalı değerlerden arınmış olduğunu kanıtlamaz; bu yöntemler gözlenen aralık içindeki yanlış kodlanmış değerleri değil, yalıtılmış uç değerleri bulur."
             ],
             "This does not establish that the variable is free of erroneous values: these methods detect isolated extreme values, not miscoded values that fall inside the observed range.": [
                 ""
@@ -9385,8 +9964,14 @@
             "This guide explains the quality metrics used in this analysis and how to interpret them.": [
                 ""
             ],
-            "this is not a numeric variable": [
-                ""
+            "This is a screening tool for research workflows, not a validated quality metric for FDA/EMA submissions": [
+                "Bu, araştırma iş akışları için bir tarama aracıdır; FDA/EMA başvuruları için doğrulanmış bir kalite ölçütü değildir"
+            ],
+            "This non-numeric variable (date, date-time, or logical) contains {n} observations ({nuniq} distinct values) with {pct}% missing data ({nmiss}/{ntot} cases).": [
+                "Bu sayısal olmayan değişken (tarih, tarih-saat veya mantıksal), %{pct} eksik veri ({nmiss}/{ntot} gözlem) ile {n} gözlem ({nuniq} farklı değer) içerir."
+            ],
+            "This numeric variable contains {n} observations with {pct}% missing data ({nmiss}/{ntot} cases).": [
+                "Bu sayısal değişken %{pct} eksik veri ({nmiss}/{ntot} gözlem) ile {n} gözlem içerir."
             ],
             "This selection produces %d variable-by-group combinations (%d variables x %d group levels). Each variable adds rows and one more significance test, so the table becomes long to read and the multiple-testing correction gets more conservative - genuine differences are harder to detect. Consider splitting the variables over two or three separate Cross Table analyses, or grouping rare levels of the grouping variable together.": [
                 "Bu seçim %d değişken-grup kombinasyonu üretir (%d değişken x %d grup düzeyi). Her değişken satırlar ve bir anlamlılık testi daha ekler, bu nedenle tablonun okunması uzar ve çoklu test düzeltmesi daha tutucu hale gelir (gerçek farkların tespiti zorlaşır). Değişkenleri iki veya üç ayrı Çapraz Tablo analizine bölmeyi veya gruplama değişkeninin nadir düzeylerini birlikte gruplamayı düşünün."
@@ -9430,6 +10015,9 @@
             "Threshold Settings (Advanced)": [
                 "Eşik Ayarları (Gelişmiş)"
             ],
+            "Thresholds and penalty weights are based on statistical rules of thumb, not empirical validation studies": [
+                "Eşikler ve ceza ağırlıkları ampirik doğrulama çalışmalarına değil istatistiksel pratik kurallara dayanmaktadır"
+            ],
             "Tied most frequent categories: {cat} ({freq} of {total}, {pct}% each)": [
                 "Eşit en sık kategoriler: {cat} (her biri {total} içinde {freq}, %{pct})"
             ],
@@ -9460,14 +10048,14 @@
             "Title for the split-panel pyramid plot.": [
                 "Bölünmüş panelli piramit grafiği için başlık."
             ],
-            "to": [
-                "ila"
-            ],
             "To analyze every row, raise <strong>Subsample above (rows)</strong> under Threshold Settings past {originalN}; to keep more of them, raise <strong>Rows to analyze when subsampling</strong>. Both are slower.": [
                 "Her satırı analiz etmek için Eşik Ayarları altındaki <strong>Örnekleme eşiği (satır)</strong> değerini {originalN} üzerine çıkarın; daha fazlasını tutmak için <strong>Örnekleme yapılırken analiz edilecek satır sayısı</strong> değerini artırın. Her ikisi de daha yavaştır."
             ],
             "To Do": [
                 "Yapılacaklar"
+            ],
+            "Too few central observations to estimate the reweighted OGK covariance matrix.": [
+                "Yeniden ağırlıklandırılmış OGK kovaryans matrisini kestirmek için çok az merkezi gözlem var."
             ],
             "Too many age bands to draw": [
                 "Çizilemeyecek kadar çok yaş aralığı"
@@ -9508,6 +10096,9 @@
             "Total observations: {n}": [
                 "Toplam gözlem: {n}"
             ],
+            "Total Observations: {n}": [
+                "Toplam gözlem: {n}"
+            ],
             "Total rows: {n}": [
                 ""
             ],
@@ -9519,6 +10110,9 @@
             ],
             "Transform data:": [
                 "Verileri dönüştürün:"
+            ],
+            "Transformation trade-offs:": [
+                "Dönüşüm ödünleşimleri:"
             ],
             "Translucent flow shading": [
                 "Yarı saydam akış gölgelendirmesi"
@@ -9552,6 +10146,9 @@
             ],
             "True level": [
                 "Doğru düzey"
+            ],
+            "True outliers vs errors:": [
+                "Gerçek aykırı değerler ve hatalar:"
             ],
             "Tukey's IQR (Interquartile Range) rule (Tukey, 1977), computed with Hyndman-Fan type-7 quartiles ({code}, which can differ from boxplot hinges in small samples)": [
                 ""
@@ -9646,6 +10243,9 @@
             "Unique Values": [
                 ""
             ],
+            "Unique Values: {n} ({pct}% of complete cases)": [
+                "Benzersiz Değerler: {n} (tam gözlemlerin %{pct}'i)"
+            ],
             "Unique-member calculations produced no result for these sets.": [
                 ""
             ],
@@ -9655,8 +10255,14 @@
             "Unique: {unique}, Duplicates: {dups} (N/A - no non-missing values)": [
                 ""
             ],
+            "Unit inference is heuristic:": [
+                "Birim çıkarımı sezgiseldir:"
+            ],
             "Units are taken from explicit unit labels in the variable name when present, or otherwise inferred from the data median (centimetres against metres, g/dL against g/L, mg/dL against {mu}mol/L); a misread unit will flag correct values as implausible.": [
                 "Birimler, varsa değişken adındaki açık birim etiketlerinden alınır, yoksa veri medyanından çıkarılır (santimetreye karşı metre, g/dL'ye karşı g/L, mg/dL'ye karşı {mu}mol/L); yanlış okunan bir birim doğru değerleri akla yatkın değil olarak işaretler."
+            ],
+            "Units use explicit column-name unit tags when present, otherwise inferred from the data median; manually verify flagged values.": [
+                "Birimler varsa sütun adındaki açık birim etiketlerinden alınır, yoksa veri medyanından çıkarılır; işaretlenen değerleri elle doğrulayın."
             ],
             "univariate analysis": [
                 "tek değişkenli analiz"
@@ -9730,6 +10336,9 @@
             "Use a different variable with more observations": [
                 "Daha fazla gözleme sahip farklı bir değişken kullanın"
             ],
+            "Use as initial screening tool only; review component breakdown for specific issues.": [
+                "Yalnızca ilk tarama aracı olarak kullanın; özel sorunlar için bileşen dökümünü inceleyin."
+            ],
             "Use caution with complex models:": [
                 ""
             ],
@@ -9754,6 +10363,9 @@
             "Use left-closed demographic bands (e.g., 0-4, 5-9, 85+), so an age on a boundary starts the band named for it.": [
                 "Sol-kapalı demografik aralıkları kullanır (ör. 0-4, 5-9, 85+); böylece sınırdaki bir yaş kendi adıyla başlayan aralığa girer."
             ],
+            "Use MAD or IQR for spread when CV not reported. CV only appropriate for ratio-scale data.": [
+                "VK bildirilmediğinde yayılım için MAD veya IQR kullanın. VK yalnızca oran ölçekli veriler için uygundur."
+            ],
             "Use mean and standard deviation": [
                 "Ortalama ve standart sapmayı kullanın"
             ],
@@ -9768,6 +10380,9 @@
             ],
             "Use this text as a draft only. Add the measurement units, study population, time point, and missing-data handling before using it in a manuscript or clinical document.": [
                 "Bu metni yalnızca taslak olarak kullanın. Bir makalede veya klinik belgede kullanmadan önce ölçüm birimlerini, çalışma popülasyonunu, zaman noktasını ve eksik veri işleme yöntemini ekleyin."
+            ],
+            "Use this tool for initial automated screening": [
+                "Bu aracı ilk otomatik tarama için kullanın"
             ],
             "Use variables that naturally vary widely (e.g., protein levels, gene expression, population counts)": [
                 "Doğal olarak geniş çapta değişen değişkenleri kullanın (örn. protein düzeyleri, gen ifadesi, popülasyon sayıları)"
@@ -9787,6 +10402,9 @@
             "Uses {code} on each individual cell to infer scalar value types (such as integer, double, logical, date/datetime, or character; it does not predict R factors). Useful for spotting numeric or date columns accidentally imported as text, or mixed value formats within a column.": [
                 ""
             ],
+            "Uses consensus approach requiring agreement from ≥2 capable methods (Z-score |z|>3 reachable at n≥11, IQR 1.5×rule, Modified Z-score MAD-based |M|>3.5 when MAD>0) to minimize false positives": [
+                "Yanlış pozitifleri en aza indirmek için ≥2 uygulanabilir yöntem arasında uzlaşı gerektiren bir yaklaşım kullanır (n≥11'de ulaşılabilir Z-puanı |z|>3, IQR 1.5×kuralı, MAD>0 olduğunda MAD tabanlı Değiştirilmiş Z-puanı |M|>3.5)"
+            ],
             "Valid N": [
                 ""
             ],
@@ -9801,6 +10419,9 @@
             ],
             "Validate data types match analysis requirements": [
                 ""
+            ],
+            "Validation warnings": [
+                "Doğrulama uyarıları"
             ],
             "Value": [
                 "Değer"
@@ -9834,6 +10455,24 @@
             ],
             "Values strictly outside these bounds are flagged as outliers": [
                 ""
+            ],
+            "Variability": [
+                "Değişkenlik"
+            ],
+            "VARIABILITY: Investigate why all complete observations share a single constant value; constant predictors cannot be used in regression or correlation models": [
+                "DEĞİŞKENLİK: Tüm tam gözlemlerin neden tek bir sabit değeri paylaştığını araştırın; sabit öngörücüler regresyon veya korelasyon modellerinde kullanılamaz"
+            ],
+            "Variability: SD = {sd}, MAD = {mad} (CV suppressed: |mean| < {min_mean})": [
+                "Değişkenlik: SS = {sd}, MAD = {mad} (VK gizlendi: |ortalama| < {min_mean})"
+            ],
+            "Variability: SD = {sd}, MAD = {mad} (CV suppressed: mean is zero)": [
+                "Değişkenlik: SS = {sd}, MAD = {mad} (VK gizlendi: ortalama sıfır)"
+            ],
+            "Variability: SD = {sd}, MAD = {mad}, CV = {cv}%": [
+                "Değişkenlik: SS = {sd}, MAD = {mad}, VK = %{cv}"
+            ],
+            "Variability: SD = {sd}, MAD = {mad}, CV = {cv}% (caution: negative values; non-ratio scale)": [
+                "Değişkenlik: SS = {sd}, MAD = {mad}, VK = %{cv} (dikkat: negatif değerler; oran dışı ölçek)"
             ],
             "Variable": [
                 "Değişken"
@@ -10006,6 +10645,9 @@
             "Variable central tendency": [
                 ""
             ],
+            "Variable characteristics": [
+                "Değişken özellikleri"
+            ],
             "Variable Contains Only Missing Values": [
                 ""
             ],
@@ -10026,6 +10668,9 @@
             ],
             "Variable name issues detected: {}": [
                 "Değişken adı sorunları tespit edildi: {}"
+            ],
+            "Variable name matching:": [
+                "Değişken adı eşleştirme:"
             ],
             "Variable names": [
                 "Değişken adları"
@@ -10074,6 +10719,9 @@
             ],
             "Variable trees help identify subgroups and treatment patterns": [
                 "Değişken ağaçları alt grupları ve tedavi örüntülerini belirlemeye yardımcı olur"
+            ],
+            "Variable Type:": [
+                "Değişken Türü:"
             ],
             "Variable types": [
                 "Değişken türleri"
@@ -10213,6 +10861,9 @@
             "Verify clinical plausibility and measurement units": [
                 "Klinik akla yatkınlığı ve ölçüm birimlerini doğrulayın"
             ],
+            "verify clinical plausibility of flagged values": [
+                "işaretlenen değerlerin klinik makullüğünü doğrulayın"
+            ],
             "Verify data types match intended analysis (factors for categorical, numeric for continuous)": [
                 ""
             ],
@@ -10243,9 +10894,6 @@
             "Very Few Positive Cases": [
                 "Çok Az Pozitif Vaka"
             ],
-            "Very high": [
-                "Çok yüksek"
-            ],
             "Very High": [
                 ""
             ],
@@ -10257,6 +10905,9 @@
             ],
             "very high outlier rate (>15%)": [
                 ""
+            ],
+            "Very high outlier rate: {n} outliers ({pct}% of complete cases)": [
+                "Çok yüksek aykırı değer oranı: {n} aykırı değer (tam olguların %{pct} kadarı)"
             ],
             "Very high outlier rate: %.1f%% of complete cases flagged as outliers. Verify measurement procedures and consider robust analysis methods.": [
                 "Çok yüksek aykırı değer oranı: tam olguların %%%.1f kadarı aykırı değer olarak işaretlendi. Ölçüm prosedürlerini doğrulayın ve dirençli analiz yöntemlerini değerlendirin."
@@ -10270,8 +10921,8 @@
             "Very high variability": [
                 ""
             ],
-            "Very low uniqueness": [
-                "Çok düşük benzersizlik"
+            "Very low uniqueness: {pct}% unique values ({nuniq}/{ncomp})": [
+                "Çok düşük benzersizlik: %{pct} benzersiz değer ({nuniq}/{ncomp})"
             ],
             "very small complete sample size (n<10)": [
                 "çok küçük tam örneklem büyüklüğü (n<10)"
@@ -10390,20 +11041,17 @@
             "Warning:": [
                 "Uyarı:"
             ],
-            "WARNING: {title}": [
-                "UYARI: {title}"
-            ],
-            "Warning: {title}": [
-                "Uyarı: {title}"
-            ],
             "Warning: %.0f%% of cells have expected counts < 5": [
                 "Uyarı: Hücrelerin %%%.0f'inde beklenen sayılar < 5"
             ],
-            "WARNING: %s": [
-                ""
-            ],
             "Warning: Data spans less than two orders of magnitude.": [
                 "Uyarı: Veriler iki büyüklük derecesinden daha azını kapsıyor."
+            ],
+            "WARNING: High missingness ({pct}%) may bias complete-case analysis; consider imputation.": [
+                "UYARI: Yüksek eksiklik (%{pct}) tam gözlem analizini yanlı hale getirebilir; atama yöntemlerini değerlendirin."
+            ],
+            "WARNING: Severe skewness ({skew}) without transform may cause Z-score false positives.": [
+                "UYARI: Dönüşüm olmadan şiddetli çarpıklık ({skew}) Z-puanı yanlış pozitiflerine neden olabilir."
             ],
             "Warnings": [
                 "Uyarılar"
@@ -10558,6 +11206,9 @@
             "When even a single false positive is unacceptable.": [
                 ""
             ],
+            "When no explicit unit label appears in the variable name, units are inferred from the data median and may be misclassified in edge cases (e.g., height in meters vs cm, hemoglobin in g/dL vs g/L, creatinine in mg/dL vs µmol/L); verify the units of flagged values": [
+                "Değişken adında açık bir birim etiketi bulunmadığında, birimler veri medyanından çıkarılır ve uç durumlarda yanlış sınıflandırılabilir (ör. metre ve cm cinsinden boy, g/dL ve g/L cinsinden hemoglobin, mg/dL ve µmol/L cinsinden kreatinin); işaretlenen değerlerin birimlerini doğrulayın"
+            ],
             "When several tests are performed, the chance of at least one false positive grows. With %d comparisons at α = %g, that chance would be about %.0f%% if the tests were independent and no correction were applied.": [
                 "Birden fazla test yapıldığında en az bir yanlış pozitif olasılığı artar. %d karşılaştırma (α = %g düzeyinde) yapıldığında, testler bağımsız olsaydı ve düzeltme uygulanmasaydı bu olasılık yaklaşık %%%.0f olurdu."
             ],
@@ -10660,6 +11311,9 @@
             "Width of boundary lines.": [
                 "Sınır çizgilerinin genişliği."
             ],
+            "With a log or square-root transform, flagged values are shown on the original scale while the z-scores and the IQR fence are computed and reported on the transformed scale. Do not compare a reported bound directly against a reported value; the severity label states which scale it used": [
+                "Log veya karekök dönüşümü ile işaretlenen değerler özgün ölçekte gösterilirken, z-puanları ve IQR çiti dönüştürülmüş ölçekte hesaplanır ve bildirilir. Bildirilen bir sınırı doğrudan bildirilen bir değerle karşılaştırmayın; şiddet etiketi hangi ölçeğin kullanıldığını belirtir"
+            ],
             "With fewer than 20 complete cases, multivariable regression estimates are unreliable; follow formal sample-size criteria (Riley et al. 2020)": [
                 ""
             ],
@@ -10716,6 +11370,9 @@
             ],
             "Z-score analysis": [
                 "Z-puanı analizi"
+            ],
+            "Z-score and MAD methods work best for symmetric distributions; severely skewed data may produce false positives": [
+                "Z-puanı ve MAD yöntemleri simetrik dağılımlar için en iyi sonucu verir; şiddetli çarpık veriler yanlış pozitiflere yol açabilir"
             ],
             "Z-score threshold": [
                 "Z-puanı eşiği"

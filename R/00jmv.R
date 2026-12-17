@@ -317,6 +317,17 @@
         `pages`="764-766", 
         `doi`="10.1016/j.jesp.2013.03.013", 
         `url`="https://doi.org/10.1016/j.jesp.2013.03.013"), 
+    `maronna2002`=list(
+        `type`="article", 
+        `author`="Maronna, R. A., & Zamar, R. H.", 
+        `year`=2002, 
+        `title`="Robust Estimates of Location and Dispersion for High-Dimensional Datasets", 
+        `publisher`="Technometrics", 
+        `volume`=44, 
+        `issue`=4, 
+        `pages`="307-317", 
+        `doi`="10.1198/004017002188618509", 
+        `url`="https://doi.org/10.1198/004017002188618509"), 
     `mice`=list(
         `type`="article", 
         `author`="van Buuren, S., & Groothuis-Oudshoorn, K.", 
@@ -631,14 +642,6 @@
         `pages`="377-399", 
         `doi`="10.1002/sim.4067", 
         `url`="https://doi.org/10.1002/sim.4067"), 
-    `bigutilsr`=list(
-        `type`="software", 
-        `author`="Priv\u00E9, F.", 
-        `year`=2025, 
-        `title`="bigutilsr: Utility Functions for Large-scale Data", 
-        `publisher`="[R package]. Retrieved from https://CRAN.R-project.org/package=bigutilsr", 
-        `doi`="10.32614/CRAN.package.bigutilsr", 
-        `url`="https://CRAN.R-project.org/package=bigutilsr"), 
     `ICS`=list(
         `type`="article", 
         `author`="Nordhausen, K., Oja, H., & Tyler, D. E.", 
@@ -695,7 +698,8 @@
         `author`="Bulmer, M. G.", 
         `year`=1979, 
         `title`="Principles of Statistics", 
-        `publisher`="Dover Publications"), 
+        `publisher`="Dover Publications", 
+        `url`="https://archive.org/details/principlesofstat0000bulm"), 
     `Fisher1958`=list(
         `type`="article", 
         `author`="Fisher, W. D.", 

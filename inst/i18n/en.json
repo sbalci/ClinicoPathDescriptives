@@ -7,9 +7,6 @@
                 "lang": "en",
                 "plural_forms": "nplurals=2; plural=(n != 1)"
             },
-            "- may represent true biological variation": [
-                ""
-            ],
             "... and {more} more (showing the first {shown} of {total})": [
                 ""
             ],
@@ -163,19 +160,10 @@
             "{label}; not reliable at N={n}": [
                 ""
             ],
-            "{label}: {pct}% unique values ({nuniq}/{ncomp})": [
-                ""
-            ],
             "{level} - appropriate for ratio scale data": [
                 ""
             ],
             "{level} - caution: negative values present; CV assumes a ratio scale with a true zero": [
-                ""
-            ],
-            "{level} outlier rate: {n} outliers ({pct}% of complete cases)": [
-                ""
-            ],
-            "{level}: {title}: {content}": [
                 ""
             ],
             "{level}: n = {n}, {percent} of valid cases.": [
@@ -439,24 +427,6 @@
             "{rest}, and {last}": [
                 ""
             ],
-            "{severity} (flagged by {k} of {m} capable methods; magnitude by {basis} on the {trans} scale)": [
-                ""
-            ],
-            "{severity} (flagged by {k} of {m} capable methods; magnitude by {basis})": [
-                ""
-            ],
-            "{severity} (flagged by {k} of {m} methods; magnitude by {basis} on the {trans} scale)": [
-                ""
-            ],
-            "{severity} (flagged by {k} of {m} methods; magnitude by {basis})": [
-                ""
-            ],
-            "{severity} (flagged by {k} of 1 capable method; magnitude by {basis} on the {trans} scale)": [
-                ""
-            ],
-            "{severity} (flagged by {k} of 1 capable method; magnitude by {basis})": [
-                ""
-            ],
             "{specificMethod} (analyzing each variable independently)": [
                 ""
             ],
@@ -469,7 +439,7 @@
             "{summaryNote} No observation reached the outlier threshold, so there is nothing to list here.": [
                 ""
             ],
-            "{title}: {content}": [
+            "{title}: {detail}": [
                 ""
             ],
             "{total_w} row(s) had no value for the weight variable '{weight}' ({both} also had a missing plotted variable) and were removed.": [
@@ -757,7 +727,7 @@
             "<strong>About OPTICS Clustering:</strong> OPTICS treats outliers as points left unassigned to any density cluster (extractXi with minPts = 2 x variables). On unimodal data without distinct density valleys, or when outliers form a small group of their own, it can silently return zero outliers even when extreme values are present, while flagging boundary points erratically on clean data. Cross-check results against MCD or Mahalanobis distance.": [
                 ""
             ],
-            "<strong>About Robust Mahalanobis Distance (OGK):</strong> this method computes Orthogonalized Gnanadesikan-Kettenring (OGK) distances on standardized singular vectors via bigutilsr against a chi-square cut-off, without a tail-truncation consistency correction. On clean multivariate normal data it flags more false positives than classical Mahalanobis distance (roughly 6-7 times the nominal 0.1% rate at n = 200) and is not invariant to general linear transformations. Cross-check flagged observations with MCD or classical Mahalanobis distance.": [
+            "<strong>About Robust Mahalanobis Distance (OGK):</strong> this method computes Orthogonalized Gnanadesikan-Kettenring (OGK) distances (Maronna & Zamar, 2002) on standardized singular vectors against a chi-square cut-off, without a tail-truncation consistency correction. On clean multivariate normal data it flags more false positives than classical Mahalanobis distance (roughly 6-7 times the nominal 0.1% rate at n = 200) and is not invariant to general linear transformations. Cross-check flagged observations with MCD or classical Mahalanobis distance.": [
                 ""
             ],
             "<strong>Accuracy:</strong> Outlier detection and range validation": [
@@ -920,9 +890,6 @@
                 ""
             ],
             "<strong>Method Documentation:</strong> Detailed interpretation and citation guidance": [
-                ""
-            ],
-            "<strong>Method Not Available:</strong> Robust Mahalanobis distance is computed through the bigutilsr package, which is not available in this session, so this run cannot produce a result. Choose <em>Minimum covariance determinant (MCD)</em> for a robust multivariate distance, or <em>Mahalanobis distance</em> for the classical one.": [
                 ""
             ],
             "<strong>Method(s) Failed to Classify:</strong> %s returned NA for all %d observations (for example, duplicate or tied values producing infinite LOF) and were excluded from the composite proportion and method-agreement count.": [
@@ -1231,6 +1198,9 @@
             "About Categorical Variable Analysis": [
                 ""
             ],
+            "About Data Quality Assessment": [
+                ""
+            ],
             "About Table One": [
                 ""
             ],
@@ -1321,6 +1291,9 @@
             "Additional Outputs": [
                 ""
             ],
+            "Additional recommendations": [
+                ""
+            ],
             "Address cumulative missingness:": [
                 ""
             ],
@@ -1376,6 +1349,9 @@
                 ""
             ],
             "Advanced": [
+                ""
+            ],
+            "Advanced Options": [
                 ""
             ],
             "Advanced Settings": [
@@ -1570,9 +1546,6 @@
             "Analysis Interpretation Guide": [
                 ""
             ],
-            "Analysis Messages": [
-                ""
-            ],
             "Analysis of {n} categorical variables from {patients} cases.": [
                 ""
             ],
@@ -1654,6 +1627,12 @@
             "Annotated UpSet Plot": [
                 ""
             ],
+            "Applies hard-coded plausibility ranges for five implemented clinical measurements (age, weight, height, hemoglobin, creatinine); units use explicit unit labels in the variable name when present or are otherwise inferred from the data median": [
+                ""
+            ],
+            "Apply log or square root transformations before outlier detection for right-skewed distributions (common in lab values)": [
+                ""
+            ],
             "Apply Sankey diagram styling (narrow nodes, sigmoid curves).": [
                 ""
             ],
@@ -1684,12 +1663,6 @@
             "Arrange variables in logical order (e.g., temporal sequence: Grade, Stage, Response)": [
                 ""
             ],
-            "arsenal": [
-                ""
-            ],
-            "arsenal (Comprehensive descriptive table)": [
-                ""
-            ],
             "Arsenal reports mean (SD); gtsummary may report N (percent) per level. Convert the variable to nominal or ordinal if the numbers are category codes rather than measurements.": [
                 ""
             ],
@@ -1717,7 +1690,16 @@
             "Assessment": [
                 ""
             ],
+            "Assessment Components": [
+                ""
+            ],
+            "Assessment Date: {date}": [
+                ""
+            ],
             "Assessment Dimensions:": [
+                ""
+            ],
+            "Assumes approximate normality:": [
                 ""
             ],
             "Assumes multivariate normality within each missing-data pattern and has low power when patterns contain few cases. {code} uses the MLE covariance (denominator n), so test statistics differ by factor n/(n-1) from SPSS MVA in small samples": [
@@ -2023,6 +2005,9 @@
             "Calculate unique members per set.": [
                 ""
             ],
+            "Cannot definitively prove MCAR/MAR/MNAR:": [
+                ""
+            ],
             "Cannot predict outcomes if predictor doesn't vary": [
                 ""
             ],
@@ -2068,6 +2053,9 @@
             "categorical": [
                 ""
             ],
+            "Categorical data assessment": [
+                ""
+            ],
             "Categorical variable (typically binary: Male/Female)": [
                 ""
             ],
@@ -2093,6 +2081,9 @@
                 ""
             ],
             "Categorical: {kind}": [
+                ""
+            ],
+            "Categorical/Factor": [
                 ""
             ],
             "Categories reasonably balanced": [
@@ -2122,6 +2113,15 @@
             "Category balance is normalized Shannon entropy H / log2(K) over non-empty categories; balance and category-count labels are descriptive rules of thumb.": [
                 ""
             ],
+            "Category Balance: Good": [
+                ""
+            ],
+            "Category Balance: Moderate imbalance detected": [
+                ""
+            ],
+            "Category Balance: Severe imbalance detected": [
+                ""
+            ],
             "Category Frequencies": [
                 ""
             ],
@@ -2138,6 +2138,9 @@
                 ""
             ],
             "Caution: {names} show(s) pronounced skewness (|G1| > 2), which violates Little's multivariate normality assumption and may inflate false-positive rejections (heavy tails or multimodality can also inflate rejections).": [
+                ""
+            ],
+            "Caution: Analysis may produce unreliable results": [
                 ""
             ],
             "Caveats & Assumptions": [
@@ -2159,6 +2162,9 @@
                 ""
             ],
             "Central tendency (SD non-finite)": [
+                ""
+            ],
+            "Central Tendency: Mean = {mean}, Median = {median}": [
                 ""
             ],
             "Character variables: {count} (may need conversion)": [
@@ -2395,6 +2401,15 @@
             "Clinical applications:": [
                 ""
             ],
+            "Clinical Checks": [
+                ""
+            ],
+            "Clinical checks use whole-word matching on variable names for five implemented rules ('age', 'weight', 'height', 'hemoglobin', 'creatinine'); non-standard naming may skip a check": [
+                ""
+            ],
+            "CLINICAL CHECKS: Hard-coded plausibility ranges may not suit all populations.": [
+                ""
+            ],
             "Clinical Considerations:": [
                 ""
             ],
@@ -2411,6 +2426,9 @@
                 ""
             ],
             "Clinical plausibility checks": [
+                ""
+            ],
+            "Clinical plausibility checks raised {n} flag(s) - one per check that failed, not one per value.": [
                 ""
             ],
             "clinical plausibility issue (1 check failed)": [
@@ -2455,7 +2473,22 @@
             "Clinical Use Cases": [
                 ""
             ],
+            "Clinical Validation Limitations": [
+                ""
+            ],
+            "Clinical Validation:": [
+                ""
+            ],
             "Clinical Validation: {kind}": [
+                ""
+            ],
+            "CLINICAL VALIDATION: Review data collection procedures": [
+                ""
+            ],
+            "CLINICAL VALIDATION: Verify measurement units and clinical plausibility": [
+                ""
+            ],
+            "Clinical/domain expertise for context": [
                 ""
             ],
             "ClinicoPath Comparisons": [
@@ -2486,6 +2519,9 @@
                 ""
             ],
             "Coefficient of Variation (%)": [
+                ""
+            ],
+            "Coefficient of variation only appropriate for ratio-scale data with meaningful zero; suppressed when |mean| < threshold to avoid instability": [
                 ""
             ],
             "Cohort type": [
@@ -2593,6 +2629,9 @@
             "Complete cases: {complete}/{total} ({pct}%)": [
                 ""
             ],
+            "Complete Cases: {n} ({pct}%)": [
+                ""
+            ],
             "Complete data were available for all cases.": [
                 ""
             ],
@@ -2600,6 +2639,12 @@
                 ""
             ],
             "Complete-case analysis:": [
+                ""
+            ],
+            "Completeness assessment": [
+                ""
+            ],
+            "Completeness Grade:": [
                 ""
             ],
             "Complex models may be feasible if event counts and predictor complexity satisfy formal sample-size criteria": [
@@ -2623,7 +2668,13 @@
             "Composite score threshold": [
                 ""
             ],
+            "Comprehensive comparison": [
+                ""
+            ],
             "Comprehensive data quality analysis with visual exploration capabilities": [
+                ""
+            ],
+            "Comprehensive descriptive table": [
                 ""
             ],
             "Comprehensive outlier detection using easystats performance package": [
@@ -2710,6 +2761,9 @@
             "Conformity: {label} - not reliable at N={n} for {digits}-digit analysis (sampling noise alone gives MAD ~ {floor}; needs N >= {needed})": [
                 ""
             ],
+            "Consensus outlier detection identified {n} potential outliers ({pct}% of non-missing cases).": [
+                ""
+            ],
             "Consensus outliers (>=2 methods)": [
                 ""
             ],
@@ -2722,10 +2776,16 @@
             "Consider alternative data quality checks for small samples": [
                 ""
             ],
+            "Consider as baseline for quality monitoring": [
+                ""
+            ],
             "Consider case series or qualitative analysis instead": [
                 ""
             ],
             "Consider clinical context when interpreting patterns": [
+                ""
+            ],
+            "consider collecting additional data": [
                 ""
             ],
             "Consider collecting additional data or interpreting results cautiously": [
@@ -2770,10 +2830,16 @@
             "Consider sampling strategy or analysis method": [
                 ""
             ],
+            "Consider sensitivity analyses for robust conclusions": [
+                ""
+            ],
             "Consider sensitivity analyses with/without outliers": [
                 ""
             ],
             "Consider using Fisher's exact test for more reliable results.": [
+                ""
+            ],
+            "Consider whether data can be salvaged or need re-collection": [
                 ""
             ],
             "Consider:": [
@@ -2791,13 +2857,28 @@
             "Constant (Zero-Variance) Variables": [
                 ""
             ],
-            "Constant value detected": [
+            "Constant or non-finite variable prevents standardization for OGK robust Mahalanobis distance.": [
+                ""
+            ],
+            "Constant value detected: {pct}% unique values ({nuniq}/{ncomp})": [
                 ""
             ],
             "Constant Variables:": [
                 ""
             ],
             "Constant: 1 distinct value across {n} complete observations": [
+                ""
+            ],
+            "Consult with data management or statistician": [
+                ""
+            ],
+            "Consult with senior investigator before proceeding": [
+                ""
+            ],
+            "Context matters:": [
+                ""
+            ],
+            "Context-specific ranges:": [
                 ""
             ],
             "Contingency Table": [
@@ -2968,6 +3049,9 @@
             "Critical limitations:": [
                 ""
             ],
+            "CRITICAL REMINDER: This is an automated SCREENING tool to identify potential issues.": [
+                ""
+            ],
             "Critical Value": [
                 ""
             ],
@@ -2978,6 +3062,9 @@
                 ""
             ],
             "Critical: %.0f%% of cells have expected counts < 1": [
+                ""
+            ],
+            "CRITICAL: Automated quality assessment is a starting point, not a substitute for statistical and clinical judgment. Always combine algorithmic screening with expert review before making data cleaning decisions.": [
                 ""
             ],
             "Cross Table Analysis - Grouped by {group}": [
@@ -3070,10 +3157,19 @@
             "Customizable bin width:": [
                 ""
             ],
+            "CV calculation:": [
+                ""
+            ],
+            "CV CALCULATION: Suppressed when |mean| < {min_mean} to avoid instability.": [
+                ""
+            ],
             "Dark2": [
                 ""
             ],
             "Dashed": [
+                ""
+            ],
+            "Data appears suitable for planned analyses": [
                 ""
             ],
             "Data appears suitable for standard statistical analysis": [
@@ -3101,6 +3197,9 @@
                 ""
             ],
             "Data Input Options:": [
+                ""
+            ],
+            "Data likely suitable for analysis with documented limitations": [
                 ""
             ],
             "Data Overview": [
@@ -3136,11 +3235,17 @@
             "Data Quality Assessment": [
                 ""
             ],
+            "Data quality assessment for '{var}'": [
+                ""
+            ],
             "Data Quality Check": [
                 ""
             ],
             "Data quality check not performed": [
                 "Data quality check not performed"
+            ],
+            "Data quality issues may affect analysis validity": [
+                ""
             ],
             "Data Quality Summary": [
                 ""
@@ -3188,9 +3293,6 @@
                 ""
             ],
             "Data validation passed. Analysis can proceed.": [
-                ""
-            ],
-            "Data Validation Summary": [
                 ""
             ],
             "Data Validation Warning": [
@@ -3286,6 +3388,12 @@
             "Definition:": [
                 ""
             ],
+            "Degenerate robust scale in OGK distance computation.": [
+                ""
+            ],
+            "Degenerate robust scale in OGK estimation.": [
+                ""
+            ],
             "Degree": [
                 ""
             ],
@@ -3322,19 +3430,19 @@
             "Description": [
                 ""
             ],
+            "Descriptive analysis and data quality functions from the ClinicoPath jamovi module for clinicopathological research. Helps researchers generate natural language summaries, Table One summaries, cross tables with statistical tests, data-quality and outlier diagnostics, continuous-variable categorizations, and descriptive plots (age pyramids, alluvial diagrams, variable trees, and Venn/UpSet diagrams). For comments, suggestions, feature requests or reporting bugs, please open an issue at <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.": [
+                ""
+            ],
             "Descriptive only; avoid complex inference": [
                 ""
             ],
             "Descriptive statistics: mean, standard deviation, median, interquartile range (IQR: Q1 to Q3), and observed minimum/maximum": [
                 ""
             ],
-            "Descriptive Table (arsenal)": [
+            "Descriptive Table (Comprehensive)": [
                 ""
             ],
             "Descriptives Functions for Clinicopathological Research": [
-                ""
-            ],
-            "Descriptives Functions for Clinicopathological Research Descriptive functions from ClinicoPath jamovi module. ClinicoPath help researchers to generate natural language summaries of their dataset, generate cross tables with statistical tests, and survival analysis with survival tables, survival plots, and natural language summaries. For comments, suggestions, feature requests or reporting bugs, please open an issue at <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>.": [
                 ""
             ],
             "Design prerequisite (not verifiable from counts): Observations must be independent (one observation per independent subject; avoid repeated slides, cores, or paired measures per patient). Categories are treated as unordered; consider a trend test for ordered variables.": [
@@ -3460,7 +3568,13 @@
             "Distribution analysis": [
                 ""
             ],
+            "Distribution Analysis:": [
+                ""
+            ],
             "Distribution and missing value analysis": [
+                ""
+            ],
+            "Distribution assessment": [
                 ""
             ],
             "Distribution bars reflect non-missing (valid) cases; Missing is the percentage of all rows. Ordinal variables follow their declared level order left to right; nominal variables are ordered by descending frequency.": [
@@ -3484,6 +3598,12 @@
             "Distribution Shape": [
                 ""
             ],
+            "Distribution shape is summarized by the moment coefficient of skewness with rule-of-thumb bands (|skew| < 0.5 approximately symmetric, < 1 moderately skewed, otherwise highly skewed). These bands are descriptive, not a test, and a value inside a band is not evidence that the distribution is normal. Use Q-Q plots, a formal test elsewhere in jamovi, and domain knowledge when normality actually matters": [
+                ""
+            ],
+            "Distribution Shape:": [
+                ""
+            ],
             "Distribution statistics are computed for numeric and for factor/character variables only.": [
                 ""
             ],
@@ -3499,6 +3619,12 @@
             "Do not delete automatically:": [
                 ""
             ],
+            "Document all cleaning decisions and rationale": [
+                ""
+            ],
+            "Document all quality decisions and cleaning actions with justification": [
+                ""
+            ],
             "Document any data transformations or exclusions in your analysis plan": [
                 ""
             ],
@@ -3511,13 +3637,16 @@
             "Document outlier handling procedures for transparency": [
                 ""
             ],
+            "Document this quality assessment in study methods": [
+                ""
+            ],
             "Document:": [
                 ""
             ],
             "Dominance Warning (% in modal category)": [
                 ""
             ],
-            "Don't automatically delete outliers": [
+            "Don't automatically delete outliers:": [
                 ""
             ],
             "Dot-dash": [
@@ -3658,13 +3787,13 @@
             "Effective information depends on the number of events (or smaller outcome group), not total row count N": [
                 ""
             ],
-            "Elevated": [
-                ""
-            ],
             "Elevated Outlier Proportion (>5% Outside Tukey 1.5×IQR Fences)": [
                 ""
             ],
             "elevated outlier rate (5-10%)": [
+                ""
+            ],
+            "Elevated outlier rate: {n} outliers ({pct}% of complete cases)": [
                 ""
             ],
             "Ellipse": [
@@ -3766,25 +3895,16 @@
             "Error:": [
                 ""
             ],
-            "ERROR: {title}": [
-                ""
-            ],
-            "Error: {title}": [
-                ""
-            ],
-            "ERROR: %s": [
-                ""
-            ],
             "Error: Insufficient data for Benford's Law analysis. This test requires at least 30 valid observations. Consider combining data or using a different variable.": [
                 ""
             ],
             "Error: Variable contains missing or non-numeric values that cannot be analyzed. Please ensure your selected variable contains valid numeric data.": [
                 ""
             ],
-            "Errors (Analysis Stopped)": [
+            "estimates may be unstable": [
                 ""
             ],
-            "estimates may be unstable": [
+            "Even low missing percentages can bias results if missingness is related to outcome (MNAR)": [
                 ""
             ],
             "Even when MCAR is plausible, deleting cases reduces power and should be reported": [
@@ -3823,7 +3943,7 @@
             "Exact matches across many variables may indicate copy-paste errors": [
                 ""
             ],
-            "exact runs test": [
+            "Examines completeness, missing data patterns, and heuristic assessment of potential mechanisms (MCAR/MAR/MNAR) using runs test when sample size permits": [
                 ""
             ],
             "Example analysis for descriptive functions.": [
@@ -3868,7 +3988,13 @@
             "Excellent - Complete data": [
                 ""
             ],
+            "Excellent (90-100)": [
+                ""
+            ],
             "Excellent completeness": [
+                ""
+            ],
+            "Excellent quality - minimal issues, suitable for standard analysis": [
                 ""
             ],
             "Exclude cases missing any included variable. This is listwise deletion, not imputation; all retained variables use the same complete-case denominator.": [
@@ -3991,6 +4117,9 @@
             "Factor variables: {count} (categorical analysis ready)": [
                 ""
             ],
+            "Fair (70-79)": [
+                ""
+            ],
             "False Count": [
                 ""
             ],
@@ -4036,6 +4165,9 @@
             "Few observations behind each band": [
                 ""
             ],
+            "Few quality concerns based on automated checks": [
+                ""
+            ],
             "Fewer than 4 non-missing observations, so the IQR fences could not be computed.": [
                 ""
             ],
@@ -4075,10 +4207,10 @@
             "Filter data:": [
                 ""
             ],
-            "Final observations": [
+            "Final data quality decisions MUST incorporate:": [
                 ""
             ],
-            "finalfit": [
+            "Final observations": [
                 ""
             ],
             "finalfit: Clinical research standard.": [
@@ -4145,6 +4277,45 @@
                 ""
             ],
             "Fixed cutoff": [
+                ""
+            ],
+            "Flag categories occurring in <X% of observations (important for chi-squared test assumptions and modeling stability)": [
+                ""
+            ],
+            "flagged by {k} of {m} capable methods; magnitude by modified Z": [
+                ""
+            ],
+            "flagged by {k} of {m} capable methods; magnitude by modified Z on the {trans} scale": [
+                ""
+            ],
+            "flagged by {k} of {m} capable methods; magnitude by Z": [
+                ""
+            ],
+            "flagged by {k} of {m} capable methods; magnitude by Z on the {trans} scale": [
+                ""
+            ],
+            "flagged by {k} of {m} methods; magnitude by modified Z": [
+                ""
+            ],
+            "flagged by {k} of {m} methods; magnitude by modified Z on the {trans} scale": [
+                ""
+            ],
+            "flagged by {k} of {m} methods; magnitude by Z": [
+                ""
+            ],
+            "flagged by {k} of {m} methods; magnitude by Z on the {trans} scale": [
+                ""
+            ],
+            "flagged by {k} of 1 capable method; magnitude by modified Z": [
+                ""
+            ],
+            "flagged by {k} of 1 capable method; magnitude by modified Z on the {trans} scale": [
+                ""
+            ],
+            "flagged by {k} of 1 capable method; magnitude by Z": [
+                ""
+            ],
+            "flagged by {k} of 1 capable method; magnitude by Z on the {trans} scale": [
                 ""
             ],
             "flagged by at least {v1}% of the methods used": [
@@ -4261,6 +4432,9 @@
             "For continuous variables:": [
                 ""
             ],
+            "For detailed methodology and usage guides, see ClinicoPath module documentation at {url}": [
+                ""
+            ],
             "For factors in regression:": [
                 ""
             ],
@@ -4300,7 +4474,7 @@
             "Frequency Table for '{variable}'": [
                 ""
             ],
-            "Frequency Tables (janitor)": [
+            "Frequency Tables": [
                 ""
             ],
             "From {min} to {max}": [
@@ -4342,10 +4516,16 @@
             "Generate unweighted per-row descriptive statistics (mean, standard deviation, median, interquartile range, and observed minimum/maximum) and a visual summary table for continuous variables, with optional Type-1 distribution diagnostics (Shapiro-Wilk test, skewness, kurtosis), 1.5 x IQR outlier screening, and draft statistical summary sentences.": [
                 ""
             ],
+            "Generated by ClinicoPath Data Quality Assessment Module": [
+                ""
+            ],
             "Generates a detailed summary of categorical variables including counts, percentages, and missing value information. The output is presented in both textual and visual formats, making it easy to interpret the distribution of your data.": [
                 ""
             ],
             "Generates an age pyramid from an age variable and a gender variable.": [
+                ""
+            ],
+            "Generates heuristic composite score (0-100) based on completeness, outlier prevalence, variability, clinical plausibility checks, and complete sample size": [
                 ""
             ],
             "Generating descriptive statistics for pathology or clinical reports": [
@@ -4393,7 +4573,28 @@
             "Good - Minimal missing data": [
                 ""
             ],
+            "Good (80-89)": [
+                ""
+            ],
             "Good completeness": [
+                ""
+            ],
+            "Good quality - minor issues requiring documentation but analysis can proceed": [
+                ""
+            ],
+            "Grade {grade}": [
+                ""
+            ],
+            "Grade A (90-100):": [
+                ""
+            ],
+            "Grade B (80-89):": [
+                ""
+            ],
+            "Grade C (70-79):": [
+                ""
+            ],
+            "Grade D (<70):": [
                 ""
             ],
             "Gray": [
@@ -4414,12 +4615,6 @@
             "Grouping variable also selected as a dependent variable": [
                 ""
             ],
-            "gtsummary": [
-                ""
-            ],
-            "gtsummary (Publication-ready descriptives)": [
-                ""
-            ],
             "gtsummary: continuous variables as median (Q1, Q3) using type-2 quartiles and adaptive precision; categorical variables as N (percent); missing counts on an Unknown row. Dichotomous row labels name the counted level, such as TRUE, 1 or yes. Because tableone uses type-7 and gtsummary uses type-2 quartiles, small-sample quartiles can differ slightly between styles.": [
                 "gtsummary: continuous variables as median (Q1, Q3) using type-2 quartiles and adaptive precision; categorical variables as N (percent); missing counts on an Unknown row. Dichotomous row labels name the counted level, such as TRUE, 1 or yes. Because tableone uses type-7 and gtsummary uses type-2 quartiles, small-sample quartiles can differ slightly between styles."
             ],
@@ -4429,13 +4624,28 @@
             "Guidelines": [
                 ""
             ],
+            "Hard-coded reference ranges:": [
+                ""
+            ],
             "Heuristic conventions (assuming independent patients; repeated slides, cores, blocks, or visits reduce effective sample size):": [
                 ""
             ],
             "Heuristic conventions (context-dependent; even <5% missingness can bias results under MNAR or in rare subgroups):": [
                 ""
             ],
+            "Heuristic grade": [
+                ""
+            ],
             "Heuristic interpretation:": [
+                ""
+            ],
+            "Heuristic quality": [
+                ""
+            ],
+            "heuristic scoring": [
+                ""
+            ],
+            "Heuristic-Based Assessment": [
                 ""
             ],
             "HEURISTIC: Insufficient data (n_miss={nmiss}, n_complete={ncomp}) for runs test (need >=5 each)": [
@@ -4444,13 +4654,22 @@
             "HEURISTIC: Likely dropout pattern ({pct}% of missing values fall in the last quarter of rows; last-quarter missing rate {lq}%, 95% CI: {lo}%-{hi}%, vs {early}% in earlier rows; {expected}% share expected if unrelated to row position; one-sided exact hypergeometric p{ph}; assumes chronological row order)": [
                 ""
             ],
-            "HEURISTIC: Missing data alternates ({test} p{p}, {runs} vs {expected} expected; assumes chronological row order) - check data collection pattern": [
+            "HEURISTIC: Missing data alternates (exact runs test p{p}, {runs} vs {expected} expected; assumes chronological row order) - check data collection pattern": [
                 ""
             ],
-            "HEURISTIC: Missing data appears clustered ({test} p{p}, {runs} vs {expected} expected; assumes chronological row order) - possible systematic cause": [
+            "HEURISTIC: Missing data alternates (runs test p{p}, {runs} vs {expected} expected; assumes chronological row order) - check data collection pattern": [
                 ""
             ],
-            "HEURISTIC: Missing pattern consistent with randomness ({test} p{p}; assumes chronological row order)": [
+            "HEURISTIC: Missing data appears clustered (exact runs test p{p}, {runs} vs {expected} expected; assumes chronological row order) - possible systematic cause": [
+                ""
+            ],
+            "HEURISTIC: Missing data appears clustered (runs test p{p}, {runs} vs {expected} expected; assumes chronological row order) - possible systematic cause": [
+                ""
+            ],
+            "HEURISTIC: Missing pattern consistent with randomness (exact runs test p{p}; assumes chronological row order)": [
+                ""
+            ],
+            "HEURISTIC: Missing pattern consistent with randomness (runs test p{p}; assumes chronological row order)": [
                 ""
             ],
             "HEURISTIC: Possible dropout pattern ({pct}% of missing values fall in the last quarter of rows; last-quarter missing rate {lq}%, 95% CI: {lo}%-{hi}%, vs {early}% in earlier rows; {expected}% share expected if unrelated to row position; one-sided exact hypergeometric p{ph}, not statistically significant at alpha = 0.05; assumes chronological row order)": [
@@ -4501,6 +4720,9 @@
             "high outlier rate (10-15%)": [
                 ""
             ],
+            "High outlier rate: {n} outliers ({pct}% of complete cases)": [
+                ""
+            ],
             "High outlier rate: %.1f%% of complete cases flagged as outliers. Review each outlier for data entry errors and clinical plausibility.": [
                 ""
             ],
@@ -4525,7 +4747,10 @@
             "Highest Density Interval method": [
                 ""
             ],
-            "Highly {direction} distribution (skewness: {skew})": [
+            "Highly left-skewed distribution (skewness: {skew})": [
+                ""
+            ],
+            "Highly right-skewed distribution (skewness: {skew})": [
                 ""
             ],
             "Highly skewed": [
@@ -4639,16 +4864,16 @@
             "Important Assumptions:": [
                 ""
             ],
+            "Important Caveats & Assumptions": [
+                ""
+            ],
             "Important Considerations (Rule-of-Thumb Conventions)": [
                 ""
             ],
             "Important considerations:": [
                 ""
             ],
-            "Important Information": [
-                ""
-            ],
-            "Important Warning": [
+            "IMPORTANT: This is a HEURISTIC (rule-of-thumb) assessment, NOT a validated metric.": [
                 ""
             ],
             "In multi-variable pattern/sequence mode, every pattern (including combinations with missing values) carries a percentage of the total sample size (N={n}), regardless of the 'Valid percentages' setting. Percentages are rounded to {d} decimal place(s).": [
@@ -4702,6 +4927,9 @@
             "Increase sample size if possible, guided by a formal sample-size calculation for the planned analysis or prediction model (Riley et al. 2020) rather than an arbitrary minimum row count": [
                 ""
             ],
+            "Independence assumption:": [
+                ""
+            ],
             "Independent subjects:": [
                 ""
             ],
@@ -4717,16 +4945,16 @@
             "Infinite values: {n} observation(s) are Inf or -Inf and were treated as missing; they are included in the missing count.": [
                 ""
             ],
-            "Info": [
-                ""
-            ],
-            "Information": [
+            "Informative missingness:": [
                 ""
             ],
             "INFORMATIVE ONLY (<2 capable methods: Z-score unreachable at n<=10 and MAD is zero)": [
                 ""
             ],
             "INFORMATIVE ONLY (n<10): Single-method flags shown, not statistically robust": [
+                ""
+            ],
+            "Informative-only outlier screening (single-method flags, not scored in the grade) identified {n} potential outliers ({pct}% of non-missing cases).": [
                 ""
             ],
             "Initial data exploration and quality assessment": [
@@ -4751,6 +4979,9 @@
                 ""
             ],
             "Insufficient Data": [
+                ""
+            ],
+            "Insufficient data (n < 4) for any outlier detection": [
                 ""
             ],
             "Insufficient data for outlier detection": [
@@ -4787,6 +5018,18 @@
                 ""
             ],
             "Interpretation:": [
+                ""
+            ],
+            "INTERPRETATION: Good Quality with Minor Issues (by heuristic rules)": [
+                ""
+            ],
+            "INTERPRETATION: High-Quality Data (by heuristic rules)": [
+                ""
+            ],
+            "INTERPRETATION: Quality Concerns Detected (by heuristic rules)": [
+                ""
+            ],
+            "INTERPRETATION: Significant Quality Issues (by heuristic rules)": [
                 ""
             ],
             "Interquartile Range (IQR, Q1 to Q3)": [
@@ -4885,10 +5128,22 @@
             "Investigate missing data mechanisms": [
                 ""
             ],
+            "investigate missing data mechanisms": [
+                ""
+            ],
             "Investigate outliers before proceeding with inferential statistics": [
                 ""
             ],
             "Investigate root cause:": [
+                ""
+            ],
+            "Investigate root causes (data entry errors, measurement issues, true biological variation)": [
+                ""
+            ],
+            "Investigate root causes of quality problems": [
+                ""
+            ],
+            "investigate why all complete observations hold a single constant value": [
                 ""
             ],
             "Investigate:": [
@@ -4925,9 +5180,6 @@
                 ""
             ],
             "jamovi (follow global)": [
-                ""
-            ],
-            "janitor (Simple frequency tables)": [
                 ""
             ],
             "Janitor tabulates categorical, ordinal, text and logical variables with at most 20 recorded categories. Numeric measurements are not converted to categories automatically. Use another style for measurements; set numeric category codes to Nominal or Ordinal in jamovi, or convert them with factor() in R. Omitted variables do not enter missing-value exclusion or the analysis summary.": [
@@ -5053,9 +5305,6 @@
             "Left-closed intervals [lower, upper) are active (WHO/UN standard): an age on a boundary starts the band named for it (for example, age 65 enters 65-69, not 60-64).": [
                 ""
             ],
-            "left-skewed": [
-                ""
-            ],
             "Legend": [
                 ""
             ],
@@ -5090,6 +5339,9 @@
                 ""
             ],
             "Limit to descriptive statistics only": [
+                ""
+            ],
+            "Limitations of this assessment": [
                 ""
             ],
             "Limited Data Range": [
@@ -5164,6 +5416,9 @@
             "Log transform requested but not applied: {nbad} of {ntotal} complete values are zero or negative, where the logarithm is undefined. Outlier detection ran on the raw values instead.": [
                 ""
             ],
+            "Log/sqrt transforms reduce false positives in skewed data but complicate interpretation of flagged values on original scale": [
+                ""
+            ],
             "Logical": [
                 ""
             ],
@@ -5194,7 +5449,7 @@
             "Low relative variability": [
                 ""
             ],
-            "Low uniqueness": [
+            "Low uniqueness: {pct}% unique values ({nuniq}/{ncomp})": [
                 ""
             ],
             "Low variability": [
@@ -5242,6 +5497,9 @@
             "Mahalanobis distance": [
                 ""
             ],
+            "Major data quality concerns may threaten validity": [
+                ""
+            ],
             "Male": [
                 ""
             ],
@@ -5273,6 +5531,15 @@
                 ""
             ],
             "Manual breaks only. Keep the break points exactly as entered and drop values outside them, instead of extending the outer breaks to cover the data.": [
+                ""
+            ],
+            "Manual verification of flagged values": [
+                ""
+            ],
+            "Manually verify all flagged observations with clinical/domain expertise": [
+                ""
+            ],
+            "manually verify flagged outliers": [
                 ""
             ],
             "Many categories - consider grouping": [
@@ -5323,13 +5590,19 @@
             "May need to collapse categories (e.g., group age into bands)": [
                 ""
             ],
+            "May over-flag: pediatric, ICU, elite athletes, or diverse ethnic populations.": [
+                ""
+            ],
             "May still be useful for descriptive statistics or subgroup identification": [
                 ""
             ],
-            "MCAR Not Applicable": [
+            "MCAR testability explanation": [
                 ""
             ],
-            "MCAR testability explanation": [
+            "MCAR testability explanation:": [
+                ""
+            ],
+            "MCAR: Little's MCAR test is multivariate and cannot be computed from a single variable - it compares means across missingness patterns using the OTHER variables in the dataset. The runs and dropout results reported here are heuristics about WHERE the missing values sit, not a test of the missingness mechanism. To test MCAR formally, run naniar::mcar_test() on the full dataset.": [
                 ""
             ],
             "MCD": [
@@ -5389,7 +5662,7 @@
             "Median (Q1, Q3) for continuous variables": [
                 ""
             ],
-            "Median (Q1, Q3) for continuous variables (tableone style)": [
+            "Median (Q1, Q3) for continuous variables (standard medical format)": [
                 ""
             ],
             "Median and IQR": [
@@ -5452,7 +5725,7 @@
             "Method for p-value adjustment in post-hoc tests. IMPORTANT: Selecting 'None' DISABLES all pairwise comparisons entirely (not just adjustment). Unadjusted pairwise testing is not supported to prevent inappropriate multiple testing. Choose Bonferroni (most conservative), Holm (less conservative), or FDR (controls false discovery rate) for pairwise testing.": [
                 ""
             ],
-            "Method Note (finalfit)": [
+            "Method Note (Clinical summary)": [
                 ""
             ],
             "Method Notes & Caveats": [
@@ -5578,10 +5851,19 @@
             "Missing = percentage of cases with a missing value for that variable.": [
                 ""
             ],
+            "Missing Data": [
+                ""
+            ],
             "Missing data (original)": [
                 ""
             ],
             "Missing Data Analysis": [
+                ""
+            ],
+            "Missing Data Analysis:": [
+                ""
+            ],
+            "Missing Data Assessment Limitations": [
                 ""
             ],
             "Missing Data Handling": [
@@ -5590,7 +5872,13 @@
             "Missing data is handled by exclusion": [
                 ""
             ],
+            "Missing data mechanisms often involve relationships between variables; multivariate approaches (Little's MCAR test with multiple variables) provide stronger evidence": [
+                ""
+            ],
             "Missing data patterns should be examined for potential selection or reporting bias": [
+                ""
+            ],
+            "Missing Data Rate: {pct}% ({nmiss}/{ntot} observations)": [
                 ""
             ],
             "Missing data rates above 20% are flagged as a conventional threshold requiring careful interpretation of missingness mechanisms": [
@@ -5611,7 +5899,46 @@
             "Missing data: {n} of 1 case ({percent}).": [
                 ""
             ],
+            "Missing Data: Alternating": [
+                ""
+            ],
+            "Missing Data: Clustering": [
+                ""
+            ],
+            "MISSING DATA: Consider multiple imputation methods for sensitivity analysis": [
+                ""
+            ],
+            "Missing Data: Dropout": [
+                ""
+            ],
+            "Missing Data: Extensive": [
+                ""
+            ],
+            "Missing Data: Insufficient": [
+                ""
+            ],
+            "MISSING DATA: Investigate missing data mechanisms (MCAR/MAR/MNAR)": [
+                ""
+            ],
+            "Missing Data: MCAR Not Applicable": [
+                ""
+            ],
+            "Missing Data: Possible Dropout": [
+                ""
+            ],
+            "Missing Data: Random": [
+                ""
+            ],
+            "Missing Data: Severe": [
+                ""
+            ],
+            "Missing Data: Substantial": [
+                ""
+            ],
             "Missing Package": [
+                ""
+            ],
+            "Missing Pattern:": [
                 ""
             ],
             "Missing Patterns": [
@@ -5734,6 +6061,15 @@
             "Missing: {missing}/{n} ({pct}%)": [
                 ""
             ],
+            "MISSINGNESS: Pattern tests are HEURISTIC (assume chronological row order); cannot definitively prove MCAR vs MAR vs MNAR mechanisms.": [
+                ""
+            ],
+            "MISSINGNESS: Pattern tests are HEURISTIC (assume chronological row order); insufficient data (n_miss={nmiss}, n_complete={ncomp}) for runs test.": [
+                ""
+            ],
+            "Mixed scales when a transform is applied:": [
+                ""
+            ],
             "Modal Category (frequency)": [
                 ""
             ],
@@ -5776,10 +6112,10 @@
             "Moderately skewed": [
                 ""
             ],
-            "modified Z": [
+            "Modified Z-score (MAD)": [
                 ""
             ],
-            "Modified Z-score (MAD)": [
+            "Monitor quality trends in ongoing data collection": [
                 ""
             ],
             "Monte Carlo exact p-value floor limits multiple-testing power": [
@@ -6025,9 +6361,6 @@
             "No Complete Data": [
                 ""
             ],
-            "no complete observations": [
-                ""
-            ],
             "No complete observations": [
                 ""
             ],
@@ -6085,6 +6418,9 @@
             "No group selected": [
                 ""
             ],
+            "No immediate actions required. Proceed with standard analysis protocols.": [
+                ""
+            ],
             "No intersections could be formed from the selected sets.": [
                 ""
             ],
@@ -6107,6 +6443,9 @@
                 ""
             ],
             "No nodes met the minimum-size threshold, so no continuous summaries were displayed.": [
+                ""
+            ],
+            "No normality test is performed:": [
                 ""
             ],
             "No observations exceeded the detection thresholds applied.": [
@@ -6149,9 +6488,6 @@
                 ""
             ],
             "no pairwise sub-comparisons for this table shape": [
-                ""
-            ],
-            "no plausibility rule matches this variable name (implemented rules: age, weight, height, hemoglobin, creatinine)": [
                 ""
             ],
             "No plot type is selected and more than 4 variables are chosen (exceeding the 4-set limit of the classic Venn diagram), so the advanced Venn diagram below is drawn by default. Tick Classic UpSet plot or Annotated UpSet plot in Plot Selection for matrix-style intersection plots.": [
@@ -6346,6 +6682,9 @@
             "Normal and expected - a tumor size in mm or an age in years has many distinct values by construction, which is why the flag is not raised for them": [
                 ""
             ],
+            "Normal ranges vary by measurement method, population demographics, and clinical context; verify against study-specific protocols": [
+                ""
+            ],
             "Normality was not assessed: the Shapiro-Wilk test could not be computed for this variable. Inspect the distribution visually instead.": [
                 ""
             ],
@@ -6355,13 +6694,31 @@
             "Not assessable": [
                 ""
             ],
-            "Not assessed - {reason}": [
+            "Not assessed": [
                 ""
             ],
-            "NOT ASSESSED - categorical variable": [
+            "Not assessed - categorical variable": [
                 ""
             ],
-            "NOT ASSESSED - no complete observations": [
+            "Not assessed - no complete observations": [
+                ""
+            ],
+            "Not assessed - no plausibility rule matches this variable name (implemented rules: age, weight, height, hemoglobin, creatinine)": [
+                ""
+            ],
+            "Not assessed - only single-method informative flags are available (n={n} or <2 capable methods), so they are reported but not scored": [
+                ""
+            ],
+            "Not assessed - outlier detection needs at least 4 complete values and this variable has {n}": [
+                ""
+            ],
+            "Not assessed - the Clinical plausibility checks option is switched off": [
+                ""
+            ],
+            "Not assessed - the Outlier analysis option is switched off": [
+                ""
+            ],
+            "Not assessed - this is not a numeric variable": [
                 ""
             ],
             "not available for this digit setting": [
@@ -6403,6 +6760,12 @@
             "not statistically significant at α = %g": [
                 ""
             ],
+            "NOT suitable for regulatory submissions or as standalone quality metric.": [
+                ""
+            ],
+            "Not suitable for regulatory submissions:": [
+                ""
+            ],
             "Not tabulated": [
                 ""
             ],
@@ -6415,6 +6778,9 @@
             "Note": [
                 ""
             ],
+            "Note identified issues in study methods section": [
+                ""
+            ],
             "Note on the clinical penalty": [
                 ""
             ],
@@ -6422,12 +6788,6 @@
                 ""
             ],
             "Note: {nonpos} of those values are zero or negative, leaving {pos} strictly positive observations.": [
-                ""
-            ],
-            "NOTE: {title}": [
-                ""
-            ],
-            "Note: {title}": [
                 ""
             ],
             "Note: %d cell(s) have expected counts < 5": [
@@ -6461,6 +6821,9 @@
                 ""
             ],
             "Note: Statistics use each variable's available observations per row (unweighted). If rows are repeated blocks, cores, specimens, or visits per patient, aggregate to one row per patient before interpreting results at the patient level.": [
+                ""
+            ],
+            "Note: This assessment uses heuristic quality rules and should be combined with clinical/domain expertise for final data quality decisions.": [
                 ""
             ],
             "Notes": [
@@ -6497,6 +6860,9 @@
                 ""
             ],
             "Number of categories to create (2-20).": [
+                ""
+            ],
+            "Number of Categories: {n}": [
                 ""
             ],
             "Number of combinations analyzed: {bins}": [
@@ -6536,6 +6902,9 @@
                 ""
             ],
             "Numeric variables: {count} (ready for analysis)": [
+                ""
+            ],
+            "Numeric/Continuous": [
                 ""
             ],
             "Observation Index": [
@@ -6649,9 +7018,6 @@
             "Only show intersections with at least this many members (ComplexUpset engine only; not applied to UpSetR).": [
                 ""
             ],
-            "only single-method informative flags are available (n={n} or <2 capable methods), so they are reported but not scored": [
-                ""
-            ],
             "Only the first {shown} of {selected} selected variables are plotted, because 'Maximum variables' is set to {max}.": [
                 ""
             ],
@@ -6702,9 +7068,6 @@
             ],
             "Ordered factor": [
                 "Ordered factor"
-            ],
-            "orders of magnitude": [
-                ""
             ],
             "ordinal": [
                 ""
@@ -6769,13 +7132,16 @@
             "Outlier detection analysis was performed on a random subsample of {nTotal} observations from a dataset of {originalN} across {nVars} variable(s) using {methodDesc}. A total of {nOutliers} outlier(s) were identified ({pctReport} of the observations analyzed).": [
                 ""
             ],
+            "Outlier detection assumes independent observations; this may be violated in clustered or longitudinal data": [
+                ""
+            ],
             "Outlier detection could not be computed: {}. Check for infinite or extremely large values, or choose another method; for multivariate methods, try fewer variables.": [
                 ""
             ],
-            "Outlier Detection Method Summary (Heuristic)": [
+            "Outlier Detection Limitations": [
                 ""
             ],
-            "outlier detection needs at least 4 complete values and this variable has {n}": [
+            "Outlier Detection Method Summary (Heuristic)": [
                 ""
             ],
             "Outlier detection not applicable": [
@@ -6794,6 +7160,9 @@
                 ""
             ],
             "Outlier detection using multiple statistical methods from the easystats performance package. This module provides comprehensive outlier detection through univariate methods (Z-scores, IQR, confidence intervals), multivariate methods (Mahalanobis distance, MCD, OPTICS, LOF), and composite scoring across multiple algorithms. Complements existing data quality assessment modules with state-of-the-art outlier detection capabilities. Perfect for clinical research data quality control and preprocessing.": [
+                ""
+            ],
+            "Outlier Detection:": [
                 ""
             ],
             "Outlier flag": [
@@ -6820,13 +7189,34 @@
             "Outlier score": [
                 ""
             ],
+            "Outlier screening did not run (outlier detection needs at least 4 complete values and this variable has {n}), so the quality grade excludes outliers and says nothing about extreme values.": [
+                ""
+            ],
+            "Outlier screening did not run (the Outlier analysis option is switched off), so the quality grade excludes outliers and says nothing about extreme values.": [
+                ""
+            ],
+            "Outlier screening did not run (this is not a numeric variable), so the quality grade excludes outliers and says nothing about extreme values.": [
+                ""
+            ],
             "Outlier screening did not run for this variable, so the grade excludes it and says nothing about extreme values.": [
+                ""
+            ],
+            "Outlier screening did not run, so the quality grade excludes outliers and says nothing about extreme values.": [
+                ""
+            ],
+            "Outlier screening requires at least n=4 complete values. Below n=10 (or when fewer than 2 capable methods remain because Z-score |z|>3 is unreachable below n=11 by Shiffler's bound and MAD is zero), single-method flags are shown as informative-only and excluded from the grade. For 10 ≤ n < 30, consensus flags are scored in the grade but sample estimates remain noisy": [
                 ""
             ],
             "Outlier sensitivity: detected {n} extreme outlier(s) beyond Tukey's outer fence (3 x IQR outside Q1/Q3). Mean +/- SD binning is sensitive to outliers, which can create poorly distributed categories. Consider using quantile or natural breaks methods.": [
                 ""
             ],
             "Outlier summary table": [
+                ""
+            ],
+            "Outlier transform": [
+                ""
+            ],
+            "Outlier Transformation:": [
                 ""
             ],
             "Outlier visualization": [
@@ -6841,13 +7231,55 @@
             "Outliers (>5%):": [
                 ""
             ],
+            "OUTLIERS (n={n}, <2 capable methods): Informative only, NOT statistically robust.": [
+                ""
+            ],
+            "OUTLIERS (n={n}): Informative only, NOT statistically robust.": [
+                ""
+            ],
             "Outliers Detected": [
+                ""
+            ],
+            "Outliers Detected (raw scale): {n} ({raw}% raw vs {log}% after log transform; skewness-confounded, penalty suppressed - switch to Log transform)": [
+                ""
+            ],
+            "Outliers Detected: {n} ({pct}% of complete cases; informative-only, not scored)": [
+                ""
+            ],
+            "Outliers Detected: {n} ({pct}% of complete cases)": [
                 ""
             ],
             "Outliers Found": [
                 ""
             ],
             "Outliers may indicate data entry errors, measurement issues, or genuine extreme values. For right-skewed distributions (such as many clinical biomarkers), symmetric 1.5{times}IQR fences routinely flag genuine upper-tail observations. Review outliers in clinical context before exclusion.": [
+                ""
+            ],
+            "Outliers:": [
+                ""
+            ],
+            "OUTLIERS: Consensus detection on {trans}-transformed scale; assumes approximate normality.": [
+                ""
+            ],
+            "OUTLIERS: Consensus detection; assumes approximate normality.": [
+                ""
+            ],
+            "OUTLIERS: Consider robust analysis methods (e.g., rank-based tests)": [
+                ""
+            ],
+            "OUTLIERS: Enable Log transform under Outlier-detection transformation to separate true outliers from right skewness": [
+                ""
+            ],
+            "Outliers: no value flagged by {k} or more of the {m} capable methods (Z-score unreachable at n<=10)": [
+                ""
+            ],
+            "Outliers: no value flagged by {k} or more of the {m} methods that ran": [
+                ""
+            ],
+            "Outliers: no value flagged by the 1 capable method (Z-score unreachable at n<=10 and MAD is zero)": [
+                ""
+            ],
+            "OUTLIERS: Review each outlier for data entry errors and clinical plausibility": [
                 ""
             ],
             "Output": [
@@ -6893,6 +7325,9 @@
                 ""
             ],
             "Overall Chi-Square Test:": [
+                ""
+            ],
+            "Overall Quality Grade:": [
                 ""
             ],
             "Overall Test": [
@@ -7156,6 +7591,12 @@
             "Perfect For:": [
                 ""
             ],
+            "Perform sensitivity analyses comparing results with/without flagged observations": [
+                ""
+            ],
+            "Perform sensitivity analyses to assess impact": [
+                ""
+            ],
             "Performance Optimization": [
                 ""
             ],
@@ -7175,6 +7616,9 @@
                 ""
             ],
             "Plasma (Perceptually Uniform)": [
+                ""
+            ],
+            "Plausibility bounds are based on general population norms and may not suit all contexts (pediatric, ICU, elite athletes, diverse ethnic populations)": [
                 ""
             ],
             "Plausibility bounds come from general-population rules of thumb rather than validated reference ranges, and may not suit paediatric, ICU, oncology or athlete populations, or differing measurement methods and demographics.": [
@@ -7270,7 +7714,13 @@
             "Poor - Severe missing data": [
                 ""
             ],
+            "Poor (<70)": [
+                ""
+            ],
             "Poor completeness": [
+                ""
+            ],
+            "Poor quality - major validity threats, consider data cleaning or re-collection": [
                 ""
             ],
             "Population": [
@@ -7336,6 +7786,9 @@
             "proportion": [
                 ""
             ],
+            "Provides descriptive statistics, robust spread (MAD, IQR), coefficient of variation and the moment coefficient of skewness for numeric variables. No normality test is computed": [
+                ""
+            ],
             "Prune / Follow Below Last Variable Has No Effect": [
                 ""
             ],
@@ -7369,7 +7822,19 @@
             "Pruning:": [
                 ""
             ],
+            "pts": [
+                ""
+            ],
+            "Publication-ready": [
+                ""
+            ],
+            "Publication-ready descriptives": [
+                ""
+            ],
             "Purple-Blue (Sequential)": [
+                ""
+            ],
+            "Purpose": [
                 ""
             ],
             "Purpose:": [
@@ -7432,13 +7897,34 @@
             "Quality Assessment Summary": [
                 ""
             ],
+            "Quality concerns - significant issues requiring review and sensitivity analyses": [
+                ""
+            ],
+            "Quality concerns identified": [
+                ""
+            ],
             "Quality control and outlier detection": [
                 ""
             ],
             "Quality flags raised - see Recommended Actions below": [
                 ""
             ],
+            "Quality Grade Interpretation": [
+                ""
+            ],
             "Quality Grading:": [
+                ""
+            ],
+            "QUALITY SCORE: Based on ARBITRARY thresholds and penalties, NOT externally validated.": [
+                ""
+            ],
+            "Quality scores and grades are NOT externally validated:": [
+                ""
+            ],
+            "Quality Scoring:": [
+                ""
+            ],
+            "Quality thresholds appropriate for clinical trials may differ from observational studies, pilot studies, or exploratory analyses": [
                 ""
             ],
             "Quantile binning cannot split tied values: {pct}% of the observations equal {value}. Use fewer categories or a clinically defined cut-off.": [
@@ -7525,6 +8011,9 @@
             "Rare category threshold (%)": [
                 ""
             ],
+            "Rare Category Threshold:": [
+                ""
+            ],
             "Raw outlier rate {raw}% ({n} values) is confounded by right skewness (drops to {log}% after log transform); raw-scale penalty suppressed": [
                 ""
             ],
@@ -7535,6 +8024,12 @@
                 ""
             ],
             "Raw rate {raw}% confounded by right skew ({log}% after log transform; penalty suppressed - use Log transform)": [
+                ""
+            ],
+            "Raw-scale outlier detection flagged {n} values ({pct}% of non-missing cases), but this rate appears confounded by right skewness (dropping to {log}% after log transformation); the raw-scale outlier penalty was suppressed - switch to Log transform to screen this variable properly.": [
+                ""
+            ],
+            "re-run outlier screening with Log transform for this right-skewed variable": [
                 ""
             ],
             "Read %Outliers rather than the raw count: under Tukey's 1.5{times}IQR rule (computed with Hyndman-Fan type-7 quartiles, which can differ from boxplot hinges in small samples), the asymptotic Normal outside rate is 0.698% (n -> Inf), whereas finite Normal samples have higher expected rates (~2% at n=30 and ~3.5% at n=11; Hoaglin, Iglewicz & Tukey, 1986). The rule is not applied to variables with 10 or fewer non-missing values, and the >5% summary warning requires at least 2 flagged values and IQR > 0.": [
@@ -7577,6 +8072,9 @@
                 ""
             ],
             "Recommended standard:": [
+                ""
+            ],
+            "Recommended Workflow": [
                 ""
             ],
             "Recording patterns that produce leading-digit departures include systematic rounding, preferred or repeated values, truncation at a detection limit, and a subset of records entered differently. This test does not distinguish among them, and a departure can also arise where the variable simply does not follow Benford's Law. The leading-digit bin listing below shows which digit combinations carry the deviation.": [
@@ -7637,6 +8135,9 @@
                 ""
             ],
             "Report number and percentage of outliers detected": [
+                ""
+            ],
+            "Report quality assessment and handling in study methods section": [
                 ""
             ],
             "Report Sentence": [
@@ -7753,6 +8254,9 @@
             "Review patient identifiers:": [
                 ""
             ],
+            "Review specific issues below and consider cleaning": [
+                ""
+            ],
             "Review the {nOutliers} flagged observation(s) below against source records before considering exclusion, and compare individual methods in Method Comparison where available.": [
                 ""
             ],
@@ -7798,9 +8302,6 @@
             "Right-closed intervals (lower, upper] are active for custom grouping: an age on a boundary closes the band below it, and the lowest band includes both its lower and upper endpoints. Switch to left-closed [lower, upper) to match WHO/UN conventions.": [
                 ""
             ],
-            "right-skewed": [
-                ""
-            ],
             "Risk factor associations": [
                 ""
             ],
@@ -7813,10 +8314,7 @@
             "Robust Mahalanobis distance (OGK)": [
                 ""
             ],
-            "Robust Mahalanobis distance is computed through the bigutilsr package, which is not installed with this module, so no result can be produced for this method. Choose Minimum covariance determinant (MCD) for a robust multivariate distance, or Mahalanobis distance for the classical one.": [
-                ""
-            ],
-            "robust Mahalanobis distance, which needs bigutilsr": [
+            "Robust Mahalanobis distance (OGK) requires at least 2 variables and more observations than variables.": [
                 ""
             ],
             "Robust spread measure (resistant to outliers)": [
@@ -7903,7 +8401,7 @@
             "Run sensitivity analysis with/without outliers": [
                 ""
             ],
-            "runs test": [
+            "Runs test (exact discrete Swed-Eisenhart at small n) and last-quarter dropout test (last-quarter missing rate Wilson 95% CI + one-sided exact hypergeometric test) provide heuristic pattern assessments that assume chronological/entry row order; sorting by ID or outcome can create artificial patterns, and formal distinction of MCAR/MAR/MNAR requires specialized methods": [
                 ""
             ],
             "Runs test uses the exact discrete Swed-Eisenhart two-sided distance-from-mean p-value when min(n_missing, n_complete) <= 20, and the uncorrected asymptotic Wald-Wolfowitz normal approximation above 20.": [
@@ -7925,6 +8423,12 @@
                 ""
             ],
             "Sample size: %s | Expected counts < 5: %d/%d cells | Expected counts < 1: %d cells": [
+                ""
+            ],
+            "SAMPLE SIZE: Consider collecting additional data for robust analysis": [
+                ""
+            ],
+            "SAMPLE SIZE: Use appropriate methods for small sample sizes": [
                 ""
             ],
             "Sample small: only a very large departure would be detected": [
@@ -7952,6 +8456,9 @@
                 ""
             ],
             "Scope:": [
+                ""
+            ],
+            "Scoring breakdown": [
                 ""
             ],
             "Screen for outliers that may influence results": [
@@ -8251,6 +8758,9 @@
             "Shows outliers detected by at least 2 of the capable methods that ran (requires at least 4 complete values): Z-score (|z|>3, mathematically unreachable below n = 11 by Shiffler's bound), IQR (1.5x IQR rule), Modified Z-score (MAD-based |M|>3.5, unavailable when MAD is zero). Points flagged by only 1 method are not shown, except below n = 10 or when fewer than 2 capable methods remain, where single-method flags are shown, labeled informative-only in the table title and excluded from the quality grade.": [
                 ""
             ],
+            "shows penalty applied / maximum penalty": [
+                ""
+            ],
             "Shows where values are missing in the dataset's current row order, with variables sorted by missingness; the subtitle quotes the flag threshold used in the report. Useful for spotting co-missingness across columns or block gaps (e.g., after a protocol change), though random-looking scatter in unsorted row order does not prove MCAR (sort by key predictors or inspect Little's test and subgroup tables to evaluate MAR/MNAR).": [
                 ""
             ],
@@ -8281,6 +8791,9 @@
             "Simple dichotomization at median": [
                 ""
             ],
+            "Simple frequency tables": [
+                ""
+            ],
             "Sine": [
                 ""
             ],
@@ -8293,7 +8806,13 @@
             "Single-gender ({level})": [
                 ""
             ],
+            "Single-method flags shown for early QC; manually verify before taking action.": [
+                ""
+            ],
             "Single-valued variables cannot be compared": [
+                ""
+            ],
+            "Single-variable limitation:": [
                 ""
             ],
             "Sixth variable for 6+ set analysis (enable ggVennDiagram, UpSetR, or ComplexUpset).": [
@@ -8312,6 +8831,9 @@
                 ""
             ],
             "Skewness": [
+                ""
+            ],
+            "skewness = {skew}": [
                 ""
             ],
             "Skewness is the unadjusted population moment coefficient g1 (differs from jamovi Descriptives bias-adjusted G1 by sqrt(n*(n-1))/(n-2)); quartiles/IQR use R Type 7 linear interpolation; CV and skewness interpretation labels are descriptive rules of thumb (skewness bands per Bulmer, 1979).": [
@@ -8345,6 +8867,9 @@
                 ""
             ],
             "Small Sample": [
+                ""
+            ],
+            "Small sample sensitivity:": [
                 ""
             ],
             "Small sample size": [
@@ -8428,6 +8953,9 @@
             "Sparse categories:": [
                 ""
             ],
+            "Specific actions": [
+                ""
+            ],
             "Specify your own cut points": [
                 ""
             ],
@@ -8459,6 +8987,9 @@
                 ""
             ],
             "Standard Deviation (SD)": [
+                ""
+            ],
+            "Standard medical format": [
                 ""
             ],
             "standard statistical methods": [
@@ -8512,10 +9043,16 @@
             "State-of-the-art outlier detection for clinical research and data quality control": [
                 ""
             ],
+            "States why the missingness mechanism cannot be tested formally from a single variable. Little's MCAR test is multivariate, and the runs and dropout results reported here are heuristics about where the missing values sit, not a test of the mechanism. No formal MCAR test is performed by this analysis": [
+                ""
+            ],
             "Statistic": [
                 ""
             ],
             "Statistic for continuous variables": [
+                ""
+            ],
+            "Statistical Assumptions": [
                 ""
             ],
             "Statistical Considerations": [
@@ -8531,6 +9068,12 @@
                 ""
             ],
             "Statistical Guidance": [
+                ""
+            ],
+            "Statistical judgment for analysis planning": [
+                ""
+            ],
+            "Statistical outliers may represent valid extreme values (e.g., elite athletes, rare diseases); clinical judgment required": [
                 ""
             ],
             "Statistical power:": [
@@ -8593,13 +9136,28 @@
             "Status": [
                 ""
             ],
+            "Step 1:": [
+                ""
+            ],
+            "Step 2:": [
+                ""
+            ],
+            "Step 3:": [
+                ""
+            ],
+            "Step 4:": [
+                ""
+            ],
+            "Step 5:": [
+                ""
+            ],
+            "Step 6:": [
+                ""
+            ],
             "Step-down Family-Wise Error Rate (FWER) control. Less conservative than Bonferroni while maintaining strong control against ANY false positive.": [
                 ""
             ],
-            "Strong warning": [
-                ""
-            ],
-            "Strong warning: {title}": [
+            "Study-specific quality requirements": [
                 ""
             ],
             "Styling": [
@@ -8659,7 +9217,7 @@
             "Summary Table": [
                 ""
             ],
-            "Summary Table (gtsummary)": [
+            "Summary Table (Publication-ready)": [
                 ""
             ],
             "Summary table unavailable": [
@@ -8710,7 +9268,7 @@
             "Table One": [
                 ""
             ],
-            "Table One Output (tableone)": [
+            "Table One (Standard medical format)": [
                 ""
             ],
             "Table One summarizes baseline characteristics of {n} case. Variables included {variables}. {missing}": [
@@ -8743,14 +9301,8 @@
             "Table with counts and percentages": [
                 ""
             ],
-            "tableone (Standard medical format)": [
-                ""
-            ],
             "tableone: continuous variables as mean (SD), or median (Q1, Q3) using R type-7 quartiles when requested (row header prints IQR for the quartile pair); categorical variables as N (percent). Missingness is shown as a percentage column. Only the second level of a binary factor is displayed, with that level named.": [
                 "tableone: continuous variables as mean (SD), or median (Q1, Q3) using R type-7 quartiles when requested (row header prints IQR for the quartile pair); categorical variables as N (percent). Missingness is shown as a percentage column. Only the second level of a binary factor is displayed, with that level named."
-            ],
-            "taken from explicit unit labels in the variable name when present, or otherwise inferred from the data median": [
-                ""
             ],
             "Technical detail: {message}": [
                 ""
@@ -8887,9 +9439,6 @@
             "the chi-square test, switching to Fisher's exact test where an expected count was below 5": [
                 ""
             ],
-            "the Clinical plausibility checks option is switched off": [
-                ""
-            ],
             "The co-occurrence figure covers %s and %s alone, whereas \"only\" means meeting that condition and not the other %d selected variables; the remaining variable(s) (%s) and the higher-order intersections are shown in the diagram and, if enabled, in the Set Calculations panel.": [
                 ""
             ],
@@ -8964,6 +9513,18 @@
             ],
             "The data quality check was withheld because some frequency tables could not be produced; the Frequency Tables panel below explains why.": [
                 "The data quality check was withheld because some frequency tables could not be produced; the Frequency Tables panel below explains why."
+            ],
+            "The data show excellent quality with minimal issues detected. The variable appears suitable for standard statistical analysis without major concerns.": [
+                ""
+            ],
+            "The data show good quality with minor issues that should be documented but do not prevent analysis. Review specific flagged observations and note any limitations in study methods.": [
+                ""
+            ],
+            "The data show quality concerns that may affect analysis validity. Careful review of specific issues is recommended, and sensitivity analyses should be performed to assess impact on study conclusions.": [
+                ""
+            ],
+            "The data show significant quality issues that may threaten analysis validity. Major concerns include high missing data rates or numerous outliers/implausible values. Consider whether data cleaning or re-collection is necessary before proceeding with analysis.": [
+                ""
             ],
             "The data types plot could not be drawn for the {n} selected variable(s). The 'Type' column of the Variable Quality Summary table above still reports each variable's storage type - only this value-by-value guess is missing. Guessing types cell by cell is also slow on large tables, so this can fail on very wide or very long data. Try selecting fewer variables, or turn off 'Data types plot' and use the summary table instead. Technical detail: {detail}": [
                 ""
@@ -9118,7 +9679,7 @@
             "The observed flag rate (%s) is consistent with or near the large-sample normal-distribution expectation (~%s%% across %d independent variable(s) at %s). Flagged values may reflect normal tail variation or genuine extreme values; review them individually against source records.": [
                 ""
             ],
-            "the Outlier analysis option is switched off": [
+            "The Outliers component of the grade above therefore carries no penalty, and the grade says nothing about extreme values in this variable.": [
                 ""
             ],
             "The Outliers component of the quality grade below carries no penalty as a result.": [
@@ -9176,6 +9737,9 @@
                 ""
             ],
             "The same variable is selected more than once ({}). Each set in a Venn diagram must be a different variable.": [
+                ""
+            ],
+            "The score uses arbitrary thresholds. Apply clinical judgment, not automated rules.": [
                 ""
             ],
             "The selected variable contains {zeros} zero and {negatives} negative values. A leading digit is undefined for these, so nothing below was computed. Filter them out, analyze increases and decreases separately if the variable is a change score, or choose a naturally positive measurement.": [
@@ -9316,6 +9880,9 @@
             "These explanations provide general guidance for clinical researchers. For detailed statistical consultation, work with a biostatistician familiar with your research domain.": [
                 ""
             ],
+            "These flags do not contribute to the Outliers component of the grade above.": [
+                ""
+            ],
             "These recommendations are based on general statistical best practices. Consult with a biostatistician for guidance specific to your research question and study design.": [
                 ""
             ],
@@ -9352,10 +9919,16 @@
             "These variables take a single value in the rows being analyzed, so no comparison between the groups is possible for them: %s. The finalfit style cannot build a table that contains them, so they were left out; choose another style to see their row.": [
                 ""
             ],
+            "they may represent true biological variation": [
+                ""
+            ],
             "This analysis describes the overall cohort only. It does not compare groups or compute p-values, confidence intervals or standardized mean differences.": [
                 ""
             ],
             "This analysis may not be meaningful because:": [
+                ""
+            ],
+            "This analysis performs comprehensive quality assessment for single variables to identify potential data issues before statistical analysis. It helps researchers detect missing data patterns, outliers, clinical implausibility, and other quality concerns that may affect study validity.": [
                 ""
             ],
             "This analysis provides multi-variable data quality assessment including missing value summaries and Little's MCAR test, row-level and value-level duplicate detection, constant-variable and outlier screening, complete-case completeness reporting, and visual data quality plots.": [
@@ -9364,13 +9937,19 @@
             "This analysis runs unweighted per row (weightsSupport: none); active dataset weights are ignored rather than rounded or row-duplicated. Weighted or propensity-weighted cohorts require dedicated survey/weighted estimators.": [
                 ""
             ],
-            "This component cost {points} points. Plausibility bounds are general-population rules of thumb, not validated reference ranges, so they may not suit paediatric, ICU, oncology or athlete populations. Which checks run is decided by matching the variable NAME, so non-standard naming can skip a check or apply the wrong one, and units were {units}. Confirm each flag against your study protocol before acting on it.": [
+            "This categorical variable contains {n} observations across {nuniq} unique categories with {pct}% missing data ({nmiss}/{ntot} cases).": [
+                ""
+            ],
+            "This component cost {points} points. Plausibility bounds are general-population rules of thumb, not validated reference ranges, so they may not suit paediatric, ICU, oncology or athlete populations. Which checks run is decided by matching the variable NAME, so non-standard naming can skip a check or apply the wrong one, and units were taken from explicit unit labels in the variable name when present, or otherwise inferred from the data median. Confirm each flag against your study protocol before acting on it.": [
                 ""
             ],
             "This descriptive analysis does not establish or verify clinical reference intervals and does not by itself verify the assumptions of a later statistical model.": [
                 ""
             ],
             "This does not by itself establish conformity to Benford's Law; see the MAD and chi-square results in the summary table.": [
+                ""
+            ],
+            "This does not establish that the variable is free of erroneous values; these methods find isolated extreme values, not miscoded values inside the observed range.": [
                 ""
             ],
             "This does not establish that the variable is free of erroneous values: these methods detect isolated extreme values, not miscoded values that fall inside the observed range.": [
@@ -9385,7 +9964,13 @@
             "This guide explains the quality metrics used in this analysis and how to interpret them.": [
                 ""
             ],
-            "this is not a numeric variable": [
+            "This is a screening tool for research workflows, not a validated quality metric for FDA/EMA submissions": [
+                ""
+            ],
+            "This non-numeric variable (date, date-time, or logical) contains {n} observations ({nuniq} distinct values) with {pct}% missing data ({nmiss}/{ntot} cases).": [
+                ""
+            ],
+            "This numeric variable contains {n} observations with {pct}% missing data ({nmiss}/{ntot} cases).": [
                 ""
             ],
             "This selection produces %d variable-by-group combinations (%d variables x %d group levels). Each variable adds rows and one more significance test, so the table becomes long to read and the multiple-testing correction gets more conservative - genuine differences are harder to detect. Consider splitting the variables over two or three separate Cross Table analyses, or grouping rare levels of the grouping variable together.": [
@@ -9430,6 +10015,9 @@
             "Threshold Settings (Advanced)": [
                 ""
             ],
+            "Thresholds and penalty weights are based on statistical rules of thumb, not empirical validation studies": [
+                ""
+            ],
             "Tied most frequent categories: {cat} ({freq} of {total}, {pct}% each)": [
                 ""
             ],
@@ -9460,13 +10048,13 @@
             "Title for the split-panel pyramid plot.": [
                 ""
             ],
-            "to": [
-                ""
-            ],
             "To analyze every row, raise <strong>Subsample above (rows)</strong> under Threshold Settings past {originalN}; to keep more of them, raise <strong>Rows to analyze when subsampling</strong>. Both are slower.": [
                 ""
             ],
             "To Do": [
+                ""
+            ],
+            "Too few central observations to estimate the reweighted OGK covariance matrix.": [
                 ""
             ],
             "Too many age bands to draw": [
@@ -9508,6 +10096,9 @@
             "Total observations: {n}": [
                 ""
             ],
+            "Total Observations: {n}": [
+                ""
+            ],
             "Total rows: {n}": [
                 ""
             ],
@@ -9518,6 +10109,9 @@
                 ""
             ],
             "Transform data:": [
+                ""
+            ],
+            "Transformation trade-offs:": [
                 ""
             ],
             "Translucent flow shading": [
@@ -9551,6 +10145,9 @@
                 ""
             ],
             "True level": [
+                ""
+            ],
+            "True outliers vs errors:": [
                 ""
             ],
             "Tukey's IQR (Interquartile Range) rule (Tukey, 1977), computed with Hyndman-Fan type-7 quartiles ({code}, which can differ from boxplot hinges in small samples)": [
@@ -9646,6 +10243,9 @@
             "Unique Values": [
                 ""
             ],
+            "Unique Values: {n} ({pct}% of complete cases)": [
+                ""
+            ],
             "Unique-member calculations produced no result for these sets.": [
                 ""
             ],
@@ -9655,7 +10255,13 @@
             "Unique: {unique}, Duplicates: {dups} (N/A - no non-missing values)": [
                 ""
             ],
+            "Unit inference is heuristic:": [
+                ""
+            ],
             "Units are taken from explicit unit labels in the variable name when present, or otherwise inferred from the data median (centimetres against metres, g/dL against g/L, mg/dL against {mu}mol/L); a misread unit will flag correct values as implausible.": [
+                ""
+            ],
+            "Units use explicit column-name unit tags when present, otherwise inferred from the data median; manually verify flagged values.": [
                 ""
             ],
             "univariate analysis": [
@@ -9730,6 +10336,9 @@
             "Use a different variable with more observations": [
                 ""
             ],
+            "Use as initial screening tool only; review component breakdown for specific issues.": [
+                ""
+            ],
             "Use caution with complex models:": [
                 ""
             ],
@@ -9754,6 +10363,9 @@
             "Use left-closed demographic bands (e.g., 0-4, 5-9, 85+), so an age on a boundary starts the band named for it.": [
                 ""
             ],
+            "Use MAD or IQR for spread when CV not reported. CV only appropriate for ratio-scale data.": [
+                ""
+            ],
             "Use mean and standard deviation": [
                 ""
             ],
@@ -9767,6 +10379,9 @@
                 ""
             ],
             "Use this text as a draft only. Add the measurement units, study population, time point, and missing-data handling before using it in a manuscript or clinical document.": [
+                ""
+            ],
+            "Use this tool for initial automated screening": [
                 ""
             ],
             "Use variables that naturally vary widely (e.g., protein levels, gene expression, population counts)": [
@@ -9787,6 +10402,9 @@
             "Uses {code} on each individual cell to infer scalar value types (such as integer, double, logical, date/datetime, or character; it does not predict R factors). Useful for spotting numeric or date columns accidentally imported as text, or mixed value formats within a column.": [
                 ""
             ],
+            "Uses consensus approach requiring agreement from ≥2 capable methods (Z-score |z|>3 reachable at n≥11, IQR 1.5×rule, Modified Z-score MAD-based |M|>3.5 when MAD>0) to minimize false positives": [
+                ""
+            ],
             "Valid N": [
                 ""
             ],
@@ -9800,6 +10418,9 @@
                 ""
             ],
             "Validate data types match analysis requirements": [
+                ""
+            ],
+            "Validation warnings": [
                 ""
             ],
             "Value": [
@@ -9833,6 +10454,24 @@
                 ""
             ],
             "Values strictly outside these bounds are flagged as outliers": [
+                ""
+            ],
+            "Variability": [
+                ""
+            ],
+            "VARIABILITY: Investigate why all complete observations share a single constant value; constant predictors cannot be used in regression or correlation models": [
+                ""
+            ],
+            "Variability: SD = {sd}, MAD = {mad} (CV suppressed: |mean| < {min_mean})": [
+                ""
+            ],
+            "Variability: SD = {sd}, MAD = {mad} (CV suppressed: mean is zero)": [
+                ""
+            ],
+            "Variability: SD = {sd}, MAD = {mad}, CV = {cv}%": [
+                ""
+            ],
+            "Variability: SD = {sd}, MAD = {mad}, CV = {cv}% (caution: negative values; non-ratio scale)": [
                 ""
             ],
             "Variable": [
@@ -10006,6 +10645,9 @@
             "Variable central tendency": [
                 ""
             ],
+            "Variable characteristics": [
+                ""
+            ],
             "Variable Contains Only Missing Values": [
                 ""
             ],
@@ -10025,6 +10667,9 @@
                 ""
             ],
             "Variable name issues detected: {}": [
+                ""
+            ],
+            "Variable name matching:": [
                 ""
             ],
             "Variable names": [
@@ -10073,6 +10718,9 @@
                 ""
             ],
             "Variable trees help identify subgroups and treatment patterns": [
+                ""
+            ],
+            "Variable Type:": [
                 ""
             ],
             "Variable types": [
@@ -10213,6 +10861,9 @@
             "Verify clinical plausibility and measurement units": [
                 ""
             ],
+            "verify clinical plausibility of flagged values": [
+                ""
+            ],
             "Verify data types match intended analysis (factors for categorical, numeric for continuous)": [
                 ""
             ],
@@ -10243,9 +10894,6 @@
             "Very Few Positive Cases": [
                 ""
             ],
-            "Very high": [
-                ""
-            ],
             "Very High": [
                 ""
             ],
@@ -10256,6 +10904,9 @@
                 ""
             ],
             "very high outlier rate (>15%)": [
+                ""
+            ],
+            "Very high outlier rate: {n} outliers ({pct}% of complete cases)": [
                 ""
             ],
             "Very high outlier rate: %.1f%% of complete cases flagged as outliers. Verify measurement procedures and consider robust analysis methods.": [
@@ -10270,7 +10921,7 @@
             "Very high variability": [
                 ""
             ],
-            "Very low uniqueness": [
+            "Very low uniqueness: {pct}% unique values ({nuniq}/{ncomp})": [
                 ""
             ],
             "very small complete sample size (n<10)": [
@@ -10390,19 +11041,16 @@
             "Warning:": [
                 ""
             ],
-            "WARNING: {title}": [
-                ""
-            ],
-            "Warning: {title}": [
-                ""
-            ],
             "Warning: %.0f%% of cells have expected counts < 5": [
                 ""
             ],
-            "WARNING: %s": [
+            "Warning: Data spans less than two orders of magnitude.": [
                 ""
             ],
-            "Warning: Data spans less than two orders of magnitude.": [
+            "WARNING: High missingness ({pct}%) may bias complete-case analysis; consider imputation.": [
+                ""
+            ],
+            "WARNING: Severe skewness ({skew}) without transform may cause Z-score false positives.": [
                 ""
             ],
             "Warnings": [
@@ -10558,6 +11206,9 @@
             "When even a single false positive is unacceptable.": [
                 ""
             ],
+            "When no explicit unit label appears in the variable name, units are inferred from the data median and may be misclassified in edge cases (e.g., height in meters vs cm, hemoglobin in g/dL vs g/L, creatinine in mg/dL vs µmol/L); verify the units of flagged values": [
+                ""
+            ],
             "When several tests are performed, the chance of at least one false positive grows. With %d comparisons at α = %g, that chance would be about %.0f%% if the tests were independent and no correction were applied.": [
                 ""
             ],
@@ -10660,6 +11311,9 @@
             "Width of boundary lines.": [
                 ""
             ],
+            "With a log or square-root transform, flagged values are shown on the original scale while the z-scores and the IQR fence are computed and reported on the transformed scale. Do not compare a reported bound directly against a reported value; the severity label states which scale it used": [
+                ""
+            ],
             "With fewer than 20 complete cases, multivariable regression estimates are unreliable; follow formal sample-size criteria (Riley et al. 2020)": [
                 ""
             ],
@@ -10715,6 +11369,9 @@
                 ""
             ],
             "Z-score analysis": [
+                ""
+            ],
+            "Z-score and MAD methods work best for symmetric distributions; severely skewed data may produce false positives": [
                 ""
             ],
             "Z-score threshold": [
