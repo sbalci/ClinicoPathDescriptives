@@ -152,7 +152,9 @@ observations' to match the plotted scale.}
 
 \item{showSummary}{Display a copy-ready natural-language summary paragraph
 describing cohort size, sex distribution, observed age range, median/IQR
-age, and modal age bands.}
+age, and modal age bands. Equal weights use R type 7 sample quantiles.
+Unequal weights use cumulative weight, averaging adjacent ages at an exact
+quantile boundary.}
 
 \item{showExplanations}{Display an explanatory panel describing age band
 boundary conventions, percentage denominators, clinical assumptions,
@@ -180,7 +182,7 @@ Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.f
 Generates an age pyramid from an age variable and a gender variable.
 }
 \examples{
-\dontrun{
+\donttest{
 # `female` and `male` are Level options: jamovi forbids a default on
 # them, so they are REQUIRED arguments of this function. They are
 # never read from the level names or order: NULL leaves the analysis

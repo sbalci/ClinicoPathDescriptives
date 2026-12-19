@@ -46,7 +46,9 @@ vartree(
 
 \item{vars}{Categorical variables for tree construction.}
 
-\item{percvar}{Variable for percentage calculations.}
+\item{percvar}{Reference variable for node percentages. With missing-value
+exclusion, a chosen reference level and percentages enabled, its missing
+values exclude cases from the entire tree and pattern table.}
 
 \item{percvarLevel}{Specific level for percentage calculations.}
 
@@ -89,7 +91,9 @@ styles.}
 
 \item{followLevel2}{Second level for follow condition.}
 
-\item{excl}{Exclude rows with missing values from analysis.}
+\item{excl}{Exclude rows missing any tree variable, the selected continuous
+summary variable or an active reference variable. The reference is active
+only with a selected level and percentages enabled.}
 
 \item{vp}{Calculate percentages based on valid (non-missing) values.}
 
@@ -101,7 +105,10 @@ styles.}
 
 \item{nodelabel}{Show labels for tree nodes.}
 
-\item{pct}{Display percentages in tree nodes.}
+\item{pct}{Pattern or sequence percentages use all analyzed cases. Child
+nodes use their parent as the base. Reference percentages use recorded
+reference values within each node. With exclusion enabled and a reference
+level selected, this option can change the analyzed sample.}
 
 \item{pctdigits}{Number of decimal places for displayed node,
 reference-level, and pattern-table percentages (0 to 2).}
@@ -155,7 +162,7 @@ summaries, and interpretation features. Consolidates functionality from
 legacy versions with modern vtree capabilities.
 }
 \examples{
-\dontrun{
+\donttest{
 # percvarLevel, pruneLevel1, pruneLevel2, followLevel1 and followLevel2 are
 # 'Level' options. The jamovi compiler forbids a default on those, so the
 # generated R function takes them as REQUIRED arguments: pass NULL whenever

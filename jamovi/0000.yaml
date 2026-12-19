@@ -29,12 +29,12 @@ analyses:
     description: >
       Compares the leading digits of a positive numeric variable against
       Benford's Law, using a chi-square goodness-of-fit test, the Mantissa Arc
-      Test and Nigrini's MAD conformity classification. The MAD classification
-      is reported only when the sample is large enough for its cut-offs to
-      exceed sampling noise; otherwise the chi-square test carries the finding.
-      Benford's Law applies to data spanning at least two orders of magnitude.
-      The analysis reports whether a departure from the expected leading-digit
-      frequencies was detected; it does not identify a cause.
+      Test and Nigrini's MAD conformity classification. The assessment requires
+      a span of at least two orders of magnitude, at least 100 observations and
+      an expected count of at least one in every digit bin. With sparse bins the
+      approximate chi-square p-value is descriptive only. MAD labels inform the
+      assessment only when their cut-offs exceed sampling noise. A departure
+      does not identify a cause.
   - title: Single Variable Quality Check
     name: checkdata
     ns: ClinicoPathDescriptives
@@ -224,13 +224,18 @@ analyses:
 datasets:
   - name: Histopathology Data Including Analysis
     path: histopathologyDescriptives.omv
-    description: Example analysis for descriptive functions.
+    description: >-
+      Explore patient characteristics, age by sex and overlap between LVI and
+      PNI.
     tags:
       - Table One
       - Data Summary
       - Cross Tables
       - Alluvial Diagrams
       - Venn Diagrams
+      - Age Pyramid
+      - Variable Tree
+      - Categorical Variables Report
   - name: Table One
     path: tableone_test.omv
     description: Example analysis for Table One function.
@@ -269,9 +274,13 @@ datasets:
       - Continuous Variables Summary
   - name: Treatment Response
     path: treatmentResponse.omv
-    description: Example dataset for the Treatment Response analysis.
+    description: >-
+      Summarize response values and check their distribution and possible
+      outliers.
     tags:
       - Treatment Response
+      - Continuous Variables Summary
+      - Data Quality Check
 usesNative: true
 minApp: 2.7.27
 menuIcons:

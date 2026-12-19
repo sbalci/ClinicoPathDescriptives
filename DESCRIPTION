@@ -79,6 +79,8 @@ Imports:
     withr,
     patchwork
 Suggests: 
+    jsonlite,
+    RProtoBuf,
     testthat,
     yaml
 Encoding: UTF-8

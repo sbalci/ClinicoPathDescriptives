@@ -19,20 +19,20 @@ ClinicoPathDescriptives provides **14 distinct analyses** organized into four fu
 
 | Category | Analysis | Function | Key Clinical Features |
 | :--- | :--- | :--- | :--- |
-| **Descriptive Tables** | **Table One** | `tableone` | Publication-ready baseline patient characteristics with automatic variable type detection, parametric/non-parametric tests, SMD (standardized mean differences), and missing value reporting. |
-| **Descriptive Tables** | **Cross-tabulation** | `crosstable` | Multi-way contingency tables with Pearson Chi-Square, Fisher's exact test, Likelihood Ratio, Cramer's V, and multiple comparison corrections. |
+| **Descriptive Tables** | **Table One** | `tableone` | Baseline characteristics, counts, continuous summaries and missing values in four table styles. |
+| **Descriptive Tables** | **Cross-tabulation** | `crosstable` | Compare groups using categorical and continuous summaries, statistical tests and optional standardized mean differences. |
 | **Descriptive Tables** | **Continuous Summaries** | `summarydata` | Comprehensive summary statistics for continuous variables with distribution diagnostics and natural language clinical summaries. |
 | **Descriptive Tables** | **Categorical Summaries** | `reportcat` | Frequency and percentage distributions for categorical variables with clinical context and formatted summary text. |
 | **Visualizations** | **Age Pyramid** | `agepyramid` | Demographic and cohort population pyramid plots with flexible age binning, split by gender or disease subgroup. |
 | **Visualizations** | **Alluvial Diagrams** | `alluvial` | Categorical flow diagrams visualizing patient journeys, disease staging transitions, and multi-line therapy trajectories. |
-| **Visualizations** | **Venn & Set Overlaps** | `venn` | High-resolution set intersection diagrams supporting 2 to 7 sets with statistical overlap counts and proportions via ggVennDiagram. |
+| **Visualizations** | **Venn & Set Overlaps** | `venn` | Explore overlap between two to seven sets with Venn diagrams or UpSet plots. |
 | **Visualizations** | **Variable Tree** | `vartree` | Hierarchical data structure trees visualizing patient cohort stratification, inclusion/exclusion paths, and subgroup breakdowns. |
 | **Data Quality** | **Data Quality Assessment** | `dataquality` | Multi-variable data health dashboard summarizing missingness patterns, variable types, distributions, and potential anomalies. |
 | **Data Quality** | **Single Variable Check** | `checkdata` | Interactive data validation tool for screening individual variables for entry errors, boundary violations, and formatting issues. |
-| **Data Quality** | **Outlier Detection** | `outlierdetection` | Multi-method outlier detection leveraging IQR, Z-scores, Mahalanobis distance, MCD (robust covariance), and DBSCAN clustering. |
-| **Data Quality** | **Benford's Law Analysis** | `benford` | Digital data integrity, fraud, and anomaly screening using first- and second-digit Benford distribution conformance. |
+| **Data Quality** | **Outlier Detection** | `outlierdetection` | Screen observations with IQR fences, Z-scores and classical or robust Mahalanobis distances. |
+| **Data Quality** | **Benford's Law Analysis** | `benford` | Compare the first one, two or three digits of suitable positive values with Benford frequencies. Departures alone cannot establish fraud. |
 | **Comparisons** | **Chi-Square Post-Hoc** | `chisqposttest` | Pairwise post-hoc proportion comparisons following significant chi-square tests with Bonferroni, Holm, or FDR adjustments. |
-| **Data Preparation** | **Categorize Variables** | `categorize` | Flexible binning and recoding of continuous variables into clinically meaningful ordinal categories, percentiles, or custom intervals. |
+| **Data Preparation** | **Categorize Variables** | `categorize` | Flexible binning and recoding of continuous variables into ordinal categories, percentiles, or custom intervals. |
 
 ---
 
@@ -40,7 +40,7 @@ ClinicoPathDescriptives provides **14 distinct analyses** organized into four fu
 
 ### In jamovi (Recommended)
 
-1. Open **jamovi** (>= 2.6).
+1. Open **jamovi** (>= 2.7.27).
 2. Click the **Modules** button (**+**) in the top right corner.
 3. Select **jamovi library**.
 4. Search for **ClinicoPathDescriptives** (or browse under **Exploration**).
@@ -66,33 +66,43 @@ data("histopathology", package = "ClinicoPathDescriptives")
 # 1. Generate publication-ready Table One
 tableone_result <- ClinicoPathDescriptives::tableone(
   data = histopathology,
-  vars = vars(Age, Gender, Grade, Tumor_Size),
+  vars = c("Age", "Sex", "Grade"),
   showSummary = TRUE
 )
 
 # 2. Cross-tabulation with statistical tests
 crosstable_result <- ClinicoPathDescriptives::crosstable(
   data = histopathology,
-  vars = vars(Grade),
+  vars = "Grade",
   group = "Sex",
-  pcat = TRUE
+  pcat = "chisq"
 )
 
-# 3. Treatment pathway alluvial diagram
+# 3. Alluvial diagram of sex and histological grade
 alluvial_plot <- ClinicoPathDescriptives::alluvial(
   data = histopathology,
-  vars = vars(Sex, Grade, Stage)
+  vars = c("Sex", "Grade"),
+  showFlowTable = TRUE
 )
 
 # 4. Demographic age pyramid
 pyramid_plot <- ClinicoPathDescriptives::agepyramid(
   data = histopathology,
   age = "Age",
-  gender = "Sex"
+  gender = "Sex",
+  female = "Female",
+  male = "Male"
 )
 ```
 
 ---
+
+### Saved examples in jamovi
+
+In the Data Library, open **Histopathology Data Including Analysis** to compare groups,
+view the age pyramid by sex and inspect overlap between LVI and PNI.
+**Treatment Response** summarizes the response values and checks their distribution
+and possible outliers. **Benford Analysis** provides separate positive-valued examples.
 
 ## 📖 Documentation & Resources
 

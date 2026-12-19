@@ -7,9 +7,6 @@
                 "lang": "en",
                 "plural_forms": "nplurals=2; plural=(n != 1)"
             },
-            "... and {more} more (showing the first {shown} of {total})": [
-                ""
-            ],
             "'{column}' is a time-difference (difftime) variable in {units}, not numeric age in years. Convert it to numeric age in years before running Age Pyramid so time units are not misread as years.": [
                 ""
             ],
@@ -64,9 +61,6 @@
             "(1) MAD (Mean Absolute Deviation): Primary measure of conformity using Nigrini (2012) Table 7.1 thresholds with closed upper bounds on lower bands. (2) Chi-square goodness-of-fit test: Tests overall distribution fit (a sparsity warning fires whenever the smallest expected bin count falls below 1). (3) Mantissa Arc Test (Alexander, 2009): Tests for circular uniformity of log10 mantissas. All tests are from published Benford's Law literature (Nigrini, 2012).": [
                 ""
             ],
-            "(Expected)": [
-                ""
-            ],
             "(Missing {k})": [
                 ""
             ],
@@ -115,6 +109,9 @@
             "{count} of these levels have no observations.": [
                 ""
             ],
+            "{count} variable(s) exceed 50% missingness: {vars}. Complete-case analysis may be severely biased.": [
+                ""
+            ],
             "{crit} ({custom}; highest: {var} at {pct} missing)": [
                 ""
             ],
@@ -125,6 +122,9 @@
                 ""
             ],
             "{entropy} of {max} max entropy; well balanced": [
+                ""
+            ],
+            "{estimate} (n = {n})": [
                 ""
             ],
             "{first} and {second}": [
@@ -143,6 +143,9 @@
                 ""
             ],
             "{k} categories, ordered": [
+                ""
+            ],
+            "{k} isolated values ({values}) lie far outside the rest and are set aside when the range is measured.": [
                 ""
             ],
             "{k} of {m} cells ({pct}%) have an expected count below 5. That is within the usual 20% limit and no cell is below 1, so the chi-square approximation is generally acceptable, but the overall p-value above is less precise than it would be with larger expected counts. Turn on the Assumptions check panel for the per-cell detail, or use Fisher's exact test if the sparse cells matter to the conclusion.": [
@@ -283,6 +286,12 @@
             "{n} observations ({pct}%) have missing weights. These will be excluded from the visualization.": [
                 ""
             ],
+            "{n} of {total} input rows ({pct}%) have missing weights and are excluded.": [
+                ""
+            ],
+            "{n} of {total} rows complete on all plotted axes ({pct}%) have missing weights and are excluded.": [
+                ""
+            ],
             "{n} plausibility checks failed ({rule} rule)": [
                 ""
             ],
@@ -314,9 +323,6 @@
                 ""
             ],
             "{n} variables": [
-                ""
-            ],
-            "{n} variables ({vars}) have observed categories with fewer than 5 cases; consider exact tests or penalized models for downstream analyses (Cochran, 1954).": [
                 ""
             ],
             "{n} variables exceed {threshold}% missing threshold": [
@@ -451,7 +457,7 @@
             "{variable} has {percent}% missing values (99% or more), so its inline distribution plot was omitted from the visual summary table; review the numeric summaries instead.": [
                 ""
             ],
-            "{variable} has {percent}% tied values ({unique} distinct values among {n} observations); rounding or discretization ties inflate Shapiro-Wilk false-positive rates, so rely primarily on visual inspection rather than the p-value alone.": [
+            "{variable} has {percent}% repeated observations beyond the first occurrence of each value ({unique} distinct values among {n} observations); rounding or discretization ties inflate Shapiro-Wilk false-positive rates, so rely primarily on visual inspection rather than the p-value alone.": [
                 ""
             ],
             "{variable} has identical quartiles (IQR = 0), so the 1.5{times}IQR fences collapse to a single value and flag every non-modal observation; interpret these flags with caution for zero-inflated or heavily tied data.": [
@@ -532,6 +538,9 @@
             "%d of %d selected variables have fewer than 5 positive cases (%s). The counts and percentages printed in the regions built from those variables rest on a handful of cases and move substantially when a single case changes. Report the raw counts next to the percentages, and consider collapsing categories or adding cases before reading anything into those regions.": [
                 ""
             ],
+            "%d pairwise comparisons with %s adjustment, %d below alpha including exploratory tests": [
+                ""
+            ],
             "%d pairwise comparisons with %s adjustment, %d significant": [
                 ""
             ],
@@ -539,15 +548,6 @@
                 ""
             ],
             "%Duplicates": [
-                ""
-            ],
-            "%g observations in a %d x %d table; Fisher's exact test (Monte Carlo, B = %s), p %s at alpha = %g; %s. Assumes independent observations and unordered categories.": [
-                ""
-            ],
-            "%g observations in a %d x %d table; Fisher's exact test, p %s at alpha = %g; %s. Assumes independent observations and unordered categories.": [
-                ""
-            ],
-            "%g observations in a %d x %d table; Pearson chi-square without continuity correction, p %s at alpha = %g; %s. Assumes independent observations and unordered categories.": [
                 ""
             ],
             "%Missing": [
@@ -569,6 +569,15 @@
                 ""
             ],
             "%s cases analyzed": [
+                ""
+            ],
+            "%s observations in a %d x %d table; Fisher's exact test (Monte Carlo, B = %s), p %s at alpha = %g; %s. Assumes independent observations and unordered categories.": [
+                ""
+            ],
+            "%s observations in a %d x %d table; Fisher's exact test, p %s at alpha = %g; %s. Assumes independent observations and unordered categories.": [
+                ""
+            ],
+            "%s observations in a %d x %d table; Pearson chi-square without continuity correction, p %s at alpha = %g; %s. Assumes independent observations and unordered categories.": [
                 ""
             ],
             "%s was %s in %s of %s cases (%s%%).": [
@@ -745,9 +754,6 @@
             "<strong>All Methods:</strong> Comprehensive analysis using all available techniques": [
                 ""
             ],
-            "<strong>Analysis Complete:</strong> %d observations analyzed, %d outliers detected (%s) using %s method.": [
-                ""
-            ],
             "<strong>Analysis Goals:</strong> Descriptive vs. inferential statistics may warrant different approaches": [
                 ""
             ],
@@ -886,7 +892,7 @@
             "<strong>Method Documentation:</strong> Detailed interpretation and citation guidance": [
                 ""
             ],
-            "<strong>Method(s) Failed to Classify:</strong> %s returned NA for all %d observations (for example, duplicate or tied values producing infinite LOF) and were excluded from the composite proportion and method-agreement count.": [
+            "<strong>Method(s) Failed to Classify:</strong> %s returned NA for all %d observations and were excluded from the composite proportion and method-agreement count.": [
                 ""
             ],
             "<strong>Methods Excluded From \"All\":</strong> %d of the available techniques could not be included because their supporting packages are not installed with this module (%s). The analysis ran with %d method(s): %s. The composite proportion below is therefore computed over those methods only.": [
@@ -1024,7 +1030,7 @@
             "<strong>What we found:</strong> In your dataset of {nTotal} observations across {nVars} variable(s), we identified {nOutliers} potential outlier(s) ({pctSummary}) using {methodDesc}.": [
                 ""
             ],
-            "<strong>Zero IQR (IQR = 0):</strong> Variable(s) %s have an interquartile range of 0 (at least 75%% of observations share the same value). The IQR method was omitted from this run because zero-width Tukey fences collapse onto Q1 = Q3 and flag every differing value.": [
+            "<strong>Zero IQR (IQR = 0):</strong> Variable(s) %s have an interquartile range of 0 because the first and third quartiles coincide. The IQR method was omitted from this run because zero-width Tukey fences collapse onto Q1 = Q3 and flag every differing value.": [
                 ""
             ],
             "<strong>Zero MAD (MAD = 0):</strong> Variable(s) %s have a median absolute deviation of 0 (more than half of observations share the same value, e.g., zero-inflated or below-LOD measurements). Robust Z-score was omitted from this run because dividing by MAD = 0 flags every non-median value as infinite.": [
@@ -1073,6 +1079,9 @@
                 ""
             ],
             "1 group": [
+                ""
+            ],
+            "1 isolated value ({values}) lies far outside the rest and is set aside when the range is measured.": [
                 ""
             ],
             "1 observation": [
@@ -1147,16 +1156,10 @@
             "A list for the argument fill for selecting the variable to be represented by color. Default is 'first_variable'.": [
                 ""
             ],
-            "A percentage close to the expected share is what conforming data looks like. Whether the data depart from Benford's Law is answered by the MAD and chi-square results in the summary table, not by this count.": [
-                ""
-            ],
             "A reference variable ('{variable}') and level ('{level}') are selected, but the 'Percentages' option is switched off, so no percentage for that level is drawn in any node. Tick 'Percentages' to display it.": [
                 ""
             ],
             "A row is treated as one case. Repeated records are not deduplicated. Frequency weights, when supplied, represent replicated rows, not verified unique patients or a complex survey design.": [
-                ""
-            ],
-            "A separate Shapiro-Wilk test is reported for each variable without multiplicity adjustment. Treat these as exploratory distribution checks, not confirmatory hypothesis tests, and interpret them with the visual summaries.": [
                 ""
             ],
             "A site or surgeon code with almost as many levels as patients": [
@@ -1222,6 +1225,9 @@
             "Acceptable completeness": [
                 ""
             ],
+            "Acceptable conformity": [
+                ""
+            ],
             "Account for clustering:": [
                 ""
             ],
@@ -1267,13 +1273,13 @@
             "Add an alternative split-panel pyramid visualization as a second plot.": [
                 ""
             ],
+            "Add at least one variable to Dependent Variables.": [
+                ""
+            ],
             "Add Membership Groups to Data": [
                 ""
             ],
             "Add membership groups to data": [
-                ""
-            ],
-            "Add percentage labels and enhanced text formatting to the plot.": [
                 ""
             ],
             "Add the new categorized variable directly to the dataset.": [
@@ -1333,6 +1339,9 @@
             "Adjusted p-values control the Family-Wise Error Rate (FWER) - the probability of making at least one false positive across all tests. FWER methods (Bonferroni; Holm, 1979) provide strong control against any false positive across the tested variables.": [
                 ""
             ],
+            "Adjusted residual": [
+                ""
+            ],
             "Adjusted Standardized Residuals": [
                 ""
             ],
@@ -1376,9 +1385,6 @@
                 ""
             ],
             "Age": [
-                ""
-            ],
-            "Age and Gender must be different variables": [
                 ""
             ],
             "Age band boundaries": [
@@ -1498,6 +1504,12 @@
             "An age pyramid displays the joint age and sex distribution of a cohort with females on the left and males on the right. It is purely descriptive and does not compute hypothesis tests or confidence intervals.": [
                 ""
             ],
+            "An assessment requires at least 100 observations, a span of at least two orders of magnitude and at least one expected observation per digit bin. Otherwise the test statistics are descriptive only. When these conditions hold, the chi-square test assesses departure. The MAD classification also contributes once the cutoffs exceed twice the expected sampling noise (981 observations for one digit, 5204 for two and 10203 for three). A marginal or nonconforming MAD then flags a departure. Counts in the two most-deviating bins describe membership only.": [
+                ""
+            ],
+            "An assessment requires at least 100 observations, a span of two or more orders of magnitude and an expected count of at least one per digit bin.": [
+                ""
+            ],
             "An exact test could not be computed for one comparison": [
                 ""
             ],
@@ -1511,6 +1523,9 @@
                 ""
             ],
             "Analysis Complete": [
+                ""
+            ],
+            "Analysis Complete: {count} observations analyzed, {flagged} outliers detected ({pct}) using {method}.": [
                 ""
             ],
             "Analysis completed": [
@@ -1579,6 +1594,9 @@
             "Analysis Options:": [
                 ""
             ],
+            "Analysis row": [
+                ""
+            ],
             "Analysis sample": [
                 ""
             ],
@@ -1628,6 +1646,9 @@
                 ""
             ],
             "Apply translucent flow shading with softened edges when Color palette is Default.": [
+                ""
+            ],
+            "Approximate p-value {p}. At least one expected count is below one, so this p-value is descriptive only.": [
                 ""
             ],
             "Approximately symmetric": [
@@ -1780,6 +1801,9 @@
             "Bar values": [
                 ""
             ],
+            "Bars show weighted frequencies among valid cases. Missing is the percentage of total weight. Ordinal categories follow their declared order. Nominal categories are ordered by descending weighted frequency.": [
+                ""
+            ],
             "Base predictor count on outcome events and formal sample-size criteria (Riley et al. 2020), not total row count N; binary or survival studies with few events may not support multivariable regression at all": [
                 ""
             ],
@@ -1814,6 +1838,9 @@
                 ""
             ],
             "Benford's Law analysis of {n} observations spanning {decades} orders of magnitude (fewer than the two orders of magnitude required for Benford's Law). Finding: {level}.": [
+                ""
+            ],
+            "Benford's Law analysis of {n} observations using {d} leading digits yielded MAD = {mad} and approximate chi-square p {pval}. At least one expected count was below one, so the p-value is descriptive only. Finding: {level}.": [
                 ""
             ],
             "Benford's Law analysis of {n} observations using {d}-digit analysis: MAD = {mad} ({conformity}), chi-square p {pval}. Finding: {level}.": [
@@ -1889,6 +1916,9 @@
                 ""
             ],
             "Blank or whitespace-only strings were treated as missing values (NA) in: {vars}.": [
+                ""
+            ],
+            "Blank SMD cells and a dash in Balance indicate an undefined SMD. Possible causes include zero within-group variance, complete separation or too few observations in a group.": [
                 ""
             ],
             "Blues (Sequential)": [
@@ -2131,13 +2161,7 @@
             "Caveats & assumptions": [
                 ""
             ],
-            "Cell percentages are row percentages; Total row percentages are column shares of the sub-table total.": [
-                ""
-            ],
             "Cell Residuals": [
-                ""
-            ],
-            "Cells marked '-' indicate an undefined SMD (zero within-group variance, rank-deficient covariance under complete separation across groups, or fewer than 2 observations in a group) - not necessarily missing data.": [
                 ""
             ],
             "Central tendency": [
@@ -2174,6 +2198,9 @@
                 ""
             ],
             "Check that your data file is properly imported.": [
+                ""
+            ],
+            "check the flagged values and coding against source records": [
                 ""
             ],
             "Check the frequency table and the distribution plot": [
@@ -2257,10 +2284,22 @@
             "Choose a continuous numeric variable": [
                 ""
             ],
+            "Choose a random seed between -2147483647 and 2147483647.": [
+                ""
+            ],
+            "Choose a second variable": [
+                ""
+            ],
             "Choose a sequential color palette for region fill gradients.": [
                 ""
             ],
             "Choose a table style for the output format.": [
+                ""
+            ],
+            "Choose Age": [
+                ""
+            ],
+            "Choose Gender": [
                 ""
             ],
             "Choose how many categories to create and how to label them": [
@@ -2485,7 +2524,10 @@
             "ClinicoPath Descriptives": [
                 ""
             ],
-            "Close to mean (symmetric)": [
+            "Close conformity": [
+                ""
+            ],
+            "Close to mean": [
                 ""
             ],
             "Co-occurrence of %s and %s was observed in %s cases (%s%%).": [
@@ -2548,6 +2590,15 @@
             "column categories with no observations: %s": [
                 ""
             ],
+            "Column category": [
+                ""
+            ],
+            "Column share": [
+                ""
+            ],
+            "Column total": [
+                ""
+            ],
             "Column-wise Pairwise Comparisons": [
                 ""
             ],
@@ -2575,7 +2626,7 @@
             "Compares the distribution of leading digits in your data against Benford's Law, which describes how leading digits are distributed in data spanning several orders of magnitude. A departure indicates the values do not follow that pattern; it does not identify why.": [
                 ""
             ],
-            "Compares the leading digits of a positive numeric variable against Benford's Law, using a chi-square goodness-of-fit test, the Mantissa Arc Test and Nigrini's MAD conformity classification. The MAD classification is reported only when the sample is large enough for its cut-offs to exceed sampling noise; otherwise the chi-square test carries the finding. Benford's Law applies to data spanning at least two orders of magnitude. The analysis reports whether a departure from the expected leading-digit frequencies was detected; it does not identify a cause.": [
+            "Compares the leading digits of a positive numeric variable against Benford's Law, using a chi-square goodness-of-fit test, the Mantissa Arc Test and Nigrini's MAD conformity classification. The assessment requires a span of at least two orders of magnitude, at least 100 observations and an expected count of at least one in every digit bin. With sparse bins the approximate chi-square p-value is descriptive only. MAD labels inform the assessment only when their cut-offs exceed sampling noise. A departure does not identify a cause.": [
                 ""
             ],
             "Comparison": [
@@ -2603,6 +2654,9 @@
                 ""
             ],
             "Complete data were available for all cases.": [
+                ""
+            ],
+            "Complete the table": [
                 ""
             ],
             "Complete Variables": [
@@ -2809,9 +2863,6 @@
             "Constant": [
                 ""
             ],
-            "Constant (zero variance):": [
-                ""
-            ],
             "Constant (zero-variance) variables": [
                 ""
             ],
@@ -2893,6 +2944,9 @@
             "Continuous variables: ANOVA or Kruskal-Wallis, depending on the style and on whether means or medians are displayed; the gtsummary style always uses a rank-based test.": [
                 ""
             ],
+            "Contributing rows": [
+                ""
+            ],
             "Control which supplementary outputs are displayed:": [
                 ""
             ],
@@ -2932,6 +2986,9 @@
             "Correction Applied:": [
                 ""
             ],
+            "Could not align test results with the variable labels in the table.": [
+                ""
+            ],
             "Count": [
                 ""
             ],
@@ -2957,6 +3014,9 @@
                 ""
             ],
             "Counts and percentages per subgroup, and optionally the median and IQR of one continuous variable within each subgroup. It fits no model and performs no test.": [
+                ""
+            ],
+            "Counts are weighted. Missing is the percentage of total weight.": [
                 ""
             ],
             "Counts must be finite, non-negative whole numbers. No test was computed. Supply observed frequencies rather than fractional weights.": [
@@ -2995,7 +3055,7 @@
             "Creating baseline characteristics tables for research papers": [
                 ""
             ],
-            "Criterion: normal deviate at the chosen significance level (±%.3f here). In a 2x2 table the four residuals are equal in size and make one test, the chi-square test without continuity correction, so no correction for the number of cells is applied. Switch the 'Residual significance criterion' to 'Fixed cutoff' to use the value in the cutoff box instead.": [
+            "Creatinine falls outside the 0.03-1 mmol/L plausibility range. Verify the measurement units.": [
                 ""
             ],
             "Criterion: Bonferroni-corrected normal deviate, which accounts for the number of cells tested (±%.3f here). Switch the 'Residual significance criterion' to 'Fixed cutoff' to use the value in the cutoff box instead.": [
@@ -3004,10 +3064,10 @@
             "Criterion: fixed cutoff, taken from the 'Residual significance cutoff' box (±%.3f).": [
                 ""
             ],
-            "Critical - consider excluding variable or using sensitivity analyses": [
+            "Criterion: normal deviate at the chosen significance level (±%.3f here). In a 2x2 table the four residuals are equal in size and make one test, the chi-square test without continuity correction, so no correction for the number of cells is applied. Switch the 'Residual significance criterion' to 'Fixed cutoff' to use the value in the cutoff box instead.": [
                 ""
             ],
-            "Critical Data Quality Warnings": [
+            "Critical - consider excluding variable or using sensitivity analyses": [
                 ""
             ],
             "Critical limitations:": [
@@ -3268,9 +3328,6 @@
             "Dataset has n={n} rows, but missing values reduce the effective sample to {eff} (complete cases: {complete}; minimum non-missing per variable: {minObs}); statistical estimates may be unstable.": [
                 ""
             ],
-            "Dataset Is Empty": [
-                ""
-            ],
             "Dataset is empty. Please provide data with observations.": [
                 ""
             ],
@@ -3382,6 +3439,9 @@
             "Descriptive only; avoid complex inference": [
                 ""
             ],
+            "Descriptive Statistics": [
+                ""
+            ],
             "Descriptive statistics: mean, standard deviation, median, interquartile range (IQR: Q1 to Q3), and observed minimum/maximum": [
                 ""
             ],
@@ -3406,12 +3466,6 @@
             "Detailed pairwise sub-tables are not shown because the overall test was not statistically significant.": [
                 ""
             ],
-            "No pairwise comparisons were run because the overall test is not significant; see Multiple Testing Information above.": [
-                ""
-            ],
-            "No pairwise comparisons could be made for this table; see Multiple Testing Information above.": [
-                ""
-            ],
             "Detailed results export": [
                 ""
             ],
@@ -3427,9 +3481,6 @@
             "Detection Methods Available:": [
                 ""
             ],
-            "Deviation": [
-                ""
-            ],
             "df": [
                 ""
             ],
@@ -3442,19 +3493,13 @@
             "Diagnostic pathways:": [
                 ""
             ],
+            "Difference": [
+                ""
+            ],
             "Different from mean (skewed)": [
                 ""
             ],
-            "Digit": [
-                ""
-            ],
             "Digit Distribution Analysis": [
-                ""
-            ],
-            "DIGIT DISTRIBUTION ANALYSIS ({digits}-digit)": [
-                ""
-            ],
-            "Digits": [
                 ""
             ],
             "Direction of flow in the diagram.": [
@@ -3464,9 +3509,6 @@
                 ""
             ],
             "Display a copy-ready plain-language summary sentence of the categorization.": [
-                ""
-            ],
-            "Display a plain-language summary paragraph of the analyzed cohort.": [
                 ""
             ],
             "Display a plot showing the distribution and category boundaries.": [
@@ -3512,6 +3554,9 @@
                 ""
             ],
             "Display validation of chi-square test assumptions": [
+                ""
+            ],
+            "Distinct paths per 100 rows": [
                 ""
             ],
             "Distribution Analysis": [
@@ -3614,6 +3659,9 @@
                 ""
             ],
             "Draws an alluvial diagram: a flow picture of how cases move between the categories of several categorical variables. Ribbon width is the number of cases taking that path; with the GG Alluvial engine and a weight variable it is the total of that weight over those cases, while the Easy Alluvial engine always counts cases. Every axis variable is drawn with its own recorded values as the strata.": [
+                ""
+            ],
+            "Driven by": [
                 ""
             ],
             "Duplicate analysis": [
@@ -3805,6 +3853,9 @@
             "Ensure data represents independent, naturally occurring numbers (deduplicate repeated measurements per patient; avoid bounded or artificial ranges)": [
                 ""
             ],
+            "Enter comma-separated numeric break points, for example 10, 20, 30.": [
+                ""
+            ],
             "Enter custom labels separated by commas (must match number of categories).": [
                 ""
             ],
@@ -3812,6 +3863,9 @@
                 ""
             ],
             "Equal to mean (constant value)": [
+                ""
+            ],
+            "Equal weights use linear interpolation (type 7) for age quartiles.": [
                 ""
             ],
             "Equal-tailed interval": [
@@ -3824,9 +3878,6 @@
                 ""
             ],
             "Equal-Tailed Interval method": [
-                ""
-            ],
-            "Error": [
                 ""
             ],
             "Error creating arsenal table: {error}. Check that categorical variables are factors and numeric variables contain valid numbers.": [
@@ -3844,16 +3895,10 @@
             "Error processing variable '{}': {}. Try using backticks around the variable name: `{}`": [
                 ""
             ],
-            "Error:": [
-                ""
-            ],
             "Error: Insufficient data for Benford's Law analysis. This test requires at least 30 valid observations. Consider combining data or using a different variable.": [
                 ""
             ],
             "Error: Variable contains missing or non-numeric values that cannot be analyzed. Please ensure your selected variable contains valid numeric data.": [
-                ""
-            ],
-            "estimates may be unstable": [
                 ""
             ],
             "Even low missing percentages can bias results if missingness is related to outcome (MNAR)": [
@@ -3898,9 +3943,6 @@
             "Examines completeness, missing data patterns, and heuristic assessment of potential mechanisms (MCAR/MAR/MNAR) using runs test when sample size permits": [
                 ""
             ],
-            "Example analysis for descriptive functions.": [
-                ""
-            ],
             "Example analysis for Table One function.": [
                 ""
             ],
@@ -3920,9 +3962,6 @@
                 ""
             ],
             "Example dataset for the Data Quality Check analysis.": [
-                ""
-            ],
-            "Example dataset for the Treatment Response analysis.": [
                 ""
             ],
             "Example interpretation": [
@@ -3991,9 +4030,6 @@
             "Excluding a flagged observation is a judgement about that observation, not a statistical conclusion: these methods identify values that are far from the rest, not values that are wrong.": [
                 ""
             ],
-            "Excluding missing values left no cases: each of the {n} cases has at least one missing value among the selected variables. Untick Missing-value exclusion (NA), or select fewer variables.": [
-                ""
-            ],
             "Exclusion Recommendations": [
                 ""
             ],
@@ -4003,7 +4039,7 @@
             "Exclusion Summary": [
                 ""
             ],
-            "Expected %": [
+            "Expected": [
                 ""
             ],
             "Expected Counts": [
@@ -4028,6 +4064,9 @@
                 ""
             ],
             "Exploratory assessment of distributional features": [
+                ""
+            ],
+            "Explore patient characteristics, age by sex and overlap between LVI and PNI.": [
                 ""
             ],
             "Explore patterns across age/sex/location categories": [
@@ -4099,9 +4138,6 @@
             "Female (n)": [
                 ""
             ],
-            "Female and Male levels must be different": [
-                ""
-            ],
             "Female color": [
                 ""
             ],
@@ -4118,6 +4154,9 @@
                 ""
             ],
             "Fewer than 4 non-missing observations, so the IQR fences could not be computed.": [
+                ""
+            ],
+            "Fewer than 5 contributing rows in at least one category of {vars}. Smallest category size in rows = {minimum}. This check counts unweighted rows with positive weight.": [
                 ""
             ],
             "Fifth variable for 5+ set analysis (enable ggVennDiagram, UpSetR, or ComplexUpset).": [
@@ -4180,6 +4219,12 @@
             "fisher": [
                 ""
             ],
+            "Fisher p-values for {variables} were estimated by seeded Monte Carlo simulation with 10,000 draws.": [
+                ""
+            ],
+            "Fisher p-values were estimated by seeded Monte Carlo simulation with 10,000 draws.": [
+                ""
+            ],
             "Fisher's exact": [
                 ""
             ],
@@ -4196,6 +4241,9 @@
                 ""
             ],
             "Fisher's exact test (Monte Carlo)": [
+                ""
+            ],
+            "Fisher's exact test could not be completed. No substitute test was used.": [
                 ""
             ],
             "Fisher's exact test for %s used Monte Carlo simulation (B = %d), whose smallest possible raw p-value (1/%d = %.6f) cannot reach significance after adjusting for %d comparisons at α = %g. Consider merging categories or using the chi-square option when expected counts allow.": [
@@ -4264,6 +4312,9 @@
             "flagged by {k} of 1 capable method; magnitude by Z on the {trans} scale": [
                 ""
             ],
+            "Flagged by {method}": [
+                ""
+            ],
             "flagged by at least {v1}% of the methods used": [
                 ""
             ],
@@ -4303,9 +4354,6 @@
             "Follow Below": [
                 ""
             ],
-            "Follow Variable Not Found": [
-                ""
-            ],
             "Follow variable not found in dataset. Please verify your variable selection.": [
                 ""
             ],
@@ -4322,6 +4370,9 @@
                 ""
             ],
             "For {k} of {m} pairwise comparisons, BCa bootstrap was undefined (for example because the observed effect size is at the boundary V = 0 or some resampled tables lost a category), so a percentile 95% bootstrap interval is reported instead.": [
+                ""
+            ],
+            "For {pairs}, at least one expected count is below 5 (minimum {minimum}). Treat these Pearson comparisons as exploratory and check them with Fisher's exact test before drawing conclusions.": [
                 ""
             ],
             "For {variable}, {categories} were equally the most frequent categories (n = {n} of {valid} valid cases each, {percent} each).": [
@@ -4427,9 +4478,6 @@
                 ""
             ],
             "Gender": [
-                ""
-            ],
-            "Gender level not found": [
                 ""
             ],
             "Gender level selection:": [
@@ -4657,9 +4705,6 @@
             "High Missingness (>50%)": [
                 ""
             ],
-            "High missingness (>50%):": [
-                ""
-            ],
             "high outlier rate (10-15%)": [
                 ""
             ],
@@ -4816,10 +4861,13 @@
             "IMPORTANT: This is a HEURISTIC (rule-of-thumb) assessment, NOT a validated metric.": [
                 ""
             ],
-            "In multi-variable pattern/sequence mode, every pattern (including combinations with missing values) carries a percentage of the total sample size (N={n}), regardless of the 'Valid percentages' setting. Percentages are rounded to {d} decimal place(s).": [
+            "In exploratory comparisons, %d of %d pairwise p-values fell below the threshold after %s correction.": [
                 ""
             ],
-            "In multi-variable pattern/sequence mode, percentages are calculated relative to the total sample size N": [
+            "In multi-variable pattern/sequence mode, the first split and Pattern Table use the total sample size N. Each child percentage uses the count in its parent node.": [
+                ""
+            ],
+            "In multi-variable pattern/sequence mode, the first split and the Pattern Table use the total sample size (N={n}), including combinations with missing values. Child nodes use their parent as the denominator and can show 100% when all its cases follow the same path. Percentages are rounded to {d} decimal place(s).": [
                 ""
             ],
             "In this dataset of %s cases, '%s' are equally the most prevalent, each with %s positive cases (%s%%).": [
@@ -4927,9 +4975,6 @@
             "Insufficient data for Table One analysis. Check for missing values. Try selecting different variables or disabling missing-value exclusion.": [
                 ""
             ],
-            "Insufficient Variables": [
-                ""
-            ],
             "Internal Node:": [
                 ""
             ],
@@ -4981,7 +5026,10 @@
             "Interquartile Range (IQR) method": [
                 ""
             ],
-            "Interquartile Range (IQR) outlier detection cannot be computed because variable(s) {vars} have an interquartile range (IQR) of 0 (at least 75 percent of observations share the same value, such as zero-inflated or below-LOD measurements). With IQR = 0, Tukey fences collapse onto Q1 = Q3 and would flag every differing observation with undefined distance. Use Standard Z-score or clinical cut-offs instead.": [
+            "Interquartile Range (IQR) outlier detection cannot be computed because variable(s) {vars} have an interquartile range (IQR) of 0 because the first and third quartiles coincide. With IQR = 0, Tukey fences collapse onto Q1 = Q3 and would flag every differing observation with undefined distance. Use Standard Z-score or clinical cut-offs instead.": [
+                ""
+            ],
+            "Intersection labels (classic counts, annotated percentages)": [
                 ""
             ],
             "Intersection Size": [
@@ -5011,16 +5059,10 @@
             "Invalid Follow-Below Level": [
                 ""
             ],
-            "Invalid frequency counts": [
-                ""
-            ],
             "Invalid manual break points. Please enter comma-separated numeric values (e.g., 0, 25, 50, 75, 100) and use a period as the decimal separator (2.5, not 2,5).": [
                 ""
             ],
             "Invalid p-value adjustment method selected.": [
-                ""
-            ],
-            "Invalid Percentage Level": [
                 ""
             ],
             "Invalid post-hoc adjustment method.": [
@@ -5078,6 +5120,9 @@
                 ""
             ],
             "investigate why all complete observations hold a single constant value": [
+                ""
+            ],
+            "Investigate why values are missing and assess the risk of selection bias before relying on complete cases.": [
                 ""
             ],
             "Investigate:": [
@@ -5203,6 +5248,9 @@
             "Layout of the table. arsenal, finalfit and gtsummary apply the test and statistic settings below; NEJM, Lancet and hmisc use their own built-in tests. P-value adjustment is available with gtsummary only.": [
                 ""
             ],
+            "Leading digits": [
+                ""
+            ],
             "Leading-digit analysis is not informative for a variable with this range. Range, duplicate, precision and missingness checks address recording quality directly and do not depend on the data spanning multiple orders of magnitude.": [
                 ""
             ],
@@ -5210,6 +5258,9 @@
                 ""
             ],
             "Leading-digit bin membership": [
+                ""
+            ],
+            "Leading-Digit Distribution": [
                 ""
             ],
             "Leading-digit distribution is consistent with Benford's Law (MAD={mad}, {label}; chi-square p {p}). Neither measure detected a departure. Absence of a detected departure is not evidence that the data contain no errors - this analysis examines only leading-digit frequencies.": [
@@ -5296,7 +5347,7 @@
             "Little's MCAR test could not be computed because the missing-data patterns provide zero degrees of freedom (for example, variables are missing on identical rows or no complete cases exist across them).": [
                 ""
             ],
-            "Little's MCAR test could not be computed for the selected variables. Review variable types and missing-data patterns.": [
+            "Little's MCAR test could not be computed. Review variable types and missing-data patterns. Reason: {reason}": [
                 ""
             ],
             "Little's MCAR test is a multivariate test and cannot be computed for a single variable - it compares means across missingness patterns using the other variables in the dataset. The runs and dropout results below are heuristics about WHERE the missing values sit, not a test of the missingness mechanism. To test MCAR formally, run naniar::mcar_test() on the full dataset.": [
@@ -5324,6 +5375,12 @@
                 ""
             ],
             "Little's test assumes multivariate normality within missing-data patterns (using MLE covariance in naniar, which differs by factor n/(n-1) from SPSS MVA in small samples) and has little power when patterns contain few cases.": [
+                ""
+            ],
+            "Little's test does not reject the MCAR assumption for the numeric variables tested. This does not establish MCAR.": [
+                ""
+            ],
+            "Little's test found evidence against the MCAR assumption for the numeric variables tested.": [
                 ""
             ],
             "Local Outlier Factor": [
@@ -5372,6 +5429,9 @@
                 ""
             ],
             "Low expected counts in %s × %s table (smallest expected count %s; Cochran, 1954). The gtsummary style switches this variable to Fisher's exact test automatically, so its p-value is exact (or seeded Monte Carlo if exact workspace is exceeded); the sparse cells still make its percentages imprecise.": [
+                ""
+            ],
+            "Low expected counts make this adjusted p-value exploratory.": [
                 ""
             ],
             "Low Prevalence": [
@@ -5491,10 +5551,16 @@
             "Marginal plots are switched on, so the diagram and its histograms are assembled into a fixed grid that cannot take further styling. These settings were left out of this plot: color palette, theme style, translucent flow shading, plot orientation, flow direction, plot subtitle and custom title.": [
                 ""
             ],
+            "Marginally acceptable conformity": [
+                ""
+            ],
             "Matrix-style intersection plots for many variables": [
                 ""
             ],
             "Max": [
+                ""
+            ],
+            "Maximum": [
                 ""
             ],
             "Maximum number of variables to include in the alluvial plot.": [
@@ -5552,9 +5618,6 @@
                 ""
             ],
             "Mean +/- SD boundary outside the data: both the lower and the upper boundary (mean +/- {k} SD) lie beyond the observed range, so those bands cannot be formed and {catphrase} instead of the usual 4. This happens on skewed or bounded distributions, or with a large SD multiplier. Quantile or natural-breaks binning gives bands that always fall inside the data.": [
-                ""
-            ],
-            "Mean Absolute Deviation (MAD): {mad}": [
                 ""
             ],
             "Mean and SD": [
@@ -5689,13 +5752,16 @@
             "Method: %s (chosen in the options for every comparison)": [
                 ""
             ],
+            "Method: %s (exploratory because an expected count is below 5)": [
+                ""
+            ],
             "Method: %s (standard approach)": [
                 ""
             ],
             "Method: %s (used because an expected count is below 5)": [
                 ""
             ],
-            "Method(s) Not Classified: {failedCols} returned NA for all observations (for example, duplicate/tied values in LOF) and are shown blank and excluded from the agreement denominator below.": [
+            "Method(s) Not Classified: {failedCols} returned NA for all observations and are shown blank and excluded from the agreement denominator below.": [
                 ""
             ],
             "Methods:": [
@@ -5725,7 +5791,7 @@
             "Minimize within-class variance": [
                 ""
             ],
-            "Minimum 100-1000 observations recommended for reliable results": [
+            "Minimum": [
                 ""
             ],
             "Minimum Covariance Determinant": [
@@ -5908,6 +5974,9 @@
             "Missing Values": [
                 ""
             ],
+            "Missing values account for {rate} of total weight.": [
+                ""
+            ],
             "Missing values across selected variables reduce complete cases to {complete} out of {n} rows (minimum non-missing per variable: {minObs}).": [
                 ""
             ],
@@ -5915,9 +5984,6 @@
                 ""
             ],
             "Missing values range from {min} to {max} across the analyzed variables (mean {avg}); highest: {var}.": [
-                ""
-            ],
-            "missing values reduce the effective sample below 20; estimates may be unstable": [
                 ""
             ],
             "Missing values were present in {n} of {total} cases ({percent}).": [
@@ -5984,6 +6050,9 @@
                 ""
             ],
             "Missing-value exclusion (NA)": [
+                ""
+            ],
+            "Missing-value exclusion left no cases (0 of {} retained). Disable exclusion or select fewer variables.": [
                 ""
             ],
             "Missing-value exclusion removed %d of %d rows (%s%%) that had a missing value in at least one of the selected variables. Every statistic below is computed on the remaining %d rows.": [
@@ -6071,9 +6140,6 @@
                 ""
             ],
             "Most robust to outliers and skewness": [
-                ""
-            ],
-            "Most-deviating digit combinations:": [
                 ""
             ],
             "Multi-Variable Visual Quality": [
@@ -6190,6 +6256,9 @@
             "n={ncomp} complete of {ntot}": [
                 ""
             ],
+            "NA (category)": [
+                ""
+            ],
             "Name for the new categorized variable. Leave empty for automatic naming.": [
                 ""
             ],
@@ -6271,19 +6340,10 @@
             "No case is positive for exactly one of the selected sets.": [
                 ""
             ],
-            "No cases left": [
-                ""
-            ],
             "No categorical variables available for summary table.": [
                 ""
             ],
-            "No Complete Cases": [
-                ""
-            ],
-            "No Complete Cases Available": [
-                ""
-            ],
-            "No complete cases found. Selected variables contain only missing values. Choose variables with complete data.": [
+            "No complete cases. 0 of {} rows contain finite values for every selected variable. Check the missing values or select fewer variables.": [
                 ""
             ],
             "No Complete Data": [
@@ -6309,9 +6369,6 @@
             ],
             "No data available for outlier detection": [
                 ""
-            ],
-            "No data quality check was performed because missing-value exclusion left no cases; the Instructions panel above explains why.": [
-                "No data quality check was performed because missing-value exclusion left no cases; the Instructions panel above explains why."
             ],
             "No data quality check was performed because no selected variable could be summarized; the Instructions panel above explains why.": [
                 "No data quality check was performed because no selected variable could be summarized; the Instructions panel above explains why."
@@ -6397,6 +6454,9 @@
             "No observations with non-missing weights remain.": [
                 ""
             ],
+            "No other variable differed between the groups at p < 0.05.": [
+                ""
+            ],
             "No outlier screening was performed, so the Outliers component of the quality grade below carries no penalty and the grade says nothing about extreme values here.": [
                 ""
             ],
@@ -6409,10 +6469,16 @@
             "no pairwise comparisons (post-hoc method set to None)": [
                 ""
             ],
+            "No pairwise comparisons could be made for this table; see Multiple Testing Information above.": [
+                ""
+            ],
             "No pairwise comparisons were performed for this table.": [
                 ""
             ],
             "No pairwise comparisons were performed. Select Bonferroni, Holm or FDR to obtain them.": [
+                ""
+            ],
+            "No pairwise comparisons were run because the overall test is not significant; see Multiple Testing Information above.": [
                 ""
             ],
             "no pairwise sub-comparisons for this table shape": [
@@ -6455,6 +6521,9 @@
                 ""
             ],
             "No statistically significant association detected at α = %g; absence of evidence is not evidence of absence, so read the effect size and its precision alongside this": [
+                ""
+            ],
+            "No usable numeric variables remain. Every selected variable is nonnumeric or entirely missing. Check the selection and active filters.": [
                 ""
             ],
             "No valid categorical data available for report generation.": [
@@ -6577,6 +6646,9 @@
             "Non-terminal node that splits into further branches": [
                 ""
             ],
+            "Nonconformity": [
+                ""
+            ],
             "None": [
                 ""
             ],
@@ -6659,6 +6731,9 @@
                 ""
             ],
             "Not computable": [
+                ""
+            ],
+            "Not computed because the analysis stopped. The reason is given above.": [
                 ""
             ],
             "Not computed: needs more than 3 complete values and a non-zero MAD; detection here rests on the other methods": [
@@ -6787,19 +6862,16 @@
             "Number of Categories: {n}": [
                 ""
             ],
-            "Number of combinations analyzed: {bins}": [
-                ""
-            ],
             "Number of digits": [
                 ""
             ],
             "Number of digits must be a whole number between 1 and 3.": [
                 ""
             ],
-            "Not computed because the analysis stopped. The reason is given above.": [
+            "Number of first digits to analyze (1-3)": [
                 ""
             ],
-            "Number of first digits to analyze (1-3)": [
+            "Number of flows": [
                 ""
             ],
             "Number of observations analyzed": [
@@ -6841,7 +6913,7 @@
             "Observations falling in the 2 most-deviating leading-digit bins. This is bin membership, not a count of outliers - compare it with the share those bins hold under Benford's Law, shown in the listing below.": [
                 ""
             ],
-            "Observations in those bins:": [
+            "Observations in the Two Selected Bins": [
                 ""
             ],
             "Observations in those bins: {n} / {total} ({pct}%)": [
@@ -6850,8 +6922,8 @@
             "Observations Retained": [
                 ""
             ],
-            "Observed %": [
-                ""
+            "Observed": [
+                "Observed"
             ],
             "Observed categories with fewer than 5 cases are flagged as a rule of thumb; downstream chi-square validity depends on expected contingency cell counts (Cochran, 1954), and exact tests or penalized models are alternatives to collapsing biologically distinct categories": [
                 ""
@@ -6866,6 +6938,9 @@
                 ""
             ],
             "Observed Range (Minimum to Maximum)": [
+                ""
+            ],
+            "Of {bins} digit combinations, the table shows the ten largest absolute differences between observed and expected shares. Difference is the observed share minus the expected share.": [
                 ""
             ],
             "Of all observations (both columns together sum to 100%)": [
@@ -7276,12 +7351,6 @@
             "P-value": [
                 ""
             ],
-            "The p-value is below the value shown.": [
-                ""
-            ],
-            "p": [
-                ""
-            ],
             "P-value (Fisher's exact test, Monte Carlo)": [
                 ""
             ],
@@ -7325,6 +7394,9 @@
                 ""
             ],
             "Pairwise Comparisons:": [
+                ""
+            ],
+            "Pairwise Contingency Tables": [
                 ""
             ],
             "Pairwise post-hoc comparisons were not performed because the post-hoc method is set to 'None'.": [
@@ -7396,6 +7468,9 @@
             "Pearson's chi-square test without continuity correction": [
                 ""
             ],
+            "Pearson's test for %s gave χ²(%d) = %.2f, p %s, n = %s (Cramér's V = %.3f).": [
+                ""
+            ],
             "Pediatric": [
                 ""
             ],
@@ -7415,6 +7490,12 @@
                 ""
             ],
             "Percent of rows": [
+                ""
+            ],
+            "Percent of total": [
+                ""
+            ],
+            "Percent of valid": [
                 ""
             ],
             "Percent of weight": [
@@ -7438,22 +7519,22 @@
             "Percentage decimals": [
                 ""
             ],
-            "Percentage labels": [
+            "Percentage Labels May Overlap": [
                 ""
             ],
             "Percentage of observations with missing values for each variable.": [
                 ""
             ],
-            "Percentage of the count in the node directly above; at the first split that node is the root, so the denominator is the whole sample (in multi-variable pattern/sequence mode, the denominator is always the total sample size N)": [
-                ""
-            ],
-            "Percentage Variable Not Found": [
+            "Percentage of the count in the parent node. At the first split the parent is the root. In multi-variable pattern/sequence mode only the first split and Pattern Table use the total sample size N.": [
                 ""
             ],
             "Percentage variable not found in dataset. Please verify your variable selection.": [
                 ""
             ],
             "Percentages": [
+                ""
+            ],
+            "Percentages (reference affects exclusions)": [
                 ""
             ],
             "Percentages (using the percentage base)": [
@@ -7702,6 +7783,9 @@
             "Processing Large Dataset": [
                 ""
             ],
+            "Proportion flagged": [
+                ""
+            ],
             "Provides descriptive statistics, robust spread (MAD, IQR), coefficient of variation and the moment coefficient of skewness for numeric variables. No normality test is computed": [
                 ""
             ],
@@ -7715,9 +7799,6 @@
                 ""
             ],
             "Prune Below": [
-                ""
-            ],
-            "Prune Below Variable Not Found": [
                 ""
             ],
             "Prune below variable not found in dataset. Please verify your variable selection.": [
@@ -7789,13 +7870,22 @@
             "Q-values represent the False Discovery Rate (FDR) - the expected proportion of false positives among your discoveries. Unlike FWER methods that control the probability of ANY false positive, FDR methods allow a controlled proportion of false discoveries.": [
                 ""
             ],
+            "Q1": [
+                ""
+            ],
             "Q1: {q1}, Q3: {q3} - robust spread metric": [
                 ""
             ],
             "Q25": [
                 ""
             ],
+            "Q3": [
+                ""
+            ],
             "Q75": [
+                ""
+            ],
+            "Quality assessment completed for {ncomp} complete observations out of {ntot}. Grade {grade} covers only the scored components.": [
                 ""
             ],
             "Quality assessment completed: {ntot} observations ({ncomp} complete). Overall quality: Excellent (Grade A). Note: Scoring is heuristic-based; review component breakdown for details.": [
@@ -7993,6 +8083,9 @@
             "Recommended Workflow": [
                 ""
             ],
+            "Recorded blank": [
+                ""
+            ],
             "Recording patterns that produce leading-digit departures include systematic rounding, preferred or repeated values, truncation at a detection limit, and a subset of records entered differently. This test does not distinguish among them, and a departure can also arise where the variable simply does not follow Benford's Law. The leading-digit bin listing below shows which digit combinations carry the deviation.": [
                 ""
             ],
@@ -8014,6 +8107,9 @@
             "Reference Level Not Selected": [
                 ""
             ],
+            "Reference variable and case exclusion": [
+                ""
+            ],
             "Reference Variable for Percentages": [
                 ""
             ],
@@ -8033,6 +8129,9 @@
                 ""
             ],
             "Removing branches below certain conditions to simplify tree": [
+                ""
+            ],
+            "Repeated category labels are expected. Review their frequencies and balance.": [
                 ""
             ],
             "Repeated identifiers likely indicate duplicate records - enable 'Duplicate rows' to audit row signatures": [
@@ -8095,13 +8194,13 @@
             "Requested Venn Shape Is Not Available": [
                 ""
             ],
+            "Require complete tree and summary values. When percentages are on and a reference level is selected, also require a recorded reference value.": [
+                ""
+            ],
             "Required Input:": [
                 ""
             ],
             "Required Variables:": [
-                ""
-            ],
-            "Requires 100+ observations for reliable results. Data should span at least two orders of magnitude.": [
                 ""
             ],
             "Residual": [
@@ -8227,6 +8326,9 @@
             "Robust Mahalanobis distance (OGK)": [
                 ""
             ],
+            "Robust Mahalanobis distance (OGK) could not be computed. Reason: {reason}": [
+                ""
+            ],
             "Robust Mahalanobis distance (OGK) requires at least 2 variables and more observations than variables.": [
                 ""
             ],
@@ -8260,10 +8362,16 @@
             "Row": [
                 ""
             ],
+            "Row %": [
+                ""
+            ],
             "Row and value-level duplicate analysis": [
                 ""
             ],
             "row categories with no observations: %s": [
+                ""
+            ],
+            "Row category": [
                 ""
             ],
             "Row numbers refer to the original dataset, including when a subsample was analyzed. Verify each flagged value against source records before excluding it.": [
@@ -8273,6 +8381,9 @@
                 ""
             ],
             "Row numbers refer to the rows included in this analysis. If a row filter is active they will not match the spreadsheet row numbers.": [
+                ""
+            ],
+            "Row total": [
                 ""
             ],
             "Row-level duplicate analysis needs at least two variables to compare multi-column row signatures. With one variable selected, the row-level count below counts repeated values including repeated missing (NA) entries (unlike value-level mode, which excludes NAs). Select more variables to compare full row signatures.": [
@@ -8288,6 +8399,9 @@
                 ""
             ],
             "Rows and columns must be two different variables. Select distinct row and column variables and re-run.": [
+                ""
+            ],
+            "Rows count observations with positive weight. Percentages use valid weight or total weight, as indicated. Missing values have no valid percentage.": [
                 ""
             ],
             "Rows excluded for missing grouping variable": [
@@ -8306,6 +8420,9 @@
                 ""
             ],
             "Rows with missing values were excluded": [
+                ""
+            ],
+            "Rows: {rows}. Columns: {cols}.": [
                 ""
             ],
             "Run Analysis:": [
@@ -8371,6 +8488,9 @@
             "Scope:": [
                 ""
             ],
+            "Score for {method}": [
+                ""
+            ],
             "Scoring breakdown": [
                 ""
             ],
@@ -8413,16 +8533,34 @@
             "Select 2-7 categorical variables": [
                 ""
             ],
+            "Select a categorical gender variable to split the age distribution.": [
+                ""
+            ],
             "Select a categorical variable, or clean the values before plotting.": [
                 ""
             ],
             "Select a categorical variable, or group the values with Data > Transform first.": [
                 ""
             ],
+            "Select a Grouping Variable to compare the selected variables.": [
+                ""
+            ],
+            "Select a numeric age variable to define the age bands.": [
+                ""
+            ],
             "Select a numeric variable containing naturally occurring numbers": [
                 ""
             ],
             "Select a variable": [
+                ""
+            ],
+            "Select a variable in Columns.": [
+                ""
+            ],
+            "Select a variable in Rows and another in Columns.": [
+                ""
+            ],
+            "Select a variable in Rows.": [
                 ""
             ],
             "Select and copy text from either template above. The clinical report template provides publication-ready prose, while the summary offers bullet-point details.": [
@@ -8477,9 +8615,6 @@
                 ""
             ],
             "Selected percentage level '{level}' not present in percentage variable. Available levels: {available}": [
-                ""
-            ],
-            "Selected True Level Not Found": [
                 ""
             ],
             "Selected variable names must be non-missing character strings.": [
@@ -8581,6 +8716,9 @@
             "Shapiro-Wilk Test": [
                 ""
             ],
+            "Shapiro-Wilk tests are reported for eligible variables without multiplicity adjustment. Treat these as exploratory distribution checks, not confirmatory hypothesis tests, and interpret them with the visual summaries.": [
+                ""
+            ],
             "Share expected in those same bins under Benford's Law: {pct}": [
                 ""
             ],
@@ -8656,7 +8794,13 @@
             "Showing the first {shown} of {total} cases. Enable <b>Add membership groups to data</b> to get the group for every case as a dataset column; rendering one table row per case is slow and is capped here.": [
                 ""
             ],
+            "Showing the first {shown} of {total} cells. Calculations use all cells. The display limit keeps large tables responsive.": [
+                ""
+            ],
             "Showing the first {shown} of {total} flagged outliers.": [
+                ""
+            ],
+            "Showing the first {shown} of {total} observations for {variable}. The remaining {more} are omitted.": [
                 ""
             ],
             "Shows counts and percentages for each variable individually.": [
@@ -8848,6 +8992,9 @@
             "Some selected variables were left out of the table": [
                 ""
             ],
+            "Some tests could not be computed": [
+                ""
+            ],
             "Sort bars by population count.": [
                 ""
             ],
@@ -8858,6 +9005,9 @@
                 ""
             ],
             "Sparse categories:": [
+                ""
+            ],
+            "Sparse pairwise comparisons": [
                 ""
             ],
             "Specific actions": [
@@ -8939,6 +9089,9 @@
                 ""
             ],
             "Start with fewer variables and add more once you understand the patterns": [
+                ""
+            ],
+            "Start with this variable. The chart shows distinct paths per 100 rows. Lower values mean more rows share paths.": [
                 ""
             ],
             "State as constant in descriptive statistics": [
@@ -9094,6 +9247,12 @@
             "Summarize continuous variables as median (Q1, Q3) rather than mean (SD). Use for skewed measurements. Applies to the 'tableone' style only.": [
                 ""
             ],
+            "Summarize response values and check their distribution and possible outliers.": [
+                ""
+            ],
+            "Summarize the analyzed cohort. Equal weights use interpolated age quantiles and unequal weights use cumulative weight.": [
+                ""
+            ],
             "Summary": [
                 ""
             ],
@@ -9134,9 +9293,6 @@
                 ""
             ],
             "Summary variable '{variable}' must be numeric (got {cls}). Select a continuous numeric variable for statistical summaries.": [
-                ""
-            ],
-            "Summary Variable Not Found": [
                 ""
             ],
             "Summary variable not found in dataset. Please verify your variable selection.": [
@@ -9265,7 +9421,7 @@
             "The {} method needs the dbscan package, which is not available in this session. Choose Mahalanobis distance or MCD instead, or reinstall the module.": [
                 ""
             ],
-            "The {digits}-digit analysis spreads {n} observations over {bins} digit bins. The smallest expected count is {minexp} and {sparse} percent of the bins have an expected count below 5, so the chi-square approximation is only approximate here and rejects more often than its nominal rate: on simulated conforming data the rejection rate in this regime ran between 6 and 14 percent against a nominal 5 percent, worst at the 3-digit setting. Read the p-value as indicative rather than exact. A 1-digit analysis uses 9 bins and puts far more observations in each.": [
+            "The {digits}-digit analysis spreads {n} observations over {bins} bins. The smallest expected count is {minexp} and {sparse} percent of bins have expected counts below 5. The chi-square approximation can overstate evidence of a departure. No verdict is given. Use fewer digits or collect more observations.": [
                 ""
             ],
             "The {palette} palette publishes {cap} distinguishable colors, and this diagram has at least {groups} groups to color.": [
@@ -9280,7 +9436,7 @@
             "The <em>Method comparison</em> output reports what each individual method flagged, which is the comparison available here.": [
                 ""
             ],
-            "The 2 leading-digit bins whose observed frequency deviates most from Benford's Law were selected, and every observation falling in them is listed below. An observation appears here because of its leading digits, not because it is individually unusual.": [
+            "The 2 leading-digit bins whose observed frequency deviates most from Benford's Law were selected. An observation appears here because of its leading digits, not because it is individually unusual.": [
                 ""
             ],
             "The adjusted p-value equals the original p-value: a multiple-testing correction only changes anything when several variables are tested at once.": [
@@ -9295,7 +9451,7 @@
             "The alluvial diagram could not be drawn.": [
                 ""
             ],
-            "The analysis cannot proceed": [
+            "The analysis included %d exploratory pairwise comparisons using %s with %s p-value adjustment.": [
                 ""
             ],
             "The analyzed cohort included {n} observations ({nInit} initial rows) spanning ages {minAge} to {maxAge} years (median {med} years, IQR {q1}-{q3}).": [
@@ -9304,7 +9460,13 @@
             "The analyzed cohort included {n} observations (total weight {wTotal}; {nInit} initial rows) spanning ages {minAge} to {maxAge} years (weighted median {med} years, IQR {q1}-{q3}).": [
                 ""
             ],
-            "The Assessment row reports what the tests found, not how concerned to be - that judgement depends on how the variable was collected and belongs to you. {nodeparture} means the leading-digit frequencies are consistent with Benford's Law; it does not establish that the data are free of errors, because this test looks only at leading digits. {departure} means the frequencies differ from Benford's Law by more than sampling noise explains; systematic rounding, preferred or repeated values, truncation at a detection limit, and a subset of records entered differently all produce this, as does a variable that simply does not follow Benford's Law, and the test does not distinguish among them. {notassessable} means the data span less than two orders of magnitude, where the method does not apply. {limited} means the sample is too small for the tests to resolve anything but a very large departure.": [
+            "The annotated UpSet plot shows %d bars. If the percentage labels overlap, widen the plot, turn off 'Intersection labels' or use 'Minimum intersection size' to hide smaller intersections.": [
+                ""
+            ],
+            "The approximate chi-square p-value is descriptive only because an expected count is below one.": [
+                ""
+            ],
+            "The Assessment row reports what the tests found, not how concerned to be - that judgement depends on how the variable was collected and belongs to you. {nodeparture} means the leading-digit frequencies are consistent with Benford's Law; it does not establish that the data are free of errors, because this test looks only at leading digits. {departure} means the frequencies differ from Benford's Law by more than sampling noise explains; systematic rounding, preferred or repeated values, truncation at a detection limit, and a subset of records entered differently all produce this, as does a variable that simply does not follow Benford's Law, and the test does not distinguish among them. {notassessable} means the data span less than two orders of magnitude, where the method does not apply. {limited} means that the sample is below 100 or at least one digit bin has an expected count below one.": [
                 ""
             ],
             "The association between %s was %s (Fisher's exact test, Monte Carlo p %s from %s simulated tables, n = %s). The effect size was %s (Cramér's V = %.3f) based on Cohen's (1988) benchmarks.": [
@@ -9334,6 +9496,12 @@
             "The categorized variable was added under the default name '{name}' as a nominal variable, because the requested name and measure type could not be applied ({reason}).": [
                 ""
             ],
+            "The chi-square approximation is unreliable for %s because of low expected counts. Check these comparisons with an exact test before drawing conclusions.": [
+                ""
+            ],
+            "The chi-square approximation is unreliable for this table. Treat the overall p-value as exploratory.": [
+                ""
+            ],
             "The chi-square test could not be computed: %s. Check that both variables are categorical with valid, nonnegative counts.": [
                 ""
             ],
@@ -9344,6 +9512,9 @@
                 ""
             ],
             "the chi-square test, switching to Fisher's exact test where an expected count was below 5": [
+                ""
+            ],
+            "The classic UpSet plot shows counts in larger text. The annotated UpSet plot adds percentages to counts.": [
                 ""
             ],
             "The co-occurrence figure covers %s and %s alone, whereas \"only\" means meeting that condition and not the other %d selected variables; the remaining variable(s) (%s) and the higher-order intersections are shown in the diagram and, if enabled, in the Set Calculations panel.": [
@@ -9364,7 +9535,7 @@
             "The contingency table could not be created. Please check your data format and variable selections, and ensure the row and column variables are categorical.": [
                 ""
             ],
-            "The contingency table generates %d pairwise comparisons, exceeding the safety threshold of 500. Pairwise comparisons were disabled to avoid computational freezing and extreme multiple-testing penalties. Please bin continuous variables or group factor levels.": [
+            "The contingency table generates {} pairwise comparisons, exceeding the safety threshold of 500. Pairwise comparisons were disabled to avoid computational freezing and extreme multiple-testing penalties. Please bin continuous variables or group factor levels.": [
                 ""
             ],
             "The contingency table is empty: no rows are complete on both selected variables. Check the selected variables, and the counts variable if one is used.": [
@@ -9430,9 +9601,6 @@
             "The data show quality concerns that may affect analysis validity. Careful review of specific issues is recommended, and sensitivity analyses should be performed to assess impact on study conclusions.": [
                 ""
             ],
-            "The data show significant quality issues that may threaten analysis validity. Major concerns include high missing data rates or numerous outliers/implausible values. Consider whether data cleaning or re-collection is necessary before proceeding with analysis.": [
-                ""
-            ],
             "The data types plot could not be drawn for the {n} selected variable(s). The 'Type' column of the Variable Quality Summary table above still reports each variable's storage type - only this value-by-value guess is missing. Guessing types cell by cell is also slow on large tables, so this can fail on very wide or very long data. Try selecting fewer variables, or turn off 'Data types plot' and use the summary table instead. Technical detail: {detail}": [
                 ""
             ],
@@ -9469,13 +9637,22 @@
             "The diagram is based on the remaining {n} rows.": [
                 ""
             ],
+            "The digit distribution plot could not be drawn. Reason: {reason}": [
+                ""
+            ],
             "The exact test could not be computed for the whole table": [
+                ""
+            ],
+            "the first and third quartiles coincide and both fences equal that value. The table counts every differing observation. These variables are excluded from the >5% elevated-outlier warning.": [
                 ""
             ],
             "The GG Alluvial engine needs the R package 'ggalluvial', which is not installed, so this plot cannot be drawn.": [
                 ""
             ],
             "The ggcharts pyramid cannot be drawn": [
+                ""
+            ],
+            "The grade reflects these findings: {findings}. Review their impact on the intended analysis.": [
                 ""
             ],
             "The grouping variable '{group}' could not be matched to a column in the data, so there are no groups to compare across and no table can be built. This usually happens when the column was renamed, removed or re-typed after it was selected. Re-select the grouping variable in the Group box.": [
@@ -9488,6 +9665,9 @@
                 ""
             ],
             "The gtsummary engine returned a blank p-value for: %s. Inspect cell counts or try an alternative test option.": [
+                ""
+            ],
+            "The heuristic grade excludes these checks. Review before analysis.": [
                 ""
             ],
             "The high missing-data rate (above the conventional 20% screening threshold) may affect interpretation; review the missing-data mechanism.": [
@@ -9517,7 +9697,7 @@
             "The level '{level}' chosen under 'Male level' is not a level of '{gender}'. Levels available: {levels}.": [
                 ""
             ],
-            "The level '{level}' is selected for BOTH the female and the male side, so there is nothing to compare and no pyramid was drawn. Choose two different levels of '{gender}'.": [
+            "The level '{level}' is selected for both sides. Choose two different levels of '{gender}'.": [
                 ""
             ],
             "The level in `var1` that represents the true condition. It must be chosen whenever `var1` is selected and is never taken from the order of the levels.": [
@@ -9619,9 +9799,6 @@
             "The post-hoc tests help identify which specific group combinations contribute to the significant overall effect.": [
                 ""
             ],
-            "The primary variable to be used for condensation.": [
-                ""
-            ],
             "The probability of observing results at least as extreme as what was found, assuming no real association exists. A result is called statistically significant when the p-value falls below the significance level set in the options (0.05 by default). A p-value is not the probability that there is no association, and a large p-value is not evidence that the variables are independent.": [
                 ""
             ],
@@ -9632,6 +9809,12 @@
                 ""
             ],
             "The reference-level percentage printed inside each node uses a different denominator: that node's count of cases with a non-missing value on the reference variable. 'mv=N' beside it reports how many cases were left out.": [
+                ""
+            ],
+            "The requested p-value was unavailable for {variables}. These estimates are descriptive only.": [
+                ""
+            ],
+            "The requested test could not be computed for this variable.": [
                 ""
             ],
             "The requested visual data quality plots cannot be drawn because the visdat package is not installed on this computer. All numeric checks above - missing values, duplicates, constant variables and outliers - are complete and unaffected. To get the plots, install the package with install.packages('visdat') and re-run the analysis; otherwise switch the plot options off to hide the empty plot areas.": [
@@ -9664,6 +9847,9 @@
             "The Shapiro-Wilk test showed {verdict} (W = {w}, p = {p}).": [
                 ""
             ],
+            "The smallest expected count is {minimum} across {bins} digit bins. With expected counts below one, the chi-square approximation is too uncertain to establish a departure or its absence.": [
+                ""
+            ],
             "The smallest subgroup with a percentage in this output holds {n} case(s). A percentage based on that many cases moves by a large amount with a single observation, and it is printed in the same form as a percentage from a large node. Read the count beside each percentage.": [
                 ""
             ],
@@ -9679,7 +9865,13 @@
             "The summary table could not be produced ({detail}). The variable summaries above are unaffected.": [
                 ""
             ],
+            "The table lists observations for {variable}.": [
+                ""
+            ],
             "The Table One summary was computed but could not be formatted for display: {error}. Try another table style, or deselect variables with unusual storage types.": [
+                ""
+            ],
+            "The table shows all nine first digits. Difference is the observed share minus the expected share.": [
                 ""
             ],
             "The tableone median option is disabled: numeric measurements are reported as mean (SD) in that style.": [
@@ -9779,6 +9971,9 @@
                 ""
             ],
             "These continuous variables look markedly skewed, with a long tail on one side (skewness coefficient above 1): %s. Mean (SD) can misrepresent such distributions (Bulmer, 1979); consider switching the statistic to Median (Q1, Q3) in Options.": [
+                ""
+            ],
+            "These counts describe the two selected bins. See the Assessment row for the strength of the evidence.": [
                 ""
             ],
             "These descriptive summaries are suitable for baseline characteristics tables, data quality assessment, and exploratory reporting in clinical research (point counts and percentages only; compute Wilson or exact confidence intervals separately where precision bounds are required).": [
@@ -9961,9 +10156,6 @@
             "Too few central observations to estimate the reweighted OGK covariance matrix.": [
                 ""
             ],
-            "Too many age bands to draw": [
-                ""
-            ],
             "Too Many Categories": [
                 ""
             ],
@@ -10066,9 +10258,6 @@
             "Two exceptions: outlier detection requires at least 4 complete values, and below n = 10 (or when fewer than 2 capable methods remain because Z-score |z|>3 is unreachable below n = 11 and MAD is zero) single-method flags ARE shown, labeled informative-only and excluded from the quality grade; the Modified Z-score is unavailable when MAD is zero.": [
                 ""
             ],
-            "Two measures are read together. The MAD (Mean Absolute Deviation) conformity label measures the SIZE of the departure against Nigrini's digit-count-specific cutoffs, and its label is only used once the sample is large enough for those cutoffs to exceed twice the exact binomial sampling-noise floor (981 observations at 1 digit, 5204 at 2, 10203 at 3); above that threshold both Marginally acceptable conformity and Nonconformity trigger a Departure detected finding, while below it the summary table says so and the verdict comes from the chi-square test instead. The chi-square goodness-of-fit test asks whether ANY departure is detectable and gains power as N grows, so at large N it can flag a departure too small to move the MAD label - reported here as a detectable but small departure rather than as an all-clear. The flagged-observation count is bin membership, not an outlier count, and is descriptive only.": [
-                ""
-            ],
             "Two types checked:": [
                 ""
             ],
@@ -10109,6 +10298,9 @@
                 ""
             ],
             "Unequal group variances in %s (SD ratio = %.1f). The %s style uses pooled-variance ANOVA when Mean (SD) is selected, which assumes equal variances and can inflate false-positive rates; consider switching to Median (Q1, Q3) (Kruskal-Wallis) or using gtsummary.": [
+                ""
+            ],
+            "Unequal weights use the first age reaching each quartile of cumulative weight. At an exact boundary the two adjacent distinct ages are averaged.": [
                 ""
             ],
             "Unexpected patterns (e.g., same tumor size for multiple patients)": [
@@ -10234,7 +10426,13 @@
             "Use a custom title for the plot.": [
                 ""
             ],
+            "Use an exact test before drawing a conclusion about independence.": [
+                ""
+            ],
             "Use as initial screening tool only; review component breakdown for specific issues.": [
+                ""
+            ],
+            "Use at least 100 observations and check the expected counts for your chosen number of digits": [
                 ""
             ],
             "Use caution with complex models:": [
@@ -10253,6 +10451,9 @@
                 ""
             ],
             "Use exact tests instead of asymptotic (e.g., Fisher's exact vs. chi-square)": [
+                ""
+            ],
+            "Use fewer leading digits or collect more observations before interpreting the test.": [
                 ""
             ],
             "Use formal sample-size calculations based on outcome prevalence, candidate parameters, and expected performance (Riley et al., 2020, BMJ)": [
@@ -10291,7 +10492,7 @@
             "Use weighted flows (GG Alluvial engine) for aggregated data with frequency counts": [
                 ""
             ],
-            "Use with naturally occurring numerical data (lab values, measurements, counts) that span multiple orders of magnitude. Requires at least 100 observations for reliable results, and assumes independent observations (deduplicate or aggregate repeated measurements per patient). Not suitable for artificial ranges, assigned IDs, or categorical data.": [
+            "Use with naturally occurring numerical data (lab values, measurements, counts) that span multiple orders of magnitude. Requires at least 100 independent observations and an expected count of at least one per digit bin (deduplicate or aggregate repeated measurements per patient). Not suitable for artificial ranges, assigned IDs, or categorical data.": [
                 ""
             ],
             "Uses {code} on each individual cell to infer scalar value types (such as integer, double, logical, date/datetime, or character; it does not predict R factors). Useful for spotting numeric or date columns accidentally imported as text, or mixed value formats within a column.": [
@@ -10310,6 +10511,9 @@
                 ""
             ],
             "Valid percentages": [
+                ""
+            ],
+            "Valid percentages exclude missing values. Total percentages use all rows. Missing values have no valid percentage.": [
                 ""
             ],
             "Validate data types match analysis requirements": [
@@ -10345,9 +10549,6 @@
             "Values run from {min} to {max}, a range of {decades} orders of magnitude. Benford's Law describes data spanning several orders of magnitude; between one and two decades the leading-digit frequencies are dominated by where the range starts and stops rather than by Benford's Law, so the tests below are not calibrated and can report a large departure for data that were recorded perfectly (on simulated conforming data spanning 1.3 decades the chi-square test rejected in 38 percent of runs at a nominal 5 percent). The statistics are shown for completeness, but the leading-digit finding is reported as {finding} for this variable rather than being interpreted.": [
                 ""
             ],
-            "Values shown as: Observed": [
-                ""
-            ],
             "Values strictly outside these bounds are flagged as outliers": [
                 ""
             ],
@@ -10372,6 +10573,9 @@
             "Variable": [
                 ""
             ],
+            "Variable '{}' not found in data.": [
+                ""
+            ],
             "Variable '{name}' not found in dataset. Please verify variable selection.": [
                 ""
             ],
@@ -10390,7 +10594,7 @@
             "Variable '{var}' has {n} observed categories. As a convention, variables with more than 20 categories are usually easier to interpret after recoding.": [
                 ""
             ],
-            "Variable '{var}' has {n} of {total} observed categories with fewer than 5 cases. Sparse cells can lead to low expected cell counts in downstream chi-square tests (Cochran, 1954) or unstable regression estimates; consider exact tests, penalized models, or combining rare categories where clinically appropriate.": [
+            "Variable '{var}' has {n} of {total} observed categories with fewer than 5 contributing rows (unweighted, positive weight only). Sparse cells can lead to low expected cell counts in downstream chi-square tests (Cochran, 1954) or unstable regression estimates; consider exact tests, penalized models, or combining rare categories where clinically appropriate.": [
                 ""
             ],
             "Variable '{var}' has {rate} missing data (above the 20% rule-of-thumb threshold). High missing rates may indicate data quality issues or selection bias.": [
@@ -10442,9 +10646,6 @@
                 ""
             ],
             "Variable '{vars}' has {rate} missing data (above the 20% rule-of-thumb threshold); review Data Quality & Assumptions.": [
-                ""
-            ],
-            "Variable '{vars}' has observed categories with fewer than 5 cases; consider exact tests or penalized models for downstream analyses (Cochran, 1954).": [
                 ""
             ],
             "Variable '%s' contains only missing values. Please select a different variable with valid data.": [
@@ -10541,9 +10742,6 @@
                 ""
             ],
             "Variable characteristics": [
-                ""
-            ],
-            "Variable Contains Only Missing Values": [
                 ""
             ],
             "Variable excluded": [
@@ -10657,9 +10855,6 @@
             "Variables exceeding {threshold}% missing:": [
                 ""
             ],
-            "Variables exceeding 50% missingness: {vars}. Complete-case analysis may be severely biased.": [
-                ""
-            ],
             "Variables for Analysis": [
                 ""
             ],
@@ -10669,13 +10864,10 @@
             "Variables for Tree Analysis": [
                 ""
             ],
-            "Variables not found in dataset": [
+            "Variables not found in dataset: {}. Please check variable names and try again.": [
                 ""
             ],
             "Variables not found in dataset: {missingVars}": [
-                ""
-            ],
-            "Variables not found in dataset: {vars}. Please check variable names and try again.": [
                 ""
             ],
             "Variables not shown": [
@@ -10825,9 +11017,6 @@
             "Very Small Effective Sample Size (n={n} rows; {eff} effective)": [
                 ""
             ],
-            "Very small effective sample size (n={n} rows; complete cases: {complete}):": [
-                ""
-            ],
             "very small effective sample, estimates may be unstable": [
                 ""
             ],
@@ -10844,9 +11033,6 @@
                 ""
             ],
             "Very Small Sample Size (n={n})": [
-                ""
-            ],
-            "Very small sample size (n={n}):": [
                 ""
             ],
             "Very small sample size (n=%d complete of %d rows). Statistical analyses unreliable; outlier detection is informative-only or unavailable. Consider collecting additional data.": [
@@ -11074,9 +11260,6 @@
             "When a summary label conflicts with a recorded category, the summary row uses Missing (NA) or Total (all cases), with a numeric suffix if needed. Recorded category labels and counts are unchanged.": [
                 ""
             ],
-            "when at least 75% of values are identical (e.g., 0/1 binary indicators or zero-inflated counts), both fences collapse to Q1 and every differing value is counted in the table; these variables are noted and excluded from the >5% elevated-outlier warning": [
-                ""
-            ],
             "When comparing multiple variables across groups (as in this cross-table), the chance of false positives increases. Q-values (FDR control) limit the expected false discovery proportion, which is less conservative than FWER control (Bonferroni/Holm) that controls for ANY false positive.": [
                 ""
             ],
@@ -11200,10 +11383,19 @@
             "With a log or square-root transform, flagged values are shown on the original scale while the z-scores and the IQR fence are computed and reported on the transformed scale. Do not compare a reported bound directly against a reported value; the severity label states which scale it used": [
                 ""
             ],
+            "With a selected level and missing-value exclusion, turning on percentages excludes rows missing the reference value from the entire tree.": [
+                ""
+            ],
+            "With exclusion enabled and a reference level selected, this also removes cases missing that reference value from the whole analysis.": [
+                ""
+            ],
             "With fewer than 20 complete cases, multivariable regression estimates are unreliable; follow formal sample-size criteria (Riley et al. 2020)": [
                 ""
             ],
             "With many tests (>10), corrections can be extremely stringent.": [
+                ""
+            ],
+            "With percentages enabled, missing values in the reference variable '{name}' exclude cases from the entire tree and pattern table. Turning off percentages can change the analyzed sample.": [
                 ""
             ],
             "With right-closed boundaries and whole-year ages, the lowest band '{firstBand}' includes age {minBreak} and spans {firstSpan} single-year ages, whereas equal-width bands above it span {otherSpan}. That inflates the youngest bar relative to the rest of the pyramid. Switch 'Age band boundaries' to 'Left-closed' (the WHO/UN standard) for equal single-year spans.": [
@@ -11266,16 +11458,10 @@
             "Zero-IQR Numeric Variables:": [
                 ""
             ],
-            "Zero-IQR variables ({vars}): at least 75% of observed values are identical (typical for 0/1 binary indicators or zero-inflated counts), collapsing Tukey fences to the single point Q1 (Q1 = Q3) so every differing value is counted in Outliers; these variables are excluded from the >5% elevated-outlier warning.": [
+            "Zero-IQR variables ({vars}): the first and third quartiles coincide. Both Tukey fences equal that quartile, so the table counts every differing value as an outlier. These variables are excluded from the >5% elevated-outlier warning.": [
                 ""
             ],
             "Zero-weight rows excluded": [
-                ""
-            ],
-            "1 isolated value ({values}) lies far outside the rest and is set aside when the range is measured.": [
-                ""
-            ],
-            "{k} isolated values ({values}) lie far outside the rest and are set aside when the range is measured.": [
                 ""
             ]
         }

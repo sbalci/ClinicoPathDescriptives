@@ -36,7 +36,10 @@ alluvial(
 \item{vars}{a string naming the variables from \code{data} that contains
 the values used for the Alluvial Diagram.}
 
-\item{condensationvar}{The primary variable to be used for condensation.}
+\item{condensationvar}{The starting variable for counting distinct paths as
+axes are added. The ratio is 100 times the number of distinct paths divided
+by the number of unweighted rows. A value of 100 means every path is
+unique.}
 
 \item{excl}{Exclude missing values from the analysis.}
 
@@ -118,7 +121,7 @@ engine always counts cases. Every axis variable is drawn with its own
 recorded values as the strata.
 }
 \examples{
-\dontrun{
+\donttest{
 # Flow of lymphovascular invasion, perineural invasion and treatment group
 alluvial(
     data = histopathology,

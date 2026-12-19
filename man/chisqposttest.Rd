@@ -126,12 +126,14 @@ A results object containing:
 \code{results$clinicalSummary} \tab \tab \tab \tab \tab a html \cr
 \code{results$educationalOverview} \tab \tab \tab \tab \tab a html \cr
 \code{results$weightedDataInfo} \tab \tab \tab \tab \tab a html \cr
-\code{results$contingencyTable} \tab \tab \tab \tab \tab a html \cr
+\code{results$contingencyTable} \tab \tab \tab \tab \tab a table \cr
 \code{results$residualsGuidance} \tab \tab \tab \tab \tab a html \cr
 \code{results$residualsAnalysis} \tab \tab \tab \tab \tab a html \cr
+\code{results$residualCells} \tab \tab \tab \tab \tab a table \cr
 \code{results$multipleTestingInfo} \tab \tab \tab \tab \tab a html \cr
 \code{results$posthocTable} \tab \tab \tab \tab \tab a table \cr
 \code{results$detailedComparisons} \tab \tab \tab \tab \tab a html \cr
+\code{results$pairwiseCells} \tab \tab \tab \tab \tab a table \cr
 \code{results$exportTable} \tab \tab \tab \tab \tab a table \cr
 \code{results$reportSentences} \tab \tab \tab \tab \tab a html \cr
 \code{results$glossaryPanel} \tab \tab \tab \tab \tab a html \cr
@@ -157,7 +159,7 @@ in the package tests. Read the pairwise results together with the effect
 sizes and the residuals, not from the p-values alone.
 }
 \examples{
-\dontrun{
+\donttest{
 # Tumour grade by treatment group, using the histopathology data
 # bundled with the module. The overall test is significant
 # (p = 0.010) and the three grade levels give three pairwise
