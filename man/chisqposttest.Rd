@@ -121,7 +121,6 @@ interpretations}
 A results object containing:
 \tabular{llllll}{
 \code{results$todo} \tab \tab \tab \tab \tab a html \cr
-\code{results$notices} \tab \tab \tab \tab \tab a preformatted \cr
 \code{results$chisqTable} \tab \tab \tab \tab \tab a table \cr
 \code{results$assumptionsCheck} \tab \tab \tab \tab \tab a html \cr
 \code{results$clinicalSummary} \tab \tab \tab \tab \tab a html \cr

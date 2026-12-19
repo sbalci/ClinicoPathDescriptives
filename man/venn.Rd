@@ -226,7 +226,6 @@ interpretations.}
 \value{
 A results object containing:
 \tabular{llllll}{
-\code{results$notices} \tab \tab \tab \tab \tab a preformatted \cr
 \code{results$welcome} \tab \tab \tab \tab \tab a html \cr
 \code{results$summary} \tab \tab \tab \tab \tab a table \cr
 \code{results$plotGgvenn} \tab \tab \tab \tab \tab an image \cr

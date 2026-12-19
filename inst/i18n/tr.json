@@ -1024,8 +1024,11 @@
             "<strong>What this means:</strong> {actionText}": [
                 "<strong>Bu ne anlama geliyor:</strong> {actionText}"
             ],
-            "<strong>What we found:</strong> In {scopeText} across {nVars} variable(s), we identified {nOutliers} potential outlier(s) ({pctSummary}) using {methodDesc}.{samplingCaveat}": [
-                "<strong>Bulgularımız:</strong> {nVars} değişkende {scopeText} kapsamında, {methodDesc} kullanılarak {nOutliers} olası aykırı değer ({pctSummary}) saptandı.{samplingCaveat}"
+            "<strong>What we found:</strong> In a random subsample of {nTotal} observations drawn from the {originalN}-observation dataset across {nVars} variable(s), we identified {nOutliers} potential outlier(s) ({pctSummary}) using {methodDesc}.": [
+                "<strong>Bulgularımız:</strong> {originalN} gözlemlik veri setinden çekilen {nTotal} gözlemlik rastgele bir alt örneklemde, {nVars} değişkende {methodDesc} kullanılarak {nOutliers} olası aykırı değer ({pctSummary}) saptandı."
+            ],
+            "<strong>What we found:</strong> In your dataset of {nTotal} observations across {nVars} variable(s), we identified {nOutliers} potential outlier(s) ({pctSummary}) using {methodDesc}.": [
+                "<strong>Bulgularımız:</strong> {nTotal} gözlemlik veri setinizde, {nVars} değişkende {methodDesc} kullanılarak {nOutliers} olası aykırı değer ({pctSummary}) saptandı."
             ],
             "<strong>Zero IQR (IQR = 0):</strong> Variable(s) %s have an interquartile range of 0 (at least 75%% of observations share the same value). The IQR method was omitted from this run because zero-width Tukey fences collapse onto Q1 = Q3 and flag every differing value.": [
                 "<strong>Sıfır IQR (IQR = 0):</strong> %s değişken(ler)inin çeyrekler arası aralığı 0'dır (gözlemlerin en az 75%% kadarı aynı değeri paylaşır). Sıfır genişlikli Tukey çitleri Q1 = Q3 üzerine çökerek farklı olan her değeri işaretleyeceğinden IQR yöntemi bu çalıştırmadan hariç tutuldu."
@@ -1152,9 +1155,6 @@
             ],
             "A percentage close to the expected share is what conforming data looks like. Whether the data depart from Benford's Law is answered by the MAD and chi-square results in the summary table, not by this count.": [
                 "Beklenen paya yakın bir yüzde, uyumlu verilerin nasıl göründüğüdür. Verilerin Benford Yasasından sapıp sapmadığı bu sayımla değil, özet tablosundaki MAD ve ki-kare sonuçlarıyla yanıtlanır."
-            ],
-            "a random subsample of %d observations drawn from the %d-observation dataset": [
-                "%d gözlemlik rastgele bir alt örneklem (%d gözlemlik veri setinden çekilen)"
             ],
             "A reference variable ('{variable}') and level ('{level}') are selected, but the 'Percentages' option is switched off, so no percentage for that level is drawn in any node. Tick 'Percentages' to display it.": [
                 "Bir referans değişkeni ('{variable}') ve düzeyi ('{level}') seçilmiş, ancak 'Yüzdeler' seçeneği kapalı; bu nedenle hiçbir düğümde o düzeyin yüzdesi çizilmiyor. Görüntülemek için 'Yüzdeler'i işaretleyin."
@@ -2689,8 +2689,8 @@
             "Computed on the {nNum} numeric variable(s) ({names}); missingness in the {nNon} non-numeric variable(s) was not tested.": [
                 ""
             ],
-            "Computed on the selected varying {numEm} variables only (all-missing and constant numeric columns are excluded); missingness in factor, text, logical, and date variables is reported in the table above but is not part of the test": [
-                ""
+            "Computed on the selected varying <em>numeric</em> variables only (all-missing and constant numeric columns are excluded); missingness in factor, text, logical, and date variables is reported in the table above but is not part of the test": [
+                "Yalnızca seçilen ve değişkenlik gösteren <em>sayısal</em> değişkenler üzerinde hesaplanır (tümüyle eksik ve sabit sayısal sütunlar hariç tutulur); faktör, metin, mantıksal ve tarih değişkenlerindeki eksiklik yukarıdaki tabloda bildirilir ancak teste dahil değildir"
             ],
             "Computed without Yates' continuity correction.": [
                 "Yates'in süreklilik düzeltmesi olmadan hesaplanmıştır."
@@ -3459,6 +3459,12 @@
             ],
             "Detailed pairwise sub-tables are not shown because the overall test was not statistically significant.": [
                 "Genel test istatistiksel olarak anlamlı olmadığından ayrıntılı ikili alt tablolar gösterilmemektedir."
+            ],
+            "No pairwise comparisons were run because the overall test is not significant; see Multiple Testing Information above.": [
+                "Genel test anlamlı olmadığından ikili karşılaştırma yapılmadı; yukarıdaki Çoklu Test Bilgisi bölümüne bakın."
+            ],
+            "No pairwise comparisons could be made for this table; see Multiple Testing Information above.": [
+                "Bu tablo için ikili karşılaştırma yapılamadı; yukarıdaki Çoklu Test Bilgisi bölümüne bakın."
             ],
             "Detailed results export": [
                 "Ayrıntılı sonuç dışa aktarma"
@@ -4471,9 +4477,6 @@
             "Frequency counts:": [
                 "Frekans sayıları:"
             ],
-            "Frequency Table for '{variable}'": [
-                "'{variable}' için Frekans Tablosu"
-            ],
             "Frequency Tables": [
                 "Frekans Tabloları"
             ],
@@ -5188,8 +5191,8 @@
             "janitor: counts and percentages for categorical, ordinal, text and logical variables with at most 20 recorded categories. Unused factor levels are not displayed. Numeric measurements are skipped; convert numeric category codes to factors explicitly. Percent uses all cases; Valid Percent uses recorded cases.": [
                 "janitor: en fazla 20 gözlenen kategorisi olan kategorik, ordinal, metin ve mantıksal değişkenler için sayı ve yüzdeler. Kullanılmayan faktör düzeyleri gösterilmez. Sayısal ölçümler atlanır; sayısal kategori kodlarını açıkça faktöre dönüştürün. Yüzde tüm olguları, Geçerli Yüzde değeri kaydedilmiş olguları kullanır."
             ],
-            "judge the {propEm} (%Outliers column), not the raw count. Under this rule, the asymptotic (large-sample) outside rate for a normal distribution is 0.698%, but in finite normal samples the expected outside rate is higher (roughly 2% at n=30 and 3.5% at n=11; Hoaglin, Iglewicz & Tukey, 1986). Thus about 7 flagged values in n=1000 is expected for a clean normal variable, whereas 1 flagged value in n=15 (6.7%) occurs frequently by chance alone; therefore the summary >5% warning requires at least 2 flagged values and a non-zero IQR.": [
-                ""
+            "judge the <em>proportion</em> (%Outliers column), not the raw count. Under this rule, the asymptotic (large-sample) outside rate for a normal distribution is 0.698%, but in finite normal samples the expected outside rate is higher (roughly 2% at n=30 and 3.5% at n=11; Hoaglin, Iglewicz & Tukey, 1986). Thus about 7 flagged values in n=1000 is expected for a clean normal variable, whereas 1 flagged value in n=15 (6.7%) occurs frequently by chance alone; therefore the summary >5% warning requires at least 2 flagged values and a non-zero IQR.": [
+                "ham sayıyı değil, <em>oranı</em> (%Outliers sütunu) değerlendirin. Bu kuralla, normal dağılım için asimptotik (büyük örneklem) dışarıda kalma oranı %0.698'dir; ancak sonlu normal örneklemlerde beklenen oran daha yüksektir (n=30 için yaklaşık %2, n=11 için %3.5; Hoaglin, Iglewicz & Tukey, 1986). Dolayısıyla temiz bir normal değişkende n=1000 için yaklaşık 7 işaretlenen değer beklenir; n=15 için 1 işaretlenen değer (%6.7) ise yalnızca şans eseri sıkça görülür. Bu nedenle özetteki >%5 uyarısı en az 2 işaretlenen değer ve sıfır olmayan bir IQR gerektirir."
             ],
             "Justify outlier handling decisions with theoretical rationale": [
                 "Aykırı değer işleme kararlarını kuramsal gerekçeyle açıklayın"
@@ -6238,8 +6241,8 @@
             "n ≥ 500 (Large series):": [
                 ""
             ],
-            "N and Percent count all cases, including the missing (NA) row. Valid Percent, present only for variables that have missing values, counts only the cases with a recorded value.": [
-                "N ve Yüzde, eksik (NA) satırı dahil tüm olguları sayar. Yalnızca eksik değeri olan değişkenlerde gösterilen Geçerli Yüzde, değeri kaydedilmiş olguları kullanır."
+            "N and Percent count all cases, including the missing (NA) row. Valid Percent counts only the cases with a recorded value, so it equals Percent for a variable with no missing values.": [
+                "N ve Yüzde, eksik (NA) satırı dahil tüm olguları sayar. Geçerli Yüzde yalnızca değeri kaydedilmiş olguları sayar; bu nedenle eksik değeri olmayan bir değişkende Yüzde ile aynıdır."
             ],
             "N-Miss": [
                 "N-Miss"
@@ -6327,9 +6330,6 @@
             ],
             "No": [
                 "Hayır"
-            ],
-            "no": [
-                "yok"
             ],
             "No %s shape is defined for %d sets, so the ggVennDiagram plot below is drawn with the automatic shape instead. Available shapes are: circle for 2-3 sets, ellipse for 4 sets, polygon for 4-7 sets, and triangle for 6 sets. Change the number of variables or set the shape back to Automatic.": [
                 "%2$d küme için tanımlanmış hiçbir %1$s şekli yoktur, bu nedenle aşağıdaki ggVennDiagram grafiği bunun yerine otomatik şekille çizilmiştir. Kullanılabilir şekiller şunlardır: 2-3 küme için daire, 4 küme için elips, 4-7 küme için çokgen ve 6 küme için üçgen. Değişken sayısını değiştirin veya şekli Otomatik olarak geri ayarlayın."
@@ -6874,6 +6874,9 @@
             "Number of digits must be a whole number between 1 and 3.": [
                 "Basamak sayısı 1 ile 3 arasında bir tam sayı olmalıdır."
             ],
+            "Not computed because the analysis stopped. The reason is given above.": [
+                "Analiz durduğu için hesaplanmadı. Nedeni yukarıda belirtilmiştir."
+            ],
             "Number of first digits to analyze (1-3)": [
                 "Analiz edilecek ilk basamak sayısı (1-3)"
             ],
@@ -7357,6 +7360,12 @@
             "P-value": [
                 "p-değeri"
             ],
+            "The p-value is below the value shown.": [
+                "p-değeri gösterilen değerin altındadır."
+            ],
+            "p": [
+                "p"
+            ],
             "P-value (Fisher's exact test, Monte Carlo)": [
                 "p-değeri (Fisher kesin testi, Monte Carlo)"
             ],
@@ -7782,9 +7791,6 @@
             ],
             "Processing Large Dataset": [
                 "Büyük Veri Seti İşleniyor"
-            ],
-            "proportion": [
-                ""
             ],
             "Provides descriptive statistics, robust spread (MAD, IQR), coefficient of variation and the moment coefficient of skewness for numeric variables. No normality test is computed": [
                 "Sayısal değişkenler için tanımlayıcı istatistikler, sağlam yayılım (MAD, IQR), varyasyon katsayısı ve moment çarpıklık katsayısını sağlar. Normallik testi hesaplanmaz"
@@ -9958,8 +9964,8 @@
             "This figure covers those two sets only; the other %d selected variable(s) (%s) do not enter it - read the diagram for higher-order intersections.": [
                 "Bu şekil yalnızca bu iki kümeyi kapsar; seçilen diğer %d değişken (%s) buna girmez - daha yüksek dereceli kesişimler için diyagramı okuyun."
             ],
-            "This flag catches only variables with {noEm} variation. For the broader near-zero-variance case (very low but non-zero variation, which can destabilize models just as badly), use {code}": [
-                ""
+            "This flag catches only variables with <em>no</em> variation. For the broader near-zero-variance case (very low but non-zero variation, which can destabilize models just as badly), use {code}": [
+                "Bu işaret yalnızca <em>hiç</em> değişkenlik göstermeyen değişkenleri yakalar. Daha geniş olan sıfıra yakın varyans durumu (çok düşük ama sıfır olmayan değişkenlik; modelleri aynı ölçüde kararsızlaştırabilir) için {code} kullanın"
             ],
             "This guide explains the quality metrics used in this analysis and how to interpret them.": [
                 ""
@@ -11358,9 +11364,6 @@
             ],
             "Your data range: {min} to {max} ({decades} orders of magnitude)": [
                 "Veri aralığınız: {min} ila {max} ({decades} büyüklük derecesi)"
-            ],
-            "your dataset of %d observations": [
-                "%d gözlemlik veri setiniz"
             ],
             "Z-Score": [
                 "Z-Puanı"

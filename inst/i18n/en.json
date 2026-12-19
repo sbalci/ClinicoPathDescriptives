@@ -1024,7 +1024,10 @@
             "<strong>What this means:</strong> {actionText}": [
                 ""
             ],
-            "<strong>What we found:</strong> In {scopeText} across {nVars} variable(s), we identified {nOutliers} potential outlier(s) ({pctSummary}) using {methodDesc}.{samplingCaveat}": [
+            "<strong>What we found:</strong> In a random subsample of {nTotal} observations drawn from the {originalN}-observation dataset across {nVars} variable(s), we identified {nOutliers} potential outlier(s) ({pctSummary}) using {methodDesc}.": [
+                ""
+            ],
+            "<strong>What we found:</strong> In your dataset of {nTotal} observations across {nVars} variable(s), we identified {nOutliers} potential outlier(s) ({pctSummary}) using {methodDesc}.": [
                 ""
             ],
             "<strong>Zero IQR (IQR = 0):</strong> Variable(s) %s have an interquartile range of 0 (at least 75%% of observations share the same value). The IQR method was omitted from this run because zero-width Tukey fences collapse onto Q1 = Q3 and flag every differing value.": [
@@ -1151,9 +1154,6 @@
                 ""
             ],
             "A percentage close to the expected share is what conforming data looks like. Whether the data depart from Benford's Law is answered by the MAD and chi-square results in the summary table, not by this count.": [
-                ""
-            ],
-            "a random subsample of %d observations drawn from the %d-observation dataset": [
                 ""
             ],
             "A reference variable ('{variable}') and level ('{level}') are selected, but the 'Percentages' option is switched off, so no percentage for that level is drawn in any node. Tick 'Percentages' to display it.": [
@@ -2689,7 +2689,7 @@
             "Computed on the {nNum} numeric variable(s) ({names}); missingness in the {nNon} non-numeric variable(s) was not tested.": [
                 ""
             ],
-            "Computed on the selected varying {numEm} variables only (all-missing and constant numeric columns are excluded); missingness in factor, text, logical, and date variables is reported in the table above but is not part of the test": [
+            "Computed on the selected varying <em>numeric</em> variables only (all-missing and constant numeric columns are excluded); missingness in factor, text, logical, and date variables is reported in the table above but is not part of the test": [
                 ""
             ],
             "Computed without Yates' continuity correction.": [
@@ -3458,6 +3458,12 @@
                 ""
             ],
             "Detailed pairwise sub-tables are not shown because the overall test was not statistically significant.": [
+                ""
+            ],
+            "No pairwise comparisons were run because the overall test is not significant; see Multiple Testing Information above.": [
+                ""
+            ],
+            "No pairwise comparisons could be made for this table; see Multiple Testing Information above.": [
                 ""
             ],
             "Detailed results export": [
@@ -4471,9 +4477,6 @@
             "Frequency counts:": [
                 ""
             ],
-            "Frequency Table for '{variable}'": [
-                ""
-            ],
             "Frequency Tables": [
                 ""
             ],
@@ -5188,7 +5191,7 @@
             "janitor: counts and percentages for categorical, ordinal, text and logical variables with at most 20 recorded categories. Unused factor levels are not displayed. Numeric measurements are skipped; convert numeric category codes to factors explicitly. Percent uses all cases; Valid Percent uses recorded cases.": [
                 ""
             ],
-            "judge the {propEm} (%Outliers column), not the raw count. Under this rule, the asymptotic (large-sample) outside rate for a normal distribution is 0.698%, but in finite normal samples the expected outside rate is higher (roughly 2% at n=30 and 3.5% at n=11; Hoaglin, Iglewicz & Tukey, 1986). Thus about 7 flagged values in n=1000 is expected for a clean normal variable, whereas 1 flagged value in n=15 (6.7%) occurs frequently by chance alone; therefore the summary >5% warning requires at least 2 flagged values and a non-zero IQR.": [
+            "judge the <em>proportion</em> (%Outliers column), not the raw count. Under this rule, the asymptotic (large-sample) outside rate for a normal distribution is 0.698%, but in finite normal samples the expected outside rate is higher (roughly 2% at n=30 and 3.5% at n=11; Hoaglin, Iglewicz & Tukey, 1986). Thus about 7 flagged values in n=1000 is expected for a clean normal variable, whereas 1 flagged value in n=15 (6.7%) occurs frequently by chance alone; therefore the summary >5% warning requires at least 2 flagged values and a non-zero IQR.": [
                 ""
             ],
             "Justify outlier handling decisions with theoretical rationale": [
@@ -6238,7 +6241,7 @@
             "n ≥ 500 (Large series):": [
                 ""
             ],
-            "N and Percent count all cases, including the missing (NA) row. Valid Percent, present only for variables that have missing values, counts only the cases with a recorded value.": [
+            "N and Percent count all cases, including the missing (NA) row. Valid Percent counts only the cases with a recorded value, so it equals Percent for a variable with no missing values.": [
                 ""
             ],
             "N-Miss": [
@@ -6327,9 +6330,6 @@
             ],
             "No": [
                 "No"
-            ],
-            "no": [
-                ""
             ],
             "No %s shape is defined for %d sets, so the ggVennDiagram plot below is drawn with the automatic shape instead. Available shapes are: circle for 2-3 sets, ellipse for 4 sets, polygon for 4-7 sets, and triangle for 6 sets. Change the number of variables or set the shape back to Automatic.": [
                 ""
@@ -6874,6 +6874,9 @@
             "Number of digits must be a whole number between 1 and 3.": [
                 ""
             ],
+            "Not computed because the analysis stopped. The reason is given above.": [
+                ""
+            ],
             "Number of first digits to analyze (1-3)": [
                 ""
             ],
@@ -7357,6 +7360,12 @@
             "P-value": [
                 ""
             ],
+            "The p-value is below the value shown.": [
+                ""
+            ],
+            "p": [
+                ""
+            ],
             "P-value (Fisher's exact test, Monte Carlo)": [
                 ""
             ],
@@ -7781,9 +7790,6 @@
                 ""
             ],
             "Processing Large Dataset": [
-                ""
-            ],
-            "proportion": [
                 ""
             ],
             "Provides descriptive statistics, robust spread (MAD, IQR), coefficient of variation and the moment coefficient of skewness for numeric variables. No normality test is computed": [
@@ -9958,7 +9964,7 @@
             "This figure covers those two sets only; the other %d selected variable(s) (%s) do not enter it - read the diagram for higher-order intersections.": [
                 ""
             ],
-            "This flag catches only variables with {noEm} variation. For the broader near-zero-variance case (very low but non-zero variation, which can destabilize models just as badly), use {code}": [
+            "This flag catches only variables with <em>no</em> variation. For the broader near-zero-variance case (very low but non-zero variation, which can destabilize models just as badly), use {code}": [
                 ""
             ],
             "This guide explains the quality metrics used in this analysis and how to interpret them.": [
@@ -11357,9 +11363,6 @@
                 ""
             ],
             "Your data range: {min} to {max} ({decades} orders of magnitude)": [
-                ""
-            ],
-            "your dataset of %d observations": [
                 ""
             ],
             "Z-Score": [

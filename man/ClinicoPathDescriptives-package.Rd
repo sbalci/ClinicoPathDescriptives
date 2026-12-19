@@ -25,7 +25,7 @@ Useful links:
   \item \url{https://github.com/sbalci/ClinicoPathDescriptives/}
   \item \url{https://www.serdarbalci.com/ClinicoPathJamoviModule/}
   \item \url{https://www.serdarbalci.com/ClinicoPathDescriptives/}
-  \item Report bugs at \url{https://github.com/sbalci/ClinicoPathDescriptives/issues/}
+  \item Report bugs at \url{https://github.com/sbalci/ClinicoPathJamoviModule/issues/}
 }
 
 }

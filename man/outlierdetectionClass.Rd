@@ -29,7 +29,7 @@ The outlier detection module supports four main categories of methods:
 \strong{Multivariate Methods:}
 \itemize{
 \item \strong{Mahalanobis Distance:} Classical multivariate distance accounting for covariance
-\item \strong{Robust Mahalanobis Distance:} Orthogonalized Gnanadesikan-Kettenring (OGK) robust distance via bigutilsr (Maronna & Zamar, 2002)
+\item \strong{Robust Mahalanobis Distance:} Orthogonalized Gnanadesikan-Kettenring (OGK) robust distance (Maronna & Zamar, 2002)
 \item \strong{Minimum Covariance Determinant (MCD):} Robust covariance estimation via MASS::cov.mcd (75 percent central subset; resists up to ~25 percent contamination)
 \item \strong{OPTICS Clustering:} Density-based clustering approach
 \item \strong{Local Outlier Factor (LOF):} Local density deviation method
@@ -125,11 +125,9 @@ outlierdetection(
 )
 
 # Example 2: multivariate detection across correlated measurements.
-# NOTE: multivariate_methods = "mahalanobis_robust" is routed through the
-# bigutilsr package by performance; where bigutilsr is not available the
-# analysis reports that and produces no result. "mcd" is routed through
-# MASS::cov.mcd, which is a recommended package, so it is the portable
-# robust alternative.
+# NOTE: multivariate_methods = "mahalanobis_robust" computes Orthogonalized
+# Gnanadesikan-Kettenring (OGK) robust distances (Maronna & Zamar, 2002) in
+# base R. "mcd" is routed through MASS::cov.mcd (a recommended package).
 outlierdetection(
   data = histopathology,
   vars = c("MeasurementA", "MeasurementB", "OverallTime"),

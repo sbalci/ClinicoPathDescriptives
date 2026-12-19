@@ -29,9 +29,22 @@
   they redraw from the results the analysis already computed.
 - **`chisqposttest`: the residual heatmap is drawn from the residuals the analysis already
   computed.** Resizing or exporting it no longer rebuilds the table and reruns the chi-square test.
+- **`benford` and `chisqposttest`: an output that was not computed now says why.** When `benford`
+  stops (for example on zero or negative values), its three text outputs carry a one-line reason
+  instead of an empty space under each title. When `chisqposttest` runs no pairwise comparisons,
+  the empty Pairwise Comparison Results table has a note that says so.
+- **`tableone` and `crosstable`: two HTML grids are now jamovi tables.** The janitor frequency
+  style of `tableone` is one table (Variable, Category, N, Percent, Valid Percent) for all
+  variables, and the finalfit style of `crosstable` is a table with one column per group level.
+  Both follow the results theme and number format and can be copied and exported like any other
+  table. Percentages are stored as proportions and the finalfit p-value is kept unrounded, so the
+  displayed digits follow the jamovi settings. The gtsummary, arsenal and tangram styles are
+  unchanged.
 - **Turkish:** eight Turkish messages in `chisqposttest`, `crosstable` and `venn` put their numbers
   in a different order than the English, which stopped the analysis in Turkish. They now say which
-  number goes where. More of the module's text is translated, commented fragments no longer enter
+  number goes where. In `dataquality` and `outlierdetection`, emphasized words and the dataset
+  description are now translated as part of their sentence, so a Turkish word no longer appears
+  inside an English sentence. More of the module's text is translated, commented fragments no longer enter
   the translation catalog, and the translation file holds only this module's own text.
 - **References:** every citation in the References section (including Bulmer, 1979) links to its
   source.

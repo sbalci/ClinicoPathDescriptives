@@ -161,7 +161,6 @@ caveats, and a brief glossary.}
 \value{
 A results object containing:
 \tabular{llllll}{
-\code{results$notices} \tab \tab \tab \tab \tab a preformatted \cr
 \code{results$welcome} \tab \tab \tab \tab \tab a html \cr
 \code{results$dataInfo} \tab \tab \tab \tab \tab a table \cr
 \code{results$pyramidTable} \tab \tab \tab \tab \tab a table \cr
