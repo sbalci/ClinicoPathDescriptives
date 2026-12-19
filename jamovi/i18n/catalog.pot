@@ -319,8 +319,7 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
-"{n} additional selected variables were 100.0% missing and excluded (see Data "
-"Warnings)."
+"{n} additional selected variables were 100.0% missing and excluded."
 msgstr ""
 
 #: R/tableone.b.R
@@ -425,10 +424,6 @@ msgstr ""
 
 #: R/vartree.b.R
 msgid "{n} more hidden"
-msgstr ""
-
-#: R/benford.b.R
-msgid "{n} negative values"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -581,10 +576,6 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid "{n} variables have no variation at all ({vars})"
-msgstr ""
-
-#: R/benford.b.R
-msgid "{n} zero values"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -2042,8 +2033,7 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
-"1 additional selected variable was 100.0% missing and excluded (see Data "
-"Warnings)."
+"1 additional selected variable was 100.0% missing and excluded."
 msgstr ""
 
 #: R/venn.b.R
@@ -2845,10 +2835,6 @@ msgid "Analysis completed"
 msgstr ""
 
 #: R/benford.b.R
-msgid "Analysis Error"
-msgstr ""
-
-#: R/benford.b.R
 msgid "Analysis error: {msg}. Please check your data and try again."
 msgstr ""
 
@@ -3330,22 +3316,6 @@ msgid ""
 "treats as a working minimum. At this size the digit-frequency tests detect "
 "only very large departures, so this run does not establish either a "
 "departure or its absence. Finding: {level}."
-msgstr ""
-
-#: R/benford.b.R
-msgid ""
-"Benford's Law analysis requires at least {n} valid observations for "
-"meaningful results."
-msgstr ""
-
-#: R/benford.b.R
-msgid "Benford's Law only applies to positive numbers."
-msgstr ""
-
-#: R/benford.b.R
-msgid ""
-"Benford's Law works best when data spans multiple orders of magnitude (e.g., "
-"values ranging from 10 to 1000+)."
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -4053,10 +4023,6 @@ msgstr ""
 msgid "Choose a continuous numeric variable"
 msgstr ""
 
-#: R/benford.b.R
-msgid "Choose a naturally positive variable (e.g., lab values, measurements, counts)"
-msgstr ""
-
 #: venn/options/colorPalette.description.jamovi
 msgid "Choose a sequential color palette for region fill gradients."
 msgstr ""
@@ -4280,10 +4246,6 @@ msgstr ""
 
 #: R/summarydata.b.R
 msgid "Clinical Interpretation Guide"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Clinical interpretation will be unreliable"
 msgstr ""
 
 #: R/summarydata.b.R
@@ -4543,14 +4505,6 @@ msgstr ""
 msgid "Columns"
 msgstr ""
 
-#: R/benford.b.R
-msgid "Combine data across different scales or contexts"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Combine data from multiple sources or time periods"
-msgstr ""
-
 #: agepyramid/options/custom_breaks.description.jamovi
 msgid ""
 "Comma-separated age break points (e.g., 0,18,25,50,65,100). When filled in, "
@@ -4749,10 +4703,6 @@ msgstr ""
 msgid "Condensation panel unweighted"
 msgstr ""
 
-#: alluvial/results/condensationWarning.title
-msgid "Condensation Plot Information"
-msgstr ""
-
 #: alluvial/options/condensationvar.title
 msgid "Condensation variable"
 msgstr ""
@@ -4843,14 +4793,6 @@ msgstr ""
 msgid ""
 "Conservative Family-Wise Error Rate (FWER) control. Multiplies each p-value "
 "by the number of tests. Controls probability of ANY false positive."
-msgstr ""
-
-#: R/benford.b.R
-msgid "Consider alternative data quality checks for narrow-range data"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Consider alternative data quality checks for small samples"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -5274,6 +5216,15 @@ msgstr ""
 
 #: R/chisqposttest.b.R
 msgid ""
+"Criterion: normal deviate at the chosen significance level (±%.3f here). In "
+"a 2x2 table the four residuals are equal in size and make one test, the "
+"chi-square test without continuity correction, so no correction for the "
+"number of cells is applied. Switch the 'Residual significance criterion' to "
+"'Fixed cutoff' to use the value in the cutoff box instead."
+msgstr ""
+
+#: R/chisqposttest.b.R
+msgid ""
 "Criterion: Bonferroni-corrected normal deviate, which accounts for the "
 "number of cells tested (±%.3f here). Switch the 'Residual significance "
 "criterion' to 'Fixed cutoff' to use the value in the cutoff box instead."
@@ -5360,10 +5311,6 @@ msgstr ""
 
 #: R/agepyramid.b.R
 msgid "Current Configuration & Interpretation"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Current data: {n} valid observations"
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -5501,10 +5448,6 @@ msgstr ""
 msgid "Data contains no (complete) rows"
 msgstr ""
 
-#: R/benford.b.R
-msgid "Data contains no (complete) rows."
-msgstr ""
-
 #: R/alluvial.b.R
 msgid ""
 "Data contains no (complete) rows. Check your data for missing values or "
@@ -5600,10 +5543,6 @@ msgstr ""
 msgid "Data Quality Summary"
 msgstr ""
 
-#: crosstable/results/dataQualityNotice.title
-msgid "Data Quality Warnings"
-msgstr ""
-
 #: R/benford.b.R
 msgid "Data range: {min} to {max}"
 msgstr ""
@@ -5655,10 +5594,6 @@ msgstr ""
 msgid "Data types plot"
 msgstr ""
 
-#: benford/results/dataWarning.title
-msgid "Data Validation"
-msgstr ""
-
 #: R/outlierdetection.b.R
 msgid "Data validation passed. Analysis can proceed."
 msgstr ""
@@ -5669,10 +5604,6 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Data Variability"
-msgstr ""
-
-#: reportcat/results/dataWarnings.title
-msgid "Data Warnings"
 msgstr ""
 
 #: R/crosstable.b.R
@@ -5848,12 +5779,6 @@ msgstr ""
 
 #: R/benford.b.R
 msgid "Departure detected"
-msgstr ""
-
-#: R/benford.b.R
-msgid ""
-"Departures reported below can therefore be large without indicating anything "
-"about how the data were recorded"
 msgstr ""
 
 #: crosstable/ui[0][0].label
@@ -6577,7 +6502,6 @@ msgid "Equal-Tailed Interval method"
 msgstr ""
 
 #: R/dataquality.b.R
-#: crosstable/results/errorNotice.title
 msgid "Error"
 msgstr ""
 
@@ -6759,12 +6683,6 @@ msgstr ""
 
 #: R/chisqposttest.b.R
 msgid "Example Interpretation:"
-msgstr ""
-
-#: R/benford.b.R
-msgid ""
-"Example valid data: multi-decade lab biomarker levels (e.g., troponin, PSA, "
-"CRP), cell counts, gene expression counts"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -7138,10 +7056,6 @@ msgstr ""
 
 #: R/alluvial.b.R
 msgid "Fill Variable Not Found"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Filter data:"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -8159,12 +8073,6 @@ msgid ""
 "Percent as 15% and Valid Percent as 30%. Missingness is reported separately."
 msgstr ""
 
-#: R/benford.b.R
-msgid ""
-"If analyzing deltas/changes, use absolute values or analyze increases "
-"separately from decreases"
-msgstr ""
-
 #: R/dataquality.b.R
 msgid "If different patients:"
 msgstr ""
@@ -8409,10 +8317,6 @@ msgstr ""
 msgid "Insufficient break points generated."
 msgstr ""
 
-#: R/benford.b.R
-msgid "Insufficient Data"
-msgstr ""
-
 #: R/checkdata.b.R
 msgid "Insufficient data (n < 4) for any outlier detection"
 msgstr ""
@@ -8603,10 +8507,6 @@ msgstr ""
 
 #: R/tableone.b.R
 msgid "Invalid table style selected. Choose tableone, gtsummary, arsenal or janitor."
-msgstr ""
-
-#: R/benford.b.R
-msgid "Invalid Values Detected"
 msgstr ""
 
 #: R/alluvial.b.R
@@ -8981,10 +8881,6 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Limitations of this assessment"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Limited Data Range"
 msgstr ""
 
 #: R/benford.b.R
@@ -10787,13 +10683,13 @@ msgstr ""
 #: R/reportcat.b.R
 msgid ""
 "No missing values in the analyzed variable(s); however, {n} selected "
-"variables were 100.0% missing and were excluded (see Data Warnings)."
+"variables were 100.0% missing and were excluded."
 msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
 "No missing values in the analyzed variable(s); however, 1 selected variable "
-"was 100.0% missing and was excluded (see Data Warnings)."
+"was 100.0% missing and was excluded."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -11390,12 +11286,6 @@ msgstr ""
 msgid "Note:"
 msgstr ""
 
-#: R/benford.b.R
-msgid ""
-"Note: {nonpos} of those values are zero or negative, leaving {pos} strictly "
-"positive observations."
-msgstr ""
-
 #: R/chisqposttest.b.R
 msgid "Note: %d cell(s) have expected counts < 5"
 msgstr ""
@@ -11417,12 +11307,6 @@ msgstr ""
 msgid ""
 "Note: Adjusted p-values are greater than or equal to raw p-values (capped at "
 "1)."
-msgstr ""
-
-#: R/benford.b.R
-msgid ""
-"Note: Ideally, 100-1000+ observations are recommended for reliable Benford's "
-"Law analysis."
 msgstr ""
 
 #: R/tableone.b.R
@@ -11643,13 +11527,6 @@ msgid ""
 "When specified, each row is treated as a category combination with its "
 "observed case count. Do not supply survey or sampling weights: standard "
 "Pearson chi-square tests require unweighted case frequencies."
-msgstr ""
-
-#: R/reportcat.b.R
-msgid ""
-"Observed level 'Inf' appeared alongside numeric-only levels in {vars}; if "
-"these originated from numeric infinity, recode non-finite values before "
-"summarizing."
 msgstr ""
 
 #: R/reportcat.b.R
@@ -12285,12 +12162,6 @@ msgstr ""
 msgid "outside the break points"
 msgstr ""
 
-#: R/benford.b.R
-msgid ""
-"Over a narrow range the leading-digit frequencies are set by where the range "
-"starts and stops, not by Benford's Law"
-msgstr ""
-
 #: R/chisqposttest.b.R
 msgid "Over-represented"
 msgstr ""
@@ -12875,10 +12746,6 @@ msgid ""
 "verify accuracy"
 msgstr ""
 
-#: R/benford.b.R
-msgid "Please check your data for missing values or filtering issues."
-msgstr ""
-
 #: R/tableone.b.R
 msgid "Please cite the packages and jamovi as referenced below."
 msgstr ""
@@ -13046,10 +12913,6 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid "Primary recommendation:"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Proceeding with analysis, but results should be interpreted with caution."
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -13603,10 +13466,6 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid "Remove confirmed duplicates only:"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Remove or exclude zero/negative values before analysis"
 msgstr ""
 
 #: R/vartree.b.R
@@ -14264,10 +14123,6 @@ msgstr ""
 msgid "Select dependent variables (rows) - continuous or categorical measures."
 msgstr ""
 
-#: R/benford.b.R
-msgid "Select different variable:"
-msgstr ""
-
 #: R/crosstable.b.R
 msgid "Select grouping variable (columns) - treatment groups, disease stages, etc."
 msgstr ""
@@ -14864,10 +14719,6 @@ msgstr ""
 
 #: venn/options/edgeLineType/solid.title
 msgid "Solid"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Solutions:"
 msgstr ""
 
 #: R/agepyramid.b.R
@@ -16883,10 +16734,6 @@ msgid ""
 "or compute p-values, confidence intervals or standardized mean differences."
 msgstr ""
 
-#: R/benford.b.R
-msgid "This analysis may not be meaningful because:"
-msgstr ""
-
 #: R/checkdata.b.R
 msgid ""
 "This analysis performs comprehensive quality assessment for single variables "
@@ -17219,10 +17066,6 @@ msgstr ""
 
 #: R/alluvial.b.R
 msgid "Track progression through treatment stages"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Transform data:"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -17593,10 +17436,6 @@ msgstr ""
 msgid "Use a custom title for the plot."
 msgstr ""
 
-#: R/benford.b.R
-msgid "Use a different variable with more observations"
-msgstr ""
-
 #: R/checkdata.b.R
 msgid ""
 "Use as initial screening tool only; review component breakdown for specific "
@@ -17670,12 +17509,6 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Use this tool for initial automated screening"
-msgstr ""
-
-#: R/benford.b.R
-msgid ""
-"Use variables that naturally vary widely (e.g., protein levels, gene "
-"expression, population counts)"
 msgstr ""
 
 #: R/venn.b.R
@@ -18414,12 +18247,6 @@ msgstr ""
 msgid "Variables with Missing"
 msgstr ""
 
-#: R/reportcat.b.R
-msgid ""
-"Variables with no valid levels or all missing values were excluded from "
-"analysis: {vars}."
-msgstr ""
-
 #: R/crosstable.b.R
 msgid "Variables with no values were left out"
 msgstr ""
@@ -18756,20 +18583,12 @@ msgstr ""
 msgid "Waiting for a True Level"
 msgstr ""
 
-#: R/reportcat.b.R
-msgid "Warning"
-msgstr ""
-
 #: R/dataquality.b.R
 msgid "Warning:"
 msgstr ""
 
 #: R/chisqposttest.b.R
 msgid "Warning: %.0f%% of cells have expected counts < 5"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Warning: Data spans less than two orders of magnitude."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -19293,14 +19112,6 @@ msgid ""
 "correction."
 msgstr ""
 
-#: R/benford.b.R
-msgid "Your data contains:"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Your data range: {min} to {max} ({decades} orders of magnitude)"
-msgstr ""
-
 #: checkdata/results/outliers.columns.title
 msgid "Z-Score"
 msgstr ""
@@ -19566,3 +19377,11 @@ msgstr ""
 
 #~ msgid "Treatment Threshold Range"
 #~ msgstr ""
+
+#: R/benford.b.R
+msgid "1 isolated value ({values}) lies far outside the rest and is set aside when the range is measured."
+msgstr ""
+
+#: R/benford.b.R
+msgid "{k} isolated values ({values}) lie far outside the rest and are set aside when the range is measured."
+msgstr ""

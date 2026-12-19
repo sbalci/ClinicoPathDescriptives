@@ -2,6 +2,22 @@
 
 ## Fixed
 
+- **`chisqposttest`: residuals of a 2x2 table agree with the overall test.** The four residuals
+  of a 2x2 table are one test, so they are no longer corrected for four cells. A table with a
+  significant chi-square test used to show every cell as "As expected"; the cells are now
+  marked over- or under-represented at the chosen significance level. Larger tables are unchanged.
+- **Benford's Law Analysis: a few stray values no longer make a narrow variable assessable.** The
+  analysis reads a variable that spans less than two orders of magnitude as "Not assessable",
+  because below that range a departure from Benford's Law is arithmetic and says nothing about how
+  the values were recorded. The range was the distance between the smallest and the largest value,
+  so one stray value (a typing error, a result in another unit) was enough to widen it, and the same
+  variable then read "Departure detected". The range is now measured without values that lie far
+  outside the rest (more than three interquartile ranges beyond the quartiles on the log scale), and
+  the notice, the Assessment row and the report sentence name the values that were set aside. When
+  more than 5% of the values lie that far out they are treated as part of the data and the full
+  range is used. Results for variables without such values are unchanged.
+- **Notices no longer lose text after a `<`.** A warning that named a level such as `<pT2` or `<LOD`
+  could lose every word up to the next `>` in the sentence. Only real HTML markup is removed now.
 - **`checkdata` is back in this module.** It had been held in a test module while it was being
   rewritten. Every summary sentence, quality report line, educational panel, skip reason, clinical
   penalty note, outlier severity note, and data-quality pattern is now translated as a whole

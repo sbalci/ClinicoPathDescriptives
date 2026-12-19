@@ -175,7 +175,7 @@
             "{method} returned no classification for any of the {n} observations analyzed, so no outlier result can be shown. This happens when the requested interval is too wide for the sample size. Lower the confidence level, or select Robust Z-score or the Interquartile range method, and run the analysis again.": [
                 ""
             ],
-            "{n} additional selected variables were 100.0% missing and excluded (see Data Warnings).": [
+            "{n} additional selected variables were 100.0% missing and excluded.": [
                 ""
             ],
             "{n} case ({percent}) excluded due to missing values. Final N = {retained}": [
@@ -245,9 +245,6 @@
                 ""
             ],
             "{n} more hidden": [
-                ""
-            ],
-            "{n} negative values": [
                 ""
             ],
             "{n} numeric variable ({vars}) has IQR = 0 (typical for 0/1 binary indicators or zero-inflated counts); Tukey fences collapse to the single point Q1 (Q1 = Q3), so it is excluded from the >5% outlier warning": [
@@ -329,9 +326,6 @@
                 ""
             ],
             "{n} variables have no variation at all ({vars})": [
-                ""
-            ],
-            "{n} zero values": [
                 ""
             ],
             "{naDups} of the {dups} duplicate row(s) contain missing values (NA). Distinct patients who share the same unmeasured fields match as duplicate rows; verify patient identifiers before deduplicating.": [
@@ -1057,7 +1051,7 @@
             "≤1%:": [
                 ""
             ],
-            "1 additional selected variable was 100.0% missing and excluded (see Data Warnings).": [
+            "1 additional selected variable was 100.0% missing and excluded.": [
                 ""
             ],
             "1 case (%s%%)": [
@@ -1522,9 +1516,6 @@
             "Analysis completed": [
                 ""
             ],
-            "Analysis Error": [
-                ""
-            ],
             "Analysis error: {msg}. Please check your data and try again.": [
                 ""
             ],
@@ -1829,15 +1820,6 @@
                 ""
             ],
             "Benford's Law analysis of {n} observations, fewer than the 100 this analysis treats as a working minimum. At this size the digit-frequency tests detect only very large departures, so this run does not establish either a departure or its absence. Finding: {level}.": [
-                ""
-            ],
-            "Benford's Law analysis requires at least {n} valid observations for meaningful results.": [
-                ""
-            ],
-            "Benford's Law only applies to positive numbers.": [
-                ""
-            ],
-            "Benford's Law works best when data spans multiple orders of magnitude (e.g., values ranging from 10 to 1000+).": [
                 ""
             ],
             "Benjamini-Hochberg (FDR)": [
@@ -2275,9 +2257,6 @@
             "Choose a continuous numeric variable": [
                 ""
             ],
-            "Choose a naturally positive variable (e.g., lab values, measurements, counts)": [
-                ""
-            ],
             "Choose a sequential color palette for region fill gradients.": [
                 ""
             ],
@@ -2417,9 +2396,6 @@
                 ""
             ],
             "Clinical Interpretation Guide": [
-                ""
-            ],
-            "Clinical interpretation will be unreliable": [
                 ""
             ],
             "Clinical Note": [
@@ -2578,12 +2554,6 @@
             "Columns": [
                 ""
             ],
-            "Combine data across different scales or contexts": [
-                ""
-            ],
-            "Combine data from multiple sources or time periods": [
-                ""
-            ],
             "Comma-separated age break points (e.g., 0,18,25,50,65,100). When filled in, these override the bin width.": [
                 ""
             ],
@@ -2710,9 +2680,6 @@
             "Condensation panel unweighted": [
                 ""
             ],
-            "Condensation Plot Information": [
-                ""
-            ],
             "Condensation variable": [
                 ""
             ],
@@ -2768,12 +2735,6 @@
                 ""
             ],
             "Conservative Family-Wise Error Rate (FWER) control. Multiplies each p-value by the number of tests. Controls probability of ANY false positive.": [
-                ""
-            ],
-            "Consider alternative data quality checks for narrow-range data": [
-                ""
-            ],
-            "Consider alternative data quality checks for small samples": [
                 ""
             ],
             "Consider as baseline for quality monitoring": [
@@ -3034,6 +2995,9 @@
             "Creating baseline characteristics tables for research papers": [
                 ""
             ],
+            "Criterion: normal deviate at the chosen significance level (±%.3f here). In a 2x2 table the four residuals are equal in size and make one test, the chi-square test without continuity correction, so no correction for the number of cells is applied. Switch the 'Residual significance criterion' to 'Fixed cutoff' to use the value in the cutoff box instead.": [
+                ""
+            ],
             "Criterion: Bonferroni-corrected normal deviate, which accounts for the number of cells tested (±%.3f here). Switch the 'Residual significance criterion' to 'Fixed cutoff' to use the value in the cutoff box instead.": [
                 ""
             ],
@@ -3086,9 +3050,6 @@
                 ""
             ],
             "Current Configuration & Interpretation": [
-                ""
-            ],
-            "Current data: {n} valid observations": [
                 ""
             ],
             "Current Method: {method}": [
@@ -3184,9 +3145,6 @@
             "Data contains no (complete) rows": [
                 ""
             ],
-            "Data contains no (complete) rows.": [
-                ""
-            ],
             "Data contains no (complete) rows. Check your data for missing values or filtering.": [
                 ""
             ],
@@ -3250,9 +3208,6 @@
             "Data Quality Summary": [
                 ""
             ],
-            "Data Quality Warnings": [
-                ""
-            ],
             "Data range: {min} to {max}": [
                 ""
             ],
@@ -3289,9 +3244,6 @@
             "Data types plot": [
                 ""
             ],
-            "Data Validation": [
-                ""
-            ],
             "Data validation passed. Analysis can proceed.": [
                 ""
             ],
@@ -3299,9 +3251,6 @@
                 ""
             ],
             "Data Variability": [
-                ""
-            ],
-            "Data Warnings": [
                 ""
             ],
             "Dataset contains no complete rows. Please check your data and filters.": [
@@ -3413,9 +3362,6 @@
                 ""
             ],
             "Departure detected": [
-                ""
-            ],
-            "Departures reported below can therefore be large without indicating anything about how the data were recorded": [
                 ""
             ],
             "Dependent Variables": [
@@ -3985,9 +3931,6 @@
             "Example Interpretation:": [
                 ""
             ],
-            "Example valid data: multi-decade lab biomarker levels (e.g., troponin, PSA, CRP), cell counts, gene expression counts": [
-                ""
-            ],
             "Examples that are flagged:": [
                 ""
             ],
@@ -4208,9 +4151,6 @@
                 ""
             ],
             "Fill Variable Not Found": [
-                ""
-            ],
-            "Filter data:": [
                 ""
             ],
             "Final data quality decisions MUST incorporate:": [
@@ -4831,9 +4771,6 @@
             "If 50 of 100 values are missing and 15 recorded values are category A, tableone, gtsummary and arsenal report A as 15 (30%). Janitor reports Percent as 15% and Valid Percent as 30%. Missingness is reported separately.": [
                 ""
             ],
-            "If analyzing deltas/changes, use absolute values or analyze increases separately from decreases": [
-                ""
-            ],
             "If different patients:": [
                 ""
             ],
@@ -4981,9 +4918,6 @@
             "Insufficient break points generated.": [
                 ""
             ],
-            "Insufficient Data": [
-                ""
-            ],
             "Insufficient data (n < 4) for any outlier detection": [
                 ""
             ],
@@ -5111,9 +5045,6 @@
                 ""
             ],
             "Invalid table style selected. Choose tableone, gtsummary, arsenal or janitor.": [
-                ""
-            ],
-            "Invalid Values Detected": [
                 ""
             ],
             "Invalid Weight Variable": [
@@ -5345,9 +5276,6 @@
                 ""
             ],
             "Limitations of this assessment": [
-                ""
-            ],
-            "Limited Data Range": [
                 ""
             ],
             "Limited evidence": [
@@ -6433,10 +6361,10 @@
             "No missing values in any of the selected variables.": [
                 ""
             ],
-            "No missing values in the analyzed variable(s); however, {n} selected variables were 100.0% missing and were excluded (see Data Warnings).": [
+            "No missing values in the analyzed variable(s); however, {n} selected variables were 100.0% missing and were excluded.": [
                 ""
             ],
-            "No missing values in the analyzed variable(s); however, 1 selected variable was 100.0% missing and was excluded (see Data Warnings).": [
+            "No missing values in the analyzed variable(s); however, 1 selected variable was 100.0% missing and was excluded.": [
                 ""
             ],
             "No missing values present in this variable": [
@@ -6787,9 +6715,6 @@
             "Note:": [
                 ""
             ],
-            "Note: {nonpos} of those values are zero or negative, leaving {pos} strictly positive observations.": [
-                ""
-            ],
             "Note: %d cell(s) have expected counts < 5": [
                 ""
             ],
@@ -6800,9 +6725,6 @@
                 ""
             ],
             "Note: Adjusted p-values are greater than or equal to raw p-values (capped at 1).": [
-                ""
-            ],
-            "Note: Ideally, 100-1000+ observations are recommended for reliable Benford's Law analysis.": [
                 ""
             ],
             "Note: Listwise deletion was applied. The table below shows statistics for the {n} complete case only. All displayed variables use the same complete-case denominator.": [
@@ -6938,9 +6860,6 @@
                 ""
             ],
             "Observed integer frequency counts for aggregated contingency table data. When specified, each row is treated as a category combination with its observed case count. Do not supply survey or sampling weights: standard Pearson chi-square tests require unweighted case frequencies.": [
-                ""
-            ],
-            "Observed level 'Inf' appeared alongside numeric-only levels in {vars}; if these originated from numeric infinity, recode non-finite values before summarizing.": [
                 ""
             ],
             "Observed level 'Inf' appeared alongside numeric-only levels in {vars}; verify whether non-finite numeric values need recoding.": [
@@ -7312,9 +7231,6 @@
             "outside the break points": [
                 ""
             ],
-            "Over a narrow range the leading-digit frequencies are set by where the range starts and stops, not by Benford's Law": [
-                ""
-            ],
             "Over-represented": [
                 ""
             ],
@@ -7666,9 +7582,6 @@
             "PLAUSIBILITY CHECK: Weight >200 kg detected (assumed kg, threshold: 200) - verify accuracy": [
                 ""
             ],
-            "Please check your data for missing values or filtering issues.": [
-                ""
-            ],
             "Please cite the packages and jamovi as referenced below.": [
                 ""
             ],
@@ -7784,9 +7697,6 @@
                 ""
             ],
             "Primary recommendation:": [
-                ""
-            ],
-            "Proceeding with analysis, but results should be interpreted with caution.": [
                 ""
             ],
             "Processing Large Dataset": [
@@ -8120,9 +8030,6 @@
                 ""
             ],
             "Remove confirmed duplicates only:": [
-                ""
-            ],
-            "Remove or exclude zero/negative values before analysis": [
                 ""
             ],
             "Removing branches below certain conditions to simplify tree": [
@@ -8530,9 +8437,6 @@
             "Select dependent variables (rows) - continuous or categorical measures.": [
                 ""
             ],
-            "Select different variable:": [
-                ""
-            ],
             "Select grouping variable (columns) - treatment groups, disease stages, etc.": [
                 ""
             ],
@@ -8909,9 +8813,6 @@
                 ""
             ],
             "Solid": [
-                ""
-            ],
-            "Solutions:": [
                 ""
             ],
             "Some age bands hold very few observations": [
@@ -9931,9 +9832,6 @@
             "This analysis describes the overall cohort only. It does not compare groups or compute p-values, confidence intervals or standardized mean differences.": [
                 ""
             ],
-            "This analysis may not be meaningful because:": [
-                ""
-            ],
             "This analysis performs comprehensive quality assessment for single variables to identify potential data issues before statistical analysis. It helps researchers detect missing data patterns, outliers, clinical implausibility, and other quality concerns that may affect study validity.": [
                 ""
             ],
@@ -10112,9 +10010,6 @@
                 ""
             ],
             "Track progression through treatment stages": [
-                ""
-            ],
-            "Transform data:": [
                 ""
             ],
             "Transformation trade-offs:": [
@@ -10339,9 +10234,6 @@
             "Use a custom title for the plot.": [
                 ""
             ],
-            "Use a different variable with more observations": [
-                ""
-            ],
             "Use as initial screening tool only; review component breakdown for specific issues.": [
                 ""
             ],
@@ -10388,9 +10280,6 @@
                 ""
             ],
             "Use this tool for initial automated screening": [
-                ""
-            ],
-            "Use variables that naturally vary widely (e.g., protein levels, gene expression, population counts)": [
                 ""
             ],
             "Use Venn diagrams to identify patient subgroups, assess diagnostic overlap, or evaluate multi-marker patterns in pathology and oncology research.": [
@@ -10813,9 +10702,6 @@
             "Variables with Missing": [
                 ""
             ],
-            "Variables with no valid levels or all missing values were excluded from analysis: {vars}.": [
-                ""
-            ],
             "Variables with no values were left out": [
                 ""
             ],
@@ -11041,16 +10927,10 @@
             "Waiting for a True Level": [
                 ""
             ],
-            "Warning": [
-                ""
-            ],
             "Warning:": [
                 ""
             ],
             "Warning: %.0f%% of cells have expected counts < 5": [
-                ""
-            ],
-            "Warning: Data spans less than two orders of magnitude.": [
                 ""
             ],
             "WARNING: High missingness ({pct}%) may bias complete-case analysis; consider imputation.": [
@@ -11359,12 +11239,6 @@
             "You selected 'None' for the post-hoc method, so no pairwise comparisons were performed. Pairwise comparisons without p-value adjustment are not offered. Select Bonferroni, Holm or FDR to run pairwise tests with a multiple-testing correction.": [
                 ""
             ],
-            "Your data contains:": [
-                ""
-            ],
-            "Your data range: {min} to {max} ({decades} orders of magnitude)": [
-                ""
-            ],
             "Z-Score": [
                 ""
             ],
@@ -11396,6 +11270,12 @@
                 ""
             ],
             "Zero-weight rows excluded": [
+                ""
+            ],
+            "1 isolated value ({values}) lies far outside the rest and is set aside when the range is measured.": [
+                ""
+            ],
+            "{k} isolated values ({values}) lie far outside the rest and are set aside when the range is measured.": [
                 ""
             ]
         }

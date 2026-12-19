@@ -405,8 +405,7 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
-"{n} additional selected variables were 100.0% missing and excluded (see Data "
-"Warnings)."
+"{n} additional selected variables were 100.0% missing and excluded."
 msgstr ""
 
 #: R/tableone.b.R
@@ -512,10 +511,6 @@ msgstr ""
 #: R/vartree.b.R
 msgid "{n} more hidden"
 msgstr "{n} dal daha gizli"
-
-#: R/benford.b.R
-msgid "{n} negative values"
-msgstr "{n} negatif değer"
 
 #: R/dataquality.b.R
 msgid ""
@@ -700,10 +695,6 @@ msgstr ""
 #: R/dataquality.b.R
 msgid "{n} variables have no variation at all ({vars})"
 msgstr ""
-
-#: R/benford.b.R
-msgid "{n} zero values"
-msgstr "{n} sıfır değer"
 
 #: R/dataquality.b.R
 msgid ""
@@ -2534,8 +2525,7 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
-"1 additional selected variable was 100.0% missing and excluded (see Data "
-"Warnings)."
+"1 additional selected variable was 100.0% missing and excluded."
 msgstr ""
 
 #: R/venn.b.R
@@ -3455,10 +3445,6 @@ msgid "Analysis completed"
 msgstr "Analiz tamamlandı"
 
 #: R/benford.b.R
-msgid "Analysis Error"
-msgstr "Analiz hatası"
-
-#: R/benford.b.R
 msgid "Analysis error: {msg}. Please check your data and try again."
 msgstr "Analiz hatası: {msg}. Lütfen verilerinizi kontrol edip tekrar deneyin."
 
@@ -3989,26 +3975,6 @@ msgstr ""
 "gözlemin Benford Yasası analizi. Bu büyüklükte basamak frekansı testleri "
 "yalnızca çok büyük sapmaları tespit eder, bu nedenle bu çalıştırma ne bir "
 "sapmayı ne de yokluğunu kanıtlar. Bulgu: {level}."
-
-#: R/benford.b.R
-msgid ""
-"Benford's Law analysis requires at least {n} valid observations for "
-"meaningful results."
-msgstr ""
-"Benford Yasası analizi anlamlı sonuçlar için en az {n} geçerli gözlem "
-"gerektirir."
-
-#: R/benford.b.R
-msgid "Benford's Law only applies to positive numbers."
-msgstr "Benford Yasası yalnızca pozitif sayılara uygulanır."
-
-#: R/benford.b.R
-msgid ""
-"Benford's Law works best when data spans multiple orders of magnitude (e.g., "
-"values ranging from 10 to 1000+)."
-msgstr ""
-"Benford Yasası en iyi, veriler birden fazla büyüklük derecesini kapsadığında "
-"çalışır (örn. 10 ila 1000+ arasında değişen değerler)."
 
 #: R/chisqposttest.b.R
 #: R/crosstable.b.R
@@ -4796,12 +4762,6 @@ msgstr "Bir gruplama yöntemi seçin"
 msgid "Choose a continuous numeric variable"
 msgstr "Sürekli sayısal bir değişken seçin"
 
-#: R/benford.b.R
-msgid "Choose a naturally positive variable (e.g., lab values, measurements, counts)"
-msgstr ""
-"Doğal olarak pozitif bir değişken seçin (örn. laboratuvar değerleri, "
-"ölçümler, sayımlar)"
-
 #: venn/options/colorPalette.description.jamovi
 msgid "Choose a sequential color palette for region fill gradients."
 msgstr ""
@@ -5055,10 +5015,6 @@ msgstr "Klinik Yorum"
 #: R/summarydata.b.R
 msgid "Clinical Interpretation Guide"
 msgstr "Klinik Yorumlama Rehberi"
-
-#: R/benford.b.R
-msgid "Clinical interpretation will be unreliable"
-msgstr "Klinik yorumlama güvenilmez olacaktır"
 
 #: R/summarydata.b.R
 msgid "Clinical Note"
@@ -5329,14 +5285,6 @@ msgstr "Sütun Bazında İkili Karşılaştırmalar"
 msgid "Columns"
 msgstr "Sütunlar"
 
-#: R/benford.b.R
-msgid "Combine data across different scales or contexts"
-msgstr "Farklı ölçekler veya bağlamlar genelinde verileri birleştirin"
-
-#: R/benford.b.R
-msgid "Combine data from multiple sources or time periods"
-msgstr "Birden fazla kaynaktan veya zaman diliminden verileri birleştirin"
-
 #: agepyramid/options/custom_breaks.description.jamovi
 msgid ""
 "Comma-separated age break points (e.g., 0,18,25,50,65,100). When filled in, "
@@ -5559,10 +5507,6 @@ msgstr "Yoğunlaştırma paneli örneklemi"
 msgid "Condensation panel unweighted"
 msgstr "Yoğunlaştırma paneli ağırlıksız"
 
-#: alluvial/results/condensationWarning.title
-msgid "Condensation Plot Information"
-msgstr "Yoğunlaştırma Grafiği Bilgisi"
-
 #: alluvial/options/condensationvar.title
 msgid "Condensation variable"
 msgstr "Yoğunlaştırma değişkeni"
@@ -5669,14 +5613,6 @@ msgid ""
 "Conservative Family-Wise Error Rate (FWER) control. Multiplies each p-value "
 "by the number of tests. Controls probability of ANY false positive."
 msgstr ""
-
-#: R/benford.b.R
-msgid "Consider alternative data quality checks for narrow-range data"
-msgstr "Dar aralıklı veriler için alternatif veri kalitesi kontrollerini düşünün"
-
-#: R/benford.b.R
-msgid "Consider alternative data quality checks for small samples"
-msgstr "Küçük örneklemler için alternatif veri kalitesi kontrollerini düşünün"
 
 #: R/checkdata.b.R
 msgid "Consider as baseline for quality monitoring"
@@ -6146,6 +6082,20 @@ msgstr "Araştırma makaleleri için başlangıç özellikleri tabloları oluşt
 
 #: R/chisqposttest.b.R
 msgid ""
+"Criterion: normal deviate at the chosen significance level (±%.3f here). In "
+"a 2x2 table the four residuals are equal in size and make one test, the "
+"chi-square test without continuity correction, so no correction for the "
+"number of cells is applied. Switch the 'Residual significance criterion' to "
+"'Fixed cutoff' to use the value in the cutoff box instead."
+msgstr ""
+"Ölçüt: seçilen anlamlılık düzeyindeki normal sapma (burada ±%.3f). 2x2 "
+"tabloda dört artık büyüklükçe eşittir ve tek bir test oluşturur (süreklilik "
+"düzeltmesi olmayan ki-kare testi); bu nedenle hücre sayısı için düzeltme "
+"uygulanmaz. Bunun yerine eşik kutusundaki değeri kullanmak için 'Artık "
+"anlamlılık ölçütü' ayarını 'Sabit eşik' yapın."
+
+#: R/chisqposttest.b.R
+msgid ""
 "Criterion: Bonferroni-corrected normal deviate, which accounts for the "
 "number of cells tested (±%.3f here). Switch the 'Residual significance "
 "criterion' to 'Fixed cutoff' to use the value in the cutoff box instead."
@@ -6246,10 +6196,6 @@ msgstr "Küm %"
 #: R/agepyramid.b.R
 msgid "Current Configuration & Interpretation"
 msgstr "Mevcut Yapılandırma ve Yorumlama"
-
-#: R/benford.b.R
-msgid "Current data: {n} valid observations"
-msgstr "Mevcut veri: {n} geçerli gözlem"
 
 #: R/outlierdetection.b.R
 msgid "Current Method: {method}"
@@ -6398,10 +6344,6 @@ msgstr ""
 msgid "Data contains no (complete) rows"
 msgstr "Veride (eksiksiz) satır yok"
 
-#: R/benford.b.R
-msgid "Data contains no (complete) rows."
-msgstr "Veri hiç (tam) satır içermiyor."
-
 #: R/alluvial.b.R
 msgid ""
 "Data contains no (complete) rows. Check your data for missing values or "
@@ -6503,10 +6445,6 @@ msgstr "Veri kalitesi sorunları analiz geçerliliğini etkileyebilir"
 msgid "Data Quality Summary"
 msgstr "Veri Kalitesi Özeti"
 
-#: crosstable/results/dataQualityNotice.title
-msgid "Data Quality Warnings"
-msgstr "Veri Kalitesi Uyarıları"
-
 #: R/benford.b.R
 msgid "Data range: {min} to {max}"
 msgstr "Veri aralığı: {min} ila {max}"
@@ -6561,10 +6499,6 @@ msgstr ""
 msgid "Data types plot"
 msgstr ""
 
-#: benford/results/dataWarning.title
-msgid "Data Validation"
-msgstr "Veri Doğrulama"
-
 #: R/outlierdetection.b.R
 msgid "Data validation passed. Analysis can proceed."
 msgstr "Veri doğrulama başarılı. Analiz devam edebilir."
@@ -6576,10 +6510,6 @@ msgstr "Veri Doğrulama Uyarısı"
 #: R/checkdata.b.R
 msgid "Data Variability"
 msgstr "Veri Değişkenliği"
-
-#: reportcat/results/dataWarnings.title
-msgid "Data Warnings"
-msgstr "Veri Uyarıları"
 
 #: R/crosstable.b.R
 msgid "Dataset contains no complete rows. Please check your data and filters."
@@ -6779,14 +6709,6 @@ msgstr "Yoğunluk"
 #: R/benford.b.R
 msgid "Departure detected"
 msgstr "Sapma tespit edildi"
-
-#: R/benford.b.R
-msgid ""
-"Departures reported below can therefore be large without indicating anything "
-"about how the data were recorded"
-msgstr ""
-"Aşağıda bildirilen sapmalar bu nedenle verilerin nasıl kaydedildiği hakkında "
-"hiçbir şey belirtmeksizin büyük olabilir"
 
 #: crosstable/ui[0][0].label
 msgid "Dependent Variables"
@@ -7592,7 +7514,6 @@ msgid "Equal-Tailed Interval method"
 msgstr "Eşit Kuyruklu Aralık yöntemi"
 
 #: R/dataquality.b.R
-#: crosstable/results/errorNotice.title
 msgid "Error"
 msgstr "Hata"
 
@@ -7809,15 +7730,6 @@ msgstr "Yorumlama örneği"
 #: R/chisqposttest.b.R
 msgid "Example Interpretation:"
 msgstr "Örnek Yorumlama:"
-
-#: R/benford.b.R
-msgid ""
-"Example valid data: multi-decade lab biomarker levels (e.g., troponin, PSA, "
-"CRP), cell counts, gene expression counts"
-msgstr ""
-"Örnek geçerli veriler: birden fazla büyüklük derecesini kapsayan laboratuvar "
-"biyobelirteç düzeyleri (örn. troponin, PSA, CRP), hücre sayımları, gen "
-"ekspresyon sayımları"
 
 #: R/dataquality.b.R
 msgid "Examples that are flagged:"
@@ -8224,10 +8136,6 @@ msgstr "Dolgu Değişkeni (GG Alluvial)"
 #: R/alluvial.b.R
 msgid "Fill Variable Not Found"
 msgstr "Dolgu Değişkeni Bulunamadı"
-
-#: R/benford.b.R
-msgid "Filter data:"
-msgstr "Verileri filtreleyin:"
 
 #: R/checkdata.b.R
 msgid "Final data quality decisions MUST incorporate:"
@@ -9379,14 +9287,6 @@ msgstr ""
 "tableone, gtsummary ve arsenal A'yı 15 (%30) olarak bildirir. Janitor "
 "Yüzdeyi %15, Geçerli Yüzdeyi %30 olarak bildirir. Eksiklik ayrıca gösterilir."
 
-#: R/benford.b.R
-msgid ""
-"If analyzing deltas/changes, use absolute values or analyze increases "
-"separately from decreases"
-msgstr ""
-"Farkları/değişimleri analiz ediyorsanız, mutlak değerleri kullanın veya "
-"artışları azalışlardan ayrı analiz edin"
-
 #: R/dataquality.b.R
 msgid "If different patients:"
 msgstr ""
@@ -9652,10 +9552,6 @@ msgstr "Yönergeler"
 msgid "Insufficient break points generated."
 msgstr "Yetersiz kesme noktası oluşturuldu."
 
-#: R/benford.b.R
-msgid "Insufficient Data"
-msgstr "Yetersiz Veri"
-
 #: R/checkdata.b.R
 msgid "Insufficient data (n < 4) for any outlier detection"
 msgstr "Herhangi bir aykırı değer tespiti için yetersiz veri (n < 4)"
@@ -9861,10 +9757,6 @@ msgstr ""
 #: R/tableone.b.R
 msgid "Invalid table style selected. Choose tableone, gtsummary, arsenal or janitor."
 msgstr "Geçersiz tablo stili. Tableone, gtsummary, arsenal veya janitor seçin."
-
-#: R/benford.b.R
-msgid "Invalid Values Detected"
-msgstr "Geçersiz Değerler Tespit Edildi"
 
 #: R/alluvial.b.R
 msgid "Invalid Weight Variable"
@@ -10293,10 +10185,6 @@ msgstr ""
 #: R/checkdata.b.R
 msgid "Limitations of this assessment"
 msgstr "Bu değerlendirmenin kısıtlılıkları"
-
-#: R/benford.b.R
-msgid "Limited Data Range"
-msgstr "Sınırlı Veri Aralığı"
 
 #: R/benford.b.R
 msgid "Limited evidence"
@@ -12323,13 +12211,13 @@ msgstr "Seçilen değişkenlerin hiçbirinde eksik değer yok."
 #: R/reportcat.b.R
 msgid ""
 "No missing values in the analyzed variable(s); however, {n} selected "
-"variables were 100.0% missing and were excluded (see Data Warnings)."
+"variables were 100.0% missing and were excluded."
 msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
 "No missing values in the analyzed variable(s); however, 1 selected variable "
-"was 100.0% missing and was excluded (see Data Warnings)."
+"was 100.0% missing and was excluded."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -13031,14 +12919,6 @@ msgstr "Klinik ceza puanı üzerine not"
 msgid "Note:"
 msgstr "Not:"
 
-#: R/benford.b.R
-msgid ""
-"Note: {nonpos} of those values are zero or negative, leaving {pos} strictly "
-"positive observations."
-msgstr ""
-"Not: Bu değerlerin {nonpos} tanesi sıfır veya negatiftir; geriye kesin "
-"olarak pozitif {pos} gözlem kalmaktadır."
-
 #: R/chisqposttest.b.R
 msgid "Note: %d cell(s) have expected counts < 5"
 msgstr "Not: %d hücrede beklenen sayılar < 5"
@@ -13064,14 +12944,6 @@ msgid ""
 "Note: Adjusted p-values are greater than or equal to raw p-values (capped at "
 "1)."
 msgstr ""
-
-#: R/benford.b.R
-msgid ""
-"Note: Ideally, 100-1000+ observations are recommended for reliable Benford's "
-"Law analysis."
-msgstr ""
-"Not: İdeal olarak, güvenilir Benford Yasası analizi için 100-1000+ gözlem "
-"önerilir."
 
 #: R/tableone.b.R
 msgid ""
@@ -13323,13 +13195,6 @@ msgstr ""
 "sayıları. Belirtildiğinde her satır gözlenen olgu sayısıyla bir kategori "
 "birleşimi olarak işlenir. Anket veya örnekleme ağırlıkları girmeyin: "
 "standart Pearson ki-kare testleri ağırlıksız olgu frekansları gerektirir."
-
-#: R/reportcat.b.R
-msgid ""
-"Observed level 'Inf' appeared alongside numeric-only levels in {vars}; if "
-"these originated from numeric infinity, recode non-finite values before "
-"summarizing."
-msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
@@ -14086,14 +13951,6 @@ msgstr "dışında veya açık dış kesme noktasında"
 msgid "outside the break points"
 msgstr "kesme noktalarının dışında"
 
-#: R/benford.b.R
-msgid ""
-"Over a narrow range the leading-digit frequencies are set by where the range "
-"starts and stops, not by Benford's Law"
-msgstr ""
-"Dar bir aralıkta baştaki basamak frekansları Benford Yasası tarafından "
-"değil, aralığın nerede başlayıp bittiği tarafından belirlenir"
-
 #: R/chisqposttest.b.R
 msgid "Over-represented"
 msgstr "Fazla temsil edilen"
@@ -14766,12 +14623,6 @@ msgid ""
 "verify accuracy"
 msgstr ""
 
-#: R/benford.b.R
-msgid "Please check your data for missing values or filtering issues."
-msgstr ""
-"Lütfen verilerinizi eksik değerler veya filtreleme sorunları açısından "
-"kontrol edin."
-
 #: R/tableone.b.R
 msgid "Please cite the packages and jamovi as referenced below."
 msgstr "Lütfen aşağıda belirtilen paketlere ve jamovi'ye atıf yapın."
@@ -14944,10 +14795,6 @@ msgstr "İstatistiksel modellemeye hazırlık"
 #: R/dataquality.b.R
 msgid "Primary recommendation:"
 msgstr ""
-
-#: R/benford.b.R
-msgid "Proceeding with analysis, but results should be interpreted with caution."
-msgstr "Analize devam ediliyor, ancak sonuçlar dikkatle yorumlanmalıdır."
 
 #: R/outlierdetection.b.R
 msgid "Processing Large Dataset"
@@ -15557,10 +15404,6 @@ msgstr ""
 #: R/dataquality.b.R
 msgid "Remove confirmed duplicates only:"
 msgstr ""
-
-#: R/benford.b.R
-msgid "Remove or exclude zero/negative values before analysis"
-msgstr "Analizden önce sıfır/negatif değerleri kaldırın veya hariç tutun"
 
 #: R/vartree.b.R
 msgid "Removing branches below certain conditions to simplify tree"
@@ -16316,10 +16159,6 @@ msgstr ""
 msgid "Select dependent variables (rows) - continuous or categorical measures."
 msgstr ""
 
-#: R/benford.b.R
-msgid "Select different variable:"
-msgstr "Farklı bir değişken seçin:"
-
 #: R/crosstable.b.R
 msgid "Select grouping variable (columns) - treatment groups, disease stages, etc."
 msgstr ""
@@ -16990,10 +16829,6 @@ msgstr "SMD"
 #: venn/options/edgeLineType/solid.title
 msgid "Solid"
 msgstr "Düz"
-
-#: R/benford.b.R
-msgid "Solutions:"
-msgstr "Çözümler:"
 
 #: R/agepyramid.b.R
 msgid "Some age bands hold very few observations"
@@ -19536,10 +19371,6 @@ msgstr ""
 "Bu analiz yalnızca tüm kohortu betimler. Grupları karşılaştırmaz; p-değeri, "
 "güven aralığı veya standartlaştırılmış ortalama farkı hesaplamaz."
 
-#: R/benford.b.R
-msgid "This analysis may not be meaningful because:"
-msgstr "Bu analiz şu nedenlerle anlamlı olmayabilir:"
-
 #: R/checkdata.b.R
 msgid ""
 "This analysis performs comprehensive quality assessment for single variables "
@@ -19941,10 +19772,6 @@ msgstr "Toplam ağırlık"
 #: R/alluvial.b.R
 msgid "Track progression through treatment stages"
 msgstr "Tedavi aşamaları boyunca ilerlemeyi izleyin"
-
-#: R/benford.b.R
-msgid "Transform data:"
-msgstr "Verileri dönüştürün:"
 
 #: R/checkdata.b.R
 msgid "Transformation trade-offs:"
@@ -20359,10 +20186,6 @@ msgstr ""
 msgid "Use a custom title for the plot."
 msgstr "Grafik için özel başlık kullan."
 
-#: R/benford.b.R
-msgid "Use a different variable with more observations"
-msgstr "Daha fazla gözleme sahip farklı bir değişken kullanın"
-
 #: R/checkdata.b.R
 msgid ""
 "Use as initial screening tool only; review component breakdown for specific "
@@ -20446,14 +20269,6 @@ msgstr ""
 #: R/checkdata.b.R
 msgid "Use this tool for initial automated screening"
 msgstr "Bu aracı ilk otomatik tarama için kullanın"
-
-#: R/benford.b.R
-msgid ""
-"Use variables that naturally vary widely (e.g., protein levels, gene "
-"expression, population counts)"
-msgstr ""
-"Doğal olarak geniş çapta değişen değişkenleri kullanın (örn. protein "
-"düzeyleri, gen ifadesi, popülasyon sayıları)"
 
 #: R/venn.b.R
 msgid ""
@@ -21273,12 +21088,6 @@ msgstr "Sabit değerlere sahip değişkenler (değişkenlik yok): {}"
 msgid "Variables with Missing"
 msgstr "Eksik Değer İçeren Değişkenler"
 
-#: R/reportcat.b.R
-msgid ""
-"Variables with no valid levels or all missing values were excluded from "
-"analysis: {vars}."
-msgstr ""
-
 #: R/crosstable.b.R
 msgid "Variables with no values were left out"
 msgstr "Değeri olmayan değişkenler hariç tutuldu"
@@ -21631,10 +21440,6 @@ msgstr "Kategorik verinin birden çok boyut boyunca akışını görselleştirin
 msgid "Waiting for a True Level"
 msgstr "Doğru düzey bekleniyor"
 
-#: R/reportcat.b.R
-msgid "Warning"
-msgstr "Uyarı"
-
 #: R/dataquality.b.R
 msgid "Warning:"
 msgstr "Uyarı:"
@@ -21642,10 +21447,6 @@ msgstr "Uyarı:"
 #: R/chisqposttest.b.R
 msgid "Warning: %.0f%% of cells have expected counts < 5"
 msgstr "Uyarı: Hücrelerin %%%.0f'inde beklenen sayılar < 5"
-
-#: R/benford.b.R
-msgid "Warning: Data spans less than two orders of magnitude."
-msgstr "Uyarı: Veriler iki büyüklük derecesinden daha azını kapsıyor."
 
 #: R/checkdata.b.R
 msgid ""
@@ -22263,14 +22064,6 @@ msgstr ""
 "sunulmaz. Çoklu test düzeltmesiyle ikili testler çalıştırmak için "
 "Bonferroni, Holm veya FDR seçin."
 
-#: R/benford.b.R
-msgid "Your data contains:"
-msgstr "Verileriniz şunları içerir:"
-
-#: R/benford.b.R
-msgid "Your data range: {min} to {max} ({decades} orders of magnitude)"
-msgstr "Veri aralığınız: {min} ila {max} ({decades} büyüklük derecesi)"
-
 #: checkdata/results/outliers.columns.title
 msgid "Z-Score"
 msgstr "Z-Puanı"
@@ -22821,3 +22614,11 @@ msgstr "Sıfır ağırlıklı satırlar dışlandı"
 #~ "Yalnızca %d çalışma ile testin istatistiksel gücü yetersizdir (genellikle en "
 #~ "az 10 gereklidir), bu nedenle anlamlı olmayan bir sonuç yayın yanlılığının "
 #~ "olmadığını kanıtlamaz."
+
+#: R/benford.b.R
+msgid "1 isolated value ({values}) lies far outside the rest and is set aside when the range is measured."
+msgstr "1 izole değer ({values}) diğerlerinin çok dışında kalıyor ve aralık ölçülürken dışarıda bırakılıyor."
+
+#: R/benford.b.R
+msgid "{k} isolated values ({values}) lie far outside the rest and are set aside when the range is measured."
+msgstr "{k} izole değer ({values}) diğerlerinin çok dışında kalıyor ve aralık ölçülürken dışarıda bırakılıyor."
