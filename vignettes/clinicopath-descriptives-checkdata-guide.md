@@ -1149,9 +1149,9 @@ Specific actions taken:
 
 ## Version History
 
-**Current Version: 0.0.31**
+**Current Version: 1.2.0**
 
-### Recent Improvements (v0.0.31)
+### Recent Improvements (v1.2.0)
 
 **Outlier Detection**:
 

@@ -1048,6 +1048,13 @@ msgstr ""
 
 #: R/categorize.b.R
 msgid ""
+"{var} (median {med}, range {lo} to {hi}) was categorized into {grp} using "
+"the {method} method across {obs} of {ntotal} total rows (break points: "
+"{breaks})."
+msgstr "{var} (medyan {med}, aralık {lo} - {hi}), toplam {ntotal} satırın {obs} üzerinde {method} yöntemiyle {grp} olarak kategorize edildi (kesim noktaları: {breaks})."
+
+#: R/categorize.b.R
+msgid ""
 "{var} (n = {n} non-missing; median {med}, range {lo} to {hi}) yielded no "
 "categorized observations under the {method} method with the current "
 "break-point or boundary settings."
@@ -1055,6 +1062,10 @@ msgstr ""
 "{var} (n = {n} eksik olmayan; medyan {med}, aralık {lo}–{hi}), mevcut kesme "
 "noktası veya sınır ayarlarıyla {method} yöntemi altında kategorize edilmiş "
 "gözlem üretmedi."
+
+#: R/crosstable.b.R
+msgid "{var} (n = {total} non-missing; {groups})"
+msgstr "{var} (n = {total} eksik olmayan; {groups})"
 
 #: R/summarydata.b.R
 msgid ""
@@ -1774,19 +1785,11 @@ msgstr ""
 msgid ""
 "<strong>About OPTICS Clustering:</strong> OPTICS treats outliers as points "
 "left unassigned to any density cluster (extractXi with minPts = 2 x "
-"variables). On unimodal data without distinct density valleys, or when "
-"outliers form a small group of their own, it can silently return zero "
-"outliers even when extreme values are present, while flagging boundary "
-"points erratically on clean data. Cross-check results against MCD or "
-"Mahalanobis distance."
-msgstr ""
-"<strong>OPTICS Kümeleme Hakkında:</strong> OPTICS, herhangi bir yoğunluk "
-"kümesine atanmamış noktaları aykırı değer olarak değerlendirir (minPts = 2 x "
-"değişken ile extractXi). Belirgin yoğunluk vadileri olmayan tek modlu "
-"verilerde veya aykırı değerler kendi küçük kümelerini oluşturduğunda, aşırı "
-"değerler mevcut olsa bile sessizce sıfır aykırı değer döndürebilir; temiz "
-"verilerde ise sınır noktalarını düzensiz biçimde işaretleyebilir. Sonuçları "
-"MCD veya Mahalanobis uzaklığı ile çapraz kontrol edin."
+"variables). When no steep density valleys are found, it can mark most or all "
+"observations as unassigned noise (or zero outliers depending on version), "
+"and small outlier clusters can go unflagged. Cross-check results against MCD "
+"or Mahalanobis distance."
+msgstr "<strong>OPTICS Kümeleme Hakkında:</strong> OPTICS, aykırı değerleri herhangi bir yoğunluk kümesine atanmamış noktalar olarak değerlendirir (minPts = 2 x değişken ile extractXi). Belirgin yoğunluk vadileri bulunmadığında gözlemlerin çoğunu veya tamamını atanmamış gürültü olarak işaretleyebilir (ya da sürüme bağlı olarak sıfır aykırı değer döndürebilir) ve küçük aykırı değer kümeleri işaretlenmeden kalabilir. Sonuçları MCD veya Mahalanobis mesafesi ile karşılaştırarak kontrol edin."
 
 #: R/outlierdetection.b.R
 msgid ""
@@ -2383,6 +2386,14 @@ msgstr ""
 "bir beklenti değildir. Verinin eşiğin öngördüğünden daha aşırı değerler "
 "taşıyıp taşımadığını tek başına gözlenen oran değil, bu iki sayı arasındaki "
 "karşılaştırma gösterir."
+
+#: R/outlierdetection.b.R
+msgid ""
+"<strong>OPTICS omitted (n ≤ 2p):</strong> OPTICS requires more than %d "
+"complete cases for %d variables (minPts = 2 x p), and only %d are available. "
+"OPTICS was omitted from this run because it would otherwise leave every "
+"point unassigned."
+msgstr "<strong>OPTICS atlandı (n ≤ 2p):</strong> OPTICS, %2$d değişken için %1$d değerinden fazla eksiksiz vaka gerektirir (minPts = 2 x p) ve yalnızca %3$d vaka mevcuttur. Aksi takdirde tüm noktaları atanmamış bırakacağı için OPTICS bu çalıştırmadan çıkarıldı."
 
 #: R/checkdata.b.R
 msgid ""
@@ -3966,14 +3977,6 @@ msgstr ""
 msgid "arsenal: Comprehensive tables with many options."
 msgstr "arsenal: Çok sayıda seçenek sunan kapsamlı tablolar."
 
-#: R/tableone.b.R
-msgid ""
-"arsenal: continuous variables as mean (SD) with the range; categorical "
-"variables as N (percent); missing counts on an N-Miss row."
-msgstr ""
-"arsenal: sürekli değişkenler ortalama (SS) ve aralık; kategorik değişkenler "
-"N (yüzde) olarak gösterilir. Eksik değer sayıları N-Miss satırında yer alır."
-
 #: R/reportcat.b.R
 msgid ""
 "As a convention, variables with more than 20 observed categories may benefit "
@@ -4745,6 +4748,10 @@ msgstr "kategorik"
 msgid "Categorical data assessment"
 msgstr "Kategorik veri değerlendirmesi"
 
+#: R/crosstable.b.R
+msgid "Categorical percentages use non-missing observations: {details}."
+msgstr "Kategorik yüzdeler eksik olmayan gözlemleri kullanır: {details}."
+
 #: R/agepyramid.b.R
 msgid "Categorical variable (typically binary: Male/Female)"
 msgstr "Kategorik değişken (genellikle iki düzeyli: Erkek/Kadın)"
@@ -4864,6 +4871,10 @@ msgstr "Kategori Dengesi: Ciddi dengesizlik tespit edildi"
 #: reportcat/results/frequencies.title
 msgid "Category Frequencies"
 msgstr "Kategori Frekansları"
+
+#: R/categorize.b.R
+msgid "Category frequencies (percentages of all {ntotal} rows) were {counts}."
+msgstr "Kategori frekansları (tüm {ntotal} satırın yüzdesi olarak) {counts} şeklindeydi."
 
 #: R/categorize.b.R
 msgid "Category frequencies were {counts}."
@@ -5210,19 +5221,14 @@ msgstr "Her değişken için 'doğru' düzeyi seçin (örn. 'Pozitif', 'Var', 'E
 
 #: tableone/options/sty.description.jamovi
 msgid ""
-"Choose the descriptive format. 'tableone' shows mean (SD), or median (Q1, "
-"Q3) when requested; 'gtsummary' shows median (Q1, Q3); 'arsenal' shows mean "
-"(SD) and range. 'janitor' tabulates categorical variables with at most 20 "
-"recorded categories and skips numeric measurements. Set numeric category "
-"codes to Nominal or Ordinal first. Unused factor levels are hidden in "
-"janitor; dichotomous gtsummary labels name the counted level."
-msgstr ""
-"Betimsel biçimi seçin. 'tableone' ortalama (SS) veya istendiğinde medyan "
-"(Q1, Q3); 'gtsummary' medyan (Q1, Q3); 'arsenal' ortalama (SS) ve aralık "
-"gösterir. 'janitor' en fazla 20 gözlenen kategorisi olan kategorik "
-"değişkenleri tablolar, sayısal ölçümleri atlar. Sayısal kategori kodlarını "
-"önce Nominal veya Ordinal yapın. Janitor kullanılmayan faktör düzeylerini "
-"gizler; gtsummary ikili değişken etiketlerinde sayılan düzeyi belirtir."
+"Choose the descriptive format. Standard medical format (t1) shows mean (SD), "
+"or median (Q1, Q3) when requested; Publication-ready descriptives (t2) shows "
+"median (Q1, Q3); Comprehensive descriptive table (t3) shows mean (SD) and "
+"range. Simple frequency tables (t4) tabulate categorical variables with at "
+"most 20 recorded categories and skip numeric measurements. Set numeric "
+"category codes to Nominal or Ordinal first. Unused factor levels are hidden "
+"in t4; dichotomous t2 labels name the counted level."
+msgstr "Tanımlayıcı biçimi seçin. Standart tıbbi biçim (t1), ortalama (SS) veya istendiğinde medyan (Q1, Q3) gösterir; Yayına hazır tanımlayıcılar (t2) medyan (Q1, Q3) gösterir; Kapsamlı tanımlayıcı tablo (t3) ortalama (SS) ve aralık gösterir. Basit frekans tabloları (t4), en fazla 20 kayıtlı kategoriye sahip kategorik değişkenleri tablolar ve sayısal ölçümleri atlar. Sayısal kategori kodlarını önce Nominal veya Ordinal olarak ayarlayın. Kullanılmayan faktör düzeyleri t4'te gizlenir; iki düzeyli t2 etiketleri sayılan düzeyi adlandırır."
 
 #: R/outlierdetection.b.R
 msgid ""
@@ -5866,6 +5872,13 @@ msgstr "Görsel inceleme olanaklarıyla kapsamlı veri kalitesi analizi"
 #: tableone/options/sty/t3.title
 msgid "Comprehensive descriptive table"
 msgstr "Kapsamlı tanımlayıcı tablo"
+
+#: R/tableone.b.R
+msgid ""
+"Comprehensive descriptive table (arsenal): continuous variables as mean (SD) "
+"with the range; categorical variables as N (percent); missing counts on an "
+"N-Miss row."
+msgstr "Kapsamlı tanımlayıcı tablo (arsenal): sürekli değişkenler aralıkla birlikte ortalama (SS) olarak; kategorik değişkenler N (yüzde) olarak; eksik sayımlar bir N-Miss satırında gösterilir."
 
 #: R/outlierdetection.b.R
 msgid "Comprehensive outlier detection using easystats performance package"
@@ -6604,8 +6617,8 @@ msgid "Critical value for significance:"
 msgstr "Anlamlılık için kritik değer:"
 
 #: R/chisqposttest.b.R
-msgid "Critical: %.0f%% of cells have expected counts < 1"
-msgstr "Kritik: Hücrelerin %%%.0f'inde beklenen sayılar < 1"
+msgid "Critical: %d of %d cells (%.1f%%) have expected counts < 1"
+msgstr "Kritik: %2$d hücrenin %1$d tanesinde (%3$.1f%%) beklenen sayım < 1"
 
 #: R/checkdata.b.R
 msgid ""
@@ -7915,19 +7928,6 @@ msgstr ""
 #: R/dataquality.b.R
 msgid "Enabled Analyses:"
 msgstr "Etkin analizler:"
-
-#: package/analyses/vartree.description
-#: vartree/options.description.main
-msgid ""
-"Enhanced function for generating comprehensive tree summaries of variables. "
-"Supports current CRAN vtree package with advanced styling, statistical "
-"summaries, and interpretation features. Consolidates functionality from "
-"legacy versions with modern vtree capabilities."
-msgstr ""
-"Değişkenlerin kapsamlı ağaç özetlerini oluşturmak için geliştirilmiş işlev. "
-"Güncel CRAN vtree paketini gelişmiş stil, istatistiksel özet ve yorumlama "
-"özellikleriyle destekler. Eski sürümlerin işlevselliğini modern vtree "
-"yetenekleriyle birleştirir."
 
 #: R/benford.b.R
 msgid ""
@@ -9260,27 +9260,17 @@ msgstr "Raporlar için kopyalamaya hazır cümleler oluşturun."
 #: crosstable/options.description.main
 msgid ""
 "Generate publication-ready cross tables comparing continuous and categorical "
-"variables across groups in six styles (gtsummary, arsenal, finalfit, NEJM, "
-"Lancet, and Hmisc) with style-appropriate hypothesis tests (chi-square, "
-"Fisher's exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based F), "
-"optional multiple-testing correction in gtsummary (Bonferroni, Holm, "
-"Benjamini-Hochberg, Benjamini-Yekutieli), unweighted two-group standardized "
-"mean differences, plain-language summaries, and data-quality warnings. Runs "
-"unweighted per row assuming independent observations (dataset weights are "
-"not applied; clustered multi-core or repeated-measure data require "
-"patient-level aggregation or mixed-effects models)."
-msgstr ""
-"Sürekli ve kategorik değişkenleri gruplar arasında karşılaştıran, yayına "
-"hazır çapraz tabloları altı stilde (gtsummary, arsenal, finalfit, NEJM, "
-"Lancet ve Hmisc) oluşturur. Stile uygun hipotez testleri (ki-kare, Fisher "
-"kesin testi, ANOVA, Kruskal-Wallis, Wilcoxon sıra toplamı ve sıralamaya "
-"dayalı F testi), gtsummary'de isteğe bağlı çoklu test düzeltmesi "
-"(Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli), iki grup için "
-"ağırlıklandırılmamış standartlaştırılmış ortalama farkları, sade dille "
-"yazılmış özetler ve veri kalitesi uyarıları sunar. Her satır bağımsız bir "
-"gözlem kabul edilir ve veri kümesi ağırlıkları uygulanmaz. Kümelenmiş çoklu "
-"kor veya tekrarlı ölçüm verileri için hasta düzeyinde birleştirme ya da "
-"karma etkili modeller gerekir."
+"variables across groups in six styles (Comprehensive comparison, Clinical "
+"summary, Publication-ready, NEJM, Lancet, and hmisc) with style-appropriate "
+"hypothesis tests (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis, "
+"Wilcoxon rank-sum, and rank-based F), optional multiple-testing correction "
+"in Publication-ready style (Bonferroni, Holm, Benjamini-Hochberg, "
+"Benjamini-Yekutieli), unweighted two-group standardized mean differences, "
+"plain-language summaries, and data-quality warnings. Runs unweighted per row "
+"assuming independent observations (dataset weights are not applied; "
+"clustered multi-core or repeated-measure data require patient-level "
+"aggregation or mixed-effects models)."
+msgstr "Gruplar arasında sürekli ve kategorik değişkenleri altı stilde (Kapsamlı karşılaştırma, Klinik özet, Yayına hazır, NEJM, Lancet ve hmisc), stile uygun hipotez testleri (ki-kare, Fisher's exact, ANOVA, Kruskal-Wallis, Wilcoxon sıra toplamı ve sıra tabanlı F), Yayına hazır stilde isteğe bağlı çoklu test düzeltmesi (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli), ağırlıksız iki gruplu standartlaştırılmış ortalama farkları, sade dil özetleri ve veri kalitesi uyarılarıyla karşılaştıran yayına hazır çapraz tablolar oluşturun. Bağımsız gözlemler varsayarak satır başına ağırlıksız çalışır (veri seti ağırlıkları uygulanmaz; kümelenmiş çoklu çekirdek veya tekrarlı ölçüm verileri hasta düzeyinde birleştirme veya karma etkili modeller gerektirir)."
 
 #: package/analyses/summarydata.description
 #: summarydata/options.description.main
@@ -9327,6 +9317,16 @@ msgid ""
 msgstr ""
 "Tamlık, aykırı değer yaygınlığı, değişkenlik, klinik makullük kontrolleri ve "
 "tam örneklem büyüklüğüne dayalı sezgisel birleşik puan (0-100) üretir"
+
+#: package/analyses/vartree.description
+#: vartree/options.description.main
+msgid ""
+"Generates hierarchical variable trees summarizing counts, percentages, "
+"optional continuous variable summaries (mean/SD or median/IQR), and ordered "
+"pattern or sequence tables across categorical variables. Supports pruning "
+"small subgroups, following or pruning below specific levels, reference-level "
+"percentages, and plain-language interpretation."
+msgstr "Kategorik değişkenler genelinde sayımları, yüzdeleri, isteğe bağlı sürekli değişken özetlerini (ortalama/SS veya medyan/IQR) ve sıralı örüntü veya dizi tablolarını özetleyen hiyerarşik değişken ağaçları oluşturur. Küçük alt grupları budamayı, belirli düzeylerin altını izlemeyi veya budamayı, referans düzeyi yüzdelerini ve sade dil yorumlamayı destekler."
 
 #: R/reportcat.b.R
 msgid "Generating descriptive statistics for pathology or clinical reports"
@@ -9448,21 +9448,6 @@ msgstr "Gruplama Değişkeni"
 #: R/crosstable.b.R
 msgid "Grouping variable also selected as a dependent variable"
 msgstr "Gruplama değişkeni bağımlı değişken olarak da seçildi"
-
-#: R/tableone.b.R
-msgid ""
-"gtsummary: continuous variables as median (Q1, Q3) using type-2 quartiles "
-"and adaptive precision; categorical variables as N (percent); missing counts "
-"on an Unknown row. Dichotomous row labels name the counted level, such as "
-"TRUE, 1 or yes. Because tableone uses type-7 and gtsummary uses type-2 "
-"quartiles, small-sample quartiles can differ slightly between styles."
-msgstr ""
-"gtsummary: sürekli değişkenler tip-2 çeyreklikleri ve uyarlamalı "
-"hassasiyetle medyan (Q1, Q3); kategorik değişkenler N (yüzde) olarak "
-"gösterilir. Eksik sayıları Unknown satırında yer alır. İkili değişken satır "
-"etiketleri TRUE, 1 veya yes gibi sayılan düzeyi belirtir. tableone tip-7, "
-"gtsummary ise tip-2 çeyreklikleri kullandığından küçük örneklemlerde "
-"çeyreklikler stiller arasında hafifçe farklılık gösterebilir."
 
 #: R/crosstable.b.R
 msgid ""
@@ -10356,8 +10341,12 @@ msgid "Invalid table style selected."
 msgstr "Geçersiz bir tablo stili seçildi."
 
 #: R/tableone.b.R
-msgid "Invalid table style selected. Choose tableone, gtsummary, arsenal or janitor."
-msgstr "Geçersiz tablo stili. Tableone, gtsummary, arsenal veya janitor seçin."
+msgid ""
+"Invalid table style selected. Choose t1 (Standard medical format / "
+"tableone), t2 (Publication-ready descriptives / gtsummary), t3 "
+"(Comprehensive descriptive table / arsenal), or t4 (Simple frequency tables "
+"/ janitor)."
+msgstr "Geçersiz tablo stili seçildi. t1 (Standart tıbbi biçim / tableone), t2 (Yayına hazır tanımlayıcılar / gtsummary), t3 (Kapsamlı tanımlayıcı tablo / arsenal) veya t4 (Basit frekans tabloları / janitor) seçin."
 
 #: R/alluvial.b.R
 msgid "Invalid Weight Variable"
@@ -10475,36 +10464,6 @@ msgstr "Belirlenen sorunlar:"
 #: alluvial/options/themeStyle/jamovi.title
 msgid "jamovi (follow global)"
 msgstr "jamovi (genel ayarı izle)"
-
-#: R/tableone.b.R
-msgid ""
-"Janitor tabulates categorical, ordinal, text and logical variables with at "
-"most 20 recorded categories. Numeric measurements are not converted to "
-"categories automatically. Use another style for measurements; set numeric "
-"category codes to Nominal or Ordinal in jamovi, or convert them with "
-"factor() in R. Omitted variables do not enter missing-value exclusion or the "
-"analysis summary."
-msgstr ""
-"Janitor en fazla 20 gözlenen kategorisi olan kategorik, ordinal, metin ve "
-"mantıksal değişkenleri tablolar. Sayısal ölçümler otomatik olarak kategoriye "
-"dönüştürülmez. Ölçümler için başka bir stil kullanın; sayısal kategori "
-"kodlarını jamovi'de Nominal veya Ordinal yapın ya da R'de factor() ile "
-"dönüştürün. Atlanan değişkenler eksik değer dışlamaya veya analiz özetine "
-"girmez."
-
-#: R/tableone.b.R
-msgid ""
-"janitor: counts and percentages for categorical, ordinal, text and logical "
-"variables with at most 20 recorded categories. Unused factor levels are not "
-"displayed. Numeric measurements are skipped; convert numeric category codes "
-"to factors explicitly. Percent uses all cases; Valid Percent uses recorded "
-"cases."
-msgstr ""
-"janitor: en fazla 20 gözlenen kategorisi olan kategorik, ordinal, metin ve "
-"mantıksal değişkenler için sayı ve yüzdeler. Kullanılmayan faktör düzeyleri "
-"gösterilmez. Sayısal ölçümler atlanır; sayısal kategori kodlarını açıkça "
-"faktöre dönüştürün. Yüzde tüm olguları, Geçerli Yüzde değeri kaydedilmiş "
-"olguları kullanır."
 
 #: R/dataquality.b.R
 msgid ""
@@ -12893,6 +12852,12 @@ msgstr ""
 "{needed} gözlem gerekir veya çok daha azına ihtiyaç duyan 1 basamaklı "
 "analize geçin."
 
+#: R/vartree.b.R
+msgid ""
+"No displayed nodes met the minimum-size threshold, so no continuous "
+"summaries are shown in the tree"
+msgstr "Görüntülenen hiçbir düğüm minimum boyut eşiğini karşılamadığı için ağaçta sürekli değişken özeti gösterilmiyor"
+
 #: R/checkdata.b.R
 msgid "No duplicate values found among complete observations."
 msgstr "Tam gözlemler arasında yinelenen değer bulunamadı."
@@ -12953,6 +12918,12 @@ msgstr "Seçilen kümelerden kesişim oluşturulamadı."
 #: R/dataquality.b.R
 msgid "No issues were flagged by the checks that were run. However, always:"
 msgstr "Uygulanan kontrollerde sorun saptanmadı. Yine de her zaman:"
+
+#: R/vartree.b.R
+msgid ""
+"No leaf nodes met the minimum-size threshold, so no continuous summaries "
+"were displayed."
+msgstr "Hiçbir yaprak düğüm minimum boyut eşiğini karşılamadığı için sürekli değişken özeti görüntülenmedi."
 
 #: R/crosstable.b.R
 msgid "No level of it has any rows left."
@@ -13144,11 +13115,10 @@ msgstr "Bu değişken için aşağıda hiçbir sonuç üretilmedi."
 
 #: R/tableone.b.R
 msgid ""
-"No selected categorical variable could be tabulated. Choose the tableone, "
-"gtsummary or arsenal style for numeric measurements."
-msgstr ""
-"Seçilen kategorik değişkenlerden hiçbiri tablolanamadı. Sayısal ölçümler "
-"için tableone, gtsummary veya arsenal stilini seçin."
+"No selected categorical variable could be tabulated. Choose Standard medical "
+"format, Publication-ready descriptives, or Comprehensive descriptive table "
+"for numeric measurements."
+msgstr "Seçilen hiçbir kategorik değişken tabloya dökülemedi. Sayısal ölçümler için Standart tıbbi biçim, Yayına hazır tanımlayıcılar veya Kapsamlı tanımlayıcı tablo seçin."
 
 #: R/tableone.b.R
 msgid ""
@@ -14289,6 +14259,15 @@ msgstr "dbscan gerektiren OPTICS kümeleme ve yerel aykırı değer faktörü"
 msgid "OPTICS clustering method"
 msgstr "OPTICS kümeleme yöntemi"
 
+#: R/outlierdetection.b.R
+msgid ""
+"OPTICS clustering requires more observations than twice the number of "
+"variables (more than {minN} complete cases for {p} variables), because "
+"minPts is set to 2 x p. With {n} complete cases, no density cluster can "
+"form. Select fewer variables, provide more observations, or choose "
+"Mahalanobis distance or MCD instead."
+msgstr "OPTICS kümeleme, minPts = 2 x p olarak ayarlandığından değişken sayısının iki katından fazla gözlem gerektirir ({p} değişken için {minN} değerinden fazla eksiksiz vaka). {n} eksiksiz vaka ile hiçbir yoğunluk kümesi oluşamaz. Daha az değişken seçin, daha fazla gözlem sağlayın veya bunun yerine Mahalanobis mesafesi ya da MCD seçin."
+
 #: R/summarydata.b.R
 msgid "Optional normality testing and distribution diagnostics"
 msgstr "İsteğe bağlı normallik testi ve dağılım tanıları"
@@ -14511,25 +14490,6 @@ msgstr "Aykırı değer tespiti hiçbir sonuç döndürmedi"
 #: outlierdetection/results/outlier_summary.title
 msgid "Outlier Detection Summary"
 msgstr "Aykırı Değer Saptama Özeti"
-
-#: package/analyses/outlierdetection.description
-#: outlierdetection/options.description.main
-msgid ""
-"Outlier detection using multiple statistical methods from the easystats "
-"performance package. This module provides comprehensive outlier detection "
-"through univariate methods (Z-scores, IQR, confidence intervals), "
-"multivariate methods (Mahalanobis distance, MCD, OPTICS, LOF), and composite "
-"scoring across multiple algorithms. Complements existing data quality "
-"assessment modules with state-of-the-art outlier detection capabilities. "
-"Perfect for clinical research data quality control and preprocessing."
-msgstr ""
-"easystats performance paketindeki çoklu istatistiksel yöntemlerle aykırı "
-"değer tespiti. Bu modül tek değişkenli yöntemler (Z-puanları, IQR, güven "
-"aralıkları), çok değişkenli yöntemler (Mahalanobis uzaklığı, MCD, OPTICS, "
-"LOF) ve birden fazla algoritma üzerinden bileşik puanlama ile kapsamlı "
-"aykırı değer tespiti sunar. Mevcut veri kalitesi değerlendirme modüllerini "
-"güncel aykırı değer tespit yetenekleriyle tamamlar. Klinik araştırma veri "
-"kalite kontrolü ve ön işlemesi için idealdir."
 
 #: R/checkdata.b.R
 msgid "Outlier Detection:"
@@ -15786,6 +15746,16 @@ msgstr "Yayına hazır"
 msgid "Publication-ready descriptives"
 msgstr "Yayına hazır tanımlayıcılar"
 
+#: R/tableone.b.R
+msgid ""
+"Publication-ready descriptives (gtsummary): continuous variables as median "
+"(Q1, Q3) using type-2 quartiles and adaptive precision; categorical "
+"variables as N (percent); missing counts on an Unknown row. Dichotomous row "
+"labels name the counted level, such as TRUE, 1 or yes. Because tableone uses "
+"type-7 and gtsummary uses type-2 quartiles, small-sample quartiles can "
+"differ slightly between styles."
+msgstr "Yayına hazır tanımlayıcılar (gtsummary): sürekli değişkenler tip-2 çeyreklikler ve uyarlanabilir hassasiyetle medyan (Q1, Q3) olarak; kategorik değişkenler N (yüzde) olarak; eksik sayımlar Unknown satırında gösterilir. İki düzeyli satır etiketleri TRUE, 1 veya yes gibi sayılan düzeyi adlandırır. tableone tip-7 ve gtsummary tip-2 çeyreklik kullandığından, küçük örneklem çeyreklikleri stiller arasında hafifçe farklılık gösterebilir."
+
 #: venn/options/colorPalette/PuBu.title
 msgid "Purple-Blue (Sequential)"
 msgstr "Mor-mavi (ardışık)"
@@ -16134,13 +16104,10 @@ msgstr ""
 "biri kullanıldığında tablolar tohumu belirtir. Bir sonucun yeniden "
 "örneklemeye ne kadar bağlı olduğunu görmek için değiştirin."
 
+#: R/chisqposttest.b.R
 #: R/outlierdetection.b.R
 msgid "Random seed must be a finite integer between 1 and 2147483647."
 msgstr "Rastgele tohum 1 ile 2147483647 arasında sonlu bir tam sayı olmalıdır."
-
-#: R/chisqposttest.b.R
-msgid "Random seed must be a finite integer of at least 1."
-msgstr "Rastgele tohum en az 1 olan sonlu bir tam sayı olmalıdır."
 
 #: R/categorize.b.R
 msgid "Random seed must be a finite integer."
@@ -17065,6 +17032,18 @@ msgstr "{method} puanı"
 msgid "Scoring breakdown"
 msgstr "Puanlama dökümü"
 
+#: package/analyses/outlierdetection.description
+#: outlierdetection/options.description.main
+msgid ""
+"Screen continuous variables for univariate, multivariate, and composite "
+"outliers using standard and robust Z-scores (MAD), IQR fences, interval "
+"cut-offs (ETI and HDI), classical and robust Mahalanobis distance (OGK), "
+"minimum covariance determinant (MCD), invariant coordinate selection (ICS), "
+"OPTICS, and local outlier factor (LOF). Combines methods through composite "
+"voting and reports flagged observations, diagnostic plots, and row-aligned "
+"exclusion flags or scores."
+msgstr "Sürekli değişkenleri standart ve dayanıklı Z-skorları (MAD), IQR sınırları, aralık kesimleri (ETI ve HDI), klasik ve dayanıklı Mahalanobis mesafesi (OGK), minimum kovaryans determinantı (MCD), değişmez koordinat seçimi (ICS), OPTICS ve yerel aykırılık faktörü (LOF) kullanarak tek değişkenli, çok değişkenli ve bileşik aykırı değerler açısından tarayın. Yöntemleri bileşik oylamayla birleştirir ve işaretlenen gözlemleri, tanı grafiklerini ve satır hizalı dışlama bayraklarını veya skorlarını raporlar."
+
 #: R/dataquality.b.R
 msgid "Screen for outliers that may influence results"
 msgstr "Sonuçları etkileyebilecek aykırı değerleri tarayın"
@@ -17752,6 +17731,25 @@ msgstr "Medyanda basit ikiye bölme (dikotomi)"
 msgid "Simple frequency tables"
 msgstr "Basit frekans tabloları"
 
+#: R/tableone.b.R
+msgid ""
+"Simple frequency tables (janitor) tabulate categorical, ordinal, text and "
+"logical variables with at most 20 recorded categories. Numeric measurements "
+"are not converted to categories automatically. Use another style for "
+"measurements; set numeric category codes to Nominal or Ordinal in jamovi, or "
+"convert them with factor() in R. Omitted variables do not enter "
+"missing-value exclusion or the analysis summary."
+msgstr "Basit frekans tabloları (janitor), en fazla 20 kayıtlı kategoriye sahip kategorik, sıralı, metin ve mantıksal değişkenleri tablolar. Sayısal ölçümler otomatik olarak kategorilere dönüştürülmez. Ölçümler için başka bir stil kullanın; sayısal kategori kodlarını jamovi'de Nominal veya Ordinal olarak ayarlayın ya da R'de factor() ile dönüştürün. Dışarıda bırakılan değişkenler eksik değer dışlamasına veya analiz özetine girmez."
+
+#: R/tableone.b.R
+msgid ""
+"Simple frequency tables (janitor): counts and percentages for categorical, "
+"ordinal, text and logical variables with at most 20 recorded categories. "
+"Unused factor levels are not displayed. Numeric measurements are skipped; "
+"convert numeric category codes to factors explicitly. Percent uses all "
+"cases; Valid Percent uses recorded cases."
+msgstr "Basit frekans tabloları (janitor): en fazla 20 kayıtlı kategoriye sahip kategorik, sıralı, metin ve mantıksal değişkenler için sayımlar ve yüzdeler. Kullanılmayan faktör düzeyleri gösterilmez. Sayısal ölçümler atlanır; sayısal kategori kodlarını açıkça faktöre dönüştürün. Yüzde tüm vakaları; Geçerli Yüzde kayıtlı vakaları kullanır."
+
 #: alluvial/options/curveType/sine.title
 msgid "Sine"
 msgstr "Sinüs"
@@ -18108,6 +18106,15 @@ msgstr "Standart Sapma (SS)"
 #: tableone/options/sty/t1.title
 msgid "Standard medical format"
 msgstr "Standart tıbbi format"
+
+#: R/tableone.b.R
+msgid ""
+"Standard medical format (tableone): continuous variables as mean (SD), or "
+"median (Q1, Q3) using R type-7 quartiles when requested (row header prints "
+"IQR for the quartile pair); categorical variables as N (percent). "
+"Missingness is shown as a percentage column. Only the second level of a "
+"binary factor is displayed, with that level named."
+msgstr "Standart tıbbi biçim (tableone): sürekli değişkenler ortalama (SS) veya istendiğinde R tip-7 çeyreklikleriyle medyan (Q1, Q3) olarak (çeyreklik çifti için satır başlığı IQR yazar); kategorik değişkenler N (yüzde) olarak gösterilir. Eksiklik yüzde sütunu olarak gösterilir. İkili faktörün yalnızca ikinci düzeyi, o düzeyin adıyla birlikte görüntülenir."
 
 #: R/outlierdetection.b.R
 msgid "standard statistical methods"
@@ -18715,20 +18722,6 @@ msgstr "Kullanılabilir tablo stilleri:"
 #: R/agepyramid.b.R
 msgid "Table with counts and percentages"
 msgstr "Sayı ve yüzdeleri içeren tablo"
-
-#: R/tableone.b.R
-msgid ""
-"tableone: continuous variables as mean (SD), or median (Q1, Q3) using R "
-"type-7 quartiles when requested (row header prints IQR for the quartile "
-"pair); categorical variables as N (percent). Missingness is shown as a "
-"percentage column. Only the second level of a binary factor is displayed, "
-"with that level named."
-msgstr ""
-"tableone: sürekli değişkenler ortalama (SS) veya istendiğinde R tip-7 "
-"çeyreklikleriyle medyan (Q1, Q3) (satır başlığı çeyreklik çifti için IQR "
-"yazar); kategorik değişkenler N (yüzde) olarak gösterilir. Eksiklik bir "
-"yüzde sütununda gösterilir. İkili faktörün yalnızca ikinci düzeyi, düzey "
-"adıyla birlikte gösterilir."
 
 #: R/agepyramid.b.R
 msgid "Technical detail: {message}"
@@ -21320,6 +21313,14 @@ msgstr "Belirlenemedi"
 
 #: R/crosstable.b.R
 msgid ""
+"Unequal group variances in %s (one group has zero variance while another "
+"varies). The %s style uses pooled-variance ANOVA when Mean (SD) is selected, "
+"which assumes equal variances and can inflate false-positive rates; consider "
+"switching to Median (Q1, Q3) (Kruskal-Wallis) or using gtsummary."
+msgstr "%1$s içinde eşit olmayan grup varyansları (bir grubun varyansı sıfırken diğeri değişkenlik gösteriyor). %2$s stili, Ortalama (SS) seçildiğinde eşit varyans varsayan ve yanlış pozitif oranlarını şişirebilen birleştirilmiş varyans ANOVA'sı kullanır; Medyan (Q1, Q3) (Kruskal-Wallis) seçeneğine geçmeyi veya gtsummary kullanmayı değerlendirin."
+
+#: R/crosstable.b.R
+msgid ""
 "Unequal group variances in %s (SD ratio = %.1f). The %s style uses "
 "pooled-variance ANOVA when Mean (SD) is selected, which assumes equal "
 "variances and can inflate false-positive rates substantially when the "
@@ -22505,6 +22506,12 @@ msgstr "Etkilenen değişkenler:"
 msgid "Variables are categorical with clearly defined 'true' levels"
 msgstr "Değişkenler açıkça tanımlanmış 'doğru' düzeylere sahip kategoriktir"
 
+#: R/outlierdetection.b.R
+msgid ""
+"Variables are collinear (singular covariance matrix), so Robust Mahalanobis "
+"distance (OGK) cannot be computed."
+msgstr "Değişkenler çoklu doğrusal bağımlı (tekil kovaryans matrisi) olduğundan Dayanıklı Mahalanobis mesafesi (OGK) hesaplanamaz."
+
 #: R/dataquality.b.R
 msgid "Variables exceeding {threshold}% missing:"
 msgstr "Eksik veri oranı %{threshold} eşiğini aşan değişkenler:"
@@ -22926,6 +22933,16 @@ msgstr "Kategorik değişkenlerin örtüşmelerini ve kesişimlerini görselleş
 msgid "Visualize the flow of categorical data across multiple dimensions."
 msgstr "Kategorik verinin birden çok boyut boyunca akışını görselleştirin."
 
+#: package/analyses/venn.description
+#: venn/options.description.main
+msgid ""
+"Visualizes set overlaps across two to seven categorical variables using "
+"classic and advanced Venn diagrams and UpSet plots (UpSetR and "
+"ComplexUpset). Reports per-set positive counts, inclusive and exclusive "
+"intersection tables, case-level membership patterns, and optional saved "
+"membership group assignments."
+msgstr "Klasik ve gelişmiş Venn diyagramları ile UpSet grafikleri (UpSetR ve ComplexUpset) kullanarak iki ila yedi kategorik değişken arasındaki küme örtüşmelerini görselleştirir. Küme başına pozitif sayımları, kapsayıcı ve dışlayıcı kesişim tablolarını, vaka düzeyinde üyelik örüntülerini ve isteğe bağlı kaydedilmiş üyelik grubu atamalarını raporlar."
+
 #: R/venn.b.R
 msgid "Waiting for a True Level"
 msgstr "Doğru düzey bekleniyor"
@@ -23008,7 +23025,6 @@ msgstr "Ağırlık Değişkeni Yeniden Kullanıldı"
 msgid "Weighting:"
 msgstr "Ağırlıklandırma:"
 
-#: R/agepyramid.b.R
 #: R/reportcat.b.R
 msgid ""
 "Weights must be finite and non-negative. Check the weight variable for "
@@ -23016,6 +23032,12 @@ msgid ""
 msgstr ""
 "Ağırlıklar sonlu ve negatif olmayan değerler olmalıdır. Negatif veya sonsuz "
 "değerler için ağırlık değişkenini kontrol edin."
+
+#: R/agepyramid.b.R
+msgid ""
+"Weights must be finite and non-negative. Check the weight variable for "
+"negative, infinite, or NaN values."
+msgstr "Ağırlıklar sonlu ve negatif olmayan değerler olmalıdır. Ağırlık değişkenini negatif, sonsuz veya NaN değerler açısından kontrol edin."
 
 #: R/alluvial.b.R
 msgid "Weights must be finite numeric values or missing."

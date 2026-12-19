@@ -48,7 +48,7 @@ assessment only when their cut-offs exceed sampling noise. A departure does
 not identify a cause.
 }
 \examples{
-\dontrun{
+\donttest{
 # Example screen on 300 positive survival times in months.
 # Follow-up limits and rounding can influence the leading digits.
 data("sarcoma_ihc_data", package = "ClinicoPathDescriptives")

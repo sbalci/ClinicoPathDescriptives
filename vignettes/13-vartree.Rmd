@@ -1,0 +1,105 @@
+---
+title: "Hierarchical Variable Trees"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Hierarchical Variable Trees}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+## Overview
+
+`vartree()` creates hierarchical variable trees summarizing subgroup counts,
+percentages, optional continuous variable summaries (mean/SD or median/IQR), and
+ordered pattern or sequence tables across categorical variables.
+
+Because `percvarLevel`, `pruneLevel1`, `pruneLevel2`, `followLevel1`, and
+`followLevel2` are jamovi `Level` options (which never have schema defaults),
+always pass `NULL` explicitly for any level option whose parent variable is not
+used when calling `vartree()` from R.
+
+## Loading the Example Data
+
+```{r load-data}
+library(ClinicoPathDescriptives)
+data("histopathology", package = "ClinicoPathDescriptives")
+```
+
+## Basic Hierarchical Tree
+
+```{r basic}
+res_basic <- vartree(
+  data = histopathology,
+  vars = c("Grade_Level", "Sex"),
+  style = "default",
+  showInterpretation = TRUE,
+  percvarLevel = NULL,
+  pruneLevel1 = NULL,
+  pruneLevel2 = NULL,
+  followLevel1 = NULL,
+  followLevel2 = NULL
+)
+
+res_basic$reportSentence
+```
+
+## Continuous Variable Summaries Inside Nodes
+
+You can display mean/SD or median/IQR for a continuous variable at all nodes or
+at leaf nodes only.
+
+```{r summaryvar}
+res_sum <- vartree(
+  data = histopathology,
+  vars = c("Group", "Grade_Level"),
+  summaryvar = "Age",
+  summarystat = "medianiqr",
+  summarylocation = "allnodes",
+  style = "clean",
+  showInterpretation = TRUE,
+  percvarLevel = NULL,
+  pruneLevel1 = NULL,
+  pruneLevel2 = NULL,
+  followLevel1 = NULL,
+  followLevel2 = NULL
+)
+
+res_sum$reportSentence
+```
+
+## Pattern Table View
+
+Enable both `pattern = TRUE` and `ptable = TRUE` to inspect every unique
+ordered combination of the selected variables in a structured jamovi table.
+
+```{r pattern}
+res_pat <- vartree(
+  data = histopathology,
+  vars = c("Sex", "LVI", "PNI"),
+  pattern = TRUE,
+  ptable = TRUE,
+  percvarLevel = NULL,
+  pruneLevel1 = NULL,
+  pruneLevel2 = NULL,
+  followLevel1 = NULL,
+  followLevel2 = NULL
+)
+
+res_pat$text2
+```
+
+## Pruning Small Subgroups
+
+Set `useprunesmaller = TRUE` and `prunesmaller` to hide subgroups below a chosen
+count threshold. When `summaryvar` is set to leaf-only and pruning removes every
+leaf node, the report sentence and interpretation explicitly disclose that no
+continuous summaries were displayed.

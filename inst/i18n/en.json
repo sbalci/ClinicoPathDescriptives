@@ -448,7 +448,13 @@
             "{var} (median {med}, range {lo} to {hi}) was categorized into {grp} using the {method} method across {obs} (break points: {breaks}).": [
                 ""
             ],
+            "{var} (median {med}, range {lo} to {hi}) was categorized into {grp} using the {method} method across {obs} of {ntotal} total rows (break points: {breaks}).": [
+                ""
+            ],
             "{var} (n = {n} non-missing; median {med}, range {lo} to {hi}) yielded no categorized observations under the {method} method with the current break-point or boundary settings.": [
+                ""
+            ],
+            "{var} (n = {total} non-missing; {groups})": [
                 ""
             ],
             "{variable} has {missing} missing values among {total} records ({percent}%); estimates use the {available} available observations and may not represent the full dataset. Review the missing-data mechanism before interpretation.": [
@@ -727,7 +733,7 @@
             "<strong>About Minimum Covariance Determinant (MCD):</strong> the underlying implementation fits the covariance to a 75% central subset (MASS::cov.mcd), so it resists masking up to roughly a quarter of the sample rather than half. In moderate samples (e.g., n = 200), its asymptotic chi-square cut-off is moderately liberal on clean normal data (roughly 2-3 times the nominal 0.1% rate).": [
                 ""
             ],
-            "<strong>About OPTICS Clustering:</strong> OPTICS treats outliers as points left unassigned to any density cluster (extractXi with minPts = 2 x variables). On unimodal data without distinct density valleys, or when outliers form a small group of their own, it can silently return zero outliers even when extreme values are present, while flagging boundary points erratically on clean data. Cross-check results against MCD or Mahalanobis distance.": [
+            "<strong>About OPTICS Clustering:</strong> OPTICS treats outliers as points left unassigned to any density cluster (extractXi with minPts = 2 x variables). When no steep density valleys are found, it can mark most or all observations as unassigned noise (or zero outliers depending on version), and small outlier clusters can go unflagged. Cross-check results against MCD or Mahalanobis distance.": [
                 ""
             ],
             "<strong>About Robust Mahalanobis Distance (OGK):</strong> this method computes Orthogonalized Gnanadesikan-Kettenring (OGK) distances (Maronna & Zamar, 2002) on standardized singular vectors against a chi-square cut-off, without a tail-truncation consistency correction. On clean multivariate normal data it flags more false positives than classical Mahalanobis distance (roughly 6-7 times the nominal 0.1% rate at n = 200) and is not invariant to general linear transformations. Cross-check flagged observations with MCD or classical Mahalanobis distance.": [
@@ -926,6 +932,9 @@
                 ""
             ],
             "<strong>Observed vs expected:</strong> {exclusionRate}% of the observations analyzed were flagged. At the threshold in force ({v1}), a large sample from a normal distribution would produce about {v2}% flags across {data} variable(s), assuming independent variables. Correlation changes this benchmark; it is not a calibrated expectation for dependent variables. The comparison between those two numbers, not the observed rate on its own, is what indicates whether the data carry more extreme values than the threshold anticipates.": [
+                ""
+            ],
+            "<strong>OPTICS omitted (n ≤ 2p):</strong> OPTICS requires more than %d complete cases for %d variables (minPts = 2 x p), and only %d are available. OPTICS was omitted from this run because it would otherwise leave every point unassigned.": [
                 ""
             ],
             "<strong>Outlier Analysis:</strong> Consensus-based detection ({ge}2 of 3 methods: Z-score |z|>3, IQR 1.5{times}rule, Modified Z-score |M|>3.5)": [
@@ -1681,9 +1690,6 @@
             "arsenal: Comprehensive tables with many options.": [
                 ""
             ],
-            "arsenal: continuous variables as mean (SD) with the range; categorical variables as N (percent); missing counts on an N-Miss row.": [
-                ""
-            ],
             "As a convention, variables with more than 20 observed categories may benefit from recoding or grouping for readable summary tables": [
                 ""
             ],
@@ -2068,6 +2074,9 @@
             "Categorical data assessment": [
                 ""
             ],
+            "Categorical percentages use non-missing observations: {details}.": [
+                ""
+            ],
             "Categorical variable (typically binary: Male/Female)": [
                 ""
             ],
@@ -2135,6 +2144,9 @@
                 ""
             ],
             "Category Frequencies": [
+                ""
+            ],
+            "Category frequencies (percentages of all {ntotal} rows) were {counts}.": [
                 ""
             ],
             "Category frequencies were {counts}.": [
@@ -2335,7 +2347,7 @@
             "Choose the 'true' level for each variable (e.g., 'Positive', 'Present', 'Yes')": [
                 ""
             ],
-            "Choose the descriptive format. 'tableone' shows mean (SD), or median (Q1, Q3) when requested; 'gtsummary' shows median (Q1, Q3); 'arsenal' shows mean (SD) and range. 'janitor' tabulates categorical variables with at most 20 recorded categories and skips numeric measurements. Set numeric category codes to Nominal or Ordinal first. Unused factor levels are hidden in janitor; dichotomous gtsummary labels name the counted level.": [
+            "Choose the descriptive format. Standard medical format (t1) shows mean (SD), or median (Q1, Q3) when requested; Publication-ready descriptives (t2) shows median (Q1, Q3); Comprehensive descriptive table (t3) shows mean (SD) and range. Simple frequency tables (t4) tabulate categorical variables with at most 20 recorded categories and skip numeric measurements. Set numeric category codes to Nominal or Ordinal first. Unused factor levels are hidden in t4; dichotomous t2 labels name the counted level.": [
                 ""
             ],
             "Choose the Equal-tailed interval or Robust Z-score method, which work at this sample size.": [
@@ -2699,6 +2711,9 @@
                 ""
             ],
             "Comprehensive descriptive table": [
+                ""
+            ],
+            "Comprehensive descriptive table (arsenal): continuous variables as mean (SD) with the range; categorical variables as N (percent); missing counts on an N-Miss row.": [
                 ""
             ],
             "Comprehensive outlier detection using easystats performance package": [
@@ -3085,7 +3100,7 @@
             "Critical value for significance:": [
                 ""
             ],
-            "Critical: %.0f%% of cells have expected counts < 1": [
+            "Critical: %d of %d cells (%.1f%%) have expected counts < 1": [
                 ""
             ],
             "CRITICAL: Automated quality assessment is a starting point, not a substitute for statistical and clinical judgment. Always combine algorithmic screening with expert review before making data cleaning decisions.": [
@@ -3847,9 +3862,6 @@
             "Enabled Analyses:": [
                 ""
             ],
-            "Enhanced function for generating comprehensive tree summaries of variables. Supports current CRAN vtree package with advanced styling, statistical summaries, and interpretation features. Consolidates functionality from legacy versions with modern vtree capabilities.": [
-                ""
-            ],
             "Ensure data represents independent, naturally occurring numbers (deduplicate repeated measurements per patient; avoid bounded or artificial ranges)": [
                 ""
             ],
@@ -4501,7 +4513,7 @@
             "Generate copy-ready sentences for reports.": [
                 ""
             ],
-            "Generate publication-ready cross tables comparing continuous and categorical variables across groups in six styles (gtsummary, arsenal, finalfit, NEJM, Lancet, and Hmisc) with style-appropriate hypothesis tests (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based F), optional multiple-testing correction in gtsummary (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli), unweighted two-group standardized mean differences, plain-language summaries, and data-quality warnings. Runs unweighted per row assuming independent observations (dataset weights are not applied; clustered multi-core or repeated-measure data require patient-level aggregation or mixed-effects models).": [
+            "Generate publication-ready cross tables comparing continuous and categorical variables across groups in six styles (Comprehensive comparison, Clinical summary, Publication-ready, NEJM, Lancet, and hmisc) with style-appropriate hypothesis tests (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based F), optional multiple-testing correction in Publication-ready style (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli), unweighted two-group standardized mean differences, plain-language summaries, and data-quality warnings. Runs unweighted per row assuming independent observations (dataset weights are not applied; clustered multi-core or repeated-measure data require patient-level aggregation or mixed-effects models).": [
                 ""
             ],
             "Generate unweighted per-row descriptive statistics (mean, standard deviation, median, interquartile range, and observed minimum/maximum) and a visual summary table for continuous variables, with optional Type-1 distribution diagnostics (Shapiro-Wilk test, skewness, kurtosis), 1.5 x IQR outlier screening, and draft statistical summary sentences.": [
@@ -4517,6 +4529,9 @@
                 ""
             ],
             "Generates heuristic composite score (0-100) based on completeness, outlier prevalence, variability, clinical plausibility checks, and complete sample size": [
+                ""
+            ],
+            "Generates hierarchical variable trees summarizing counts, percentages, optional continuous variable summaries (mean/SD or median/IQR), and ordered pattern or sequence tables across categorical variables. Supports pruning small subgroups, following or pruning below specific levels, reference-level percentages, and plain-language interpretation.": [
                 ""
             ],
             "Generating descriptive statistics for pathology or clinical reports": [
@@ -4605,9 +4620,6 @@
             ],
             "Grouping variable also selected as a dependent variable": [
                 ""
-            ],
-            "gtsummary: continuous variables as median (Q1, Q3) using type-2 quartiles and adaptive precision; categorical variables as N (percent); missing counts on an Unknown row. Dichotomous row labels name the counted level, such as TRUE, 1 or yes. Because tableone uses type-7 and gtsummary uses type-2 quartiles, small-sample quartiles can differ slightly between styles.": [
-                "gtsummary: continuous variables as median (Q1, Q3) using type-2 quartiles and adaptive precision; categorical variables as N (percent); missing counts on an Unknown row. Dichotomous row labels name the counted level, such as TRUE, 1 or yes. Because tableone uses type-7 and gtsummary uses type-2 quartiles, small-sample quartiles can differ slightly between styles."
             ],
             "gtsummary: Modern, publication-ready with optional adjusted p-values / q-values (recommended).": [
                 ""
@@ -5086,7 +5098,7 @@
             "Invalid table style selected.": [
                 ""
             ],
-            "Invalid table style selected. Choose tableone, gtsummary, arsenal or janitor.": [
+            "Invalid table style selected. Choose t1 (Standard medical format / tableone), t2 (Publication-ready descriptives / gtsummary), t3 (Comprehensive descriptive table / arsenal), or t4 (Simple frequency tables / janitor).": [
                 ""
             ],
             "Invalid Weight Variable": [
@@ -5159,12 +5171,6 @@
                 ""
             ],
             "jamovi (follow global)": [
-                ""
-            ],
-            "Janitor tabulates categorical, ordinal, text and logical variables with at most 20 recorded categories. Numeric measurements are not converted to categories automatically. Use another style for measurements; set numeric category codes to Nominal or Ordinal in jamovi, or convert them with factor() in R. Omitted variables do not enter missing-value exclusion or the analysis summary.": [
-                ""
-            ],
-            "janitor: counts and percentages for categorical, ordinal, text and logical variables with at most 20 recorded categories. Unused factor levels are not displayed. Numeric measurements are skipped; convert numeric category codes to factors explicitly. Percent uses all cases; Valid Percent uses recorded cases.": [
                 ""
             ],
             "judge the <em>proportion</em> (%Outliers column), not the raw count. Under this rule, the asymptotic (large-sample) outside rate for a normal distribution is 0.698%, but in finite normal samples the expected outside rate is higher (roughly 2% at n=30 and 3.5% at n=11; Hoaglin, Iglewicz & Tukey, 1986). Thus about 7 flagged values in n=1000 is expected for a clean normal variable, whereas 1 flagged value in n=15 (6.7%) occurs frequently by chance alone; therefore the summary >5% warning requires at least 2 flagged values and a non-zero IQR.": [
@@ -6385,6 +6391,9 @@
             "No departure was detected. That is not evidence the data are free of errors: this test examines only leading-digit frequencies. To additionally use the MAD conformity classification, {needed} observations are needed for {digits}-digit analysis, or switch to 1-digit analysis, which needs far fewer.": [
                 ""
             ],
+            "No displayed nodes met the minimum-size threshold, so no continuous summaries are shown in the tree": [
+                ""
+            ],
             "No duplicate values found among complete observations.": [
                 ""
             ],
@@ -6410,6 +6419,9 @@
                 ""
             ],
             "No issues were flagged by the checks that were run. However, always:": [
+                ""
+            ],
+            "No leaf nodes met the minimum-size threshold, so no continuous summaries were displayed.": [
                 ""
             ],
             "No level of it has any rows left.": [
@@ -6505,7 +6517,7 @@
             "No results below were produced for this variable.": [
                 ""
             ],
-            "No selected categorical variable could be tabulated. Choose the tableone, gtsummary or arsenal style for numeric measurements.": [
+            "No selected categorical variable could be tabulated. Choose Standard medical format, Publication-ready descriptives, or Comprehensive descriptive table for numeric measurements.": [
                 ""
             ],
             "No selected variable has recorded values in a supported storage type. Select at least one numeric, categorical, text or logical variable with recorded values.": [
@@ -7039,6 +7051,9 @@
             "OPTICS clustering method": [
                 ""
             ],
+            "OPTICS clustering requires more observations than twice the number of variables (more than {minN} complete cases for {p} variables), because minPts is set to 2 x p. With {n} complete cases, no density cluster can form. Select fewer variables, provide more observations, or choose Mahalanobis distance or MCD instead.": [
+                ""
+            ],
             "Optional normality testing and distribution diagnostics": [
                 ""
             ],
@@ -7154,9 +7169,6 @@
                 ""
             ],
             "Outlier Detection Summary": [
-                ""
-            ],
-            "Outlier detection using multiple statistical methods from the easystats performance package. This module provides comprehensive outlier detection through univariate methods (Z-scores, IQR, confidence intervals), multivariate methods (Mahalanobis distance, MCD, OPTICS, LOF), and composite scoring across multiple algorithms. Complements existing data quality assessment modules with state-of-the-art outlier detection capabilities. Perfect for clinical research data quality control and preprocessing.": [
                 ""
             ],
             "Outlier Detection:": [
@@ -7828,6 +7840,9 @@
             "Publication-ready descriptives": [
                 ""
             ],
+            "Publication-ready descriptives (gtsummary): continuous variables as median (Q1, Q3) using type-2 quartiles and adaptive precision; categorical variables as N (percent); missing counts on an Unknown row. Dichotomous row labels name the counted level, such as TRUE, 1 or yes. Because tableone uses type-7 and gtsummary uses type-2 quartiles, small-sample quartiles can differ slightly between styles.": [
+                ""
+            ],
             "Purple-Blue (Sequential)": [
                 ""
             ],
@@ -7985,9 +8000,6 @@
                 ""
             ],
             "Random seed must be a finite integer between 1 and 2147483647.": [
-                ""
-            ],
-            "Random seed must be a finite integer of at least 1.": [
                 ""
             ],
             "Random seed must be a finite integer.": [
@@ -8494,6 +8506,9 @@
             "Scoring breakdown": [
                 ""
             ],
+            "Screen continuous variables for univariate, multivariate, and composite outliers using standard and robust Z-scores (MAD), IQR fences, interval cut-offs (ETI and HDI), classical and robust Mahalanobis distance (OGK), minimum covariance determinant (MCD), invariant coordinate selection (ICS), OPTICS, and local outlier factor (LOF). Combines methods through composite voting and reports flagged observations, diagnostic plots, and row-aligned exclusion flags or scores.": [
+                ""
+            ],
             "Screen for outliers that may influence results": [
                 ""
             ],
@@ -8848,6 +8863,12 @@
             "Simple frequency tables": [
                 ""
             ],
+            "Simple frequency tables (janitor) tabulate categorical, ordinal, text and logical variables with at most 20 recorded categories. Numeric measurements are not converted to categories automatically. Use another style for measurements; set numeric category codes to Nominal or Ordinal in jamovi, or convert them with factor() in R. Omitted variables do not enter missing-value exclusion or the analysis summary.": [
+                ""
+            ],
+            "Simple frequency tables (janitor): counts and percentages for categorical, ordinal, text and logical variables with at most 20 recorded categories. Unused factor levels are not displayed. Numeric measurements are skipped; convert numeric category codes to factors explicitly. Percent uses all cases; Valid Percent uses recorded cases.": [
+                ""
+            ],
             "Sine": [
                 ""
             ],
@@ -9047,6 +9068,9 @@
                 ""
             ],
             "Standard medical format": [
+                ""
+            ],
+            "Standard medical format (tableone): continuous variables as mean (SD), or median (Q1, Q3) using R type-7 quartiles when requested (row header prints IQR for the quartile pair); categorical variables as N (percent). Missingness is shown as a percentage column. Only the second level of a binary factor is displayed, with that level named.": [
                 ""
             ],
             "standard statistical methods": [
@@ -9363,9 +9387,6 @@
             ],
             "Table with counts and percentages": [
                 ""
-            ],
-            "tableone: continuous variables as mean (SD), or median (Q1, Q3) using R type-7 quartiles when requested (row header prints IQR for the quartile pair); categorical variables as N (percent). Missingness is shown as a percentage column. Only the second level of a binary factor is displayed, with that level named.": [
-                "tableone: continuous variables as mean (SD), or median (Q1, Q3) using R type-7 quartiles when requested (row header prints IQR for the quartile pair); categorical variables as N (percent). Missingness is shown as a percentage column. Only the second level of a binary factor is displayed, with that level named."
             ],
             "Technical detail: {message}": [
                 ""
@@ -10294,6 +10315,9 @@
             "Undetermined": [
                 ""
             ],
+            "Unequal group variances in %s (one group has zero variance while another varies). The %s style uses pooled-variance ANOVA when Mean (SD) is selected, which assumes equal variances and can inflate false-positive rates; consider switching to Median (Q1, Q3) (Kruskal-Wallis) or using gtsummary.": [
+                ""
+            ],
             "Unequal group variances in %s (SD ratio = %.1f). The %s style uses pooled-variance ANOVA when Mean (SD) is selected, which assumes equal variances and can inflate false-positive rates substantially when the smaller group has larger variance; consider switching to Median (Q1, Q3) (Kruskal-Wallis) or using gtsummary.": [
                 ""
             ],
@@ -10852,6 +10876,9 @@
             "Variables are categorical with clearly defined 'true' levels": [
                 ""
             ],
+            "Variables are collinear (singular covariance matrix), so Robust Mahalanobis distance (OGK) cannot be computed.": [
+                ""
+            ],
             "Variables exceeding {threshold}% missing:": [
                 ""
             ],
@@ -11110,6 +11137,9 @@
             "Visualize the flow of categorical data across multiple dimensions.": [
                 ""
             ],
+            "Visualizes set overlaps across two to seven categorical variables using classic and advanced Venn diagrams and UpSet plots (UpSetR and ComplexUpset). Reports per-set positive counts, inclusive and exclusive intersection tables, case-level membership patterns, and optional saved membership group assignments.": [
+                ""
+            ],
             "Waiting for a True Level": [
                 ""
             ],
@@ -11159,6 +11189,9 @@
                 ""
             ],
             "Weights must be finite and non-negative. Check the weight variable for negative or infinite values.": [
+                ""
+            ],
+            "Weights must be finite and non-negative. Check the weight variable for negative, infinite, or NaN values.": [
                 ""
             ],
             "Weights must be finite numeric values or missing.": [

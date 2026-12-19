@@ -1,75 +1,108 @@
 ---
-title: "Vignette: Visualizing Co-occurrence with Venn & Upset Plots"
-author: "Analysis by Gemini"
-date: "`r Sys.Date()`"
+title: "Visualizing Set Overlaps with Venn Diagrams and UpSet Plots"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Vignette: Visualizing Co-occurrence with Venn & Upset Plots}
+  %\VignetteIndexEntry{Visualizing Set Overlaps with Venn Diagrams and UpSet Plots}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
+```{r setup, include = FALSE}
 knitr::opts_chunk$set(
-  echo = TRUE,
-  eval = FALSE,
   collapse = TRUE,
   comment = "#>",
-  fig.width = 8,
-  fig.height = 6
+  warning = FALSE,
+  message = FALSE
 )
 ```
 
-```{r setup}
-# For vignette demonstration, ensure 'histopathology' is available.
-if (!exists("histopathology")) {
-  set.seed(123)
-  histopathology <- data.frame(
-    LVI = factor(sample(c("Present", "Absent", NA), 150, replace = TRUE, prob = c(0.3, 0.6, 0.1))),
-    PNI = factor(sample(c("Present", "Absent"), 150, replace = TRUE, prob = c(0.2, 0.8))),
-    PreinvasiveComponent = factor(sample(c("Yes", "No"), 150, replace = TRUE, prob = c(0.4, 0.6)))
-  )
-}
-head(histopathology)
+## Overview
+
+`venn()` visualizes co-occurrence across **two to seven** categorical variables
+using:
+
+- **Classic Venn diagram (`ggvenn`)** — up to 4 sets, with an Okabe-Ito palette.
+- **Advanced Venn diagram (`ggVennDiagram`)** — 2 to 7 sets, customizable
+  region labels and shapes, using all analyzed cases (`total_n`) as the
+  percentage denominator across every table and plot.
+- **UpSet plots (`UpSetR` and `ComplexUpset`)** — scalable intersection charts
+  for 3 to 7 sets where overlapping circles become hard to read.
+- **Intersection & membership tables** — per-set positive counts, inclusive and
+  exclusive intersection counts, and case-level membership patterns (plus
+  optional saved membership group column in jamovi).
+
+Because `var1true` through `var7true` are jamovi `Level` options (which never
+carry schema defaults), pass `NULL` for unused slots when calling `venn()` from R.
+
+## Loading the Example Data
+
+```{r load-data}
+library(ClinicoPathDescriptives)
+data("histopathology", package = "ClinicoPathDescriptives")
 ```
 
+## Three-Set Overlap (Venn + UpSet)
 
-```{r}
-library(ClinicoPathDescriptives)
-# data(histopathology, package="ClinicoPathDescriptives") # if needed
-
-# venn() accepts up to seven variables. Each `varNtrue` is a Level option, which
-# jamovi never gives a default, so every one of var1true ... var7true is a
-# REQUIRED argument of the R wrapper - pass NULL for the slots you do not use.
-# show_ggvenn is TRUE by default; the UpSet plot needs show_upsetR = TRUE.
-results_venn <- venn(
+```{r three-set}
+res_venn <- venn(
   data = histopathology,
   var1 = "LVI",
   var1true = "Present",
   var2 = "PNI",
   var2true = "Present",
   var3 = "PreinvasiveComponent",
-  var3true = "Yes",
+  var3true = "Present",
   var4 = NULL, var4true = NULL,
   var5 = NULL, var5true = NULL,
   var6 = NULL, var6true = NULL,
   var7 = NULL, var7true = NULL,
   show_ggvenn = TRUE,
-  show_upsetR = TRUE
+  show_ggVennDiagram = TRUE,
+  show_upsetR = TRUE,
+  show_complexUpset = TRUE,
+  regionLabels = "both",
+  labelPrecisionDigits = 1
 )
 
+res_venn$summary
 ```
 
-```{r}
-# Venn diagram (ggvenn engine)
-results_venn$plotGgvenn
+## Interpreting Denominators and Missing Values
+
+- **Complete cases on selected sets only:** Rows missing one of the selected
+  variables are excluded with a clear notice; missingness in unselected columns
+  does not drop rows.
+- **Uniform denominator:** Percentages in the summary table, prose panels,
+  `ggvenn`, `ggVennDiagram`, and `ComplexUpset` all use the same analyzed-case
+  denominator (`total_n`), including the all-negative complement.
+- **Reserved column names:** Columns named `x`, `y`, `color`, `intersection`,
+  etc. are aliased safely inside `UpSetR` and `ComplexUpset` while keeping the
+  original variable labels on the plot axes.
+
+## Membership Table and Five-to-Seven Set Workflows
+
+For five or more sets, disable classic `ggvenn` (which caps at 4 sets) and rely
+on `ComplexUpset` or `UpSetR`. Turn on `showMembershipTable = TRUE` to inspect
+case-level membership patterns (capped at the first 500 rows for display; in
+jamovi, enable **Add membership groups to data** to save the assignment for
+every row).
+
+```{r membership}
+res_mem <- venn(
+  data = histopathology,
+  var1 = "LVI",
+  var1true = "Present",
+  var2 = "PNI",
+  var2true = "Present",
+  var3 = NULL, var3true = NULL,
+  var4 = NULL, var4true = NULL,
+  var5 = NULL, var5true = NULL,
+  var6 = NULL, var6true = NULL,
+  var7 = NULL, var7true = NULL,
+  show_ggvenn = FALSE,
+  show_complexUpset = TRUE,
+  showMembershipTable = TRUE
+)
+
+head(res_mem$membershipTable$asDF)
 ```
-
-
-
-```{r}
-# UpSet plot (requires show_upsetR = TRUE above)
-results_venn$plotUpsetR
-```
-
-

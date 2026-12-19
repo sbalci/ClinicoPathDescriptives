@@ -12,7 +12,7 @@ authors:
     family-names: Balci
     email: serdarbalci@serdarbalci.com
     orcid: 'https://orcid.org/0000-0002-7852-3851'
-date-released: '2026-12-05'
+date-released: '2026-12-19'
 version: "1.2.0"
 identifiers:
   - type: doi
@@ -31,9 +31,6 @@ identifiers:
     value: >-
       https://github.com/sbalci/ClinicoPathJamoviModule/issues/
     description: BugReports
-  - type: url
-    value: 'https://github.com/sbalci/ClinicoPathDescriptives/'
-    description: ClinicoPathDescriptives
   - type: url
     value: 'https://github.com/sbalci/jjstatsplot'
     description: jjstatsplot
@@ -60,8 +57,11 @@ keywords:
   - pathology
   - research
   - biostatistics
-  - survival
-  - agreement
+  - data-quality
+  - table-one
+  - cross-tables
+  - outlier-detection
+  - benford
   - descriptives
   - plots
 license: GPL-2.0-or-later

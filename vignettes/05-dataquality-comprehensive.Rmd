@@ -72,7 +72,7 @@ if(exists("treatmentResponse")) {
 The enhanced data quality assessment workflow follows these systematic steps:
 
 1. **Variable Selection**: Choose variables for quality assessment (`vars`)
-2. **Analysis Configuration**: Enable `check_duplicates`, `check_missing`, `complete_cases_only`
+2. **Analysis Configuration**: Enable `check_duplicates`, `check_missing`, `row_level_duplicates`
 3. **Visual Analysis**: Switch on any of `plot_data_overview`, `plot_missing_patterns`, `plot_data_types`
 4. **Threshold Setting**: Configure `missing_threshold_visual` (default `10` percent)
 5. **Narrative Output**: Toggle `showSummary`, `showRecommendations`, `showExplanations`
@@ -92,7 +92,7 @@ basic_quality <- dataquality(
   vars = c("Age", "Sex", "Grade"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = FALSE,  # FALSE = duplicate VALUES within each variable
+  row_level_duplicates = FALSE,  # FALSE = duplicate VALUES within each variable
   plot_data_overview = FALSE,   # Start without any visual analysis
   plot_missing_patterns = FALSE,
   plot_data_types = FALSE,
@@ -122,7 +122,7 @@ visual_quality <- dataquality(
   vars = c("Age", "Sex", "Grade", "TStage", "LVI", "PNI"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_overview = TRUE,     # Data overview visualization (vis_dat)
   missing_threshold_visual = 5   # Highlight variables with >5% missing
 )
@@ -154,7 +154,7 @@ missing_analysis <- dataquality(
   vars = c("Age", "Grade", "TStage", "MeasurementA", "MeasurementB"),
   check_duplicates = FALSE,  # Focus on missing data
   check_missing = TRUE,
-  complete_cases_only = TRUE,     # TRUE = look for duplicate ROWS across all vars
+  row_level_duplicates = TRUE,     # TRUE = look for duplicate ROWS across all vars
   plot_missing_patterns = TRUE,   # Missing pattern visualization (vis_miss)
   missing_threshold_visual = 10
 )
@@ -183,7 +183,7 @@ type_validation <- dataquality(
   vars = c("Age", "Sex", "Grade", "OverallTime", "Death"),
   check_duplicates = FALSE,
   check_missing = FALSE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_types = TRUE,      # Type detection visualization (vis_guess)
   missing_threshold_visual = 15
 )
@@ -212,7 +212,7 @@ comprehensive_quality <- dataquality(
   vars = c("Age", "Sex", "Grade", "TStage", "LVI", "PNI", "OverallTime", "Death"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = TRUE,
+  row_level_duplicates = TRUE,
   plot_data_overview = TRUE,     # All three visual analyses
   plot_missing_patterns = TRUE,
   plot_data_types = TRUE,
@@ -381,7 +381,7 @@ narrative_analysis <- dataquality(
   vars = c("Age", "Sex", "Grade", "TStage"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_overview = TRUE,
   plot_missing_patterns = TRUE,
   plot_data_types = TRUE,
@@ -427,7 +427,7 @@ biomarker_quality <- dataquality(
   vars = c("her2_expression", "pdl1_percentage", "response_status"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_overview = TRUE,
   missing_threshold_visual = 5  # Strict for biomarkers
 )
@@ -466,7 +466,7 @@ trial_quality <- dataquality(
   vars = c("primary_endpoint", "safety_score", "treatment_group"),
   check_duplicates = FALSE,  # Not applicable for trial data
   check_missing = TRUE,
-  complete_cases_only = TRUE,
+  row_level_duplicates = TRUE,
   plot_missing_patterns = TRUE,  # Focus on missing patterns
   missing_threshold_visual = 10
 )
@@ -509,7 +509,7 @@ ae_quality <- dataquality(
   vars = c("severity_score", "onset_days", "recovery_status"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_overview = TRUE,      # Comprehensive analysis for safety
   plot_missing_patterns = TRUE,
   plot_data_types = TRUE,
@@ -543,7 +543,7 @@ perform_preanalysis_quality_check <- function(data, primary_vars, secondary_vars
     vars = primary_vars,
     check_duplicates = TRUE,
     check_missing = TRUE,
-    complete_cases_only = TRUE,
+    row_level_duplicates = TRUE,
     plot_data_overview = TRUE,
     plot_missing_patterns = TRUE,
     plot_data_types = TRUE,
@@ -561,7 +561,7 @@ perform_preanalysis_quality_check <- function(data, primary_vars, secondary_vars
       vars = secondary_vars,
       check_duplicates = TRUE,
       check_missing = TRUE,
-      complete_cases_only = FALSE,
+      row_level_duplicates = FALSE,
       plot_missing_patterns = TRUE,
       missing_threshold_visual = 15  # More lenient for secondary
     )
@@ -624,7 +624,7 @@ jamovi → Exploration → ClinicoPath Data Quality → Multi-Variable Visual Qu
 1. **Variables**: Select variables for quality assessment
 2. **Duplicate values**: `check_duplicates` - duplicate detection
 3. **Missing value analysis**: `check_missing` - detailed missing statistics
-4. **Duplicate rows**: `complete_cases_only` - when on, look for duplicate *rows*
+4. **Duplicate rows**: `row_level_duplicates` - when on, look for duplicate *rows*
    across all selected variables instead of duplicate *values* within each variable
 5. **Data overview plot (vis_dat)**: `plot_data_overview`
 6. **Missing patterns plot (vis_miss)**: `plot_missing_patterns`
@@ -668,7 +668,7 @@ no_visual_quality <- dataquality(
   vars = c("Age", "Sex", "Grade"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_overview = FALSE,   # All three plot switches off
   plot_missing_patterns = FALSE,
   plot_data_types = FALSE,
@@ -692,7 +692,7 @@ subset_quality <- dataquality(
   vars = key_vars,  # Focus on key variables first
   check_duplicates = FALSE,  # Skip duplicates for speed
   check_missing = TRUE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_overview = TRUE,  # One plot is faster than all three
   missing_threshold_visual = 10
 )
@@ -768,7 +768,7 @@ survival_quality <- dataquality(
   vars = c("OverallTime", "Death", "Grade", "TStage"),
   check_duplicates = FALSE,  # Not applicable for survival data
   check_missing = TRUE,
-  complete_cases_only = TRUE,  # Look for duplicate rows across all four variables
+  row_level_duplicates = TRUE,  # Look for duplicate rows across all four variables
   plot_data_overview = TRUE,
   missing_threshold_visual = 5  # Strict for survival endpoints
 )
@@ -797,7 +797,7 @@ generate_quality_report <- function(data, variables, report_title = "Data Qualit
     vars = variables,
     check_duplicates = TRUE,
     check_missing = TRUE,
-    complete_cases_only = TRUE,
+    row_level_duplicates = TRUE,
     plot_data_overview = TRUE,
     plot_missing_patterns = TRUE,
     plot_data_types = TRUE,

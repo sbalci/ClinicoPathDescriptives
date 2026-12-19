@@ -1,281 +1,68 @@
-# ClinicoPathDescriptives Documentation
+# ClinicoPathDescriptives Vignettes & Guides
 
-Welcome to the comprehensive documentation for the ClinicoPathDescriptives R package. This collection of guides, tutorials, and reference materials supports rigorous descriptive analysis in clinicopathological research.
+**Package Version:** 1.2.0  
+**Repository:** <https://github.com/sbalci/ClinicoPathDescriptives>  
+**Website:** <https://www.serdarbalci.com/ClinicoPathDescriptives/>
 
-## Documentation Overview
+## Getting Started & Workflows
 
-### Quick Start
+- [`01-getting-started.Rmd`](01-getting-started.Rmd) — Quick start across the 14 descriptive analyses
+- [`01-introduction.Rmd`](01-introduction.Rmd) — Overview of ClinicoPathDescriptives
+- [`02-data-quality.Rmd`](02-data-quality.Rmd) — End-to-end data quality workflow
+- [`03-data-summary.Rmd`](03-data-summary.Rmd) — Continuous and categorical cohort summaries
+- [`04-data-quality-exploration.Rmd`](04-data-quality-exploration.Rmd) — Exploratory quality screening
+- [`10-visualization-gallery.Rmd`](10-visualization-gallery.Rmd) — Gallery of descriptive plots
+- [`16-use-clinicopath-in-r.Rmd`](16-use-clinicopath-in-r.Rmd) — Using jamovi analyses programmatically in R
+- [`clinical-workflow.Rmd`](clinical-workflow.Rmd) — Clinicopathological research workflow
+- [`clinical_interpretation_guide.md`](clinical_interpretation_guide.md) — Interpreting descriptive outputs clinically
+- [`statistical_methods_reference.md`](statistical_methods_reference.md) — Statistical methods reference
 
-- **[Getting Started Guide](01-getting-started.Rmd)** - Installation, basic usage, and introduction to package features
+## Per-Analysis Guides (All 14 Shipped Analyses)
 
-### Methodology Guides
+| Functional Group | Function | Vignette | Reference Note |
+| :--- | :--- | :--- | :--- |
+| Descriptive Tables | `tableone` | [`02-tableone.Rmd`](02-tableone.Rmd) | [`tableone_documentation.md`](tableone_documentation.md) |
+| Descriptive Tables | `reportcat` | [`03-reportcat.Rmd`](03-reportcat.Rmd) | [`reportcat_documentation.md`](reportcat_documentation.md) |
+| Descriptive Tables | `summarydata` | [`03-summarydata.Rmd`](03-summarydata.Rmd) | [`summarydata_documentation.md`](summarydata_documentation.md) |
+| Comparisons | `crosstable` | [`09-crosstable.Rmd`](09-crosstable.Rmd) | [`crosstable_documentation.md`](crosstable_documentation.md) |
+| Comparisons | `chisqposttest` | [`12-chisqposttest.Rmd`](12-chisqposttest.Rmd) | [`chisqposttest_documentation.md`](chisqposttest_documentation.md) |
+| Visualizations | `alluvial` | [`05-alluvial.Rmd`](05-alluvial.Rmd) | [`alluvial_documentation.md`](alluvial_documentation.md) |
+| Visualizations | `agepyramid` | [`06-agepyramid.Rmd`](06-agepyramid.Rmd) | [`agepyramid_documentation.md`](agepyramid_documentation.md) |
+| Visualizations | `vartree` | [`13-vartree.Rmd`](13-vartree.Rmd) | [`vartree_documentation.md`](vartree_documentation.md) |
+| Visualizations | `venn` | [`15-function-venn.Rmd`](15-function-venn.Rmd) | [`venn_documentation.md`](venn_documentation.md) |
+| Data Quality | `checkdata` | [`01-comprehensive-data-quality.Rmd`](01-comprehensive-data-quality.Rmd) | [`checkdata_documentation.md`](checkdata_documentation.md) / [`clinicopath-descriptives-checkdata-guide.md`](clinicopath-descriptives-checkdata-guide.md) |
+| Data Quality | `benford` | [`04-benford-comprehensive.Rmd`](04-benford-comprehensive.Rmd) | [`benford_documentation.md`](benford_documentation.md) |
+| Data Quality | `dataquality` | [`05-dataquality-comprehensive.Rmd`](05-dataquality-comprehensive.Rmd) | [`dataquality_documentation.md`](dataquality_documentation.md) |
+| Data Quality | `outlierdetection` | [`11-outlierdetection.Rmd`](11-outlierdetection.Rmd) | [`outlierdetection_documentation.md`](outlierdetection_documentation.md) |
+| Data Preparation | `categorize` | [`24-categorize.Rmd`](24-categorize.Rmd) | — |
 
-#### Table One and Baseline Characteristics
-- **[Table One Methodology Guide](tableone_methodology_guide.md)** ⭐ - Comprehensive guide to creating baseline characteristics tables
-  - When to use Table One
-  - Variable selection principles
-  - Statistical testing controversy (CONSORT guidelines)
-  - Reporting standards
-  - **Note**: The `tableone()` function generates descriptive statistics **without group comparisons**. For statistical comparisons between groups, use the `crosstable()` function.
-
-#### Statistical Methods
-- **[Statistical Methods Reference](statistical_methods_reference.md)** ⭐ - Complete reference for statistical tests
-  - Chi-square test and Fisher's exact test
-  - Independent and paired t-tests
-  - Mann-Whitney U and Wilcoxon signed-rank tests
-  - ANOVA and Kruskal-Wallis test
-  - Assumptions, interpretations, and reporting standards
-
-#### Clinical Interpretation
-- **[Clinical Interpretation Guide](clinical_interpretation_guide.md)** ⭐ - Practical guidance for clinicians
-  - Choosing median vs. mean
-  - Interpreting age pyramids for population health
-  - Understanding alluvial diagrams for treatment pathways
-  - Clinical significance of cross-tabulation results
-
-### Module-Specific Documentation
-
-Each analysis module has dedicated documentation covering features, usage, and interpretation:
-
-#### Descriptive Statistics
-- `tableone_documentation.md` - Baseline characteristics tables
-- `summarydata_documentation.md` - Continuous variable summaries
-- `reportcat_documentation.md` - Categorical variable summaries
-
-#### Data Quality
-- `checkdata_documentation.md` - Single variable quality checks
-- `dataquality_documentation.md` - Multi-variable visual quality assessment
-- `benford_documentation.md` - Benford's law analysis for fraud detection
-- `outlierdetection_documentation.md` - Outlier detection methods
-
-#### Descriptive Plots
-- `agepyramid_documentation.md` - Age-sex population pyramids
-- `alluvial_documentation.md` - Flow diagrams for categorical relationships
-- `venn_documentation.md` - Set overlap visualization
-- `vartree_documentation.md` - Hierarchical data structure visualization
-
-#### Comparisons and Cross-Tabulation
-- `crosstable_documentation.md` - Cross-tabulation with statistical tests
-- `chisqposttest_documentation.md` - Post-hoc tests for chi-square analysis
-
-## Key Features by Analysis Type
-
-### Baseline Characteristics (`tableone`)
-**Purpose**: Describe patient populations **without group comparisons**
-
-**Key Points**:
-- Generate comprehensive descriptive statistics
-- Multiple table styles (tableone, gtsummary, arsenal)
-- Automatic variable type detection
-- Missing data handling
-- **No statistical testing** - purely descriptive
-- For comparisons, use `crosstable()`
-
-**When to use**:
-- Describing a single cohort
-- Baseline characteristics for observational studies
-- Population summaries without comparison groups
-
-### Group Comparisons (`crosstable`)
-**Purpose**: Compare groups with appropriate statistical tests
-
-**Key Points**:
-- Cross-tabulation with chi-square or Fisher's exact test
-- Multiple comparison corrections (Bonferroni, Holm, FDR)
-- Effect size calculations
-- Detailed statistical output
-- Post-hoc pairwise comparisons
-
-**When to use**:
-- Comparing treatment groups
-- Testing associations between variables
-- Stratified analyses
-
-### Data Visualization
-
-#### Age Pyramids
-- Population structure by age and sex
-- Single-gender cohort support
-- Clinical age group presets (pediatric, geriatric, reproductive)
-- Data quality reporting with exclusion counts
-
-#### Alluvial Diagrams
-- Treatment pathway visualization
-- Disease progression tracking
-- Patient flow through healthcare systems
-- Categorical variable relationships
-
-#### Venn Diagrams
-- Set overlap (2-7 sets supported)
-- Statistical significance testing
-- UpSet plot alternatives for complex overlaps
-
-## Statistical Best Practices
-
-### Reporting Guidelines Compliance
-
-**CONSORT** (Randomized Trials):
-- No p-values in baseline tables for RCTs
-- Differences are due to chance, not systematic bias
-- Report descriptive statistics only
-
-**STROBE** (Observational Studies):
-- Statistical testing may be appropriate
-- Document confounding variables
-- Transparency about missing data
-
-### Effect Sizes
-
-Always report effect sizes with confidence intervals:
-- **Cohen's d** for t-tests (0.2 = small, 0.5 = medium, 0.8 = large)
-- **Cramér's V** for chi-square tests
-- **Hazard ratios** for survival data
-- **Odds ratios** for case-control studies
-
-### Multiple Comparisons
-
-When testing multiple hypotheses:
-- **Bonferroni**: Divide α by number of tests (conservative)
-- **Holm**: Sequential Bonferroni (less conservative)
-- **FDR** (Benjamini-Hochberg): Control false discovery rate
-- Clearly distinguish exploratory from confirmatory analyses
-
-## Common Workflows
-
-### Workflow 1: Descriptive Analysis of a Single Cohort
+## Quick Examples
 
 ```r
 library(ClinicoPathDescriptives)
-data("histopathology")
+data("histopathology", package = "ClinicoPathDescriptives")
 
-# 1. Describe the overall cohort
-tableone(
-  data = histopathology,
-  vars = c("Age", "Sex", "Grade", "TStage", "LVI", "PNI")
-)
+# Table One (t1 = Standard medical format)
+tableone(data = histopathology, vars = c("Age", "Sex", "Grade_Level"), sty = "t1")
 
-# 2. Visualize age distribution
-agepyramid(
-  data = histopathology,
-  age = "Age",
-  gender = "Sex"
-)
+# Cross-tabulation
+crosstable(data = histopathology, vars = "LVI", group = "Sex", pcat = "chisq")
 
-# 3. Check data quality
-checkdata(
-  data = histopathology,
-  var = "Age"
-)
-```
+# Chi-square post-hoc
+chisqposttest(data = histopathology, rows = "Grade_Level", cols = "Sex")
 
-### Workflow 2: Comparing Groups
+# Age pyramid (female and male are required Level arguments)
+agepyramid(data = histopathology, age = "Age", gender = "Sex", female = "Female", male = "Male")
 
-```r
-# Compare groups with statistical tests
-crosstable(
-  data = histopathology,
-  vars = c("Grade", "TStage", "LVI"),
-  group = "Group"
-)
-
-# Post-hoc comparisons for significant results
-chisqposttest(
-  data = histopathology,
-  row_var = "Grade",
-  col_var = "Group"
-)
-```
-
-### Workflow 3: Treatment Pathway Visualization
-
-```r
-# Visualize treatment sequences
-alluvial(
-  data = treatment_data,
-  vars = c("FirstLine", "Response", "SecondLine", "Outcome")
-)
-
-# Examine overlap between biomarkers
+# Venn diagram (pass NULL for unused varNtrue Level arguments)
 venn(
-  data = biomarker_data,
-  var1 = "LVI_present",
-  var2 = "PNI_present",
-  var3 = "Grade_high"
+  data = histopathology,
+  var1 = "LVI", var1true = "Present",
+  var2 = "PNI", var2true = "Present",
+  var3 = NULL, var3true = NULL,
+  var4 = NULL, var4true = NULL,
+  var5 = NULL, var5true = NULL,
+  var6 = NULL, var6true = NULL,
+  var7 = NULL, var7true = NULL
 )
 ```
-
-## References and Citations
-
-### Key Statistical References
-
-**Baseline Characteristics**:
-- Neely JG, Stewart MG, Hartman JM, et al. Tutorials in clinical research: Part VI. Descriptive statistics. *Laryngoscope*. 2002;112(9):1541-1549.
-- Moher D, et al. CONSORT 2010 Explanation and Elaboration. *BMJ*. 2010;340:c869.
-
-**Statistical Tests**:
-- Fisher RA. On the interpretation of χ² from contingency tables. *J R Stat Soc*. 1922;85(1):87-94.
-- Kruskal WH, Wallis WA. Use of ranks in one-criterion variance analysis. *JASA*. 1952;47(260):583-621.
-
-**R Packages**:
-- Sjoberg DD, et al. Reproducible summary tables with the gtsummary package. *R J*. 2021;13(1):570-580.
-- Yoshida K, Bartel A. tableone: Create 'Table 1' to describe baseline characteristics. R package.
-
-### Complete Bibliography
-
-See `inst/REFERENCES.bib` for complete BibTeX bibliography of all cited works.
-
-## Package Features by Module
-
-### Core Descriptive Functions
-- `tableone()` - Baseline characteristics (**no comparisons**)
-- `summarydata()` - Continuous variable summaries
-- `reportcat()` - Categorical variable reports
-- `crosstable()` - Cross-tabulation (**with comparisons**)
-
-### Data Quality
-- `checkdata()` - Single variable quality checks
-- `dataquality()` - Multi-variable visual quality
-- `benford()` - Benford's law analysis
-- `outlierdetection()` - Comprehensive outlier detection
-
-### Visualization
-- `agepyramid()` - Age-sex population pyramids
-- `alluvial()` - Flow diagrams
-- `venn()` - Venn diagrams and UpSet plots
-- `vartree()` - Variable tree hierarchies
-
-### Statistical Analysis
-- `chisqposttest()` - Chi-square post-hoc tests
-
-## Getting Help
-
-### Documentation
-- Function help: `?function_name`
-- Vignettes: `browseVignettes("ClinicoPathDescriptives")`
-- Package website: https://www.serdarbalci.com/ClinicoPathDescriptives/
-
-### Support
-- GitHub Issues: https://github.com/sbalci/ClinicoPathJamoviModule/issues
-- Email: serdarbalci@serdarbalci.com
-
-## Contributing
-
-Contributions are welcome! Please see CONTRIBUTING.md for guidelines.
-
-## Citation
-
-If you use ClinicoPathDescriptives in your research, please cite:
-
-```
-Balci S (2025). ClinicoPathDescriptives: Descriptive Analysis Tools for
-Clinicopathological Research. R package version 0.0.32.56.
-https://www.serdarbalci.com/ClinicoPathDescriptives/
-```
-
----
-
-**Last Updated**: 2025-12-24
-
-**Package Version**: 0.0.32.56
-
-**Maintained by**: Serdar Balci (<serdarbalci@serdarbalci.com>)

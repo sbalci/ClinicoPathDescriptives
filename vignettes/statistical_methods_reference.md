@@ -644,9 +644,9 @@ result <- compare_groups(
 # Automatically selects chi-square vs. Fisher's exact based on expected frequencies
 cross_result <- crosstable(
   data = clinical_data,
-  row_var = "treatment",
-  col_var = "response",
-  test = "auto"
+  vars = "response",
+  group = "treatment",
+  sty = "gtsummary"
 )
 ```
 

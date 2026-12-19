@@ -1,4 +1,69 @@
 url: https://www.serdarbalci.com/ClinicoPathDescriptives/
+
 template:
   bootstrap: 5
 
+repo:
+  url:
+    home: https://github.com/sbalci/ClinicoPathDescriptives/
+    source: https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/
+    issue: https://github.com/sbalci/ClinicoPathJamoviModule/issues/
+
+reference:
+  - title: Descriptive Tables
+    contents:
+      - tableone
+      - summarydata
+      - reportcat
+  - title: Comparisons
+    contents:
+      - crosstable
+      - chisqposttest
+  - title: Visualizations
+    contents:
+      - agepyramid
+      - alluvial
+      - vartree
+      - venn
+  - title: Data Quality
+    contents:
+      - dataquality
+      - checkdata
+      - outlierdetection
+      - benford
+  - title: Data Preparation
+    contents:
+      - categorize
+
+articles:
+  - title: Getting Started & Workflows
+    navbar: ~
+    contents:
+      - 01-getting-started
+      - 01-introduction
+      - 02-data-quality
+      - 03-data-summary
+      - 04-data-quality-exploration
+      - 10-visualization-gallery
+      - 16-use-clinicopath-in-r
+      - clinical-workflow
+  - title: Descriptive Tables & Comparisons
+    contents:
+      - 02-tableone
+      - 03-reportcat
+      - 03-summarydata
+      - 09-crosstable
+      - 12-chisqposttest
+  - title: Visualizations
+    contents:
+      - 05-alluvial
+      - 06-agepyramid
+      - 13-vartree
+      - 15-function-venn
+  - title: Data Quality & Preparation
+    contents:
+      - 01-comprehensive-data-quality
+      - 04-benford-comprehensive
+      - 05-dataquality-comprehensive
+      - 11-outlierdetection
+      - 24-categorize

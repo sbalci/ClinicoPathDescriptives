@@ -112,65 +112,6 @@ alluvial(
 )
 ```
 
-## Bin Labeling Options
-
-For continuous variables that are automatically binned, you can control the bin labels:
-
-### Default Binning
-
-```{r bin-default}
-# Default bin labels: LL, ML, M, MH, HH
-alluvial(
-    data = histopathology,
-    vars = c("Sex", "Grade_Level", "Group"),
-    bin = "default"
-)
-```
-
-### Mean-Based Binning
-
-```{r bin-mean}
-# Bin labels based on mean values
-alluvial(
-    data = histopathology,
-    vars = c("Sex", "Race", "Grade_Level"),
-    bin = "mean"
-)
-```
-
-### Median-Based Binning
-
-```{r bin-median}
-# Bin labels based on median values
-alluvial(
-    data = histopathology,
-    vars = c("Group", "Grade_Level", "LVI"),
-    bin = "median"
-)
-```
-
-### Min-Max Binning
-
-```{r bin-minmax}
-# Bin labels showing min-max ranges
-alluvial(
-    data = histopathology,
-    vars = c("Sex", "Group", "Grade_Level"),
-    bin = "min_max"
-)
-```
-
-### Cut-Based Binning
-
-```{r bin-cuts}
-# Bin labels based on cut points
-alluvial(
-    data = histopathology,
-    vars = c("Race", "Grade_Level", "LVI"),
-    bin = "cuts"
-)
-```
-
 ## Plot Orientation
 
 Control whether the diagram flows vertically or horizontally:
@@ -280,7 +221,6 @@ alluvial(
     condensationvar = "PNI",
     excl = TRUE,
     fill = "all_flows",
-    bin = "median",
     orient = "vert",
     usetitle = TRUE,
     mytitle = "Comprehensive Histopathological Characteristics Analysis"
@@ -369,12 +309,11 @@ alluvial(
     mytitle = "Horizontal Flow Diagram"
 )
 
-# Valid: All flow coloring with median binning
+# Valid: All flow coloring
 alluvial(
     data = histopathology,
     vars = c("Grade_Level", "LVI", "PNI", "PreinvasiveComponent"),
     fill = "all_flows",
-    bin = "median",
     excl = TRUE
 )
 ```
@@ -390,7 +329,6 @@ The `alluvial()` function supports the following parameters:
 | `excl` | Boolean | `TRUE`/`FALSE` | `FALSE` | Exclude missing values |
 | `marg` | Boolean | `TRUE`/`FALSE` | `FALSE` | Include marginal histograms |
 | `fill` | List | `first_variable`, `last_variable`, `all_flows`, `values` | `first_variable` | Color fill strategy |
-| `bin` | List | `default`, `mean`, `median`, `min_max`, `cuts` | `default` | Bin labeling method |
 | `orient` | List | `vert`, `horr` | `vert` | Plot orientation |
 | `usetitle` | Boolean | `TRUE`/`FALSE` | `FALSE` | Use custom title |
 | `mytitle` | String | - | `"Alluvial Plot"` | Custom title text |

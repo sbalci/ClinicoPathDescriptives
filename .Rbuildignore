@@ -1,90 +1,65 @@
 ^.*\.Rproj$
 ^\.Rproj\.user$
-.Rhistory
-.RData
-.Ruserdata
-ClinicoPath.Rproj
-build
-.Rbuildignore
-.gitignore
-jamovi
-^.*\.jmo
-### R user files
-.RProfile
-### R Studio files
-\.Rproj$
-^.*\.Rproj$
-^\.Rproj\.user$
-### Configuration
+^\.Rhistory$
+^\.RData$
+^\.Ruserdata$
+^\.RProfile$
+^\.DS_Store$
+^Rplots\.pdf$
 ^_pkgdown\.yml$
+^_build_site\.R$
+^scripts$
+^scripts/
+^\.github$
 ^\.github/
 ^docs$
+^docs/
 ^pkgdown$
+^public/
 ^img$
 ^renv$
 ^renv\.lock$
-### pkgdown websites
-^public/
-^docs/
-### Obsolete and temporary files/directories
 ^delete/
 ^temp/
-### Uncompiled documentation files
+^tododata$
+^tododata/
 ^README\.Rmd$
-^.*Class.Rd$
+^.*Class\.Rd$
 ^.*\.gif$
 ^.*\.png$
 ^.*\.mp4$
-### License
 ^LICENSE\.md$
-### Jamovi
+^jamovi$
 ^jamovi/
-.jmo$
-^build/R/
-^build/js/
-^tododata/
-/tododata/
-tododata
-^vignettes/
-^docs/
-^temp/
+^build$
 ^build/
-^.*\.jmo$
-^.*\.omv$
-### Other R codes
+^vignettes/
 ^data-raw$
-R/utils-pipe.R
-### CI
+^data/.*\.omv$
+^data/.*\.csv$
+^inst/extdata/.*\.omv$
+^R/utils-pipe\.R$
 ^\.travis\.yml$
 ^codecov\.yml$
 ^\.gitlab-ci\.yml$
-^\.github/
-^docs$
 ^tic\.R$
 ^\.circleci/
 ^appveyor\.yml$
 ^codemeta\.json$
-.gitpod.Dockerfile
-.gitpod.yml
-.binder
+^\.gitpod\.Dockerfile$
+^\.gitpod\.yml$
+^\.binder$
 ^\.ccache$
-^\.github$
 ^clang-.*
 ^gfortran.*
 ^.*\.code\-workspace$
-CITATION.cff
-^\.claude$
-^CLAUDE\.md$
-^\.positai$
-^data/.*\.omv$
-^inst/extdata/.*\.omv$
-^data/.*\.csv$
+^CITATION\.cff$
+^.*\.jmo$
 ^.*\.tar\.gz$
+^.*\.omv$
 ^DESCRIPTION\.backup\..*$
 ^i18n-plans$
-^_build_site\.R$
-
-# LLM / agent tooling and developer notes -- never part of the package tarball
+^\.claude$
 ^\.claude/
 ^\.agents$
 ^\.agents/

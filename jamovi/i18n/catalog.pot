@@ -811,9 +811,20 @@ msgstr ""
 
 #: R/categorize.b.R
 msgid ""
+"{var} (median {med}, range {lo} to {hi}) was categorized into {grp} using "
+"the {method} method across {obs} of {ntotal} total rows (break points: "
+"{breaks})."
+msgstr ""
+
+#: R/categorize.b.R
+msgid ""
 "{var} (n = {n} non-missing; median {med}, range {lo} to {hi}) yielded no "
 "categorized observations under the {method} method with the current "
 "break-point or boundary settings."
+msgstr ""
+
+#: R/crosstable.b.R
+msgid "{var} (n = {total} non-missing; {groups})"
 msgstr ""
 
 #: R/summarydata.b.R
@@ -1359,11 +1370,10 @@ msgstr ""
 msgid ""
 "<strong>About OPTICS Clustering:</strong> OPTICS treats outliers as points "
 "left unassigned to any density cluster (extractXi with minPts = 2 x "
-"variables). On unimodal data without distinct density valleys, or when "
-"outliers form a small group of their own, it can silently return zero "
-"outliers even when extreme values are present, while flagging boundary "
-"points erratically on clean data. Cross-check results against MCD or "
-"Mahalanobis distance."
+"variables). When no steep density valleys are found, it can mark most or all "
+"observations as unassigned noise (or zero outliers depending on version), "
+"and small outlier clusters can go unflagged. Cross-check results against MCD "
+"or Mahalanobis distance."
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -1788,6 +1798,14 @@ msgid ""
 "comparison between those two numbers, not the observed rate on its own, is "
 "what indicates whether the data carry more extreme values than the threshold "
 "anticipates."
+msgstr ""
+
+#: R/outlierdetection.b.R
+msgid ""
+"<strong>OPTICS omitted (n ≤ 2p):</strong> OPTICS requires more than %d "
+"complete cases for %d variables (minPts = 2 x p), and only %d are available. "
+"OPTICS was omitted from this run because it would otherwise leave every "
+"point unassigned."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -3091,12 +3109,6 @@ msgstr ""
 msgid "arsenal: Comprehensive tables with many options."
 msgstr ""
 
-#: R/tableone.b.R
-msgid ""
-"arsenal: continuous variables as mean (SD) with the range; categorical "
-"variables as N (percent); missing counts on an N-Miss row."
-msgstr ""
-
 #: R/reportcat.b.R
 msgid ""
 "As a convention, variables with more than 20 observed categories may benefit "
@@ -3740,6 +3752,10 @@ msgstr ""
 msgid "Categorical data assessment"
 msgstr ""
 
+#: R/crosstable.b.R
+msgid "Categorical percentages use non-missing observations: {details}."
+msgstr ""
+
 #: R/agepyramid.b.R
 msgid "Categorical variable (typically binary: Male/Female)"
 msgstr ""
@@ -3848,6 +3864,10 @@ msgstr ""
 #: categorize/results/freqTable.title
 #: reportcat/results/frequencies.title
 msgid "Category Frequencies"
+msgstr ""
+
+#: R/categorize.b.R
+msgid "Category frequencies (percentages of all {ntotal} rows) were {counts}."
 msgstr ""
 
 #: R/categorize.b.R
@@ -4157,12 +4177,13 @@ msgstr ""
 
 #: tableone/options/sty.description.jamovi
 msgid ""
-"Choose the descriptive format. 'tableone' shows mean (SD), or median (Q1, "
-"Q3) when requested; 'gtsummary' shows median (Q1, Q3); 'arsenal' shows mean "
-"(SD) and range. 'janitor' tabulates categorical variables with at most 20 "
-"recorded categories and skips numeric measurements. Set numeric category "
-"codes to Nominal or Ordinal first. Unused factor levels are hidden in "
-"janitor; dichotomous gtsummary labels name the counted level."
+"Choose the descriptive format. Standard medical format (t1) shows mean (SD), "
+"or median (Q1, Q3) when requested; Publication-ready descriptives (t2) shows "
+"median (Q1, Q3); Comprehensive descriptive table (t3) shows mean (SD) and "
+"range. Simple frequency tables (t4) tabulate categorical variables with at "
+"most 20 recorded categories and skip numeric measurements. Set numeric "
+"category codes to Nominal or Ordinal first. Unused factor levels are hidden "
+"in t4; dichotomous t2 labels name the counted level."
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -4746,6 +4767,13 @@ msgstr ""
 
 #: tableone/options/sty/t3.title
 msgid "Comprehensive descriptive table"
+msgstr ""
+
+#: R/tableone.b.R
+msgid ""
+"Comprehensive descriptive table (arsenal): continuous variables as mean (SD) "
+"with the range; categorical variables as N (percent); missing counts on an "
+"N-Miss row."
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -5374,7 +5402,7 @@ msgid "Critical value for significance:"
 msgstr ""
 
 #: R/chisqposttest.b.R
-msgid "Critical: %.0f%% of cells have expected counts < 1"
+msgid "Critical: %d of %d cells (%.1f%%) have expected counts < 1"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -6540,15 +6568,6 @@ msgstr ""
 msgid "Enabled Analyses:"
 msgstr ""
 
-#: package/analyses/vartree.description
-#: vartree/options.description.main
-msgid ""
-"Enhanced function for generating comprehensive tree summaries of variables. "
-"Supports current CRAN vtree package with advanced styling, statistical "
-"summaries, and interpretation features. Consolidates functionality from "
-"legacy versions with modern vtree capabilities."
-msgstr ""
-
 #: R/benford.b.R
 msgid ""
 "Ensure data represents independent, naturally occurring numbers (deduplicate "
@@ -7654,15 +7673,16 @@ msgstr ""
 #: crosstable/options.description.main
 msgid ""
 "Generate publication-ready cross tables comparing continuous and categorical "
-"variables across groups in six styles (gtsummary, arsenal, finalfit, NEJM, "
-"Lancet, and Hmisc) with style-appropriate hypothesis tests (chi-square, "
-"Fisher's exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based F), "
-"optional multiple-testing correction in gtsummary (Bonferroni, Holm, "
-"Benjamini-Hochberg, Benjamini-Yekutieli), unweighted two-group standardized "
-"mean differences, plain-language summaries, and data-quality warnings. Runs "
-"unweighted per row assuming independent observations (dataset weights are "
-"not applied; clustered multi-core or repeated-measure data require "
-"patient-level aggregation or mixed-effects models)."
+"variables across groups in six styles (Comprehensive comparison, Clinical "
+"summary, Publication-ready, NEJM, Lancet, and hmisc) with style-appropriate "
+"hypothesis tests (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis, "
+"Wilcoxon rank-sum, and rank-based F), optional multiple-testing correction "
+"in Publication-ready style (Bonferroni, Holm, Benjamini-Hochberg, "
+"Benjamini-Yekutieli), unweighted two-group standardized mean differences, "
+"plain-language summaries, and data-quality warnings. Runs unweighted per row "
+"assuming independent observations (dataset weights are not applied; "
+"clustered multi-core or repeated-measure data require patient-level "
+"aggregation or mixed-effects models)."
 msgstr ""
 
 #: package/analyses/summarydata.description
@@ -7698,6 +7718,16 @@ msgid ""
 "Generates heuristic composite score (0-100) based on completeness, outlier "
 "prevalence, variability, clinical plausibility checks, and complete sample "
 "size"
+msgstr ""
+
+#: package/analyses/vartree.description
+#: vartree/options.description.main
+msgid ""
+"Generates hierarchical variable trees summarizing counts, percentages, "
+"optional continuous variable summaries (mean/SD or median/IQR), and ordered "
+"pattern or sequence tables across categorical variables. Supports pruning "
+"small subgroups, following or pruning below specific levels, reference-level "
+"percentages, and plain-language interpretation."
 msgstr ""
 
 #: R/reportcat.b.R
@@ -7817,15 +7847,6 @@ msgstr ""
 
 #: R/crosstable.b.R
 msgid "Grouping variable also selected as a dependent variable"
-msgstr ""
-
-#: R/tableone.b.R
-msgid ""
-"gtsummary: continuous variables as median (Q1, Q3) using type-2 quartiles "
-"and adaptive precision; categorical variables as N (percent); missing counts "
-"on an Unknown row. Dichotomous row labels name the counted level, such as "
-"TRUE, 1 or yes. Because tableone uses type-7 and gtsummary uses type-2 "
-"quartiles, small-sample quartiles can differ slightly between styles."
 msgstr ""
 
 #: R/crosstable.b.R
@@ -8594,7 +8615,11 @@ msgid "Invalid table style selected."
 msgstr ""
 
 #: R/tableone.b.R
-msgid "Invalid table style selected. Choose tableone, gtsummary, arsenal or janitor."
+msgid ""
+"Invalid table style selected. Choose t1 (Standard medical format / "
+"tableone), t2 (Publication-ready descriptives / gtsummary), t3 "
+"(Comprehensive descriptive table / arsenal), or t4 (Simple frequency tables "
+"/ janitor)."
 msgstr ""
 
 #: R/alluvial.b.R
@@ -8704,25 +8729,6 @@ msgstr ""
 #: alluvial/options/colorPalette/jamovi.title
 #: alluvial/options/themeStyle/jamovi.title
 msgid "jamovi (follow global)"
-msgstr ""
-
-#: R/tableone.b.R
-msgid ""
-"Janitor tabulates categorical, ordinal, text and logical variables with at "
-"most 20 recorded categories. Numeric measurements are not converted to "
-"categories automatically. Use another style for measurements; set numeric "
-"category codes to Nominal or Ordinal in jamovi, or convert them with "
-"factor() in R. Omitted variables do not enter missing-value exclusion or the "
-"analysis summary."
-msgstr ""
-
-#: R/tableone.b.R
-msgid ""
-"janitor: counts and percentages for categorical, ordinal, text and logical "
-"variables with at most 20 recorded categories. Unused factor levels are not "
-"displayed. Numeric measurements are skipped; convert numeric category codes "
-"to factors explicitly. Percent uses all cases; Valid Percent uses recorded "
-"cases."
 msgstr ""
 
 #: R/dataquality.b.R
@@ -10737,6 +10743,12 @@ msgid ""
 "fewer."
 msgstr ""
 
+#: R/vartree.b.R
+msgid ""
+"No displayed nodes met the minimum-size threshold, so no continuous "
+"summaries are shown in the tree"
+msgstr ""
+
 #: R/checkdata.b.R
 msgid "No duplicate values found among complete observations."
 msgstr ""
@@ -10783,6 +10795,12 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid "No issues were flagged by the checks that were run. However, always:"
+msgstr ""
+
+#: R/vartree.b.R
+msgid ""
+"No leaf nodes met the minimum-size threshold, so no continuous summaries "
+"were displayed."
 msgstr ""
 
 #: R/crosstable.b.R
@@ -10942,8 +10960,9 @@ msgstr ""
 
 #: R/tableone.b.R
 msgid ""
-"No selected categorical variable could be tabulated. Choose the tableone, "
-"gtsummary or arsenal style for numeric measurements."
+"No selected categorical variable could be tabulated. Choose Standard medical "
+"format, Publication-ready descriptives, or Comprehensive descriptive table "
+"for numeric measurements."
 msgstr ""
 
 #: R/tableone.b.R
@@ -11860,6 +11879,15 @@ msgstr ""
 msgid "OPTICS clustering method"
 msgstr ""
 
+#: R/outlierdetection.b.R
+msgid ""
+"OPTICS clustering requires more observations than twice the number of "
+"variables (more than {minN} complete cases for {p} variables), because "
+"minPts is set to 2 x p. With {n} complete cases, no density cluster can "
+"form. Select fewer variables, provide more observations, or choose "
+"Mahalanobis distance or MCD instead."
+msgstr ""
+
 #: R/summarydata.b.R
 msgid "Optional normality testing and distribution diagnostics"
 msgstr ""
@@ -12055,18 +12083,6 @@ msgstr ""
 
 #: outlierdetection/results/outlier_summary.title
 msgid "Outlier Detection Summary"
-msgstr ""
-
-#: package/analyses/outlierdetection.description
-#: outlierdetection/options.description.main
-msgid ""
-"Outlier detection using multiple statistical methods from the easystats "
-"performance package. This module provides comprehensive outlier detection "
-"through univariate methods (Z-scores, IQR, confidence intervals), "
-"multivariate methods (Mahalanobis distance, MCD, OPTICS, LOF), and composite "
-"scoring across multiple algorithms. Complements existing data quality "
-"assessment modules with state-of-the-art outlier detection capabilities. "
-"Perfect for clinical research data quality control and preprocessing."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -13141,6 +13157,16 @@ msgstr ""
 msgid "Publication-ready descriptives"
 msgstr ""
 
+#: R/tableone.b.R
+msgid ""
+"Publication-ready descriptives (gtsummary): continuous variables as median "
+"(Q1, Q3) using type-2 quartiles and adaptive precision; categorical "
+"variables as N (percent); missing counts on an Unknown row. Dichotomous row "
+"labels name the counted level, such as TRUE, 1 or yes. Because tableone uses "
+"type-7 and gtsummary uses type-2 quartiles, small-sample quartiles can "
+"differ slightly between styles."
+msgstr ""
+
 #: venn/options/colorPalette/PuBu.title
 msgid "Purple-Blue (Sequential)"
 msgstr ""
@@ -13419,12 +13445,9 @@ msgid ""
 "result depends on the resampling."
 msgstr ""
 
+#: R/chisqposttest.b.R
 #: R/outlierdetection.b.R
 msgid "Random seed must be a finite integer between 1 and 2147483647."
-msgstr ""
-
-#: R/chisqposttest.b.R
-msgid "Random seed must be a finite integer of at least 1."
 msgstr ""
 
 #: R/categorize.b.R
@@ -14227,6 +14250,18 @@ msgstr ""
 msgid "Scoring breakdown"
 msgstr ""
 
+#: package/analyses/outlierdetection.description
+#: outlierdetection/options.description.main
+msgid ""
+"Screen continuous variables for univariate, multivariate, and composite "
+"outliers using standard and robust Z-scores (MAD), IQR fences, interval "
+"cut-offs (ETI and HDI), classical and robust Mahalanobis distance (OGK), "
+"minimum covariance determinant (MCD), invariant coordinate selection (ICS), "
+"OPTICS, and local outlier factor (LOF). Combines methods through composite "
+"voting and reports flagged observations, diagnostic plots, and row-aligned "
+"exclusion flags or scores."
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "Screen for outliers that may influence results"
 msgstr ""
@@ -14794,6 +14829,25 @@ msgstr ""
 msgid "Simple frequency tables"
 msgstr ""
 
+#: R/tableone.b.R
+msgid ""
+"Simple frequency tables (janitor) tabulate categorical, ordinal, text and "
+"logical variables with at most 20 recorded categories. Numeric measurements "
+"are not converted to categories automatically. Use another style for "
+"measurements; set numeric category codes to Nominal or Ordinal in jamovi, or "
+"convert them with factor() in R. Omitted variables do not enter "
+"missing-value exclusion or the analysis summary."
+msgstr ""
+
+#: R/tableone.b.R
+msgid ""
+"Simple frequency tables (janitor): counts and percentages for categorical, "
+"ordinal, text and logical variables with at most 20 recorded categories. "
+"Unused factor levels are not displayed. Numeric measurements are skipped; "
+"convert numeric category codes to factors explicitly. Percent uses all "
+"cases; Valid Percent uses recorded cases."
+msgstr ""
+
 #: alluvial/options/curveType/sine.title
 msgid "Sine"
 msgstr ""
@@ -15106,6 +15160,15 @@ msgstr ""
 
 #: tableone/options/sty/t1.title
 msgid "Standard medical format"
+msgstr ""
+
+#: R/tableone.b.R
+msgid ""
+"Standard medical format (tableone): continuous variables as mean (SD), or "
+"median (Q1, Q3) using R type-7 quartiles when requested (row header prints "
+"IQR for the quartile pair); categorical variables as N (percent). "
+"Missingness is shown as a percentage column. Only the second level of a "
+"binary factor is displayed, with that level named."
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -15628,15 +15691,6 @@ msgstr ""
 
 #: R/agepyramid.b.R
 msgid "Table with counts and percentages"
-msgstr ""
-
-#: R/tableone.b.R
-msgid ""
-"tableone: continuous variables as mean (SD), or median (Q1, Q3) using R "
-"type-7 quartiles when requested (row header prints IQR for the quartile "
-"pair); categorical variables as N (percent). Missingness is shown as a "
-"percentage column. Only the second level of a binary factor is displayed, "
-"with that level named."
 msgstr ""
 
 #: R/agepyramid.b.R
@@ -17555,6 +17609,14 @@ msgstr ""
 
 #: R/crosstable.b.R
 msgid ""
+"Unequal group variances in %s (one group has zero variance while another "
+"varies). The %s style uses pooled-variance ANOVA when Mean (SD) is selected, "
+"which assumes equal variances and can inflate false-positive rates; consider "
+"switching to Median (Q1, Q3) (Kruskal-Wallis) or using gtsummary."
+msgstr ""
+
+#: R/crosstable.b.R
+msgid ""
 "Unequal group variances in %s (SD ratio = %.1f). The %s style uses "
 "pooled-variance ANOVA when Mean (SD) is selected, which assumes equal "
 "variances and can inflate false-positive rates substantially when the "
@@ -18526,6 +18588,12 @@ msgstr ""
 msgid "Variables are categorical with clearly defined 'true' levels"
 msgstr ""
 
+#: R/outlierdetection.b.R
+msgid ""
+"Variables are collinear (singular covariance matrix), so Robust Mahalanobis "
+"distance (OGK) cannot be computed."
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "Variables exceeding {threshold}% missing:"
 msgstr ""
@@ -18908,6 +18976,16 @@ msgstr ""
 msgid "Visualize the flow of categorical data across multiple dimensions."
 msgstr ""
 
+#: package/analyses/venn.description
+#: venn/options.description.main
+msgid ""
+"Visualizes set overlaps across two to seven categorical variables using "
+"classic and advanced Venn diagrams and UpSet plots (UpSetR and "
+"ComplexUpset). Reports per-set positive counts, inclusive and exclusive "
+"intersection tables, case-level membership patterns, and optional saved "
+"membership group assignments."
+msgstr ""
+
 #: R/venn.b.R
 msgid "Waiting for a True Level"
 msgstr ""
@@ -18982,11 +19060,16 @@ msgstr ""
 msgid "Weighting:"
 msgstr ""
 
-#: R/agepyramid.b.R
 #: R/reportcat.b.R
 msgid ""
 "Weights must be finite and non-negative. Check the weight variable for "
 "negative or infinite values."
+msgstr ""
+
+#: R/agepyramid.b.R
+msgid ""
+"Weights must be finite and non-negative. Check the weight variable for "
+"negative, infinite, or NaN values."
 msgstr ""
 
 #: R/alluvial.b.R
@@ -19506,208 +19589,3 @@ msgstr ""
 #: R/alluvial.b.R
 msgid "Zero-weight rows excluded"
 msgstr ""
-
-#~ msgid ""
-#~ "%.0f%% confidence interval via the irr::kappa2 fallback (approximate, built "
-#~ "from the null-hypothesis standard error): vcd::Kappa could not return a "
-#~ "finite SE for this (near-degenerate) table. A null-SE interval is too narrow "
-#~ "when kappa is high, so treat it as optimistic."
-#~ msgstr ""
-
-#~ msgid ""
-#~ "%.0f%% confidence interval via the irr::kappa2 fallback (approximate, built "
-#~ "from the null-hypothesis standard error). Install the 'vcd' package to "
-#~ "enable the more accurate ASE-based interval. A null-SE interval is too "
-#~ "narrow when kappa is high, so treat it as optimistic."
-#~ msgstr ""
-
-#~ msgid "Alpha for Confidence Intervals"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "At least one interval in this table was built from the null-hypothesis "
-#~ "standard error (kappa divided by its H0 test statistic) because the non-null "
-#~ "asymptotic standard error from vcd::Kappa was unavailable for that rater, "
-#~ "most often because a rating category is unused at one time point and the "
-#~ "agreement table is near-degenerate. Null-SE intervals are too narrow when "
-#~ "kappa is high, so treat them as optimistic."
-#~ msgstr ""
-
-#~ msgid ""
-#~ "At least one interval in this table was built from the null-hypothesis "
-#~ "standard error (kappa divided by its H0 test statistic) because the non-null "
-#~ "asymptotic standard error from vcd::Kappa was unavailable for that subgroup. "
-#~ "Null-SE intervals are too narrow when kappa is high, so treat them as "
-#~ "optimistic; three or more raters always use this fallback."
-#~ msgstr ""
-
-#~ msgid ""
-#~ "At least one interval was built from the null-hypothesis standard error, "
-#~ "because vcd::Kappa returned no finite asymptotic standard error for that "
-#~ "institution (most often a category unused there). Such intervals are too "
-#~ "narrow when kappa is high, so treat them as optimistic."
-#~ msgstr ""
-
-#~ msgid "Average Net Benefit Over the Threshold Range"
-#~ msgstr ""
-
-#~ msgid "CI Method for Agreement"
-#~ msgstr ""
-
-#~ msgid "Clinical Decision Rule (binary)"
-#~ msgstr ""
-
-#~ msgid "Clinical Decision Rule Integration"
-#~ msgstr ""
-
-#~ msgid "Clinical Range Highlight"
-#~ msgstr ""
-
-#~ msgid "Cost Ratio (FP:FN)"
-#~ msgstr ""
-
-#~ msgid "Decision Consequences Table"
-#~ msgstr ""
-
-#~ msgid "Decision Curve Plot"
-#~ msgstr ""
-
-#~ msgid "Decision Rule Label"
-#~ msgstr ""
-
-#~ msgid "Decision Rule Positive Level"
-#~ msgstr ""
-
-#~ msgid "Enhanced Multi-Model Comparison"
-#~ msgstr ""
-
-#~ msgid "Exclude other observed levels"
-#~ msgstr ""
-
-#~ msgid "Fixed Analysis Type"
-#~ msgstr ""
-
-#~ msgid "Fixed sensitivity/Specificity analysis"
-#~ msgstr ""
-
-#~ msgid "Harm-to-Benefit Ratio"
-#~ msgstr ""
-
-#~ msgid "Highlight Range Maximum"
-#~ msgstr ""
-
-#~ msgid "Highlight Range Minimum"
-#~ msgstr ""
-
-#~ msgid "IDI/NRI Bootstrap Iterations"
-#~ msgstr ""
-
-#~ msgid "Illustrative Scenario Example"
-#~ msgstr ""
-
-#~ msgid "Interval Type"
-#~ msgstr ""
-
-#~ msgid "Maximum Thresholds to Display"
-#~ msgstr ""
-
-#~ msgid "Monetary Cost per Test/Screening"
-#~ msgstr ""
-
-#~ msgid "Monetary Cost per Treatment"
-#~ msgstr ""
-
-#~ msgid "Monetary Harm Assigned to a False Positive"
-#~ msgstr ""
-
-#~ msgid "Monetary Value Assigned to a True Positive"
-#~ msgstr ""
-
-#~ msgid "Net Interventions Avoided"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "No confidence interval is shown: across three or more rater × time-point "
-#~ "columns this row reports Fleiss' kappa, for which only the null-hypothesis "
-#~ "test statistic is available here. An interval built from that null standard "
-#~ "error would be too narrow at high kappa. The per-rater rows above carry "
-#~ "non-null intervals."
-#~ msgstr ""
-
-#~ msgid "NRI Risk Categories"
-#~ msgstr ""
-
-#~ msgid "Partial AUC From (Specificity)"
-#~ msgstr ""
-
-#~ msgid "Partial AUC To (Specificity)"
-#~ msgstr ""
-
-#~ msgid "Population Size for Projections"
-#~ msgstr ""
-
-#~ msgid "Power Analysis Type"
-#~ msgstr ""
-
-#~ msgid "Prediction Variables/Models"
-#~ msgstr ""
-
-#~ msgid "Prior AUC Belief"
-#~ msgstr ""
-
-#~ msgid "Prior Precision"
-#~ msgstr ""
-
-#~ msgid "Prior Prevalence Value"
-#~ msgstr ""
-
-#~ msgid "Quantile Positions"
-#~ msgstr ""
-
-#~ msgid "Reference Line Labels"
-#~ msgstr ""
-
-#~ msgid "Reference Test for IDI/NRI"
-#~ msgstr ""
-
-#~ msgid "Resource Utilization Analysis"
-#~ msgstr ""
-
-#~ msgid "Results Table"
-#~ msgstr ""
-
-#~ msgid "ROC Smoothing Method"
-#~ msgstr ""
-
-#~ msgid "Selected Thresholds for Table"
-#~ msgstr ""
-
-#~ msgid "Sensitivity/Specificity vs threshold"
-#~ msgstr ""
-
-#~ msgid "Test 1 Negative Level"
-#~ msgstr ""
-
-#~ msgid "Test 1 Positive Level"
-#~ msgstr ""
-
-#~ msgid "Test 2 (Required for Comparison)"
-#~ msgstr ""
-
-#~ msgid "Test 2 Negative Level"
-#~ msgstr ""
-
-#~ msgid "Test 2 Positive Level"
-#~ msgstr ""
-
-#~ msgid "Test 3 Negative Level"
-#~ msgstr ""
-
-#~ msgid "Test 3 Positive Level"
-#~ msgstr ""
-
-#~ msgid "Threshold Step Size"
-#~ msgstr ""
-
-#~ msgid "Treatment Threshold Range"
-#~ msgstr ""

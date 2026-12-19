@@ -520,4 +520,4 @@ This vignette has demonstrated a complete clinical research workflow using the C
 
 ## Next Steps
 
-For more specialized analyses and detailed documentation, please refer to our [Documentation Hub](../documentation_hub.md)
+For more specialized analyses and detailed documentation, please refer to the [Vignettes Index](README.md).

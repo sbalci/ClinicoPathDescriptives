@@ -1,101 +1,38 @@
-# ClinicoPathDescriptives 1.2.0 (2026-12-05)
+# ClinicoPathDescriptives 1.2.0 (2026-12-19)
 
-## Fixed
+## Highlights & New Features
 
-- Benford flags insufficient support before offering a conclusion. Pairwise chi-square
-  tests now identify sparse comparisons even when the overall table is well populated.
-- Chi-square cell tables show up to 250 cells each, with a note for larger tables.
-  Detailed comparisons keep whole pairs together. All calculations use the full counts.
-- A failed exact test leaves the descriptive rows and other tests available. Table One
-  explains when complete-case exclusion removes every row.
-- Categorical and continuous summaries now export numeric tables. The categorical table
-  distinguishes contributing rows from weights, and tie diagnostics count repeats.
-- Venn preserves distinct saved memberships when names collide. Variable Tree explains
-  node denominators. Alluvial, Age Pyramid and Categorize clarify scaling and precision.
-- Data checks flag mixed category encodings, explain coincident quartiles, and distinguish
-  an empty column from a group of columns with no complete rows.
-- Restored 13 example datasets for R users and expanded Turkish coverage.
-- R calls with no selected variables now show setup guidance. Errors for missing columns
-  identify the column even when none of the requested columns exist.
-- Venn help stays consistent while choosing levels. Outlier Detection clears the welcome
-  text when variables are selected again.
-- Turkish output now covers adjusted cross-table summaries, categorical missingness and
-  exclusion messages, and five-set Venn warnings. Cross tables also use valid border styling.
-- Venn preserves all cases for columns named collapse, sep or recycle0. Variable Tree
-  and Table One distinguish recorded categories from missing values. Dense UpSet plots
-  rotate percentage labels to keep them readable.
-- Categorical reports distinguish rows from weight totals. Age Pyramid and categorical
-  reports preserve small positive weights. Categorize reproduces manual cut points in R.
-- Data Quality includes the outcome of Little’s test in its summary and recommendations.
-  Creatinine checks account for the units in the column label. IQR checks are less
-  sensitive to large offsets in the measurements.
-- Cross Tables leaves undefined standardized differences blank. Sparse-table cautions
-  accompany test conclusions. Normality notices count completed tests.
-- The Quick Start uses columns in the supplied dataset. The histopathology and
-  treatment response examples now use analyses and settings available in this module.
-- **`chisqposttest`: residuals of a 2x2 table agree with the overall test.** The four residuals
-  of a 2x2 table are one test, so they are no longer corrected for four cells. A table with a
-  significant chi-square test used to show every cell as "As expected"; the cells are now
-  marked over- or under-represented at the chosen significance level. Larger tables are unchanged.
-- **Benford's Law Analysis: a few stray values no longer make a narrow variable assessable.** The
-  analysis reads a variable that spans less than two orders of magnitude as "Not assessable",
-  because below that range a departure from Benford's Law is arithmetic and says nothing about how
-  the values were recorded. The range was the distance between the smallest and the largest value,
-  so one stray value (a typing error, a result in another unit) was enough to widen it, and the same
-  variable then read "Departure detected". The range is now measured without values that lie far
-  outside the rest (more than three interquartile ranges beyond the quartiles on the log scale), and
-  the notice, the Assessment row and the report sentence name the values that were set aside. When
-  more than 5% of the values lie that far out they are treated as part of the data and the full
-  range is used. Results for variables without such values are unchanged.
-- **Notices no longer lose text after a `<`.** A warning that named a level such as `<pT2` or `<LOD`
-  could lose every word up to the next `>` in the sentence. Only real HTML markup is removed now.
-- **`checkdata` is back in this module.** It had been held in a test module while it was being
-  rewritten. Every summary sentence, quality report line, educational panel, skip reason, clinical
-  penalty note, outlier severity note, and data-quality pattern is now translated as a whole
-  sentence with consistent casing rather than pieced together from fragments.
-- **Consistent native jamovi notices across all analyses.** Errors, warnings, and notes across
-  `agepyramid`, `alluvial`, `benford`, `categorize`, `checkdata`, `chisqposttest`, `crosstable`,
-  `dataquality`, `outlierdetection`, `reportcat`, `summarydata`, `vartree`, and `venn` now render
-  as standard jamovi notice banners ordered by severity instead of mixed HTML and plain-text boxes.
-- **`tableone` and `crosstable`: descriptive table style labels.** Style dropdown labels and result
-  headings now describe the table format directly (for example, *Standard medical format*,
-  *Publication-ready*, *Comprehensive comparison*) instead of naming internal R packages, while
-  preserving compatibility with saved `.omv` files.
-- **`dataquality`: the three data overview plots no longer save a copy of your data in the `.omv`
-  file.** Each plot remembers only which variables it shows and redraws from the dataset, so saved
-  files stay small however many rows you have. The educational explanations panel also cleans up a
-  leading dash inside a translatable list item.
-- **`outlierdetection`: Robust Mahalanobis distance (OGK) now runs directly in base R** without
-  needing the `bigutilsr` package (removing `bigutilsr`, `bigparallelr`, and `RhpcBLASctl` from the
-  module bundle while keeping every multivariate and all-methods option working out of the box),
-  and the outlier plot keeps original spreadsheet row numbers while staying compact in `.omv` files
-  and redrawing without re-reading the dataset.
-- **`vartree`: the Pattern Table now runs only when Pattern view is enabled**, matching the user
-  interface toggle and result visibility.
-- **`venn` and `benford`: plots no longer re-read the dataset** when they are resized or exported;
-  they redraw from the results the analysis already computed.
-- **`chisqposttest`: the residual heatmap is drawn from the residuals the analysis already
-  computed.** Resizing or exporting it no longer rebuilds the table and reruns the chi-square test.
-- **`benford` and `chisqposttest`: an output that was not computed now says why.** When `benford`
-  stops (for example on zero or negative values), its three text outputs carry a one-line reason
-  instead of an empty space under each title. When `chisqposttest` runs no pairwise comparisons,
-  the empty Pairwise Comparison Results table has a note that says so.
-- **`tableone` and `crosstable`: two HTML grids are now jamovi tables.** The janitor frequency
-  style of `tableone` is one table (Variable, Category, N, Percent, Valid Percent) for all
-  variables, and the finalfit style of `crosstable` is a table with one column per group level.
-  Both follow the results theme and number format and can be copied and exported like any other
-  table. Percentages are stored as proportions and the finalfit p-value is kept unrounded, so the
-  displayed digits follow the jamovi settings. The gtsummary, arsenal and tangram styles are
-  unchanged.
-- **Turkish:** eight Turkish messages in `chisqposttest`, `crosstable` and `venn` put their numbers
-  in a different order than the English, which stopped the analysis in Turkish. They now say which
-  number goes where. In `dataquality` and `outlierdetection`, emphasized words and the dataset
-  description are now translated as part of their sentence, so a Turkish word no longer appears
-  inside an English sentence. More of the module's text is translated, commented fragments no longer enter
-  the translation catalog, and the translation file holds only this module's own text.
-- **References:** every citation in the References section (including Bulmer, 1979) links to its
-  source.
-- Open TODO notes in the code were resolved or moved to the project's follow-up list.
+- **`checkdata` is back in this module:** It had been held in a test module while being rewritten. Every summary sentence, quality report line, educational panel, skip reason, clinical penalty note, outlier severity note, and data-quality pattern is now translated as a whole sentence with consistent casing.
+- **`tableone` and `crosstable` native jamovi tables:** The `tableone` simple frequency style (`t4` / janitor) is now one structured table (Variable, Category, N, Percent, Valid Percent), and the `crosstable` clinical summary style (finalfit) is now a table with one column per group level. Both follow the results theme and number format, support copy/export, store percentages as proportions, and keep unrounded p-values.
+- **Numeric summary tables & restored R datasets:** `reportcat` and `summarydata` export structured numeric tables (distinguishing contributing rows from weight totals in categorical reports), and 13 example datasets were restored for R users.
+- **`outlierdetection` base-R Robust Mahalanobis (OGK):** Runs directly in base R without needing `bigutilsr`, removing `bigutilsr`, `bigparallelr`, and `RhpcBLASctl` from the module bundle while keeping every multivariate and all-methods option working out of the box. The outlier plot preserves original spreadsheet row numbers, stays compact in `.omv` files, and redraws without re-reading the dataset.
+- **Consistent native jamovi notices across all analyses:** Errors, warnings, and notes across `agepyramid`, `alluvial`, `benford`, `categorize`, `checkdata`, `chisqposttest`, `crosstable`, `dataquality`, `outlierdetection`, `reportcat`, `summarydata`, `vartree`, and `venn` render as standard jamovi notice banners ordered by severity.
+
+## Bug Fixes & Statistical Hardening
+
+- **`crosstable`:** Constant and single-arm variables no longer trigger a 1-sample chi-square goodness-of-fit test or fabricated significant p-values in the NEJM, Lancet, and hmisc summary sentences. Missing-value exclusion (`excl = TRUE`) now drops all-missing variables before listwise deletion so one empty column cannot wipe out the cohort. Duplicate variable selections are deduplicated, categorical missingness in `finalfit` is reported in a footnote instead of inline on the first category row, `smdTable` escapes `<` tags and bracketed level names in notes, zero-variance vs positive-variance groups now trigger the unequal-variance ANOVA warning, and undefined standardized differences remain blank.
+- **`outlierdetection`:** Base-R OGK now rejects rank-deficient (collinear) variables instead of fabricating extreme distances from floating-point roundoff. OPTICS now rejects `n <= 2p` in multivariate mode and omits OPTICS with a notice in all-methods mode rather than leaving every observation unassigned. Marked `weightsSupport: none` so dataset weights cannot duplicate rows.
+- **`summarydata` and `checkdata`:** Both analyses now use shared scale-safe IQR fence comparisons (preventing large measurement offsets from masking outliers and eliminating boundary roundoff false positives). `checkdata` now splits compound SI unit suffixes (`gdL`, `mgdL`, `gL`, `umolL`) so normal `Hemoglobin_gdL` / `Hb_gdL` columns are no longer misclassified as `g/L`, guards against non-finite MAD, adds `rareCategoryThreshold` to `qualityText`/`naturalSummary` `clearWith` and unlocks its input box, flags mixed category encodings, explains coincident quartiles, and distinguishes empty columns from missing-data combinations.
+- **`dataquality` and `benford`:** Both analyses declare `weightsSupport: none` to prevent dataset weights from duplicating rows. `dataquality` Little's MCAR collinearity detection now checks every distinct missing-data pattern with 3+ observed variables (catching compositional sets even with a sparse extra column) and replaces raw singular-matrix stack traces with a plain explanation. `benford` measures range without isolated stray values (>3 IQR on log scale, unless >5% of data), flags insufficient support before concluding, and explains empty outputs when stopped.
+- **`chisqposttest`:** Fixed 2x2 residual multiplicity so residuals agree with the overall test. Added integer and upper-bound (`2147483647`) validation for `seed`, guarded both bootstrap CI paths against zero-variation boundary `V = 1` resamples (fixing invalid `[1.000, 1.000]` intervals at `N > 2000` and silencing `boot.ci()` console output at `N <= 2000`), sanitized bracketed variable/level names in table notes, added `sig` to `chisqTable` `clearWith`, hid the `phi_ci` column when `phiCI = FALSE`, fixed `< 0.5%` sparse-cell messages rounding to `0%`, capped cell tables at 250 displayed cells (using full counts for calculations), and made Monte Carlo Fisher tests reproducible.
+- **`agepyramid`:** Explicitly rejects `NaN` dataset weights, applies relative tolerance to floating-point modal age-band ties under fractional weights, preserves small positive weights, and clarifies scaling and precision.
+- **`categorize`:** Copy-ready report sentences now explicitly disclose the total-row denominator when `excl = FALSE` and missing or out-of-range observations exist, and R code reproduces manual cut points.
+- **`vartree`:** When `prunesmaller` hides all leaf nodes with `summaryvar` set to leaf-only, the report sentence and interpretation now truthfully state that no continuous summaries were displayed. `percvarLevel` now uses `allowNone: true` with `enable:` guards on all five level selectors, `todo`/`text1` visibility toggles cleanly, Pattern Table runs only when Pattern view is enabled, and node denominators distinguish recorded categories from missing values.
+- **`venn`:** Reserved column names (`x`, `color`, `intersection`, etc.) are now aliased safely in UpSetR and ComplexUpset while keeping the original user display labels. Discrete scales are stripped from jamovi's `ggtheme` in `ggvenn` and `ggVennDiagram`, `regionLabels = "both"` trims padding and keeps uniform decimal precision, distinct saved memberships are preserved on name collisions (`collapse`, `sep`, `recycle0`), dense UpSet plots rotate percentage labels, and help stays consistent while choosing levels.
+- **`tableone`:** Deduplicated repeated `vars`, sanitized bracketed skipped-variable names in notes, aligned `t1`–`t4` style documentation and error messages with the descriptive dropdown labels, completed `clearWith` bindings, and clarified complete-case exclusion removing all rows.
+- **`alluvial` and plot rendering:** `alluvial` clarifies scaling and precision. `dataquality`, `venn`, `benford`, and `chisqposttest` plots no longer save data copies or re-read the dataset unnecessarily when resized or exported.
+- **Persistent table footnotes on `.omv` reload:** Run-time `Table$setNote()` calls across all analyses now pass `init = FALSE` so data-dependent footnotes (denominators, seeds, level mappings, sparsity warnings, truncation notes) survive saving and reopening `.omv` files.
+- **Notice & helper safety:** Notices no longer drop text after `<` (e.g., `<pT2`, `<LOD`), `.noticeText()` strips uppercase HTML tags case-insensitively, and `.pasteT()` returns `""` instead of `character(0)` on empty templates.
+
+## Improvements & Behaviour Changes
+
+- **Descriptive style labels:** `tableone` and `crosstable` style dropdowns and headings describe the table format directly (e.g., *Standard medical format*, *Publication-ready*, *Comprehensive comparison*) rather than naming internal R packages, while keeping compatibility with saved `.omv` files.
+- **Empty & error states:** R calls with no selected variables show setup guidance, and missing-column errors identify the missing column even when none of the requested columns exist.
+
+## Translations & Documentation
+
+- **Turkish translations:** Fixed eight Turkish format-specifier mismatches in `chisqposttest`, `crosstable`, and `venn`; expanded coverage for adjusted cross tables, categorical missingness, five-set Venn warnings, `dataquality`, `outlierdetection`, and all updated 1.2.0 messages; removed commented fragments and trimmed the catalog strictly to this module's strings.
+- **References & package metadata:** Every citation in `00refs.yaml` links to its source (including Bulmer, 1979). Added the missing `venn` description, updated `ClinicoPathDescriptives-package.Rd` and `CITATION.cff` keywords, updated Quick Start examples, reorganized vignettes with dedicated guides for `outlierdetection` and `vartree`, and fixed stale vignette option names.
 
 # ClinicoPathDescriptives 1.1.6 (2026-11-28)
 

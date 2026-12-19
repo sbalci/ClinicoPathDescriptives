@@ -1,0 +1,111 @@
+---
+title: "Outlier Detection in Clinicopathological Research"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Outlier Detection in Clinicopathological Research}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  warning = FALSE,
+  message = FALSE
+)
+```
+
+## Overview
+
+`outlierdetection()` screens one or more continuous variables for extreme or
+atypical observations using complementary univariate, multivariate, and
+composite methods:
+
+- **Univariate methods:** Standard Z-score, robust Z-score (MAD-based),
+  interquartile range (IQR) Tukey fences, equal-tailed intervals (ETI), and
+  highest density intervals (HDI).
+- **Multivariate methods:** Classical Mahalanobis distance, robust Mahalanobis
+  distance (base-R Orthogonalized Gnanadesikan-Kettenring, OGK), minimum
+  covariance determinant (MCD), invariant coordinate selection (ICS), OPTICS
+  clustering, and local outlier factor (LOF).
+- **Composite and all-methods voting:** Flags observations marked by at least a
+  chosen proportion of active methods (default 50%).
+
+This analysis declares `weightsSupport: none` because repeating rows under
+dataset weights would distort robust scales, covariances, and k-nearest-neighbor
+distances.
+
+## Loading the Example Data
+
+```{r load-data}
+library(ClinicoPathDescriptives)
+data("histopathology", package = "ClinicoPathDescriptives")
+```
+
+## Composite Detection (Default)
+
+Composite detection combines robust Z-score (MAD), IQR fences, and classical
+Mahalanobis distance.
+
+```{r composite}
+res_comp <- outlierdetection(
+  data = histopathology,
+  vars = c("Age", "OverallTime", "MeasurementA"),
+  method_category = "composite",
+  show_outlier_table = TRUE,
+  show_method_comparison = TRUE,
+  show_exclusion_summary = TRUE
+)
+
+res_comp$outlier_table
+```
+
+## Univariate Screening
+
+For a single skewed laboratory or biomarker measurement, robust Z-score (MAD) or
+IQR fences avoid inflation from extreme values.
+
+```{r univariate}
+res_uni <- outlierdetection(
+  data = histopathology,
+  vars = "MeasurementA",
+  method_category = "univariate",
+  univariate_methods = "zscore_robust",
+  show_outlier_table = TRUE
+)
+
+res_uni$exclusion_summary
+```
+
+## Multivariate Screening (MCD and Robust OGK)
+
+When screening multiple correlated measurements simultaneously, multivariate
+methods detect observations that lie within each individual variable's range
+yet violate the joint distribution.
+
+- **Robust Mahalanobis (OGK):** Computed directly in base R following Maronna &
+  Zamar (2002). Collinear (rank-deficient) variable sets are rejected cleanly.
+- **OPTICS:** Requires more than `2 * p` complete cases (`minPts = 2 * p`).
+  When `n <= 2 * p`, multivariate mode stops with an actionable message and
+  all-methods mode omits OPTICS with a notice.
+
+```{r multivariate}
+res_ogk <- outlierdetection(
+  data = histopathology,
+  vars = c("Age", "OverallTime", "MeasurementA"),
+  method_category = "multivariate",
+  multivariate_methods = "mahalanobis_robust",
+  show_outlier_table = TRUE,
+  show_exclusion_summary = TRUE
+)
+
+res_ogk$exclusion_summary
+```
+
+## Clinical Interpretation Guidance
+
+Flagged observations are **candidates for data review**, not automatic
+exclusions. Verify whether an outlier reflects a transcription/unit error, a
+true biological extreme, or skewness before removing any record from a
+clinical analysis.

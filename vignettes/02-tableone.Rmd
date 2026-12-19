@@ -38,7 +38,7 @@ head(histopathology)
 ```{r}
 # This code simulates how the jamovi module would be called in an R environment.
 # You would need the ClinicoPathDescriptives package installed and dplyr for vars().
-# Alternatively, pass variables as a character vector: c("Age", "Sex", "Grade", "TumorSize", "LVI")
+# Alternatively, pass variables as a character vector: c("Age", "Sex", "Grade_Level", "LVI")
 
 library(ClinicoPathDescriptives)
 library(dplyr) # For the vars() helper, not strictly needed if using character vector
@@ -53,7 +53,7 @@ results <- tableone(
     sty = "t2",  # t1 = tableone (default), t2 = gtsummary, t3 = arsenal, t4 = janitor
     excl = FALSE # Do not exclude NAs for this example to show how they are handled
 )
-# tableone() accepts only: vars, sty, excl, showSummary, showAbout, showReportSentence.
+# tableone() accepts: vars, sty ("t1"-"t4"), excl, nonnormal, showSummary, showAbout, showReportSentence.
 
 # To render in a Quarto/R Markdown document for HTML output:
 # The object 'results$tablestyle2' (for gtsummary) contains HTML.

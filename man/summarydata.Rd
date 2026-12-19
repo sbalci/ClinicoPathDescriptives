@@ -78,7 +78,7 @@ distribution diagnostics (Shapiro-Wilk test, skewness, kurtosis), 1.5 x IQR
 outlier screening, and draft statistical summary sentences.
 }
 \examples{
-\dontrun{
+\donttest{
 data(histopathology)
 
 # Descriptive statistics for two continuous variables

@@ -90,7 +90,7 @@ dataquality(
   vars = c("Age", "Sex", "Grade", "TStage", "MeasurementA", "MeasurementB"),
   check_duplicates = TRUE,           # default FALSE
   check_missing = TRUE,              # default FALSE
-  complete_cases_only = FALSE,       # default FALSE
+  row_level_duplicates = FALSE,      # default FALSE
   plot_data_overview = TRUE,         # default FALSE
   plot_missing_patterns = TRUE,      # default FALSE
   plot_data_types = FALSE,           # default FALSE
@@ -110,7 +110,6 @@ checkdata(
   showPatterns = FALSE,              # default FALSE
   rareCategoryThreshold = 5,         # default 5 (%)
   clinicalValidation = TRUE,         # default TRUE
-  unitSystem = "auto",               # auto | metric | imperial
   outlierTransform = "none",         # none | log | sqrt
   mcarTest = FALSE,                  # default FALSE
   cvMinMean = 0.01                   # default 0.01

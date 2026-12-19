@@ -67,7 +67,7 @@ crosstable(
   data = histopathology,
   vars = c("Grade", "LVI"),
   group = "Group",  # must be a factor - `Outcome` is stored as numeric 0/1
-  sty = "nejm",     # arsenal | finalfit | gtsummary | nejm | lancet | hmisc
+  sty = "gtsummary", # arsenal | finalfit | gtsummary | nejm | lancet | hmisc
   pcat = "chisq"    # chisq | fisher
 )
 ```
@@ -173,7 +173,7 @@ ClinicoPathDescriptives:
 # For R users:
 # install.packages("ClinicoPath") # When available on CRAN
 # Or development version:
-# remotes::install_github("sbalci/ClinicoPathJamoviModule")
+# remotes::install_github("sbalci/ClinicoPathDescriptives")
 
 library(ClinicoPathDescriptives)
 ```
@@ -260,7 +260,7 @@ When using ClinicoPathDescriptives in your research, please cite:
 
 ```
 Balci S (2024). ClinicoPath: Clinical and Pathological Data Analysis.
-R package version X.X.X. https://github.com/sbalci/ClinicoPathJamoviModule
+R package version 1.2.0. https://github.com/sbalci/ClinicoPathDescriptives
 ```
 
 ## Conclusion
