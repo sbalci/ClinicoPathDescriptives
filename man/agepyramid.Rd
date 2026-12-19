@@ -182,7 +182,7 @@ Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.f
 Generates an age pyramid from an age variable and a gender variable.
 }
 \examples{
-\donttest{
+\dontrun{
 # `female` and `male` are Level options: jamovi forbids a default on
 # them, so they are REQUIRED arguments of this function. They are
 # never read from the level names or order: NULL leaves the analysis

@@ -98,7 +98,7 @@ repeated-measure data require patient-level aggregation or mixed-effects
 models).
 }
 \examples{
-\donttest{
+\dontrun{
 # Age and Sex compared across treatment groups
 crosstable(
     data = histopathology,

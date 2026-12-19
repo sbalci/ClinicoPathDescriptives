@@ -199,8 +199,8 @@ importFrom(tidyr,
   pivot_wider
 )
 importFrom(utils,
-  capture.output,
   combn,
+  head,
   sessionInfo,
   tail
 )
