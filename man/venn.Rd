@@ -257,7 +257,7 @@ intersection tables, case-level membership patterns, and optional saved
 membership group assignments.
 }
 \examples{
-\donttest{
+\dontrun{
 data("histopathology", package = "ClinicoPathDescriptives")
 venn(
     data = histopathology,

@@ -6,7 +6,7 @@ jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-12-19'
+date: '2026-12-05'
 type: R
 description: >-
   Descriptive analysis and data quality functions from the ClinicoPath jamovi

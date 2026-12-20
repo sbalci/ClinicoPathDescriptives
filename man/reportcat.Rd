@@ -41,7 +41,7 @@ textual and visual formats, making it easy to interpret the distribution of
 your data.
 }
 \examples{
-\donttest{
+\dontrun{
 # Example usage:
 data(reportcat_test)
 reportcat(

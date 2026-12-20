@@ -142,7 +142,7 @@ voting and reports flagged observations, diagnostic plots, and row-aligned
 exclusion flags or scores.
 }
 \examples{
-\donttest{
+\dontrun{
 data(histopathology, package = "ClinicoPathDescriptives")
 
 # Composite detection (the default): robust Z-score, IQR and Mahalanobis

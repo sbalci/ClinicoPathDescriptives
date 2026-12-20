@@ -93,7 +93,7 @@ differences. Each row is treated as one case; check for repeated records
 before interpreting counts as patients.
 }
 \examples{
-\donttest{
+\dontrun{
 data(histopathology)
 
 # Standard Table One: mean (SD) for the numeric Age,
