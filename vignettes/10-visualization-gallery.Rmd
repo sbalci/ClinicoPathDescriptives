@@ -40,7 +40,6 @@ library(knitr)
 
 # Load datasets
 data(histopathology)
-data(treatmentResponse)
 
 # Prepare enhanced dataset for visualization examples
 viz_data <- histopathology %>%
@@ -93,8 +92,8 @@ agepyramid(
 
 `agepyramid` has no grouping option beyond `gender` - to compare subgroups, run
 the analysis once per subset. What you can vary is how ages are binned, via
-`age_groups` (`custom`, `pediatric`, `reproductive`, `geriatric`, `lifecourse`)
-and `bin_width`.
+`age_groups` (`custom`, `who`, `who_infant`, `pediatric`, `reproductive`,
+`geriatric`, `lifecourse`), `bin_width`, or `custom_breaks`.
 
 ```{r}
 # Ten-year bins instead of the default five
@@ -112,7 +111,7 @@ agepyramid(
 ### Clinically Meaningful Bands
 
 ```{r}
-# Geriatric-oriented age bands with a colourblind-safe palette
+# Geriatric-oriented age bands with a colorblind-friendly palette
 agepyramid(
   data = viz_data,
   age = "Age",
@@ -283,127 +282,26 @@ tryCatch({
 })
 ```
 
-## Section 5: Treatment Response Visualizations
+> **Note:** waterfall and swimmer plots for treatment response are provided by the separate **OncoPath** module, not by ClinicoPathDescriptives.
 
-> **Note:** `waterfall()` and `swimmerplot()` are **not** part of
-> ClinicoPathDescriptives. They are provided by the **OncoPath** module
-> (`Exploration > Patient Follow-Up Plots`). The `treatmentResponse` dataset
-> below *is* bundled here, so the data-preparation steps are reproducible, but
-> the plotting calls in Sections 5 and 6 are shown for reference only and are
-> not evaluated.
-
-### Waterfall Plot - Individual Response
-
-```{r, eval = FALSE}
-# Prepare response data with enhanced categorization
-response_enhanced <- treatmentResponse %>%
-  mutate(
-    RECIST_Response = case_when(
-      is.na(ResponseValue) ~ "Not Evaluable",
-      ResponseValue <= -30 ~ "Partial Response",
-      ResponseValue > -30 & ResponseValue < 20 ~ "Stable Disease", 
-      ResponseValue >= 20 ~ "Progressive Disease"
-    ),
-    Response_Magnitude = case_when(
-      ResponseValue <= -50 ~ "Major Response",
-      ResponseValue <= -30 ~ "Partial Response",
-      ResponseValue > -30 & ResponseValue < 20 ~ "Stable Disease",
-      ResponseValue >= 20 & ResponseValue < 50 ~ "Progression",
-      ResponseValue >= 50 ~ "Rapid Progression",
-      TRUE ~ "Not Evaluable"
-    ),
-    # Add time variable for waterfall analysis (weeks from baseline)
-    Time = row_number() * 2
-  ) %>%
-  arrange(ResponseValue)
-
-# Standard waterfall plot
-waterfall(
-  data = response_enhanced,
-  patientID = "PatientID",
-  responseVar = "ResponseValue",
-  timeVar = "Time"
-)
-```
-
-### Waterfall with Response Categories
-
-```{r, eval = FALSE}
-# Waterfall colored by response category (OncoPath module)
-waterfall(
-  data = response_enhanced,
-  patientID = "PatientID",
-  responseVar = "ResponseValue",
-  timeVar = "Time"
-)
-```
-
-## Section 6: Timeline Visualizations
-
-### Swimmer Plot - Patient Timelines
-
-`swimmerplot()` is provided by the **OncoPath** module, not by
-ClinicoPathDescriptives.
-
-```{r, eval = FALSE}
-# Prepare swimmer plot data
-swimmer_data <- viz_data %>%
-  filter(ID <= 30) %>%  # Limit for clarity
-  mutate(
-    PatientID = paste0("PT", sprintf("%03d", ID)),
-    Treatment_Start = 0,  # All patients start at time 0
-    Treatment_Duration = pmax(1, OverallTime * runif(n(), 0.5, 1.0)),
-    Event_Time = ifelse(Outcome == 1, OverallTime, NA),
-    Response_Time = Treatment_Duration * runif(n(), 0.2, 0.6),
-    # Convert Outcome to factor for event plotting
-    Event_Status = factor(Outcome, levels = c(0, 1), labels = c("No Event", "Event"))
-  ) %>%
-  arrange(desc(OverallTime))
-
-# Basic swimmer plot
-swimmerplot(
-  data = swimmer_data,
-  patientID = "PatientID",
-  startTime = "Treatment_Start",
-  endTime = "OverallTime",
-  responseVar = "Event_Status",
-  sortVariable = "OverallTime",
-  milestone1Date = NULL,
-  milestone2Date = NULL,
-  milestone3Date = NULL,
-  milestone4Date = NULL,
-  milestone5Date = NULL
-)
-```
-
-### Swimmer Plot by Treatment Group
-
-```{r, eval = FALSE}
-# Swimmer plot with grouping (OncoPath module)
-swimmerplot(
-  data = swimmer_data,
-  patientID = "PatientID",
-  startTime = "Treatment_Start",
-  endTime = "OverallTime",
-  responseVar = "Event_Status",
-  sortVariable = "Group",
-  milestone1Date = NULL,
-  milestone2Date = NULL,
-  milestone3Date = NULL,
-  milestone4Date = NULL,
-  milestone5Date = NULL
-)
-```
-
-## Section 7: Data Quality Visualizations
+## Section 5: Data Quality Visualizations
 
 ### Benford's Law Analysis
 
+The Benford plot is drawn when the analysis completes, which requires a positive
+variable. An assessment additionally needs at least 100 observations and a span
+of at least two orders of magnitude, so the examples use `benford_test`, the
+example dataset shipped for this analysis. Most single clinical measurements
+(for example follow-up time in `histopathology`) span too narrow a range and are
+reported as "Not assessable".
+
 ```{r}
-# Benford's law for measurement data
+data("benford_test", package = "ClinicoPathDescriptives")
+
+# First-two-digits analysis (the default)
 benford(
-  data = viz_data,
-  var = "MeasurementA",
+  data = benford_test,
+  var = "transaction_amount",
   digits = 2
 )
 ```
@@ -411,18 +309,18 @@ benford(
 ### First-digit Benford Analysis
 
 `benford` takes a single variable at a time. `digits` selects how many leading
-digits are analysed and accepts 1, 2 or 3 only.
+digits are analyzed and accepts 1, 2 or 3 only.
 
 ```{r}
-# Benford's law for follow-up time, first digit only
+# First digit only
 benford(
-  data = viz_data,
-  var = "OverallTime",
+  data = benford_test,
+  var = "hospital_charges",
   digits = 1
 )
 ```
 
-## Section 8: Advanced Composite Visualizations
+## Section 6: Advanced Composite Visualizations
 
 ### Multi-dimensional Analysis
 
@@ -460,7 +358,7 @@ alluvial(
 )
 ```
 
-## Section 9: Publication-Ready Customization
+## Section 7: Publication-Ready Customization
 
 ### Color Scheme Guidelines
 
@@ -480,25 +378,25 @@ cat("All visualizations should be colorblind-friendly and print well in grayscal
 ```{r}
 # Example of comprehensive figure annotation
 example_figure_legend <- "
-Figure 1. Treatment Response Analysis in Cancer Patients (N=250)
+Figure 1. Baseline Characteristics and Outcomes of the Study Cohort (N=250)
 
-Panel A: Waterfall plot showing individual patient responses to treatment, 
-measured as percentage change in tumor size from baseline. Each bar represents 
-one patient, ordered by response magnitude. Horizontal lines indicate RECIST 
-criteria thresholds: -30% (partial response) and +20% (progressive disease).
+Panel A: Age pyramid showing the number of female and male patients in each 
+five-year age band.
 
 Panel B: Alluvial diagram depicting patient flow from baseline characteristics 
-through treatment assignment to clinical outcomes. Line thickness represents 
-number of patients; connections show relationship patterns between variables.
+through treatment assignment to clinical outcomes. Ribbon width represents the 
+number of patients following each path.
 
-Abbreviations: PR, partial response; SD, stable disease; PD, progressive disease; 
-RECIST, Response Evaluation Criteria in Solid Tumors.
+Panel C: Venn diagram showing the overlap of lymphovascular invasion, perineural 
+invasion, and lymph node metastasis.
+
+Abbreviations: LVI, lymphovascular invasion; PNI, perineural invasion.
 "
 
 cat(example_figure_legend)
 ```
 
-## Section 10: Workflow Integration
+## Section 8: Workflow Integration
 
 ### Complete Analysis Pipeline Visualization
 
@@ -519,33 +417,24 @@ alluvial(
 
 ```{r}
 cat("Multi-panel figure recommendations for manuscripts:\n\n")
-cat("Panel A: Demographics (Age pyramid by treatment group)\n")
+cat("Panel A: Demographics (Age pyramid)\n")
 cat("Panel B: Baseline characteristics (Alluvial: risk → treatment assignment)\n") 
-cat("Panel C: Treatment response (Waterfall plot with RECIST categories)\n")
-cat("Panel D: Outcome relationships (Venn diagram of risk factors)\n")
-cat("Panel E: Timeline analysis (Swimmer plot by response group)\n\n")
+cat("Panel C: Outcome relationships (Venn diagram of risk factors)\n")
+cat("Panel D: Cohort structure (Variable tree)\n\n")
 cat("This approach provides comprehensive visual narrative of study results.\n")
 ```
 
 ## Implementation in jamovi
 
-All visualizations are available through jamovi's interface, though not all of
-them from this module:
+All visualizations in this gallery are available through jamovi's interface:
 
 ### Navigation Path
-
-Provided by ClinicoPathDescriptives:
 
 - **Demographics**: `Exploration > ClinicoPath Descriptive Plots > Age Pyramid`
 - **Relationships**: `Exploration > ClinicoPath Descriptive Plots > Alluvial Diagrams`
 - **Set Analysis**: `Exploration > ClinicoPath Descriptive Plots > Venn Diagram`
 - **Data Structure**: `Exploration > ClinicoPath Descriptive Plots > Variable Tree`
 - **Quality Assessment**: `Exploration > ClinicoPath Data Quality > Benford Analysis`
-
-Provided by the separate **OncoPath** module:
-
-- **Treatment Response**: `Exploration > Patient Follow-Up Plots > Treatment Response Analysis`
-- **Timelines**: `Exploration > Patient Follow-Up Plots > Swimmer Plot`
 
 ### jamovi Advantages for Visualization
 
@@ -579,4 +468,4 @@ Provided by the separate **OncoPath** module:
 3. **Regulatory Compliance**: Follow guidelines for clinical trial reporting
 4. **Peer Review**: Design with peer review process in mind
 
-This visualization gallery demonstrates the full range of clinical research visualization capabilities available in ClinicoPathDescriptives, providing templates and examples for creating impactful, publication-ready figures that effectively communicate research findings.
+This visualization gallery demonstrates the plots available in ClinicoPathDescriptives (age pyramid, alluvial diagram, Venn and UpSet plots, variable tree, and the Benford diagnostic plot), with examples that can be adapted for publication figures.

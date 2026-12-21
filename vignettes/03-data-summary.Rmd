@@ -1,9 +1,9 @@
 ---
-title: "Summarising Clinicopathological Data"
+title: "Summarizing Clinicopathological Data"
 author: "ClinicoPathDescriptives Team"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Summarising Clinicopathological Data}
+  %\VignetteIndexEntry{Summarizing Clinicopathological Data}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -14,11 +14,17 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 
 This vignette focuses on the functions that generate tables and textual summaries.
 
+```{r load, eval=FALSE}
+library(ClinicoPathDescriptives)
+library(dplyr)   # for vars()
+data(histopathology)
+```
+
 ## Continuous Variables
 
 `summarydata()` provides descriptive statistics (mean, median, quartiles) for numeric
-variables. Beyond `vars` it accepts `distr`, `decimal_places`, `outliers` and
-`report_sentences`.
+variables. Beyond `vars` it accepts `distr`, `decimal_places`, `outliers`,
+`report_sentences` and `show_guidance`.
 
 ```{r cont-sum, eval=FALSE}
 summarydata(
@@ -31,7 +37,7 @@ summarydata(
 
 ## Categorical Variables
 
-`reportcat()` summarises categorical variables with counts and percentages. Its `vars`
+`reportcat()` summarizes categorical variables with counts and percentages. Its `vars`
 argument only accepts categorical variables, so use `Grade_Level` (character) rather than
 `Grade` (numeric).
 
@@ -46,25 +52,28 @@ reportcat(
 
 Use `crosstable()` to create cross tabulations with statistical tests. The `group`
 argument defines the column variable and must be categorical. Styles (`sty`) are
-`arsenal`, `finalfit`, `gtsummary`, `nejm` (default), `lancet` and `hmisc`.
+`arsenal`, `finalfit`, `gtsummary` (default), `nejm`, `lancet` and `hmisc`. The
+`cont` and `pcat` options are honored by the `arsenal`, `finalfit` and
+`gtsummary` styles; `nejm`, `lancet` and `hmisc` apply their own built-in tests.
 
 ```{r crosstable-vig, eval=FALSE}
 crosstable(
   data = histopathology,
-  vars = vars(Sex, Grade),
+  vars = vars(Sex, Age),
   group = "PreinvasiveComponent",
-  sty = "nejm",
+  sty = "arsenal",
   excl = TRUE,
-  cont = "mean",   # mean | median
+  cont = "mean",   # mean (ANOVA) | median (Kruskal-Wallis)
   pcat = "chisq"   # chisq | fisher
 )
 ```
 
 ## Table One for Publications
 
-`tableone()` creates publication-ready tables of baseline characteristics. `sty` selects
-the rendering engine: `t1` = tableone (default), `t2` = gtsummary, `t3` = arsenal,
-`t4` = janitor.
+`tableone()` creates publication-ready tables of baseline characteristics for the whole
+cohort (no grouping, no p-values). `sty` selects the layout: `t1` = Standard medical
+format (default), `t2` = Publication-ready descriptives, `t3` = Comprehensive descriptive
+table, `t4` = Simple frequency tables.
 
 ```{r tableone-vig, eval=FALSE}
 tableone(
@@ -75,5 +84,5 @@ tableone(
 )
 ```
 
-These functions output results objects that contain tables which can be converted to data frames for further customisation.
+These functions return results objects. Native tables can be converted to data frames with `$asDF` (for example `summarydata(...)$statistics$asDF`); the styled tables are HTML and are read with `$content`.
 

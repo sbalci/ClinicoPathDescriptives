@@ -2,7 +2,7 @@ Type: Package
 Package: ClinicoPathDescriptives
 Title: Descriptive Analysis for Clinicopathological Research
 Version: 1.2.0
-Date: 2026-12-05
+Date: 2026-12-21
 Authors@R: person(given = "Serdar", family = "Balci", role = c("aut",
  "cre", "cph"), email = "serdarbalci@serdarbalci.com", comment =
  c(ORCID = "0000-0002-7852-3851"))
@@ -59,6 +59,7 @@ Imports:
     MASS,
     moments,
     naniar,
+    patchwork,
     performance,
     purrr,
     pwr,
@@ -68,6 +69,7 @@ Imports:
     scales,
     stats,
     stringr,
+    svglite,
     tableone,
     tangram,
     tidyr,
@@ -76,8 +78,7 @@ Imports:
     viridis,
     visdat,
     vtree,
-    withr,
-    patchwork
+    withr
 Suggests: 
     jsonlite,
     RProtoBuf,

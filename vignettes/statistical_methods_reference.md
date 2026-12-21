@@ -6,7 +6,7 @@
 
 ## Introduction
 
-This reference guide provides detailed information about the statistical tests implemented in the ClinicoPathDescriptives package. Each test is presented with clear guidance on when to use it, what assumptions must be met, how to interpret results, and how to report findings in accordance with contemporary standards for clinical research.
+This reference guide describes the statistical tests most often used to compare groups in clinicopathological research. Only some of them are run by the ClinicoPathDescriptives module; the section "Implementation in ClinicoPathDescriptives" near the end lists which. Each test is presented with clear guidance on when to use it, what assumptions must be met, how to interpret results, and how to report findings in accordance with contemporary standards for clinical research.
 
 The tests covered here represent the core analytical toolkit for comparing groups and describing relationships in clinicopathological research. Understanding when and how to apply each test correctly is essential for producing valid, interpretable, and reproducible research findings.
 
@@ -113,7 +113,7 @@ A complete report of an independent t-test should include:
 **Assumption checks**: Statement about whether assumptions were met
 
 **Example:**
-> "Patients in the intervention group (n = 45, M = 128.3 mmHg, SD = 14.2) had significantly lower systolic blood pressure compared to the control group (n = 48, M = 138.7 mmHg, SD = 16.1), t(91) = 3.26, p = .002, d = 0.68, 95% CI [0.26, 1.09]. Assumptions of normality (Shapiro-Wilk test: intervention W = 0.97, p = .28; control W = 0.96, p = .15) and homogeneity of variance (Levene's F = 1.45, p = .23) were satisfied."
+> "Patients in the intervention group (n = 45, M = 128.3 mmHg, SD = 14.2) had significantly lower systolic blood pressure compared to the control group (n = 48, M = 138.7 mmHg, SD = 16.1), t(91) = 3.30, p = .001, d = 0.68, 95% CI [0.27, 1.10]. Assumptions of normality (Shapiro-Wilk test: intervention W = 0.97, p = .28; control W = 0.96, p = .15) and homogeneity of variance (Levene's F = 1.45, p = .23) were satisfied."
 
 ---
 
@@ -176,7 +176,7 @@ This represents the standardized mean difference and follows the same interpreta
 #### Reporting Standards
 
 **Example:**
-> "Systolic blood pressure decreased significantly from baseline (M = 142.5 mmHg, SD = 13.8) to 8-week follow-up (M = 131.2 mmHg, SD = 12.6), t(44) = 4.87, p < .001, d_z = 0.85, 95% CI [0.50, 1.19]. The mean decrease was 11.3 mmHg (SD = 15.6). Differences were approximately normally distributed (Shapiro-Wilk W = 0.97, p = .19)."
+> "Systolic blood pressure decreased significantly from baseline (M = 142.5 mmHg, SD = 13.8) to 8-week follow-up (M = 131.2 mmHg, SD = 12.6), t(44) = 4.86, p < .001, d_z = 0.72, 95% CI [0.40, 1.05]. The mean decrease was 11.3 mmHg (SD = 15.6). Differences were approximately normally distributed (Shapiro-Wilk W = 0.97, p = .19)."
 
 ---
 
@@ -283,7 +283,7 @@ The Wilcoxon signed-rank test:
 - **Null hypothesis (H₀)**: The median difference is zero
 - **Alternative hypothesis (H₁)**: The median difference is not zero
 
-**Effect size**: Rank-biserial correlation for paired data
+**Effect size**: r for paired data
 
 - **r = Z / √n** where Z is the standardized test statistic
 
@@ -363,7 +363,7 @@ Where MS = mean square (variance estimate)
 
 When ANOVA is significant, conduct post-hoc tests to determine which groups differ:
 
-**Tukey's HSD (Honestly Significant Difference)**: Most common, controls family-wise error rate, requires equal sample sizes
+**Tukey's HSD (Honestly Significant Difference)**: Most common, controls family-wise error rate, assumes equal variances (the Tukey-Kramer form handles unequal sample sizes)
 **Games-Howell**: Recommended when variances are unequal, does not assume homogeneity of variance
 **Bonferroni**: Conservative, divides α by number of comparisons
 **Holm's method**: Less conservative than Bonferroni while controlling family-wise error
@@ -502,7 +502,7 @@ Degrees of freedom: **df = (rows - 1) × (columns - 1)**
 #### Reporting Standards
 
 **Example (2×2 table):**
-> "There was a significant association between treatment group and response status, χ²(1, N = 200) = 8.94, p = .003, Cramér's V = 0.21. In the experimental group, 65.0% (65/100) were responders compared to 48.0% (48/100) in the control group. All expected cell frequencies exceeded 10, satisfying chi-square test assumptions."
+> "There was a significant association between treatment group and response status, χ²(1, N = 200) = 5.88, p = .015, Cramér's V = 0.17. In the experimental group, 65.0% (65/100) were responders compared to 48.0% (48/100) in the control group. All expected cell frequencies exceeded 10, satisfying chi-square test assumptions."
 
 **Example (larger table):**
 > "Disease stage was significantly associated with molecular subtype, χ²(6, N = 315) = 24.67, p < .001, Cramér's V = 0.20. Examination of standardized residuals revealed that Stage IV disease was significantly over-represented in Subtype C (z = 3.42, p < .001 after Bonferroni correction) and under-represented in Subtype A (z = -2.89, p = .004)."
@@ -576,10 +576,10 @@ Report OR with 95% confidence interval (use mid-p or exact methods for small sam
 #### Reporting Standards
 
 **Example:**
-> "Fisher's exact test revealed a significant association between treatment group and adverse event occurrence (p = .042, two-tailed). The experimental group had a higher rate of adverse events (15.0%, 3/20) compared to the control group (0%, 0/18). The estimated odds ratio was undefined due to zero cell count; the 95% confidence interval (mid-p method) was [1.12, ∞]. Fisher's exact test was used due to expected cell frequencies below 5."
+> "Fisher's exact test did not show a significant association between treatment group and adverse event occurrence (p = .23, two-tailed). Adverse events occurred in 15.0% (3/20) of the experimental group and in 0% (0/18) of the control group. The sample odds ratio is not finite because of the zero cell; the exact conditional 95% confidence interval was [0.38, ∞]. Fisher's exact test was used due to expected cell frequencies below 5."
 
 **Example (with calculable OR):**
-> "Treatment response differed significantly between genotype groups (Fisher's exact test p = .018, two-tailed). The AA genotype had a 72.7% response rate (8/11) compared to 35.0% (7/20) for the AB/BB genotypes combined (OR = 4.95, 95% CI [1.15, 23.4])."
+> "Treatment response differed significantly between genotype groups (Fisher's exact test p = .009, two-tailed). The AA genotype had an 81.8% response rate (9/11) compared to 30.0% (6/20) for the AB/BB genotypes combined (OR = 10.5, exact 95% CI [1.41, 118.0])."
 
 ---
 
@@ -618,35 +618,41 @@ A **statistically significant** result (p < .05) does not automatically mean the
 
 ## Implementation in ClinicoPathDescriptives
 
-The ClinicoPathDescriptives package implements all these statistical tests with appropriate assumption checking and effect size calculations. The package automatically:
+ClinicoPathDescriptives is a descriptive module. It runs part of the toolkit described above, and it does not check assumptions or choose between a parametric and a non-parametric test for you, except where stated below.
 
-1. **Checks normality**: Using Shapiro-Wilk test and visual diagnostics
-2. **Checks homogeneity of variance**: Using Levene's test
-3. **Selects appropriate tests**: Based on data characteristics
-4. **Computes effect sizes**: With confidence intervals
-5. **Generates complete reports**: Following reporting standards
+- **Cross Tables (`crosstable`)** compares variables across the levels of a grouping variable. You choose the tests:
+  - `pcat` selects chi-square (`"chisq"`, default) or Fisher's exact test (`"fisher"`) for categorical variables. On 2×2 tables `"chisq"` is the Yates continuity-corrected chi-square in the Clinical summary style (`sty = "finalfit"`) and the uncorrected Pearson chi-square in the Comprehensive comparison (`"arsenal"`) and Publication-ready (`"gtsummary"`) styles. In the Publication-ready style `"chisq"` still switches to Fisher's exact test when an expected cell count falls below 5.
+  - `cont` selects the summary for continuous variables, mean (`"mean"`, default) or median (`"median"`). In the `"arsenal"` and `"finalfit"` styles it also selects the test: ANOVA for `"mean"`, Kruskal-Wallis for `"median"`. The `"gtsummary"` style always uses a rank-based test for continuous variables.
+  - The `"nejm"`, `"lancet"` and `"hmisc"` styles apply their own built-in tests and ignore `pcat` and `cont`.
+  - `p_adjust` (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli) is available in the `"gtsummary"` style only. `showSMD = TRUE` adds unweighted standardized mean differences for two groups (signed for continuous variables; a categorical variable has no direction, so only its size is given under |SMD|).
+- **Chi-Square Post-Hoc Tests (`chisqposttest`)** runs the overall Pearson chi-square test (or Fisher's exact test, `testSelection`), and, only when the overall test is significant, pairwise comparisons adjusted with Bonferroni, Holm or FDR. It also reports adjusted standardized residuals and the pairwise effect size (phi / Cramér's V).
+- **Summary of Continuous Variables (`summarydata`)** reports the Shapiro-Wilk test, skewness and kurtosis when `distr = TRUE`.
+- **Table One (`tableone`)** describes the whole cohort and computes no p-values.
+
+Paired tests (paired t-test, Wilcoxon signed-rank), repeated-measures tests, Levene's test, Cohen's d, eta-squared and post-hoc tests after ANOVA or Kruskal-Wallis are not part of this module; use jamovi's built-in analyses or another module for them.
 
 **Example workflow:**
 
 ```r
 library(ClinicoPathDescriptives)
+data("histopathology")
 
-# For continuous outcomes (2 groups)
-# Package automatically checks assumptions and selects t-test vs. Mann-Whitney
-result <- compare_groups(
-  data = clinical_data,
-  outcome = "cholesterol_change",
-  group = "treatment_arm",
-  test = "auto"  # Automatic selection based on assumptions
+# Continuous and categorical variables compared between two groups
+cross_result <- crosstable(
+  data = histopathology,
+  vars = c("Age", "LVI", "Grade"),
+  group = "Group",
+  sty = "arsenal",
+  cont = "mean",   # ANOVA; "median" gives Kruskal-Wallis
+  pcat = "chisq"   # or "fisher"
 )
 
-# For categorical outcomes
-# Automatically selects chi-square vs. Fisher's exact based on expected frequencies
-cross_result <- crosstable(
-  data = clinical_data,
-  vars = "response",
-  group = "treatment",
-  sty = "gtsummary"
+# Overall chi-square test, then adjusted pairwise comparisons
+posthoc_result <- chisqposttest(
+  data = histopathology,
+  rows = "Grade",
+  cols = "LVI",
+  posthoc = "bonferroni"
 )
 ```
 
@@ -682,4 +688,4 @@ Wilcoxon F. Individual Comparisons by Ranking Methods. *Biometrics Bulletin*. 19
 
 ---
 
-*This reference guide was developed for the ClinicoPathDescriptives package to support rigorous statistical analysis in clinicopathological research.*
+*This reference guide accompanies the ClinicoPathDescriptives package to support rigorous statistical analysis in clinicopathological research.*

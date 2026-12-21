@@ -57,6 +57,11 @@ res_basic$reportSentence
 You can display mean/SD or median/IQR for a continuous variable at all nodes or
 at leaf nodes only.
 
+With missing-value exclusion on (`excl = TRUE`), a case must also have a
+recorded value of the summary variable; a warning counts the cases removed from
+the tree for that reason alone. A node with a single observation shows the mean
+without an SD.
+
 ```{r summaryvar}
 res_sum <- vartree(
   data = histopathology,

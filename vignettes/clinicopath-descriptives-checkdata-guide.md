@@ -15,18 +15,18 @@ The **Single Variable Quality Check** module provides comprehensive data quality
 - Three independent outlier detection methods:
   - **Z-score** (|z| > 3): Standard approach, assumes normality
   - **IQR method** (1.5×IQR rule): Robust to non-normality
-  - **Modified Z-score (MAD)** (|z| > 3.5): Most robust to outliers and skewness
+  - **Modified Z-score (MAD)** (|M| > 3.5): Most robust to outliers and skewness
 - **Consensus approach**: Points flagged by >=2 methods for n>=10
-- **Informative mode**: Single-method flags shown for small samples (n=3-9) with clear warnings
+- **Informative mode**: Single-method flags shown for small samples (n=4-9), or when fewer than two methods are capable (Z-score cannot exceed 3 below n = 11; MAD can be zero), with clear warnings; these flags are not scored. Fewer than 4 complete values: no outlier screening
 - **Transformation support**: Log or square-root transformation for right-skewed data
 
 ### 2. **Missing Data Pattern Analysis**
 
 - **Statistical runs test** with p-values for clustering/alternating patterns
 - **Dropout detection** with Wilson score confidence intervals
-- **Percentage thresholds** with clinical context (MCAR/MAR/MNAR guidance)
-- **Optional MCAR test** (requires `naniar` package)
-- All methods labeled as **HEURISTIC** with limitations disclosed
+- **Percentage bands** for the amount of missing data
+- **No formal MCAR test**: Little's MCAR test is multivariate and cannot be computed from one variable; the optional *MCAR testability explanation* states this limitation in the output
+- All methods labeled as **heuristic** with limitations disclosed
 
 ### 3. **Distribution Analysis**
 
@@ -41,20 +41,19 @@ The **Single Variable Quality Check** module provides comprehensive data quality
 
 ### 4. **Clinical Plausibility Checks**
 
-- **Unit-aware validation** for:
-  - Age (years, with biological limits)
-  - Weight (kg vs lbs auto-detection)
-  - Height (cm, meters, or feet auto-detection)
-  - Lab values (hemoglobin, creatinine with SI vs traditional units)
-- **Configurable unit system**: Auto-detect, Metric, or Imperial
-- All checks labeled **"PLAUSIBILITY CHECK"** with thresholds disclosed
+- Applied when the variable **name** identifies the measurement:
+  - Age (years)
+  - Weight (assumed kg)
+  - Height (cm or m, inferred from the name or the median)
+  - Hemoglobin and creatinine (SI vs traditional units, inferred from the name or the median)
+- All checks labeled **"Plausibility check"** with thresholds disclosed
 - Can be enabled/disabled globally
 
 ### 5. **Categorical Variable Analysis**
 
 - **Entropy-based balance index** with maximum entropy context
 - **Rare category detection** (configurable threshold, default 5%)
-- Tied to statistical assumptions (chi-squared expected cell counts)
+- Reports how many categories are below the threshold and their smallest count, with a reminder to check expected cell counts before a chi-squared test
 - Frequency distribution with duplicate detection
 
 ### 6. **Heuristic Quality Score**
@@ -78,10 +77,11 @@ The **Single Variable Quality Check** module provides comprehensive data quality
 
 ### Display Options
 
-- **Show Outlier Analysis**: Enable/disable multi-method outlier detection
-- **Show Distribution Analysis**: Enable/disable descriptive statistics
-- **Show Duplicate Analysis**: Enable/disable duplicate value detection
-- **Show Data Patterns**: Enable/disable missing data pattern analysis
+- **Outlier analysis** (`showOutliers`, default on): Multi-method outlier detection
+- **Distribution analysis** (`showDistribution`, default off): Descriptive statistics
+- **Duplicate analysis** (`showDuplicates`, default off): Repeated values (numeric) or category frequencies (categorical)
+- **Data patterns** (`showPatterns`, default off): Missing data and value patterns. A numeric variable with at most 10 distinct values gets a "Distinct Values" row advising that a coded or graded variable (grade, stage, score) be analyzed as ordinal or nominal; whole-number measurements such as age do not trigger it
+- **Natural-language summary** (`showSummary`), **About this analysis** (`showAbout`), **Caveats & assumptions** (`showCaveats`): Optional explanatory panels, default off
 
 ### Advanced Settings
 
@@ -91,6 +91,8 @@ The **Single Variable Quality Check** module provides comprehensive data quality
   - None: Use raw data
   - Log transform: For right-skewed distributions (requires all positive values)
   - Square root transform: For moderate right skew (requires non-negative values)
+  - If the data do not meet the requirement, the transform is not applied, a notice says so, and detection runs on the raw values
+  - With no transform selected, a high raw outlier rate on a right-skewed variable is re-checked on the log scale, or on the square-root scale when the variable contains zeros (for example Ki-67 %, counts); if the rate drops, the outlier penalty is suppressed and the report names the transform to enable
 
 #### Variability Assessment
 
@@ -103,7 +105,7 @@ The **Single Variable Quality Check** module provides comprehensive data quality
 
 - **Rare Category Threshold** (default: 5%, range: 0.1-20%)
   - Percentage below which categories are flagged as rare
-  - Tied to chi-squared expected cell count assumptions
+  - A small share does not by itself mean small expected cell counts (4% of 10,000 is 400); the output reports the count and leaves that check to you
   - Adjust based on downstream analysis plans
 
 #### Clinical Validation
@@ -112,17 +114,11 @@ The **Single Variable Quality Check** module provides comprehensive data quality
   - Toggle all context-specific validation (age, weight, height, labs)
   - Disable for non-clinical variables to avoid false flags
 
-- **Unit System** (default: Auto-detect)
-  - Auto-detect: Infer units from data range (recommended)
-  - Metric: Force SI units (kg, cm, g/L, µmol/L)
-  - Imperial: Force US units (lbs, feet, g/dL, mg/dL)
-
 #### Missing Data Analysis
 
-- **Perform MCAR Statistical Test** (default: false)
-  - Enable Little's MCAR test (requires `naniar` package installation)
-  - Provides formal test vs. heuristic runs test
-  - Note: Single-variable analysis has limited MCAR test utility
+- **MCAR testability explanation** (`mcarTest`, default: off)
+  - Adds a statement that the missingness mechanism cannot be tested formally from a single variable
+  - No MCAR test is performed by this analysis; Little's MCAR test for numeric variables is available in **Multi-Variable Visual Quality** (`dataquality`)
 
 ---
 
@@ -152,26 +148,27 @@ Shows points flagged by >=2 methods:
 - **Row**: Original data row number
 - **Value**: Observed value
 - **Z-Score**: On transformed scale if transformation applied
-- **Z-score, IQR, MAD flags**: ✓ = flagged, — = not flagged
-- **Severity**: Based on z-score magnitude with scale notation
+- **Z-score, IQR, MAD flags**: Yes = flagged, - = not flagged
+- **Severity**: Based on the magnitude of the Z-score (or the modified Z-score), with a note on how many methods flagged the value
 
 **Severity Levels**:
 
-- Mild: 3 < |z| <= 4
-- Moderate: 4 < |z| <= 5
-- Severe: 5 < |z| <= 6
-- Extreme: |z| > 6
+- Mild: 2 < |score| <= 2.5
+- Moderate: 2.5 < |score| <= 3
+- High: 3 < |score| <= 3.5
+- Very High: 3.5 < |score| <= 4
+- Extreme: |score| > 4
 
-**Scale Notation**:
+**Detail in Parentheses**:
 
-- "(2/3 methods)" = consensus from 2 of 3 methods
-- "(on log scale)" = severity assessed after log transformation
+- "flagged by 2 of 3 methods" = consensus from 2 of 3 methods
+- "magnitude by Z on the log scale" = severity assessed after log transformation (flagged values are still shown on the original scale)
 
-#### Informative-Only Mode (n=3-9)
+#### Informative-Only Mode (n=4-9)
 
 For small samples, single-method flags shown with warning:
 
-- **"INFORMATIVE ONLY (n<10)"**: Not statistically robust
+- **"Informative only (n<10)"**: Not statistically robust
 - Use for data-entry error detection only
 - Do not treat as validated outliers
 - Consider manual review of flagged values
@@ -197,31 +194,35 @@ For small samples, single-method flags shown with warning:
 
 - **Missing %**: Overall missingness rate
 - **Pattern**: Clustering/alternating/random (with p-value if n>=5 each)
-- **Dropout**: Proportion in last quarter (with 95% CI)
-- **MCAR Note**: Test result if enabled
+- **Dropout**: Share of the missing values that fall in the last quarter of rows, and the last-quarter missing rate (with 95% CI)
+- **MCAR Note**: Explanation of why no formal test is possible, if enabled
 
 **Interpretation Guidelines**:
 
 | Missing % | Interpretation | Action |
 |-----------|----------------|--------|
-| <5% | Minimal | Proceed with complete-case analysis |
-| 5-20% | Moderate | Investigate pattern, consider imputation |
-| 20-50% | Substantial | Assess MCAR/MAR/MNAR, require imputation |
-| >50% | Severe | Major validity concern, consider re-collection |
+| 0% | Excellent - Complete data | None |
+| <=5% | Good - Minimal missing data | Complete-case analysis is usually acceptable |
+| 5-15% | Acceptable - Some missing data | Investigate pattern, consider imputation |
+| 15-30% | Concerning - Substantial missing data | Consider the missingness mechanism, plan imputation or sensitivity analysis |
+| 30-50% | Poor - Extensive missing data | Major validity concern |
+| >50% | Poor - Severe missing data | Reconsider using the variable, or re-collect |
 
 **Pattern Interpretation**:
 
-- **"HEURISTIC: Random (p=0.45)"**: Consistent with MCAR (good)
-- **"HEURISTIC: Clustered (p=0.02)"**: Systematic missingness (investigate)
-- **"HEURISTIC: Likely dropout (60%, 95% CI: 45-75%)"**: End-loaded missingness
-- **"HEURISTIC: Insufficient data"**: n<5 in at least one group
+- **"Heuristic: Missing pattern consistent with randomness (runs test p=0.450; ...)"**: No clustering or alternation detected along the row order. This does not establish MCAR
+- **"Heuristic: Missing data appears clustered (runs test p=0.020, ...)"**: Systematic missingness (investigate)
+- **"Heuristic: Likely dropout pattern (60% of missing values fall in the last quarter of rows; last-quarter missing rate ..., 95% CI: ...)"**: End-loaded missingness
+- **"Heuristic: Insufficient data ... for runs test (need >=5 each)"**: Fewer than 5 missing or fewer than 5 complete values
+
+All of these assume that the row order is meaningful (for example chronological).
 
 **Action**:
 
-- Random patterns (p>0.05): Safe for complete-case analysis if <20% missing
+- Random patterns (p>0.05): Do not contradict random missingness, but do not prove it; judge complete-case analysis from the amount missing and what is known about the cause
 - Clustered/alternating: Investigate data collection issues
-- Dropout: Consider last-observation-carried-forward or trajectory models
-- >20% missing: Plan imputation or sensitivity analysis
+- Dropout: Consider methods that model the dropout (mixed models, multiple imputation); last-observation-carried-forward is generally discouraged
+- >15% missing: Plan imputation or sensitivity analysis
 
 ---
 
@@ -232,7 +233,7 @@ For small samples, single-method flags shown with warning:
 **Central Tendency**:
 
 - **Mean close to Median** → Symmetric distribution
-- **Mean > Median** → Right-skewed (consider log transform)
+- **Mean > Median** → Right-skewed (consider log transform, or square root transform when the variable contains zeros)
 - **Mean < Median** → Left-skewed
 
 **Variability**:
@@ -263,11 +264,11 @@ For small samples, single-method flags shown with warning:
 |-------|----------------|----------------|
 | -0.5 to 0.5 | Approximately symmetric | Standard methods OK |
 | 0.5 to 1 or -1 to -0.5 | Moderate skew | Consider transformation or robust methods |
-| >1 or <-1 | Severe skew | Transform before parametric tests |
+| >1 or <-1 | Highly skewed | Consider transformation or rank-based methods |
 
 **Action**:
 
-- Severe right skew + outliers → Use log transformation
+- Severe right skew + outliers → Use log transformation (square root transform when the variable contains zeros)
 - High CV with outliers → Report MAD instead
 - Check distribution plots before parametric tests
 
@@ -278,29 +279,31 @@ For small samples, single-method flags shown with warning:
 - Shows: "2.45 of 3.00 max entropy; well balanced"
 - **High balance** (>0.8): Categories roughly equal
 - **Moderate** (0.6-0.8): Some imbalance
-- **Low** (<0.6): Dominated by few categories
+- **Low** (<=0.6): Dominated by few categories
+
+The Data Patterns table and the Quality Assessment Summary give one verdict from the same index: 0.6 or below is "Severe category imbalance detected", above 0.6 up to 0.8 is "Moderate category imbalance", and above 0.8 is "Categories reasonably balanced". An ordinary split raises no warning.
 
 **Rare Categories**:
 
 - Flagged if frequency < threshold% (default 5%)
-- Message: "may violate chi-squared assumptions (expected cell count >=5)"
+- Message: for example "2 categories are below 5.0% of complete cases (smallest count 3). Check expected cell counts before a chi-squared test."
 - **Action**: Combine rare categories or use exact tests (Fisher's)
 
 ---
 
 ### Heuristic Quality Score
 
-**Score Breakdown**:
+**Score Breakdown** (illustrative layout; 100 - 15 - 5 = 80):
 
 ```
-SCORING BREAKDOWN (shows penalty applied / maximum penalty):
+Scoring breakdown (shows penalty applied / maximum penalty):
 • Missing Data:      -15 / 40 pts  (Missing 22.3%)
-• Outliers:          -10 / 30 pts  (Outlier rate 3.2%)
-• Variability:       - 0 / 25 pts  (Uniqueness 45.2%)
-• Clinical Checks:   - 5 / 20 pts  (1 plausibility checks failed)
+• Outliers:          - 0 / 30 pts  (Outlier rate 3.2%)
+• Variability:       - 0 / 25 pts
+• Clinical Checks:   - 5 / 20 pts  (1 plausibility check failed)
 • Sample Size:       - 0 / 30 pts  (n=150)
                      ────────────────
-  HEURISTIC GRADE:   B (Good 80-89)
+Heuristic grade:     B - Good (80-89)
 ```
 
 **Interpretation**:
@@ -316,6 +319,8 @@ SCORING BREAKDOWN (shows penalty applied / maximum penalty):
 
 ⚠️ **This is NOT a validated metric**
 
+Penalties: missing data > 5% / > 15% / > 30% / > 50% cost 5 / 15 / 25 / 40 points; a consensus outlier rate > 5% / > 10% / > 15% costs 10 / 20 / 30; a constant variable costs 25; each failed plausibility check costs 5 (at most 20); fewer than 50 / 30 / 10 complete values cost 5 / 15 / 30.
+
 - Arbitrary thresholds and penalty weights
 - Not suitable for regulatory submissions as-is
 - Cannot replace domain expertise
@@ -326,6 +331,7 @@ SCORING BREAKDOWN (shows penalty applied / maximum penalty):
 **Grade A**:
 
 - Document quality assessment in methods
+- Verify any consensus outliers first: a rate at or below 5% carries no penalty, so the summary can show Grade A and still tell you to check flagged values
 - Proceed with planned analyses
 - Consider as baseline for ongoing monitoring
 
@@ -353,46 +359,46 @@ SCORING BREAKDOWN (shows penalty applied / maximum penalty):
 
 ### Clinical Plausibility Checks
 
-All messages prefixed **"PLAUSIBILITY CHECK:"** with detected units and thresholds.
+All messages are prefixed **"Plausibility check:"** and state the assumed unit and the threshold. A check runs only when the variable name identifies the measurement (for example `age`, `weight`, `height`, `hemoglobin`/`hgb`/`hb`, `creatinine`).
 
 **Age**:
 
 - Negative values → "biologically impossible"
-- >120 years → "verify accuracy (threshold: 120)"
-- <1 year (fractional) → "verify units (years vs months)"
+- >120 years → "verify data accuracy (threshold: 120)"
+- Between 0 and 1 → "verify units (years vs months)"
 
-**Weight**:
+**Weight** (assumed kg):
 
-- Auto-detects kg (2-200) vs lbs (5-450)
-- Outside range → "verify units or data entry"
-- Shows detected unit: "(assumed kg)"
+- <2 kg or >200 kg → "verify units or data entry" / "verify accuracy"
+- Not judged by this rule: columns whose name marks a change (weight loss, weight gain), a specimen or organ weight, a birth weight, or pounds/grams (`lb`, `lbs`, `g`)
+- Pounds stored under a plain "weight" name are not recognized; they are judged against the kg limits
 
 **Height**:
 
-- Auto-detects cm (50-250), meters (0.5-2.5), or feet (1.5-8)
-- Outside range → "verify units"
-- Shows detected unit: "(assumed cm)"
+- Treated as cm when the name says so or the median is above 10: plausible range 50-250 cm
+- Otherwise treated as meters: plausible range 0.5-2.5 m
+- A column named "Height in cm" is assessed; "Height (in)", inches or feet is not
 
-**Lab Values** (examples):
+**Lab Values**:
 
 - **Hemoglobin**:
-  - >25 → likely g/L (30-200 range)
-  - <=25 → likely g/dL (3-20 range)
+  - Treated as g/L when the name says so or the median is above 25: plausible range 30-200 g/L
+  - Otherwise g/dL: plausible range 3-20 g/dL
 - **Creatinine**:
-  - >20 → likely µmol/L (30-1000 range)
-  - <=20 → likely mg/dL (0.3-10 range)
+  - Treated as SI units when the name says so or the median is above 20: plausible range 30-1000 µmol/L (0.03-1 mmol/L)
+  - Otherwise mg/dL: plausible range 0.3-10 mg/dL
 
 **False Positives/Negatives**:
 
 - **Pediatric populations**: May flag normal child weights/heights
 - **ICU/extreme cases**: May flag valid extreme values
-- **Mixed units in dataset**: Auto-detection may fail
+- **Mixed units in dataset**: The unit inferred from the median may be wrong
 - **Population differences**: Different normal ranges by ethnicity
 
 **Action**:
 
 - Review flagged values in clinical context
-- Override unit system if auto-detection wrong
+- Disable the checks if the inferred unit is wrong
 - Adjust thresholds mentally for special populations
 - Disable clinical checks for non-clinical variables
 
@@ -408,7 +414,6 @@ All messages prefixed **"PLAUSIBILITY CHECK:"** with detected units and threshol
    - Anticipate potential outliers (e.g., rare diseases)
 
 2. **Configure Appropriately**:
-   - Set unit system if auto-detection likely to fail
    - Adjust rare category threshold based on analysis plan
    - Consider transformation for known skewed variables
 
@@ -439,7 +444,7 @@ All messages prefixed **"PLAUSIBILITY CHECK:"** with detected units and threshol
 
 4. **Clinical Checks**:
    - ✅ **Do**: Verify flagged values in source data
-   - ✅ **Do**: Override unit system for known populations
+   - ✅ **Do**: Disable the checks when the inferred unit or the population does not fit
    - ❌ **Don't**: Assume all flags are true errors
    - ❌ **Don't**: Apply checks to non-clinical variables
 
@@ -497,7 +502,7 @@ After log transform:
 
 **Symptoms**:
 
-- Table shows "INFORMATIVE ONLY (n<10)"
+- Table shows "Informative only (n<10)"
 - Single-method flags present
 - Need early QC
 
@@ -513,10 +518,13 @@ After log transform:
 
 ```
 Informative flags (n=7):
-- Row 3: Value 250 (✓ Z-score, ✓ IQR, — MAD)
+- Row 3: Value 250 (- Z-score, Yes IQR, Yes MAD)
   → Strong signal, verify in source
-- Row 5: Value 85 (✓ Z-score, — IQR, — MAD)
+- Row 5: Value 85 (- Z-score, Yes IQR, - MAD)
   → Weak signal, likely not outlier
+
+The Z-score column cannot flag anything here: with n values the largest
+possible |z| is (n-1)/sqrt(n), which first exceeds 3 at n = 11.
 ```
 
 ### Scenario 3: High Missing Rate with Dropout Pattern
@@ -524,16 +532,16 @@ Informative flags (n=7):
 **Symptoms**:
 
 - Missing %: 35%
-- Pattern: "HEURISTIC: Likely dropout (75%, 95% CI: 62-88%)"
+- Pattern: "Heuristic: Likely dropout pattern (75% of missing values fall in the last quarter of rows; ...)"
 - Quality Grade: C
 
 **Actions**:
 
 1. Investigate why missingness concentrates at end
 2. Check if dropout related to outcome (MNAR concern)
-3. Plan appropriate imputation method:
-   - LOCF if values expected stable
-   - Trajectory modeling if time-dependent
+3. Plan an appropriate method for the missing values:
+   - Multiple imputation or mixed models under a missing-at-random assumption
+   - Avoid last-observation-carried-forward unless the protocol requires it
 4. Perform sensitivity analysis with complete-case vs imputed
 5. Report missingness mechanism assessment
 
@@ -597,18 +605,18 @@ Informative flags (n=7):
 
 - Runs test assumes independence under MCAR
 - Dropout heuristic assumes ordered data (e.g., time, ID)
-- Thresholds (50-150% expected runs) are arbitrary
+- The last quarter of rows used for the dropout check is an arbitrary choice
 
 **Limitations**:
 
 - Cannot definitively prove MCAR vs MAR vs MNAR
-- Runs test p-value is approximate
+- Runs test p-value is exact for small groups (20 or fewer in the smaller group) and a normal approximation otherwise
 - Pattern may be spurious in very small samples
 
 **Mitigation**:
 
-- Label all assessments as HEURISTIC
-- Use optional MCAR test for formal assessment
+- Label all assessments as heuristic
+- For a formal test, use Little's MCAR test in Multi-Variable Visual Quality (`dataquality`)
 - Report confidence intervals for dropout
 - Complement with subject-matter knowledge
 
@@ -638,18 +646,17 @@ Informative flags (n=7):
 **Assumptions**:
 
 - Hard-coded ranges (e.g., age >120, hemoglobin 3-20 g/dL)
-- Unit detection from data range (heuristic)
-- Western adult population norms
+- Measurement recognized from the variable name; unit inferred from the name or the median (heuristic)
+- Adult-oriented limits
 
 **Limitations**:
 
 - May fail for pediatric, ICU, or diverse populations
 - Cannot detect all unit errors (e.g., mmHg vs kPa for BP)
-- No custom range specification (yet)
+- No custom range specification
 
 **Mitigation**:
 
-- Override unit system when auto-detection fails
 - Manually review flagged values in clinical context
 - Disable checks for non-clinical variables
 - Document population characteristics
@@ -668,11 +675,14 @@ Informative flags (n=7):
   - R = observed runs
   - E[R] = 2×n₁×n₂ / (n₁+n₂) + 1
   - SE[R] = √[(2n₁n₂(2n₁n₂ - n)) / (n²(n-1))]
-- Two-tailed p-value from standard normal
-- **Limitation**: Approximate, assumes large-sample
+- Two-tailed p-value from the standard normal when both groups have more than 20 observations; the exact discrete (Swed-Eisenhart) distribution when the smaller group has 20 or fewer
+- Needs at least 5 missing and 5 complete values
+- **Limitation**: Assumes the row order is meaningful
 
 #### Wilson Score Confidence Interval (Dropout)
 
+- Evaluated when at least 3 values and more than 10% of rows are missing
+- p̂ is the missing rate in the last quarter of rows (n = number of rows in that quarter); a one-sided exact hypergeometric test compares it with the earlier rows
 - For proportion p̂ with n observations:
 - Center = (p̂ + z²/2n) / (1 + z²/n)
 - Width = z × √[p̂(1-p̂)/n + z²/(4n²)] / (1 + z²/n)
@@ -681,9 +691,9 @@ Informative flags (n=7):
 
 #### Modified Z-Score (MAD-based)
 
-- M_i = 0.6745 × (x_i - median) / MAD
-- MAD = median(|x_i - median|) × 1.4826
-- 1.4826 = consistency factor for normal distribution
+- M_i = 0.6745 × (x_i - median) / MAD, with MAD = median(|x_i - median|) (Iglewicz & Hoaglin, 1993)
+- Equivalently M_i = (x_i - median) / (1.4826 × MAD); 1.4826 = 1/0.6745 is the consistency factor for the normal distribution and is applied once
+- Unavailable when MAD = 0
 - Threshold: |M_i| > 3.5
 - Most robust to outliers in outlier detection itself
 
@@ -698,10 +708,10 @@ Informative flags (n=7):
 
 | Analysis | Minimum n | Recommended n | Note |
 |----------|-----------|---------------|------|
-| Outlier detection (consensus) | 10 | 30+ | <10 = informative only |
+| Outlier detection (consensus) | 10 | 30+ | 4-9 = informative only; Z-score needs n >= 11 |
 | Runs test (missingness) | 5 missing + 5 complete | 20+ | Approximate p-value |
-| Dropout CI | 10 missing | 20+ | Wilson interval valid for small n |
-| Skewness/kurtosis | 3 | 20+ | Unstable for very small n |
+| Dropout CI | 3 missing and >10% missing | 20+ | Wilson interval valid for small n |
+| Skewness | 3 | 20+ | Unstable for very small n |
 | CV calculation | 2 | 10+ | Requires mean stability |
 
 ### Transformation Details
@@ -709,20 +719,20 @@ Informative flags (n=7):
 **Log Transform**:
 
 - Applied: log(x) for all x > 0
-- Fails: If any x <= 0 (message: "negative values present")
+- Not applied if any x <= 0: a notice reports how many values are zero or negative, and detection runs on the raw values
 - Use for: Right-skewed, multiplicative processes (e.g., biomarkers)
 
 **Square Root Transform**:
 
 - Applied: √x for all x >= 0
-- Fails: If any x < 0 (message: "negative values present")
+- Not applied if any x < 0: a notice says so, and detection runs on the raw values
 - Use for: Moderate right skew, count data, Poisson-distributed
 
 **Scale Notation**:
 
 - Severity assessed on transformed scale
 - Original values displayed in table
-- Message: "(2/3 methods on log scale)" indicates transformation
+- Severity detail such as "flagged by 2 of 3 methods; magnitude by Z on the log scale" indicates transformation
 
 ---
 
@@ -750,7 +760,7 @@ Informative flags (n=7):
 **Action**:
 
 1. Review component breakdown to identify specific issues
-2. Address critical issues (e.g., >50% missing → impute)
+2. Address critical issues (e.g., >50% missing → reconsider whether the variable can be used)
 3. Plan sensitivity analyses
 4. Report quality concerns in study limitations
 5. Consult statistician for appropriate methods
@@ -806,8 +816,6 @@ Grade D (<70) requires more serious consideration of data validity.
 
 1. **Option 1**: Disable clinical validation entirely
 2. **Option 2**: Manually review and document flagged values as expected for your population
-3. **Option 3**: Override unit system if auto-detection wrong
-4. **Future**: Request custom plausibility ranges feature
 
 ### Q6: Can I use this quality score in my manuscript?
 
@@ -836,15 +844,15 @@ Grade D (<70) requires more serious consideration of data validity.
 
 | Metric | Calculation | Sensitive to Outliers? | Use When |
 |--------|-------------|------------------------|----------|
-| SD | √[∑(x-mean)²/n] | Yes (heavily) | Normal data, no outliers |
+| SD | √[∑(x-mean)²/(n-1)] | Yes (heavily) | Normal data, no outliers |
 | MAD | median(\|x-median\|) × 1.4826 | No (resistant) | Skewed data, outliers present |
 
 **Example**:
 
 ```
 Data: 10, 12, 11, 13, 10, 95 (outlier)
-SD = 33.6 (inflated by outlier)
-MAD = 1.5 (unaffected by outlier)
+SD = 34.2 (inflated by outlier)
+MAD = 2.2 (1.5 before the 1.4826 scaling; unaffected by outlier)
 ```
 
 **Action**:
@@ -869,7 +877,7 @@ MAD = 1.5 (unaffected by outlier)
   - Visual inspection of missingness over time/ID
   - Review of data collection logs
   - Subject-matter knowledge
-- Label assessment as HEURISTIC
+- Label assessment as heuristic
 - Report known issues regardless of test result
 
 ---
@@ -890,12 +898,12 @@ MAD = 1.5 (unaffected by outlier)
 > "All variables had <15% missing data. Three outliers were identified and verified as data entry errors (corrected), and 2 extreme but valid values were retained."
 
 **Comprehensive**:
-> "Data quality assessment identified the following: Missing data ranged from 0-22% across variables (median 3.2%); runs test indicated random missingness patterns for all variables (all p>0.05). Outlier detection (consensus approach) identified 14 potential outliers across 8 variables; manual review confirmed 6 as data entry errors (corrected), 5 as clinically implausible values (queried with site), and 3 as extreme but valid values (retained). Five variables exhibited severe right skew (skewness >1.5) and were log-transformed for outlier detection and subsequent parametric tests. Heuristic quality scores ranged from B to A across variables."
+> "Data quality assessment identified the following: Missing data ranged from 0-22% across variables (median 3.2%); runs tests did not indicate clustered or alternating missingness for any variable (all p>0.05). Outlier detection (consensus approach) identified 14 potential outliers across 8 variables; manual review confirmed 6 as data entry errors (corrected), 5 as clinically implausible values (queried with site), and 3 as extreme but valid values (retained). Five variables exhibited severe right skew (skewness >1.5) and were log-transformed for outlier detection and subsequent parametric tests. Heuristic quality scores ranged from B to A across variables."
 
 ### In Limitations
 
 **Example**:
-> "Data quality assessment used heuristic screening tools with arbitrary thresholds (e.g., |z|>3 for outliers); these are not validated quality metrics. Manual review of flagged values was performed to mitigate false positives. Missing data were assumed missing completely at random based on statistical tests, but residual bias cannot be excluded."
+> "Data quality assessment used heuristic screening tools with arbitrary thresholds (e.g., |z|>3 for outliers); these are not validated quality metrics. Manual review of flagged values was performed to mitigate false positives. Missing data were assumed to be missing at random; this assumption cannot be verified from the observed data, and residual bias cannot be excluded."
 
 ---
 
@@ -911,23 +919,19 @@ MAD = 1.5 (unaffected by outlier)
 | Symmetric with heavy tails | None | Use MAD-based detection instead |
 | Bimodal distribution | None | Outlier detection may misidentify modes |
 
-### Interpreting MCAR Test Results (if enabled)
+### The MCAR Testability Explanation (if enabled)
 
-**Little's MCAR Test** (requires `naniar` package):
+`checkdata` does not run Little's MCAR test: the test compares means across
+missingness patterns using the other variables in the dataset, so it cannot be
+computed from one variable. With **MCAR testability explanation** enabled, the
+Quality Assessment Summary (and the Data Patterns table, when shown) states this
+limitation.
 
-- Null hypothesis: Data are missing completely at random
-- p < 0.05: Reject MCAR, suggests MAR or MNAR
-- p >= 0.05: Fail to reject MCAR (but doesn't prove it)
+- The runs and dropout results describe where the missing values sit along the row order; they are not tests of the missingness mechanism
+- For Little's MCAR test on numeric variables, use **Multi-Variable Visual Quality** (`dataquality`) with missing value analysis enabled
+- A non-significant MCAR test fails to reject MCAR; it does not prove it
 
-**Limitation**: Requires multivariate data; single-variable context limits utility
-
-**Action**:
-
-- p > 0.05: Complete-case analysis likely unbiased
-- p < 0.05: Plan imputation or sensitivity analysis
-- Combine with runs test for convergent evidence
-
-### Quality Score Customization (future)
+### Quality Score Weights
 
 Current penalty weights are fixed:
 
@@ -942,8 +946,6 @@ Current penalty weights are fixed:
 1. Review component breakdown in output
 2. Manually compute weighted score with their priorities
 3. Example: If missingness is critical, weight it 50 pts instead
-
-**Feature request**: Configurable penalty weights in future version
 
 ---
 
@@ -978,10 +980,8 @@ Current penalty weights are fixed:
 
 **Solution**:
 
-1. Check **Unit System** setting:
-   - Auto-detect may fail for mixed units
-   - Override to Metric or Imperial if known
-2. Disable checks for specialized populations (pediatric, ICU, etc.)
+1. Check the unit stated in the message ("assumed kg", "assumed cm", ...); it is inferred from the variable name or the median
+2. Disable checks for specialized populations (pediatric, ICU, etc.) or when the assumed unit is wrong
 3. Manually review flagged values and document as expected for your cohort
 
 ### Issue: Quality grade seems too harsh/lenient
@@ -997,7 +997,7 @@ Current penalty weights are fixed:
 3. Use component metrics directly instead of letter grade
 4. Remember: Grade is screening tool, not validated metric
 
-### Issue: "INFORMATIVE ONLY" warning for n=9 sample
+### Issue: "Informative only" warning for n=9 sample
 
 **Not an issue**: This is by design for n<10
 
@@ -1023,7 +1023,6 @@ Current penalty weights are fixed:
 **Run checkdata with defaults**:
 
 - Enable all display options
-- Use auto-detect for unit system
 - Default transformation (None)
 
 **Review**:
@@ -1051,7 +1050,6 @@ Current penalty weights are fixed:
 **Clinical check flags**:
 
 - Review in clinical context
-- Override unit system if needed
 - Document expected outliers for population
 
 ### Step 3: Data Cleaning
@@ -1067,7 +1065,7 @@ Current penalty weights are fixed:
 **Missing data**:
 
 - Attempt to retrieve from source if possible
-- Plan imputation if >20% missing
+- Plan imputation or sensitivity analysis if >15% missing
 - Consider excluding variable if >50% missing
 
 **Valid extreme values**:
@@ -1142,81 +1140,15 @@ Specific actions taken:
 
 ### R Packages Used
 
-- Base R: `stats::mad()`, `stats::quantile()`, `stats::scale()`
-- Optional: `naniar::mcar_test()` (if MCAR test enabled)
-
----
-
-## Version History
-
-**Current Version: 1.2.0**
-
-### Recent Improvements (v1.2.0)
-
-**Outlier Detection**:
-
-- ✅ Added per-method flags (Z-score, IQR, MAD) in results table
-- ✅ Implemented transformation support (log, sqrt) for skewed data
-- ✅ Added method summary table with thresholds and counts
-- ✅ Fixed severity assessment to use transformed scale when applicable
-- ✅ Added informative-only mode for small samples (n=3-9)
-- ✅ Scale notation in severity text (e.g., "on log scale")
-
-**Missingness Analysis**:
-
-- ✅ Implemented Wald-Wolfowitz runs test with p-values
-- ✅ Added Wilson score confidence intervals for dropout detection
-- ✅ Labeled all methods as "HEURISTIC" with limitations
-- ✅ Optional MCAR test support (requires naniar package)
-
-**Variability Metrics**:
-
-- ✅ Added CV stability guard (suppress when |mean| < threshold)
-- ✅ Included MAD as robust spread alternative
-- ✅ Enhanced IQR reporting with quartile values
-- ✅ Consistent CV handling across table and narrative
-
-**Clinical Validation**:
-
-- ✅ Implemented unit auto-detection (weight, height, lab values)
-- ✅ Added configurable unit system override (Auto/Metric/Imperial)
-- ✅ Labeled all checks as "PLAUSIBILITY CHECK" with thresholds
-- ✅ Can be enabled/disabled globally
-
-**Categorical Analysis**:
-
-- ✅ Enhanced entropy display with maximum entropy context
-- ✅ Configurable rare category threshold (default 5%, range 0.1-20%)
-- ✅ Tied interpretation to chi-squared assumptions
-
-**Quality Scoring**:
-
-- ✅ Renamed to "HEURISTIC QUALITY SCORE" with clear disclaimer
-- ✅ Added transparent component breakdown showing penalties
-- ✅ Softened presentation to bands (Excellent 90-100) vs precise points
-- ✅ Enhanced warning: "NOT a validated metric"
+- Base R: `stats::mad()`, `stats::quantile()`, `stats::phyper()`
 
 ---
 
 ## Contact and Support
 
-**Issues/Bug Reports**:
-
-- GitHub repository: [Add repository link]
-- Report bugs with example data and screenshots
-
-**Feature Requests**:
-
-- Custom plausibility bounds for clinical checks
-- Configurable quality score weights
-- Additional outlier detection methods
-- Multivariate quality assessment
-
-**Documentation**:
-
-- This guide: Comprehensive usage and interpretation
-- In-app help: Brief summaries of options
-- Vignettes: Example analyses with real data
+- Change history: see `NEWS.md` of the ClinicoPathDescriptives package
+- Issues and feature requests: <https://github.com/sbalci/ClinicoPathJamoviModule/issues> (include example data and screenshots)
+- Documentation: <https://www.serdarbalci.com/ClinicoPathDescriptives/>
 
 ---
 
@@ -1226,21 +1158,22 @@ Specific actions taken:
 
 | Metric | Threshold | Interpretation |
 |--------|-----------|----------------|
-| Missing % | <5% | Minimal, complete-case OK |
-| | 5-20% | Moderate, consider imputation |
-| | 20-50% | Substantial, require imputation |
-| | >50% | Severe, major validity concern |
+| Missing % | <=5% | Minimal |
+| | 5-15% | Some missing data, consider imputation |
+| | 15-30% | Substantial, plan imputation or sensitivity analysis |
+| | 30-50% | Extensive, major validity concern |
+| | >50% | Severe |
 | Outliers (n>=10) | >=2 methods | Consensus outlier, investigate |
-| | 1 method | Weak signal, likely normal |
+| | 1 method | Not listed in the consensus table |
 | Skewness | -0.5 to 0.5 | Approximately symmetric |
 | | 0.5 to 1 or -1 to -0.5 | Moderate skew, consider transform |
-| | >1 or <-1 | Severe skew, transform recommended |
+| | >1 or <-1 | Highly skewed, consider transform or rank-based methods |
 | CV | <10% | Low relative variability |
 | | 10-20% | Moderate relative variability |
 | | 20-50% | High relative variability |
 | | >50% | Very high, consider MAD |
 | Runs test p | <0.05 | Reject randomness (clustered/alternating) |
-| | >=0.05 | Consistent with random missing |
+| | >=0.05 | No clustering or alternation detected |
 | Quality Grade | A (90-100) | Excellent (heuristic) |
 | | B (80-89) | Good with minor issues |
 | | C (70-79) | Quality concerns detected |
@@ -1254,17 +1187,17 @@ Variable Quality Check
 ├─ Numeric variable
 │  │
 │  ├─ Check skewness
-│  │  ├─ >1 → Use log transform for outlier detection
+│  │  ├─ >1 → Use log transform for outlier detection (square root if zeros)
 │  │  └─ <=1 → Use raw data
 │  │
 │  ├─ Run outlier detection
 │  │  ├─ n>=10 → Consensus (>=2 methods) required
-│  │  ├─ 3<=n<10 → Informative only (single method OK, verify manually)
-│  │  └─ n<3 → Insufficient data
+│  │  ├─ 4<=n<10 → Informative only (single method OK, verify manually)
+│  │  └─ n<4 → Insufficient data
 │  │
 │  ├─ Check missing %
-│  │  ├─ <20% → Complete-case analysis likely OK
-│  │  └─ >=20% → Plan imputation
+│  │  ├─ <=5% → Minimal
+│  │  └─ >15% → Plan imputation or sensitivity analysis
 │  │
 │  └─ Check CV
 │     ├─ Shown → Interpret relative variability
@@ -1274,10 +1207,10 @@ Variable Quality Check
    │
    ├─ Check entropy balance
    │  ├─ >0.8 → Well balanced
-   │  └─ <0.6 → Imbalanced, check if OK
+   │  └─ <=0.6 → Imbalanced, check if OK
    │
    └─ Check rare categories
-      ├─ Any <threshold% → May violate chi-squared
+      ├─ Any <threshold% → Check expected cell counts
       └─ All >=threshold% → OK for standard tests
 ```
 

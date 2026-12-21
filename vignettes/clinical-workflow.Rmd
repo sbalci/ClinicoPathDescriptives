@@ -35,8 +35,10 @@ To execute the code chunks in this vignette and reproduce the analysis, you need
 **Study Design**: Retrospective cohort study with 250 cancer patients
 - **Treatment Group** (n=129): Received new treatment
 - **Control Group** (n=120): Received standard care
-- **Primary Outcome**: Overall survival and treatment response
-- **Secondary Outcomes**: Pathological correlations and biomarker analysis
+- **Primary Outcome**: Event status and vital status at last follow-up
+- **Secondary Outcomes**: Pathological correlations and biomarker distributions
+
+ClinicoPathDescriptives covers the descriptive part of such a study. Time-to-event analysis (Kaplan-Meier, Cox regression) is provided by the **jsurvival** module.
 
 ```{r setup}
 library(ClinicoPathDescriptives)
@@ -86,134 +88,32 @@ cat("Treatment Groups:", table(clinical_data$Group), "\n")
 
 ### Dataset Overview and Quality Check
 
-The `vartree` function from `ClinicoPathDescriptives` provides a visual overview of the data structure and relationships between variables. Due to the complexity of rendering interactive `vartree` outputs directly within this static vignette, the code below demonstrates its usage. To view the full interactive output, please run this code locally in your R environment.
+The `vartree` function draws a tree of counts for a sequence of categorical
+variables: each level of the first variable is split by the second, and so on.
+Keep the list short, because every added variable multiplies the number of nodes.
 
-Note that `vartree` has no defaults for `vars`, `percvar`, `summaryvar`, `prunebelow` and `follow`, nor for the `Level` options `percvarLevel`, `pruneLevel1`, `pruneLevel2`, `followLevel1` and `followLevel2` - the jamovi compiler forbids defaults on `Level`. All of them are therefore required arguments of the R wrapper and must be passed explicitly, using `NULL` where the feature is unused.
-
-```{r}
-# Generate variable tree for data structure overview
-# Check if vartree function is available and works properly
-if(requireNamespace("ClinicoPathDescriptives", quietly = TRUE)) {
-  tryCatch({
-    results <- vartree(
-      data = clinical_data,
-      vars = c("Group", "Sex", "Age_Group", "Grade", "TStage",
-               "LVI", "PNI", "LymphNodeMetastasis", "Outcome_Status"),
-      percvar = NULL,
-      percvarLevel = NULL,
-      summaryvar = NULL,
-      prunebelow = NULL,
-      pruneLevel1 = NULL,
-      pruneLevel2 = NULL,
-      follow = NULL,
-      followLevel1 = NULL,
-      followLevel2 = NULL,
-      excl = FALSE,
-      vp = TRUE,
-      horizontal = FALSE,
-      sline = TRUE,
-      varnames = FALSE,
-      nodelabel = TRUE,
-      pct = FALSE
-    )
-
-    # Check if results has the expected structure
-    if(is.list(results) && !is.null(results$asString)) {
-      results1 <- results$asString()
-
-      # Create output directory if it doesn't exist
-      if(!dir.exists("./vignettes/output")) {
-        dir.create("./vignettes/output", recursive = TRUE)
-      }
-
-      writeLines(results1, "./vignettes/output/vartree_output_raw_results_asstring.txt")
-      cat("Variable tree generated successfully. Check './vignettes/output/vartree_output_raw_results_asstring.txt' for raw output.\n")
-    } else {
-      cat("Variable tree structure overview:\n")
-      print(str(clinical_data[, c("Group", "Sex", "Age_Group", "Grade", "TStage")]))
-    }
-  }, error = function(e) {
-    cat("Note: Variable tree visualization not available in this environment\n")
-    cat("Data structure overview:\n")
-    print(summary(clinical_data[, c("Group", "Sex", "Age_Group", "Grade", "TStage")]))
-  })
-} else {
-  cat("ClinicoPathDescriptives package not available for variable tree\n")
-  print(summary(clinical_data))
-}
-```
-
+`vartree` has no defaults for `percvar`, `summaryvar`, `prunebelow` and `follow`,
+nor for the `Level` options `percvarLevel`, `pruneLevel1`, `pruneLevel2`,
+`followLevel1` and `followLevel2` (jamovi does not allow a default on a `Level`).
+They are required arguments of the R wrapper; pass `NULL` when they are not used.
 
 ```{r}
-clean_vartree_html <- function(vartree_result, filepath = "vartree_final_clean.html") {
-  raw <- vartree_result$asString()
+tree <- vartree(
+  data = clinical_data,
+  vars = c("Group", "Sex", "Age_Group"),
+  percvar = NULL,
+  percvarLevel = NULL,
+  summaryvar = NULL,
+  prunebelow = NULL,
+  pruneLevel1 = NULL,
+  pruneLevel2 = NULL,
+  follow = NULL,
+  followLevel1 = NULL,
+  followLevel2 = NULL
+)
 
-  # Remove noise
-  raw <- gsub("VARIABLE TREE", "", raw, fixed = TRUE)
-  raw <- gsub("character(0)", "", raw, fixed = TRUE)
-  raw <- gsub("<div[^>]*>", "", raw)
-  raw <- gsub("</div>", "", raw)
-  raw <- gsub("<\\?xml[^>]*\\?>", "", raw)
-  raw <- gsub("<!DOCTYPE svg[^>]*>", "", raw)
-  raw <- gsub("#myDIV\\s*\\{[^}]*\\}", "", raw, perl = TRUE)
-
-  # ❗ REMOVE illegal SVG text
-  raw <- gsub("(?<=<g[^>]*>)\\s*vtree\\s*(?=<g|<polygon)", "", raw, perl = TRUE)
-
-  # Find actual SVG start
-  svg_start <- regexpr("<svg[\\s\\S]*", raw, perl = TRUE)
-  svg_raw <- regmatches(raw, svg_start)
-
-  if (length(svg_raw) == 0 || svg_raw == "") {
-    message("❌ SVG tag not found.")
-    return(invisible(NULL))
-  }
-
-  # Final HTML
-  html <- paste0(
-    "<!DOCTYPE html>\n<html>\n<head>\n",
-    "<meta charset='UTF-8'>\n",
-    "<style>#myDIV {width: 1000px; height: 850px; overflow: auto;}</style>\n",
-    "</head>\n<body>\n<div id='myDIV'>\n",
-    svg_raw,
-    "\n</div>\n</body>\n</html>"
-  )
-
-  writeLines(html, filepath)
-  message("✅ Final cleaned SVG written to: ", filepath)
-  return(invisible(html))
-}
-
-
-# Usage - only if results object exists and is valid
-if(exists("results") && is.list(results) && !is.null(results$asString)) {
-  tryCatch({
-    clean_vartree_html(results, "./vignettes/output/vartree_clean.html")
-  }, error = function(e) {
-    cat("Note: Unable to clean vartree HTML output\n")
-  })
-} else {
-  cat("Note: Variable tree results not available for HTML cleaning\n")
-}
-```
-
-
-```{r}
-# Note: Additional vartree processing code has been simplified for compatibility
-# In a full implementation environment, additional HTML cleaning and processing
-# functions would be available here for advanced variable tree visualization
-
-cat("Clinical workflow data exploration complete.\n")
-cat("Variable relationships and data structure have been analyzed.\n")
-
-# Note: In a full implementation, additional variable tree processing
-# and HTML export functionality would be available
-```
-
-```{r eval=FALSE}
-# Advanced variable tree visualization code would go here
-# This section has been simplified for vignette compatibility
-cat("Variable tree visualization would be displayed here in a full implementation\n")
+# In jamovi the tree is drawn in the results panel. In R it is returned as
+# HTML (an embedded SVG) in tree$text1$content.
 ```
 
 ### Demographic and Clinical Characteristics
@@ -303,10 +203,10 @@ biomarker_summary <- summarydata(
 print(biomarker_summary)
 ```
 
-### Biomarker Distribution Within a Tumour Grade
+### Biomarker Distribution Within a Tumor Grade
 
 ```{r}
-# Biomarker analysis for grade 3 tumours
+# Biomarker analysis for grade 3 tumors
 summarydata(
   data = dplyr::filter(clinical_data, Grade == 3),
   vars = c("MeasurementA", "MeasurementB"),
@@ -326,17 +226,16 @@ outcome_analysis <- crosstable(
   data = clinical_data,
   vars = c("Outcome_Status", "Survival_Status"),
   group = "Group",
-  sty = "nejm",
-  pcat = "chisq"
+  sty = "nejm"   # the nejm, lancet and hmisc styles apply their own built-in tests
 )
 
 print(outcome_analysis)
 ```
 
-### Survival Analysis
+### Vital Status by Treatment
 
 ```{r}
-# Survival status by treatment
+# Vital status at last follow-up by treatment (not a time-to-event analysis)
 crosstable(
   data = clinical_data,
   vars = c("Survival_Status"),
@@ -349,7 +248,8 @@ crosstable(
 ```{r}
 # Analyze outcomes by key pathological factors.
 # `p_adjust` controls multiple-testing correction:
-# none (default), bonferroni, holm, BH or BY.
+# none (default), bonferroni, holm, BH or BY. It applies to the gtsummary
+# style only, which is the default `sty`.
 crosstable(
   data = clinical_data,
   vars = c("Grade", "TStage", "LymphNodeMetastasis"),
@@ -358,12 +258,12 @@ crosstable(
 )
 ```
 
-## Phase 5: Predictive Factor Analysis
+## Phase 5: Relationships Between Factors and Outcome
 
-### Multivariable Relationship Analysis
+### Flow Between Group, Grade and Nodal Status
 
 ```{r}
-# Complex alluvial showing predictive relationships
+# Alluvial diagram of group, grade and nodal status
 alluvial(
   data = clinical_data,
   vars = c("Group", "Grade", "LymphNodeMetastasis"),
@@ -371,10 +271,11 @@ alluvial(
 )
 ```
 
-### Biomarker Performance Analysis
+### Biomarker Level and Outcome
 
 ```{r}
-# Create high/low biomarker groups for analysis
+# Create high/low biomarker groups at the median. This is for illustration:
+# dichotomizing a continuous marker discards information.
 clinical_data_biomarker <- clinical_data %>%
   mutate(
     MeasurementA_Level = ifelse(MeasurementA > median(MeasurementA, na.rm = TRUE),
@@ -391,7 +292,7 @@ crosstable(
 )
 ```
 
-### Invasion Pattern and Outcome Correlation
+### Overlap of Invasion Markers and Outcome
 
 ```{r}
 # Venn diagram of invasion markers and outcome.
@@ -425,23 +326,33 @@ venn(
 
 ## Phase 6: Data Quality Assessment
 
-### Benford's Law Analysis
+### Missingness, Duplicates and Outliers
 
 ```{r}
-# Check data quality using Benford's law.
-# `benford` takes a single continuous variable; `digits` (default 2, range 1-3)
-# selects first-digit vs first-two-digit analysis.
-benford(
+# Multi-variable quality overview
+dataquality(
   data = clinical_data,
-  var = "MeasurementA",
-  digits = 2
+  vars = c("Age", "OverallTime", "MeasurementA", "MeasurementB", "Sex", "LVI"),
+  check_missing = TRUE,
+  check_duplicates = TRUE
+)
+
+# Closer look at one variable
+checkdata(
+  data = clinical_data,
+  var = "OverallTime"
 )
 ```
+
+`benford()` is not used here: a leading-digit comparison needs a positive
+variable that spans at least two orders of magnitude, and none of the study
+variables does (`MeasurementA` has negative values; `OverallTime` runs from
+2.9 to 58.2).
 
 ### Distribution of Rater Scores
 
 Note: ClinicoPathDescriptives does not compute inter-rater agreement
-statistics - `agreement()` and `icccoeff()` belong to the **meddecide** module.
+statistics; these are provided by the **meddecide** module.
 `reportcat()` below reports the frequency distribution of each rater's
 categorical scores only.
 
@@ -461,10 +372,10 @@ if(ncol(rater_data) > 0) {
 
 ## Phase 7: Summary and Conclusions
 
-### Treatment Efficacy Summary
+### Outcome Summary by Treatment Group
 
 ```{r}
-# Calculate treatment efficacy metrics
+# Crude event and death proportions by group
 treatment_summary <- clinical_data %>%
   group_by(Group) %>%
   summarise(
@@ -478,32 +389,32 @@ treatment_summary <- clinical_data %>%
   )
 
 kable(treatment_summary, 
-      caption = "Treatment Efficacy Summary",
+      caption = "Outcome Summary by Treatment Group",
       col.names = c("Group", "N", "Events", "Event Rate (%)", 
                     "Deaths", "Mortality Rate (%)", "Mean Follow-up (months)"))
 ```
 
-### Key Findings
+### Drafting the Findings
 
-Based on this comprehensive analysis:
+The findings paragraph of a report is written from the outputs above:
 
-1. **Baseline Characteristics**: The treatment and control groups were well-balanced for most demographic and pathological features.
+1. **Baseline Characteristics**: Table One for the cohort, and the cross tables by `Group` for between-group differences (add `showSMD = TRUE` for standardized mean differences when balance matters).
 
-2. **Primary Outcome**: The analysis reveals differences in event rates between treatment groups (specific p-values would be provided by statistical tests).
+2. **Primary Outcome**: Event and death proportions by treatment group from the cross tables, with the test each style reports.
 
-3. **Pathological Factors**: Higher tumor grade and lymph node metastasis were associated with worse outcomes across both groups.
+3. **Pathological Factors**: The cross table of grade, T stage and nodal status by outcome, with Holm-adjusted p-values.
 
-4. **Biomarkers**: Measurement A and B showed differential distributions that may predict treatment response.
+4. **Biomarkers**: The distribution summaries of Measurement A and B, overall and within grade.
 
-5. **Data Quality**: Benford's law analysis suggests the measurement data follows expected patterns, supporting data integrity.
+5. **Data Quality**: Missingness, duplicates and outliers from the quality checks.
 
-## Manuscript-Ready Outputs
+These are unadjusted, descriptive comparisons. They do not establish treatment efficacy, and they do not replace time-to-event or multivariable analysis.
 
-All tables and figures generated in this workflow are formatted for direct inclusion in research manuscripts:
+## Outputs of This Workflow
 
-- **Table 1**: Baseline characteristics comparison
-- **Figures 1-3**: Age pyramids, alluvial diagrams, and outcome visualizations  
-- **Supplementary Tables**: Detailed cross-tabulations and biomarker analyses
+- **Table 1**: Baseline characteristics
+- **Figures**: Age pyramid, alluvial diagrams, Venn diagram
+- **Supplementary Tables**: Cross-tabulations and biomarker summaries
 
 ## Reproducibility Notes
 
@@ -516,7 +427,7 @@ This analysis workflow is fully reproducible and can be adapted for different da
 
 ## Conclusion
 
-This vignette has demonstrated a complete clinical research workflow using the ClinicoPathJamoviModule, from data preparation and exploration to advanced analysis and interpretation. The module provides a powerful and user-friendly environment for conducting rigorous clinicopathological research, enabling researchers to generate high-quality, reproducible results.
+This vignette has demonstrated a complete clinical research workflow using ClinicoPathDescriptives, from data preparation and exploration to descriptive comparison and reporting.
 
 ## Next Steps
 

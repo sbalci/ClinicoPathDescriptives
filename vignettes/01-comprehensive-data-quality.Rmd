@@ -8,7 +8,7 @@ output: html_document
 
 # Introduction to Data Quality Assessment
 
-Data quality assessment forms the foundation of reliable clinical research and evidence-based medicine. This comprehensive guide demonstrates how to systematically evaluate data integrity, completeness, and reliability using the ClinicoPath checkdata module for clinical decision support and research validation.
+Data quality assessment forms the foundation of reliable clinical research and evidence-based medicine. This comprehensive guide demonstrates how to systematically evaluate data integrity, completeness, and reliability using the `checkdata` analysis (Single Variable Quality Check) of ClinicoPathDescriptives.
 
 ## What is Data Quality Assessment?
 
@@ -30,7 +30,7 @@ Data quality assessment evaluates multiple dimensions of data integrity to ensur
 - Imputation feasibility assessment
 
 **🎯 Accuracy Evaluation**: Data correctness and outlier detection
-- Statistical outlier identification (z-score > 3)
+- Consensus outlier identification (Z-score |z| > 3, 1.5 x IQR fence, MAD-based modified Z-score > 3.5; a value is flagged when at least two methods agree)
 - Biological plausibility assessment
 - Data entry error detection
 - Measurement precision evaluation
@@ -50,7 +50,7 @@ Data quality assessment evaluates multiple dimensions of data integrity to ensur
 ## Why Data Quality Matters in Clinical Research?
 
 ### **Regulatory and Scientific Standards**
-- **FDA Guidelines**: ICH E6 Good Clinical Practice requirements
+- **ICH E6 Good Clinical Practice**: documented quality management of trial data (the guideline sets no numeric thresholds for missingness or outliers)
 - **EMA Standards**: Clinical data management and integrity expectations
 - **Journal Requirements**: CONSORT, STROBE, and other reporting guidelines
 - **Institutional Standards**: IRB/Ethics committee data quality requirements
@@ -131,7 +131,7 @@ print(age_quality_assessment$outliers) # Outlier detection results
 **Expected Quality Characteristics for Clinical Age Data:**
 - **Completeness**: 95-100% (age usually mandatory)
 - **Range**: Biologically plausible (0-120 years)
-- **Distribution**: Right-skewed for adult populations
+- **Distribution**: Depends on the population studied
 - **Outliers**: Rare, should be verified if found
 - **Overall Grade**: A or B
 
@@ -161,7 +161,7 @@ print(measurement_quality$patterns)
 ```
 
 **Key Assessment Areas for Laboratory Data:**
-- **Precision**: Coefficient of variation < 15% for most assays
+- **Precision**: Assay precision (CV of replicate measurements) cannot be read from the between-patient spread reported here; take it from the assay validation
 - **Outliers**: Values >3 SD may indicate instrument malfunction
 - **Missing Data**: Equipment failures can create systematic gaps
 - **Distribution**: May be log-normal for many biomarkers
@@ -283,63 +283,60 @@ print("\nOverall Quality Assessment:")
 print(response_quality$qualityText)
 ```
 
-**Treatment Response Quality Standards:**
-- **Completeness**: >90% for primary endpoints
+**Points to Check for Treatment Response Data:**
+- **Completeness**: Report the proportion missing and the reasons
 - **Range**: Clinically meaningful and biologically plausible
 - **Outliers**: Require clinical review and documentation
 - **Missing Patterns**: Should be random, not related to treatment
 
 # Advanced Data Quality Assessment
 
-## Understanding Quality Grading System
+## Understanding the Heuristic Quality Grade
 
-### **Grade A: Excellent Quality (Ready for Analysis)**
-- Missing data: 0-5%
-- Outlier rate: <5%
-- Adequate variability
-- No systematic patterns
+`checkdata` starts from a score of 100 and subtracts penalties in five
+components. The Quality Assessment Summary lists the penalty applied in each
+component next to its maximum, so the grade can always be traced.
 
-**Recommendations:**
-- Proceed with planned analysis
-- Document quality assessment
-- Consider as reference standard
+| Component | Penalty |
+|---|---|
+| Missing data | > 5%: 5 points; > 15%: 15; > 30%: 25; > 50%: 40 |
+| Outliers (consensus-flagged share of complete values) | > 5%: 10 points; > 10%: 20; > 15%: 30 |
+| Variability | 25 points when every complete value is identical |
+| Clinical plausibility (`clinicalValidation = TRUE`) | 5 points per issue found, at most 20 |
+| Sample size (complete values) | < 50: 5 points; < 30: 15; < 10: 30 |
 
-### **Grade B: Good Quality (Minor Issues)**
-- Missing data: 5-15%
-- Low outlier rate: <5%
-- Some variability concerns
-- Minor patterns identified
+| Score | Grade | Label |
+|---|---|---|
+| 90-100 | A | Excellent |
+| 80-89 | B | Good |
+| 70-79 | C | Fair |
+| below 70 | D | Poor |
 
-**Recommendations:**
-- Document limitations
-- Consider sensitivity analyses
-- Monitor for bias
+The outlier component carries no penalty when outlier analysis is switched off,
+when the variable is not numeric, when there are too few values to screen, when
+the flags are informative-only (below n = 10), or when a high raw outlier rate
+is explained by right skewness (it drops after a log transform, or after a
+square-root transform when the variable contains zeros).
 
-### **Grade C: Concerning Quality (Requires Attention)**
-- Missing data: 15-30%
-- Moderate outlier rate: 5-10%
-- Systematic patterns detected
-- Variability issues
+The thresholds are rules of thumb. The grade is a screening aid, not an
+externally validated quality metric, and it is not a verdict on whether a
+variable can be analyzed.
 
-**Recommendations:**
-- Data cleaning strongly recommended
-- Investigate missing data mechanisms
-- Consider imputation methods
-- Perform sensitivity analyses
+**Typical follow-up by grade:**
 
-### **Grade D: Poor Quality (Major Issues)**
-- Missing data: >30%
-- High outlier rate: >10%
-- Severe systematic issues
-- Limited variability
-
-**Recommendations:**
-- Extensive data cleaning required
-- Consider additional data collection
-- Investigate data collection procedures
-- May require study protocol revision
+- **A or B**: Proceed, and document the assessment and any minor limitations. Verify consensus outliers first: a rate of 5% or less costs no points, and the summary says so when a Grade A variable has flagged values.
+- **C**: Look at the component that cost the points; consider cleaning, the reason for missingness, and sensitivity analyses.
+- **D**: Review how the variable was collected and entered before using it.
 
 ## Missing Data Pattern Analysis
+
+A single-variable check reports how much is missing and where the missing values
+sit; it cannot tell the three mechanisms below apart, and `checkdata` performs
+no formal MCAR test (`mcarTest = TRUE` adds an explanation of that limitation).
+Telling MCAR from MAR needs the other variables - Little's MCAR test on numeric
+variables is available in `dataquality()` with `check_missing = TRUE` - and MNAR
+cannot be established from the observed data at all. The simulations show what
+each mechanism looks like to the single-variable check.
 
 ### **Missing Completely at Random (MCAR)**
 ```{r mcar-example, eval=FALSE}
@@ -402,7 +399,7 @@ missing_prob_mnar <- plogis((data_mnar$measurement - 60) / 5)
 missing_mnar <- rbinom(200, 1, missing_prob_mnar)
 data_mnar$measurement[missing_mnar == 1] <- NA
 
-# Assess pattern (will show concerning patterns)
+# The output shows the amount of missingness, not its mechanism
 mnar_quality <- checkdata(
   data = data_mnar,
   var = "measurement",
@@ -483,9 +480,9 @@ print("\nPD-L1 Percentage Quality:")
 print(pdl1_quality$qualityText)
 ```
 
-**Biomarker Quality Standards:**
-- **Coefficient of Variation**: <20% for most assays
-- **Missing Data**: <5% for regulatory submissions
+**Points to Check for Biomarker Data (context dependent):**
+- **Coefficient of Variation**: The value reported here is between-patient spread, not assay precision
+- **Missing Data**: Report the proportion and the reason
 - **Range Validation**: Biologically meaningful bounds
 - **Outlier Investigation**: Essential for clinical decisions
 
@@ -516,7 +513,7 @@ endpoint_quality <- checkdata(
 print("Clinical Trial Data Quality Monitoring:")
 print(endpoint_quality$qualityText)
 
-# Check if quality meets regulatory standards
+# Flag high missingness (a local rule of thumb, not a regulatory threshold)
 missing_pct <- 100 * sum(is.na(trial_data$primary_endpoint)) / nrow(trial_data)
 if (missing_pct > 10) {
   cat("⚠️  WARNING: Missing data exceeds 10% - investigate data collection procedures\n")
@@ -676,7 +673,12 @@ recommend_outlier_strategy(15, 200, "Extreme", "patient_reported")
 
 ## Automated Quality Monitoring
 
-### **Real-Time Quality Dashboard**
+### **Quality Dashboard**
+
+The function below is a self-contained base-R example with its own simple
+rules (Z-score outliers only). Its letter grades are not the `checkdata`
+heuristic grade described above.
+
 ```{r quality-dashboard, eval=FALSE}
 # Function to create quality monitoring dashboard
 create_quality_dashboard <- function(data, key_variables) {
@@ -760,137 +762,14 @@ if (nrow(action_needed) > 0) {
 }
 ```
 
-# Regulatory and Compliance Considerations
+# Regulatory Context
 
-## FDA/ICH Guidelines Implementation
-
-### **ICH E6 Good Clinical Practice Compliance**
-```{r gcp-compliance, eval=FALSE}
-# Function to assess GCP data quality compliance
-assess_gcp_compliance <- function(data, primary_endpoints, critical_variables) {
-  cat("📋 ICH E6 DATA QUALITY COMPLIANCE ASSESSMENT\n")
-  cat("=" %&% rep("=", 50) %&% "\n\n")
-
-  compliance_report <- list()
-
-  # Section 5.0: Quality Management
-  cat("🔍 SECTION 5.0: QUALITY MANAGEMENT\n")
-  cat("-" %&% rep("-", 35) %&% "\n")
-
-  for (var in primary_endpoints) {
-    if (var %in% names(data)) {
-      # `!!` unquotes the loop variable - see the note in the multi-variable
-      # assessment chunk above.
-      quality_result <- checkdata(
-        data = data, var = !!var,
-        showOutliers = TRUE, showPatterns = TRUE
-      )
-
-      missing_pct <- 100 * sum(is.na(data[[var]])) / nrow(data)
-
-      # ICH E6 Requirements Assessment
-      cat("Primary Endpoint:", var, "\n")
-
-      # 5.0.1: Data should be reliable and accurate
-      if (missing_pct <= 5) {
-        cat("  ✅ Data Reliability: COMPLIANT (<=5% missing)\n")
-        compliance_report[[paste0(var, "_reliability")]] <- "COMPLIANT"
-      } else {
-        cat("  ❌ Data Reliability: NON-COMPLIANT (>5% missing)\n")
-        compliance_report[[paste0(var, "_reliability")]] <- "NON-COMPLIANT"
-      }
-
-      # 5.0.2: Data should be complete
-      if (missing_pct <= 2) {
-        cat("  ✅ Data Completeness: EXCELLENT (<=2% missing)\n")
-        compliance_report[[paste0(var, "_completeness")]] <- "EXCELLENT"
-      } else if (missing_pct <= 5) {
-        cat("  ⚠️  Data Completeness: ACCEPTABLE (<=5% missing)\n")
-        compliance_report[[paste0(var, "_completeness")]] <- "ACCEPTABLE"
-      } else {
-        cat("  ❌ Data Completeness: INADEQUATE (>5% missing)\n")
-        compliance_report[[paste0(var, "_completeness")]] <- "INADEQUATE"
-      }
-
-      cat("\n")
-    }
-  }
-
-  # Section 5.1: Data Integrity
-  cat("🛡️  SECTION 5.1: DATA INTEGRITY (ALCOA+ PRINCIPLES)\n")
-  cat("-" %&% rep("-", 45) %&% "\n")
-
-  # Attributable, Legible, Contemporaneous, Original, Accurate
-  # + Complete, Consistent, Enduring, Available
-
-  overall_compliance <- TRUE
-  for (var in critical_variables) {
-    if (var %in% names(data)) {
-      missing_pct <- 100 * sum(is.na(data[[var]])) / nrow(data)
-
-      # Accuracy assessment (outlier rate)
-      if (is.numeric(data[[var]])) {
-        clean_data <- data[[var]][!is.na(data[[var]])]
-        if (length(clean_data) > 3) {
-          z_scores <- scale(clean_data)[, 1]
-          outlier_rate <- sum(abs(z_scores) > 3) / length(clean_data)
-        } else {
-          outlier_rate <- 0
-        }
-      } else {
-        outlier_rate <- 0
-      }
-
-      # ALCOA+ Assessment
-      accurate <- outlier_rate <= 0.05
-      complete <- missing_pct <= 5
-
-      cat("Variable:", var, "\n")
-      cat(
-        "  📊 Accurate:", ifelse(accurate, "✅ PASS", "❌ FAIL"),
-        "(outlier rate:", round(100 * outlier_rate, 1), "%)\n"
-      )
-      cat(
-        "  📋 Complete:", ifelse(complete, "✅ PASS", "❌ FAIL"),
-        "(missing:", round(missing_pct, 1), "%)\n"
-      )
-
-      if (!accurate || !complete) {
-        overall_compliance <- FALSE
-      }
-      cat("\n")
-    }
-  }
-
-  # Overall compliance summary
-  cat("📊 OVERALL COMPLIANCE STATUS\n")
-  cat("=" %&% rep("=", 30) %&% "\n")
-  if (overall_compliance) {
-    cat("✅ COMPLIANT: Data meets ICH E6 quality standards\n")
-    cat("   Recommendation: Proceed with analysis\n")
-  } else {
-    cat("❌ NON-COMPLIANT: Data quality issues identified\n")
-    cat("   Recommendation: Address quality issues before analysis\n")
-    cat("   Required Actions:\n")
-    cat("   - Investigate root causes of data quality issues\n")
-    cat("   - Implement corrective and preventive actions (CAPA)\n")
-    cat("   - Document all data cleaning activities\n")
-    cat("   - Obtain quality review approval before proceeding\n")
-  }
-
-  return(compliance_report)
-}
-
-# Example compliance assessment
-primary_vars <- c("Age", "MeasurementA")
-critical_vars <- c("Age", "Grade", "TStage", "MeasurementA", "Death")
-
-compliance_results <- assess_gcp_compliance(
-  data = histopathology,
-  primary_endpoints = primary_vars,
-  critical_variables = critical_vars
-)
-```
+ICH E6 (Good Clinical Practice) and related guidance require that trial data
+are attributable, legible, contemporaneous, original, accurate and complete
+(ALCOA+), and that data-quality management is documented. They do not define
+numeric limits for missing data or outlier rates. The checks in this guide can
+support that documentation; they are not a compliance assessment, and a good
+grade does not make a dataset compliant.
 
 # Troubleshooting Common Issues
 
@@ -1055,11 +934,16 @@ investigate_outlier_patterns(histopathology, "MeasurementA")
 
 # Advanced Quality Assessment Topics
 
-## Machine Learning Quality Assessment
+## Custom Composite Scoring
 
-### **Automated Quality Scoring**
+### **A Hand-Rolled Composite Score**
+
+The function below is an illustration of how a project-specific score could be
+assembled in base R. Its weights and thresholds are arbitrary, and it is
+independent of the `checkdata` heuristic grade.
+
 ```{r ml-quality-assessment, eval=FALSE}
-# Advanced quality scoring using multiple metrics
+# Project-specific quality scoring using several metrics
 calculate_composite_quality_score <- function(data, variable) {
   # Initialize score components
   scores <- list()
@@ -1162,7 +1046,7 @@ Data quality assessment represents the critical foundation of reliable clinical 
 
 1. **Research Integrity**: Ensure validity and reproducibility of clinical findings
 2. **Patient Safety**: Prevent treatment decisions based on flawed data
-3. **Regulatory Compliance**: Meet ICH E6 and FDA data quality standards
+3. **Regulatory Readiness**: Document data quality as part of study quality management
 4. **Resource Optimization**: Focus data cleaning efforts where most needed
 5. **Publication Quality**: Enhance credibility of research findings
 
@@ -1190,8 +1074,8 @@ Data quality assessment represents the critical foundation of reliable clinical 
 - **Standardized Frameworks**: Industry-wide quality assessment standards
 - **Integration with EHR**: Seamless quality assessment in clinical practice
 
-The ClinicoPath checkdata module provides a robust foundation for implementing these quality assessment practices in clinical research and healthcare settings. Combined with proper validation procedures and clinical expertise, it significantly enhances data reliability and research integrity.
+The `checkdata` analysis of ClinicoPathDescriptives supports these quality assessment practices. Its outputs are screening aids; they complement, and do not replace, validation procedures and clinical expertise.
 
 ---
 
-*This comprehensive guide demonstrates the full capabilities of data quality assessment in the ClinicoPath module, providing users with the theoretical foundation, practical skills, and professional standards needed for effective clinical research data management and quality assurance.*
+*This guide demonstrates single-variable data quality assessment in the ClinicoPathDescriptives module, providing users with the theoretical foundation, practical skills, and professional standards needed for effective clinical research data management and quality assurance.*

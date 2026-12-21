@@ -1,6 +1,6 @@
 ---
 title: "Vignette: Generating Quick Summaries of Categorical Pathology Data"
-author: "Analysis by Gemini"
+author: "ClinicoPath Development Team"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >

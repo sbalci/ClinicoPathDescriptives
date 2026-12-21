@@ -1,6 +1,6 @@
 ---
-title: "Benford's Law Analysis - Comprehensive Guide for Data Validation and Fraud Detection"
-subtitle: "Understanding and applying Benford's Law for forensic data analysis and research validation"
+title: "Benford's Law Analysis - Comprehensive Guide for Data Quality Screening"
+subtitle: "Understanding and applying Benford's Law as a leading-digit screen in clinical and research data"
 date: "`r Sys.Date()`"
 author: "ClinicoPath"
 output: html_document
@@ -22,7 +22,7 @@ knitr::opts_chunk$set(
 
 # Introduction to Benford's Law
 
-Benford's Law, also known as the Newcomb-Benford Law or the First-Digit Law, is a fascinating mathematical phenomenon that describes the frequency distribution of leading digits in many naturally occurring datasets. This law has become an invaluable tool for fraud detection, data validation, and quality assurance across diverse fields.
+Benford's Law, also known as the Newcomb-Benford Law or the First-Digit Law, describes the frequency distribution of leading digits in many naturally occurring datasets. It is used as a **screening** tool in auditing, data validation, and quality assurance: a departure from the expected digit pattern is a reason to look at how a variable was recorded. It is never, on its own, evidence of fraud or fabrication.
 
 ## What is Benford's Law?
 
@@ -31,9 +31,10 @@ Benford's Law states that in many naturally occurring collections of numbers, th
 
 **P(d) = log₁₀(1 + 1/d)**
 
-This gives us the following expected frequencies:
+This gives the following expected frequencies:
+
 - Digit 1: 30.1%
-- Digit 2: 17.6% 
+- Digit 2: 17.6%
 - Digit 3: 12.5%
 - Digit 4: 9.7%
 - Digit 5: 7.9%
@@ -42,666 +43,445 @@ This gives us the following expected frequencies:
 - Digit 8: 5.1%
 - Digit 9: 4.6%
 
+The same formula extends to the first two digits (10-99, 90 combinations) and the first three digits (100-999, 900 combinations).
+
 ### **Historical Background**
 - **1881**: Astronomer Simon Newcomb first observed this pattern
 - **1938**: Physicist Frank Benford rediscovered and systematically studied it
-- **1995**: Theodore Hill provided the mathematical proof
-- **Today**: Widely used in forensic accounting, fraud detection, and data validation
+- **1995**: Theodore Hill published a statistical derivation of the law
+- **Today**: Used in forensic accounting and in data-quality screening
 
 ## When Does Benford's Law Apply?
 
-### **Ideal Conditions**
-Benford's Law works best with datasets that:
+### **Conditions**
+Benford's Law describes data that:
 
-1. **Span multiple orders of magnitude** (e.g., from hundreds to millions)
+1. **Span several orders of magnitude** (e.g., from tens to hundreds of thousands)
 2. **Result from natural processes** (not artificially constrained)
-3. **Are not assigned or fabricated** numbers
-4. **Have sufficient sample size** (typically 100+ observations)
-5. **Are positive real numbers** (no zeros, negatives, or assigned IDs)
+3. **Are not assigned** numbers (IDs, codes)
+4. **Are positive** (a leading digit is undefined for zero and awkward for change scores)
+5. **Are numerous enough** for the digit frequencies to be estimated
 
-### **Examples of Benford-Compliant Data**
-- **Financial**: Transaction amounts, revenues, stock prices
-- **Geographic**: Population sizes, river lengths, mountain heights
-- **Scientific**: Physical constants, measurement data, citation counts
-- **Economic**: GDP figures, market capitalizations, trade volumes
-- **Natural**: Earthquake magnitudes, species populations, physical measurements
+The module turns these into explicit requirements before it reports a finding:
 
-### **Examples of Non-Benford Data**
-- **Assigned numbers**: Social security numbers, phone numbers, zip codes
-- **Constrained ranges**: Age (limited to ~0-120), test scores (0-100)
-- **Artificial data**: Lottery numbers, dice rolls
-- **Manipulated data**: Fabricated financial records, expense fraud
+| Requirement | What happens when it is not met |
+|-------------|---------------------------------|
+| No zero or negative values | The analysis stops with an error naming how many zeros and negatives were found |
+| At least 30 valid observations | The analysis stops with an error |
+| A span of at least two orders of magnitude | Statistics are shown, but the Assessment is **Not assessable** |
+| Values recorded with at least as many significant digits as the analysis reads (2- and 3-digit analysis) | Statistics are shown, but the Assessment is **Not assessable at this digit count**, and a warning recommends 1-digit analysis |
+| At least 100 observations and an expected count of at least 1 in every digit bin | Statistics are shown, but the Assessment is **Limited evidence** |
+
+Missing values are dropped. Infinite and `NaN` values are excluded with a warning.
+
+### **Variables That Often Suit the Method**
+- **Financial**: Transaction amounts, charges, payments
+- **Geographic**: Population sizes, river lengths
+- **Counts and markers over a wide range**: Sequencing read counts, viral loads, tumor markers, population counts
+
+### **Variables That Do Not**
+- **Assigned numbers**: Record numbers, phone numbers, postal codes
+- **Constrained ranges**: Age, percentages, scores, most routine laboratory values (hemoglobin, sodium, platelet counts span far less than two orders of magnitude)
+- **Values clustered by design**: Fixed prices, doses, protocol-defined time points
+
+Most single clinical measurements fall in the second group. For them the module reports "Not assessable" rather than a verdict; range, duplicate, precision, and missingness checks (`checkdata`, `dataquality`, `outlierdetection`) address recording quality directly.
 
 # Getting Started with Benford Analysis
 
 ## The `benford` analysis in one line
 
-The module's Benford analysis exposes exactly **two** options:
+In jamovi the analysis is under **Exploration > ClinicoPath Data Quality > Benford Analysis**. It has exactly **two** options:
 
-| Option   | Type     | Default | Meaning |
-|----------|----------|---------|---------|
-| `var`    | Variable | -       | The numeric variable to analyse |
-| `digits` | Integer  | `2`     | Number of leading digits tested, min `1`, max `3` (`1` = first digit, `2` = first-two digits, `3` = first-three digits) |
+| Option   | UI label         | Type     | Default | Meaning |
+|----------|------------------|----------|---------|---------|
+| `var`    | Variable         | Variable | -       | The numeric variable to analyze |
+| `digits` | Number of digits | Integer  | `2`     | Number of leading digits tested, min `1`, max `3` (`1` = first digit, `2` = first-two digits, `3` = first-three digits) |
 
-It returns `text` and `text2` (both `Preformatted`) and `plot` (an `Image`). There are no
-other options and no other result items - anything else you see referenced in older notes
-does not exist.
+It returns these result items:
+
+| Result item         | Title in jamovi                         | Type         | Content |
+|---------------------|-----------------------------------------|--------------|---------|
+| `explanation`       | About Benford's Law in Clinical Data    | Html         | What the analysis does and how to read the finding |
+| `summary`           | Analysis Summary                        | Table        | Sample size, MAD, chi-square test, Mantissa Arc Test, observations in the most-deviating bins, Assessment |
+| `todo`              | Guidelines                              | Html         | Analysis guidelines |
+| `text`              | Detailed Analysis Results               | Preformatted | Data range and the test statistics |
+| `digitDistribution` | Leading-Digit Distribution              | Table        | Expected and observed share per leading-digit bin |
+| `text2`             | Leading-Digit Bin Membership            | Preformatted | Which two bins deviate most and how many observations fall in them |
+| `binMembership`     | Observations in the Two Selected Bins   | Table        | The observations in those two bins |
+| `reportSentence`    | Clinical Report                         | Html         | A copy-ready summary sentence |
+| `plot`              | Digit Distribution Analysis             | Image        | Diagnostic panels comparing observed and expected digit frequencies |
+
+Errors and warnings appear as notices at the top of the results.
 
 ## Load Required Libraries and Data
 
-> **Note:** the five datasets loaded below (`financial_data`, `fraudulent_data`,
-> `natural_phenomena_data`, `scientific_data`, `economic_data`) are **not shipped with
-> ClinicoPathDescriptives**. They are illustrative only, so every chunk in this guide is
-> set to `eval = FALSE`. To follow along, substitute any numeric column of your own -
-> for example the bundled `histopathology` dataset - or generate synthetic amounts with
-> `rlnorm()` as shown in the shorter "Checking Data Authenticity with Benford's Law"
-> vignette.
+The package ships an example dataset for this analysis, `benford_test` (500 rows, 21 columns). Its columns are positive amounts and counts with wide ranges (`transaction_amount`, `population_size`, `city_population`, `hospital_charges`, `medicare_payment`, `prescription_cost`, `genomic_counts`, `gene_expression`), narrow-range variables (`wbc_count`, `platelet_count`, `narrow_range`, `truncated_data`, `length_of_stay`), patterned variables (`rounded_values`, `repeated_pattern`, `uniform_random`), and two columns that cannot be analyzed as they are (`with_zeros`, `with_negatives`).
 
 ```{r setup 2, message=FALSE, warning=FALSE, eval=FALSE}
 library(ClinicoPathDescriptives)
 library(dplyr)
-library(ggplot2)
 
-# Load the comprehensive Benford analysis datasets
-data("financial_data")
-data("fraudulent_data")
-data("natural_phenomena_data")
-data("scientific_data")
-data("economic_data")
+data("benford_test", package = "ClinicoPathDescriptives")
 
-# Display overview of available datasets
-cat("📊 Benford Analysis Datasets Loaded:\n")
-cat("   - financial_data: Business transactions and revenues (", nrow(financial_data), " obs)\n")
-cat("   - fraudulent_data: Manipulated and suspicious data (", nrow(fraudulent_data), " obs)\n")
-cat("   - natural_phenomena_data: Geographic and natural measurements (", nrow(natural_phenomena_data), " obs)\n")
-cat("   - scientific_data: Research and experimental data (", nrow(scientific_data), " obs)\n")
-cat("   - economic_data: Economic indicators and market data (", nrow(economic_data), " obs)\n")
+dim(benford_test)
+names(benford_test)
 ```
 
 ## Basic Benford Analysis Workflow
 
-The Benford analysis workflow in jamovi follows these steps:
-
-1. **Data Selection**: Choose appropriate numeric variables
-2. **Benford Analysis**: Apply statistical tests and visualization
-3. **Interpretation**: Assess compliance and identify anomalies
-4. **Investigation**: Follow up on suspicious patterns
-5. **Validation**: Confirm findings through additional analysis
+1. **Data selection**: Choose a positive numeric variable that spans at least two orders of magnitude
+2. **Benford analysis**: Run the analysis with 1, 2, or 3 leading digits
+3. **Interpretation**: Read the Assessment row and the notices
+4. **Follow-up**: If a departure is detected, look at how the variable was collected and recorded
 
 # Core Examples and Applications
 
-## Example 1: Financial Data Analysis (Benford-Compliant)
+## Example 1: A Wide-Range Variable
 
-Financial transaction data naturally follows Benford's Law due to the wide range of amounts and natural business processes.
+`transaction_amount` runs from about 10 to about 99,000, almost four orders of magnitude.
 
-```{r financial-analysis, eval=FALSE}
-# Analyze transaction amounts - should follow Benford's Law
-benford_result_financial <- benford(
-  data = financial_data,
-  var = "transaction_amounts",
+```{r wide-range, eval=FALSE}
+benford_result <- benford(
+  data = benford_test,
+  var = "transaction_amount",
   digits = 2                    # 2 is the default; use 1 for first-digit only
 )
 
-# View the results:
-print(benford_result_financial$text) # Statistical analysis
-print(benford_result_financial$text2) # Suspect identification
-print(benford_result_financial$plot) # Visualization
+# The Analysis Summary table as a data frame
+benford_result$summary$asDF
+
+# Other result items
+benford_result$text               # data range and test statistics
+benford_result$digitDistribution  # expected vs observed share per bin
+benford_result$plot               # diagnostic plot
 ```
 
-**Key Benford Characteristics in Financial Data:**
-- **Natural distribution**: Transaction amounts arise from diverse business activities
-- **Multiple magnitudes**: From small purchases to large investments
-- **Economic processes**: Market forces create natural distributions
-- **Compliance expected**: Well-managed businesses show Benford compliance
+The Assessment row reads "No departure detected" (chi-square = 77.83, df = 89, p = 0.80). With 500 observations and two digits, the MAD row also says that its conformity label is not reliable at this sample size; see [Mean Absolute Deviation](#mean-absolute-deviation-mad) below.
 
-## Example 2: Fraud Detection (Benford-Violating)
+"No departure detected" means the leading-digit frequencies are consistent with Benford's Law. It does not establish that the data are free of errors, because the test looks only at leading digits.
 
-Manipulated financial data often violates Benford's Law through systematic patterns introduced by fraudsters.
+## Example 2: A Variable That Departs
 
-```{r fraud-detection, eval=FALSE}
-# Analyze suspicious expense claims - likely to violate Benford's Law
-benford_result_fraud <- benford(
-  data = fraudulent_data,
-  var = "suspicious_expenses"
+```{r departure, eval=FALSE}
+benford_gene <- benford(
+  data = benford_test,
+  var = "gene_expression",
+  digits = 1
 )
 
-# Compare with procurement fraud patterns
-benford_result_procurement <- benford(
-  data = fraudulent_data,
-  var = "procurement_amounts"
-)
-
-# View fraud indicators
-print(benford_result_fraud$text)
-print(benford_result_fraud$text2)
+benford_gene$summary$asDF
 ```
 
-**Common Fraud Patterns Detected:**
-- **Excessive rounding**: Too many round numbers (100, 200, 500)
-- **Threshold avoidance**: Amounts just below authorization limits
-- **Digit avoidance**: Systematic avoidance of certain first digits
-- **Clustering**: Psychological barriers and repeated amounts
-- **Copy-paste errors**: Identical amounts across multiple entries
+Here the Assessment is "Departure detected". The frequencies differ from Benford's Law by more than sampling noise explains. Systematic rounding, preferred or repeated values, truncation at a detection limit, and a subset of records entered differently all produce this, as does a variable that simply does not follow Benford's Law. The test does not distinguish among these causes.
 
-## Example 3: Natural Phenomena (Classic Benford)
+`gene_expression` holds whole-number counts, and 118 of its 485 values have a single significant digit (for example 1 to 9). A two-digit analysis reads each missing digit as a zero, so those values pile up in the bins ending in zero. With `digits = 2` the module therefore gives no verdict: the Assessment is "Not assessable at this digit count" and a warning recommends 1-digit analysis.
 
-Geographic and natural data provides textbook examples of Benford's Law in action.
+## Example 3: A Narrow-Range Variable
 
-```{r natural-phenomena, eval=FALSE}
-# Analyze city populations - classic Benford example
-benford_result_populations <- benford(
-  data = natural_phenomena_data,
-  var = "city_populations"
+White blood cell counts in `benford_test` run from 1,000 to 50,000, a span of 1.7 orders of magnitude.
+
+```{r narrow-range, eval=FALSE}
+benford_wbc <- benford(
+  data = benford_test,
+  var = "wbc_count",
+  digits = 1
 )
 
-# Analyze river lengths - natural geographic data
-benford_result_rivers <- benford(
-  data = natural_phenomena_data,
-  var = "river_lengths"
-)
-
-# Analyze earthquake magnitudes (scaled)
-benford_result_earthquakes <- benford(
-  data = natural_phenomena_data,
-  var = "earthquake_magnitudes_scaled"
-)
+benford_wbc$summary$asDF
 ```
 
-**Why Natural Data Follows Benford's Law:**
-- **Scale invariance**: Natural processes are independent of human measurement units
-- **Multiplicative processes**: Growth and decay processes create log-normal distributions
-- **Power laws**: Many natural phenomena follow power-law distributions
-- **No artificial constraints**: Nature doesn't "round" to convenient numbers
+The statistics are computed and shown, a warning notice explains that the data span less than two orders of magnitude, and the Assessment is "Not assessable". Below two orders of magnitude the leading-digit frequencies are determined by where the range starts and stops, so a small p-value there says nothing about recording quality.
 
-## Example 4: Scientific Research Validation
+## Example 4: Zeros and Negative Values
 
-Research data quality can be assessed using Benford analysis to detect potential data fabrication or systematic errors.
+```{r non-positive, eval=FALSE}
+# Stops with an error notice: the variable contains zeros
+benford(data = benford_test, var = "with_zeros")
 
-```{r scientific-validation, eval=FALSE}
-# Analyze experimental measurements
-benford_result_experiments <- benford(
-  data = scientific_data,
-  var = "experimental_values"
-)
+# Keep the strictly positive values, then run again
+positive_only <- benford_test %>%
+  filter(!is.na(with_zeros), with_zeros > 0)
 
-# Analyze sample sizes - should follow power law
-benford_result_samples <- benford(
-  data = scientific_data,
-  var = "sample_sizes"
-)
-
-# Analyze funding amounts
-benford_result_funding <- benford(
-  data = scientific_data,
-  var = "funding_amounts"
-)
+benford(data = positive_only, var = "with_zeros", digits = 1)
 ```
 
-**Research Data Quality Indicators:**
-- **Fabricated data**: Often shows too uniform digit distribution
-- **Measurement bias**: Systematic rounding or preferred numbers
-- **Data entry errors**: Clustering around convenient values
-- **Copy-paste errors**: Repeated values across studies
+The second call runs. Its Assessment is "Not assessable", because the remaining values still span less than two orders of magnitude: removing zeros makes a variable analyzable, not suitable.
 
-## Example 5: Economic Analysis
+For a change score, analyze increases and decreases separately rather than taking absolute values of the whole column.
 
-Economic indicators and market data demonstrate Benford's Law in macroeconomic contexts.
+## Example 5: Small Samples
 
-```{r economic-analysis, eval=FALSE}
-# Analyze GDP figures - economic scale data
-benford_result_gdp <- benford(
-  data = economic_data,
-  var = "gdp_millions"
-)
+```{r small-sample, eval=FALSE}
+# 60 observations: computed, but the Assessment is "Limited evidence"
+benford(data = head(benford_test, 60), var = "transaction_amount", digits = 1)
 
-# Analyze market capitalizations
-benford_result_market <- benford(
-  data = economic_data,
-  var = "market_cap_thousands"
-)
-
-# Analyze trade volumes
-benford_result_trade <- benford(
-  data = economic_data,
-  var = "trade_volumes"
-)
+# 20 observations: the analysis stops (fewer than 30 valid values)
+benford(data = head(benford_test, 20), var = "transaction_amount", digits = 1)
 ```
 
-# Advanced Benford Analysis Techniques
+The number of digits matters here. With 500 observations, `digits = 3` gives "Limited evidence" for `transaction_amount`, because 900 bins cannot each have an expected count of one.
 
-## Understanding Statistical Tests
+## Example 6: Simulated Data
 
-### **Chi-Square Goodness of Fit Test**
-The primary statistical test for Benford compliance:
+Simulated data make it clear what the analysis reacts to. The first column is log-normal over several orders of magnitude. In the second, a quarter of the values are replaced by a preferred value (5, 50, 500, ...).
 
-- **Null hypothesis**: Data follows Benford's Law
+```{r simulated, eval=FALSE}
+set.seed(2026)
+n <- 2000
+conforming <- rlnorm(n, meanlog = 6, sdlog = 2)
+heaped <- ifelse(runif(n) < 0.25, 5 * 10^floor(log10(conforming)), conforming)
+sim <- data.frame(conforming, heaped)
+
+benford(data = sim, var = "conforming", digits = 1)$summary$asDF
+benford(data = sim, var = "heaped", digits = 1)$summary$asDF
+```
+
+The first is reported as "No departure detected" and the second as "Departure detected". The analysis reports the second departure without knowing that preferred values caused it.
+
+# Reading the Results in R
+
+`benford()` returns a jamovi results object. Tables convert to data frames with `$asDF`; the `Preformatted` items print as text.
+
+```{r reading-results, eval=FALSE}
+res <- benford(data = benford_test, var = "transaction_amount", digits = 1)
+
+res$summary$asDF            # statistic, value, interpretation
+res$digitDistribution$asDF  # leadingDigits, expected, observed, deviation
+res$binMembership$asDF      # row, value, leadingDigits
+res$text                    # Preformatted
+res$text2                   # Preformatted
+```
+
+With one digit, `digitDistribution` shows all nine first digits. With two or three digits it shows the ten bins with the largest absolute difference between observed and expected share.
+
+The chi-square statistic and the MAD for the first digit can be reproduced in base R:
+
+```{r base-r-check, eval=FALSE}
+x <- benford_test$transaction_amount
+first_digit <- as.integer(substr(sprintf("%.14e", x), 1, 1))
+
+observed <- tabulate(first_digit, nbins = 9)
+expected <- log10(1 + 1 / (1:9))
+
+chisq.test(observed, p = expected)               # X-squared = 3.25, df = 8
+mean(abs(observed / sum(observed) - expected))   # MAD = 0.0078
+```
+
+To screen several variables, loop over their names. The functions in this package capture their variable arguments unevaluated, so a variable that holds a column name must be injected with `!!` (or passed through `do.call()`); writing `var = v` would look for a column called `v`.
+
+```{r several-variables, eval=FALSE}
+for (v in c("population_size", "hospital_charges", "wbc_count")) {
+  res <- benford(data = benford_test, var = !!v, digits = 1)
+  s <- res$summary$asDF
+  cat(v, ":", s$value[s$statistic == "Assessment"], "\n")
+}
+```
+
+# Understanding the Statistical Tests
+
+## Chi-Square Goodness-of-Fit Test
+
+The test the Assessment row is based on:
+
+- **Null hypothesis**: Leading digits follow Benford's Law
 - **Test statistic**: χ² = Σ[(Observed - Expected)² / Expected]
-- **Degrees of freedom**: depends on the `digits` option - 8 with `digits = 1`
-  (9 first digits - 1), and 89 with the default `digits = 2` (90 first-two-digit
-  combinations 10-99, minus 1)
-- **Significance level**: Typically α = 0.05 or 0.01
+- **Degrees of freedom**: number of digit bins minus one - 8 with `digits = 1`, 89 with the default `digits = 2`, and 899 with `digits = 3`
 
-**Interpretation:**
-- **p > 0.05**: Data consistent with Benford's Law
-- **p < 0.05**: Significant deviation from Benford's Law
-- **p < 0.01**: Strong evidence against Benford compliance
+The chi-square p-value is a large-sample approximation. When the smallest expected bin count is below one, the module reports "Limited evidence" and treats the p-value as descriptive only. The smallest expected share is 4.6% with one digit, 0.44% with two, and 0.043% with three, so an expected count of one in every bin needs about 22, 230, and 2,300 observations respectively.
 
-### **Mean Absolute Deviation (MAD)**
-Alternative measure of Benford compliance:
+Because the test gains power with sample size, a very large sample can show a statistically detectable departure that is small in magnitude. The module says so when the chi-square test and the MAD disagree.
 
-- **MAD = (1/k) × Σ|Observed% - Expected%|**, where *k* is the number of digit categories
+## Mean Absolute Deviation (MAD)
 
-The cut-offs below are Nigrini's **first-digit** thresholds and therefore apply when you
-set `digits = 1`:
+- **MAD = (1/k) × Σ|Observed share - Expected share|**, where *k* is the number of digit bins
 
-- **Excellent compliance**: MAD < 0.006
-- **Acceptable compliance**: 0.006 <= MAD < 0.012
-- **Marginal compliance**: 0.012 <= MAD < 0.015
-- **Non-compliance**: MAD >= 0.015
+The module classifies the MAD with Nigrini's (2012, Table 7.1) cut-offs, which depend on the number of digits:
 
-With the module default `digits = 2` (first-two digits, 90 categories) the corresponding
-first-two-digit thresholds are much smaller - roughly 0.0012 / 0.0018 / 0.0022 - so read
-the MAD reported in `results$text` against the threshold set matching the `digits` you
-actually chose.
+| Conformity label                  | 1 digit         | 2 digits          | 3 digits            |
+|-----------------------------------|-----------------|-------------------|---------------------|
+| Close conformity                  | ≤ 0.006         | ≤ 0.0012          | ≤ 0.00036           |
+| Acceptable conformity             | ≤ 0.012         | ≤ 0.0018          | ≤ 0.00044           |
+| Marginally acceptable conformity  | ≤ 0.015         | ≤ 0.0022          | ≤ 0.00050           |
+| Nonconformity                     | > 0.015         | > 0.0022          | > 0.00050           |
 
-## Digit Analysis Beyond First Digit
+These cut-offs were derived for large accounting populations. In smaller samples, sampling noise alone produces a MAD above them: with two digits and 500 observations, data that follow Benford's Law exactly have an expected MAD of about 0.0036, already past the "Nonconformity" cut-off of 0.0022. The module therefore uses the MAD label for the Assessment only when the nonconformity cut-off exceeds twice the expected sampling noise:
 
-The `digits` option selects how many leading digits are tested: `1`, `2` (the default) or
-`3`. A standalone *second*-digit-only test is not offered by this module; the material
-below is background on what the different digit positions reveal.
+| Digits | Observations needed before the MAD label is used |
+|--------|--------------------------------------------------|
+| 1      | 981                                              |
+| 2      | 5,204                                            |
+| 3      | 10,203                                           |
 
-### **Second Digit Analysis**
-Second digits (0-9) follow a different pattern:
-- More uniform distribution than first digits
-- P(d) = Σ log₁₀(1 + 1/(10k + d)) for k = 1 to 9
-- Useful for detecting sophisticated manipulation
+Below these sizes the MAD value is still shown, the row states that the label is not reliable, and the Assessment rests on the chi-square test.
 
-### **First-Two Digits Analysis**
-Combinations 10-99 provide more granular detection:
-- 90 possible combinations
-- Higher statistical power for large datasets
-- Better detection of subtle manipulations
+When the label is used, a MAD in the "Marginally acceptable conformity" band is reported as a departure, and the explanation says whether the chi-square test also detects one; if it does not, the evidence for that departure is described as weak.
 
-## Fraud Detection Methodology
+## Mantissa Arc Test
 
-### **Red Flag Indicators**
+The Mantissa Arc Test (Alexander, 2009) examines whether the mantissas of log₁₀(value) are uniformly spread. It is reported as a supplementary result; the Assessment row is not based on it.
 
-1. **Statistical Red Flags**
-   - Significant χ² test (p < 0.05)
-   - High MAD values (> 0.015)
-   - Unusual digit distribution patterns
+## Observations in Most-Deviating Bins
 
-2. **Pattern Red Flags**
-   - Excessive round numbers
-   - Clustering around thresholds
-   - Avoidance of specific digits
-   - Too uniform distributions
+The "Observations in Most-Deviating Bins" row counts the observations whose leading digits fall in the two bins that deviate most from Benford's Law. It describes bin membership. It is not a count of outliers or of suspect records: an observation is listed because of its leading digits, not because it is individually unusual. `text2` reports the share those two bins would hold under Benford's Law for comparison.
 
-3. **Contextual Red Flags**
-   - Data type inappropriate for Benford
-   - Recent data manipulation allegations
-   - Internal control weaknesses
+## Choosing the Number of Digits
 
-### **Investigation Workflow**
+- **1 digit** (9 bins): works with the smallest samples; the MAD label is usable from about 1,000 observations
+- **2 digits** (90 bins, the default): more sensitive to patterns such as heaping on particular two-digit values, but needs more data (an expected count of one per bin from about 230 observations; the MAD label from about 5,200)
+- **3 digits** (900 bins): for large datasets only
 
-```{r investigation-workflow, eval=FALSE}
-# Step 1: Initial Benford analysis
-initial_analysis <- benford(data = suspicious_dataset, var = "amounts", digits = 2)
+Two and three digits also need values recorded to that many significant digits. Whole numbers below 10 and laboratory values recorded to one decimal have fewer; when too many values are like that, the Assessment is "Not assessable at this digit count" and 1-digit analysis is the one to use.
 
-# Step 2: Examine suspects.
-# `text` and `text2` are Preformatted result items - they render the console output of
-# benford.analysis, they are NOT data frames, so they cannot be subset or filtered.
-# Read them, then go back to the raw data for programmatic follow-up:
-print(initial_analysis$text)   # test statistics and MAD conformity
-print(initial_analysis$text2)  # suspect records
-
-# Step 3: Follow-up analysis
-# - Analyze by time period
-# - Analyze by employee/department
-# - Analyze by amount ranges
-# - Second digit analysis
-# - Cross-reference with other data
-
-# Step 4: Document findings
-# - Statistical evidence
-# - Pattern descriptions
-# - Risk assessment
-# - Recommendations
-```
+A standalone *second*-digit-only test is not offered by this module.
 
 # Interpretation Guidelines
 
-## Understanding Results
+## The Assessment Row
 
-### **Benford Compliance Interpretation**
+| Assessment            | Meaning |
+|-----------------------|---------|
+| No departure detected | Leading-digit frequencies are consistent with Benford's Law. Not evidence that the data contain no errors. |
+| Departure detected    | Frequencies differ from Benford's Law by more than sampling noise explains. Does not identify a cause. |
+| Not assessable        | The data span less than two orders of magnitude, where the method does not apply. |
+| Not assessable at this digit count | Too many values are recorded with fewer significant digits than the 2- or 3-digit analysis reads. Use 1-digit analysis. |
+| Limited evidence      | Fewer than 100 observations, or an expected count below one in at least one digit bin. |
 
-**Strong Compliance (p > 0.10, MAD < 0.006):**
-- Data likely natural and unmanipulated
-- Low fraud risk
-- High data quality confidence
+The Assessment reports what the tests found, not how concerned to be. That judgment depends on how the variable was collected.
 
-**Moderate Compliance (0.05 < p < 0.10, 0.006 < MAD < 0.012):**
-- Generally acceptable compliance
-- Minor deviations may be explainable
-- Monitor for patterns
+## Common Causes of a Departure
 
-**Weak Compliance (0.01 < p < 0.05, 0.012 < MAD < 0.015):**
-- Significant deviation from Benford
-- Investigate underlying causes
-- Potential data quality issues
+**Properties of the variable:**
+- The variable does not follow Benford's Law (bounded, assigned, or clustered by design)
+- A mixture of populations measured on different scales
+- Truncation at a detection limit or a reporting threshold
 
-**Non-Compliance (p < 0.01, MAD > 0.015):**
-- Strong evidence against Benford
-- High priority for investigation
-- Possible fraud or manipulation
+**Recording patterns:**
+- Systematic rounding
+- Preferred or repeated values
+- A subset of records entered or converted differently
+- Copy-paste duplication
 
-### **Common Causes of Non-Compliance**
-
-**Legitimate Reasons:**
-- Data doesn't meet Benford conditions
-- Small sample size
-- Constrained number ranges
-- Industry-specific patterns
-
-**Concerning Reasons:**
-- Data manipulation or fraud
-- Systematic fabrication
-- Copy-paste errors
-- Inadequate internal controls
+**Fabrication or manipulation** can also produce a departure, but it cannot be inferred from a departure. Establishing it requires source-data verification and an audit trail.
 
 ## Limitations and Considerations
 
 ### **When NOT to Use Benford Analysis**
 
-1. **Inappropriate Data Types**
+1. **Inappropriate data types**
    - Assigned numbers (IDs, codes)
-   - Constrained ranges (percentages, ratings)
-   - Small sample sizes (< 100)
+   - Constrained ranges (percentages, ratings, most routine laboratory values)
+   - Small samples (fewer than 100 observations)
 
-2. **Technical Limitations**
-   - Cannot prove fraud existence
-   - False positives possible
-   - Requires domain expertise
-   - Not admissible evidence alone
+2. **Limits of the method**
+   - Cannot establish fraud or fabrication
+   - False positives and false negatives both occur
+   - Requires knowledge of how the variable was generated
+   - Repeated measurements from the same patient are not independent; deduplicate or aggregate first
 
-### **Best Practices**
+### **Good Practice**
 
-1. **Data Preparation**
-   - Remove zeros and negative values
-   - Ensure sufficient sample size
-   - Check data appropriateness
+1. **Data preparation**
+   - Remove zeros and negative values deliberately, and report that you did
+   - Check the range and the sample size before interpreting anything
 
-2. **Analysis Approach**
-   - Use multiple statistical tests
-   - Analyze different digit positions
-   - Consider temporal patterns
-   - Cross-reference findings
+2. **Analysis**
+   - Decide the number of digits before looking at the result
+   - Read the notices; they state which requirement, if any, was not met
 
-3. **Investigation Follow-up**
-   - Don't rely solely on Benford analysis
-   - Gather corroborating evidence
-   - Consider business context
-   - Document methodology
+3. **Follow-up**
+   - Treat a departure as a prompt to review data collection
+   - Document the method, the number of digits, and the sample size
 
 # Practical Applications
 
-## Forensic Accounting
+## Clinical and Research Data
 
-### **Expense Auditing**
-```{r expense-auditing, eval=FALSE}
-# Analyze expense claims by category
-expense_categories <- unique(expense_data$category)
+Benford screening is most useful for variables such as charges and payments, counts with a long right tail, and some biomarkers that range over several orders of magnitude (for example viral load or read counts). For those, a workflow is:
 
-for (category in expense_categories) {
-  category_data <- expense_data[expense_data$category == category, ]
+```{r clinical-workflow, eval=FALSE}
+# 1. Check the range first
+range(benford_test$hospital_charges, na.rm = TRUE)
+log10(max(benford_test$hospital_charges, na.rm = TRUE) /
+      min(benford_test$hospital_charges, na.rm = TRUE))   # orders of magnitude
 
-  if (nrow(category_data) >= 100) {
-    result <- benford(data = category_data, var = "amount")
+# 2. Run the screen
+charges <- benford(data = benford_test, var = "hospital_charges", digits = 1)
 
-    # Document findings
-    cat("Category:", category, "\n")
-    cat("Sample size:", nrow(category_data), "\n")
-    print(result$text)
-    print(result$text2)   # suspects, as Preformatted output
-    cat("\n")
-  }
-}
+# 3. Read the Assessment and its explanation
+charges$summary$asDF
+
+# 4. If a departure is detected, see which bins drive it
+charges$digitDistribution$asDF
+charges$binMembership$asDF
 ```
 
-### **Vendor Payment Analysis**
-```{r vendor-analysis, eval=FALSE}
-# Analyze payments by vendor
-vendor_analysis <- payment_data %>%
-  group_by(vendor_id) %>%
-  summarise(
-    payment_count = n(),
-    total_amount = sum(amount),
-    .groups = "drop"
-  ) %>%
-  filter(payment_count >= 50) # Sufficient sample size
+`hospital_charges` has 15 missing values; they are dropped and the analysis reports 485 observations.
 
-# Analyze each major vendor
-for (vendor in vendor_analysis$vendor_id) {
-  vendor_payments <- payment_data[payment_data$vendor_id == vendor, ]
+## Large Datasets
 
-  result <- benford(data = vendor_payments, var = "amount")
-  # Store results for comparison
-}
-```
-
-## Research Data Validation
-
-### **Clinical Trial Data**
-```{r clinical-validation, eval=FALSE}
-# Validate measurement data in clinical trials
-measurement_result <- benford(
-  data = clinical_data,
-  var = "measurement_values"
-)
-
-# Check for data fabrication indicators.
-# NOTE: benford() returns only `text`, `text2` and `plot`; there is no `$p_value`
-# element to branch on. Read the chi-square result and MAD conformity out of `text`:
-print(measurement_result$text)
-
-# For a programmatic p-value, run benford.analysis directly on the same column:
-bfd <- benford.analysis::benford(clinical_data$measurement_values, number.of.digits = 2)
-if (benford.analysis::chisq(bfd)$p.value < 0.05) {
-  warning("Clinical data shows deviation from Benford's Law")
-  # Flag for additional validation
-}
-```
-
-### **Survey Data Quality**
-```{r survey-validation, eval=FALSE}
-# Analyze survey response patterns
-survey_result <- benford(
-  data = survey_data,
-  var = "response_values"
-)
-
-# Detect systematic response patterns.
-# There is no `$digit_analysis` element - the digit-by-digit table is printed inside
-# `text` and drawn in `plot`:
-print(survey_result$text)
-survey_result$plot
-```
+No subsampling is needed. The analysis counts leading digits, which is fast, and larger samples are what make the two- and three-digit analyses and the MAD label usable.
 
 # Quality Assurance Checklist
 
-## Pre-Analysis Validation
+## Before the Analysis
 
-### **Data Appropriateness** ✓
-- [ ] Data spans multiple orders of magnitude
-- [ ] Numbers result from natural processes
-- [ ] Sample size >= 100 observations
-- [ ] No artificial constraints or assignments
-- [ ] Positive real numbers only
+- [ ] The variable is positive (zeros and negatives removed deliberately)
+- [ ] The values span at least two orders of magnitude
+- [ ] There are at least 100 independent observations
+- [ ] The variable is not assigned, bounded, or fixed by design
+- [ ] The number of digits suits the sample size
 
-### **Technical Requirements** ✓
-- [ ] Data cleaned (no zeros, negatives, NAs)
-- [ ] Appropriate variable selection
-- [ ] Sufficient statistical power
-- [ ] Proper software configuration
+## After the Analysis
 
-## Analysis Validation
+- [ ] Notices read and addressed
+- [ ] Assessment row recorded together with the chi-square statistic, degrees of freedom, and p-value
+- [ ] MAD reported with the statement of whether its label is reliable at this sample size
+- [ ] A departure described as a departure, with candidate causes, not as evidence of misconduct
 
-### **Statistical Checks** ✓
-- [ ] Chi-square test results documented
-- [ ] Mean Absolute Deviation calculated
-- [ ] Confidence intervals considered
-- [ ] Effect size assessment
+## Reporting
 
-### **Pattern Recognition** ✓
-- [ ] Digit frequency distributions reviewed
-- [ ] Anomalous patterns identified
-- [ ] Contextual factors considered
-- [ ] Historical comparisons made
-
-## Reporting Standards
-
-### **Documentation Requirements** ✓
-- [ ] Methodology clearly described
-- [ ] Assumptions explicitly stated
+- [ ] Number of digits and sample size stated
+- [ ] Exclusions (zeros, negatives, missing values) stated
 - [ ] Limitations acknowledged
-- [ ] Results interpretation provided
-- [ ] Recommendations included
-
-### **Professional Standards** ✓
-- [ ] Peer review conducted
-- [ ] Quality assurance verified
-- [ ] Ethical guidelines followed
-- [ ] Confidentiality maintained
 
 # Troubleshooting Common Issues
 
-## Technical Problems
+### **"Analysis stopped: non-positive values present"**
+The variable contains zeros or negative values. Filter them out (Example 4) or choose a naturally positive measurement.
 
-### **"Insufficient Data" Errors**
-**Problem**: Dataset too small for reliable analysis
-**Solution**: 
-- Combine related datasets
-- Use longer time periods
-- Consider alternative analysis methods
-- Document sample size limitations
+### **"Analysis stopped: too few valid observations"**
+Fewer than 30 valid values. Select a variable with more recorded values, or pool comparable measurements.
 
-### **"No Benford Compliance" Results**
-**Problem**: Data doesn't follow expected patterns
-**Solution**:
-- Verify data appropriateness
-- Check for data constraints
-- Investigate business processes
-- Consider legitimate explanations
+### **"Data span less than two orders of magnitude"**
+The Assessment will be "Not assessable". This is a property of the variable, not a problem with the data. Use range, duplicate, and missingness checks instead.
 
-## Interpretation Challenges
+### **"Recorded precision too low for this digit count"**
+The Assessment will be "Not assessable at this digit count". The values have fewer significant digits than the analysis reads. Set the number of digits to 1.
 
-### **Mixed Results**
-**Problem**: Some tests show compliance, others don't
-**Solution**:
-- Analyze different digit positions
-- Segment data by categories
-- Consider temporal variations
-- Use multiple validation methods
+### **Assessment is "Limited evidence"**
+Either there are fewer than 100 observations, or a digit bin has an expected count below one. Use fewer digits or more data.
 
-### **False Positives**
-**Problem**: Benford violations in clean data
-**Solution**:
-- Check data generation process
-- Consider industry specifics
-- Validate with domain experts
-- Use additional audit procedures
+### **The MAD row says "Nonconformity" but the Assessment says "No departure detected"**
+The MAD label is not reliable at that sample size and was not used. The row says so and gives the sample size at which the label becomes usable.
 
-# Advanced Topics
-
-## Computational Considerations
-
-### **Large Dataset Handling**
-```{r large-datasets, eval=FALSE}
-# For very large datasets, use sampling
-if (nrow(large_dataset) > 10000) {
-  # Stratified sampling to maintain distribution
-  sample_data <- large_dataset %>%
-    sample_n(size = min(5000, nrow(large_dataset)))
-
-  result <- benford(data = sample_data, var = "amount")
-} else {
-  result <- benford(data = large_dataset, var = "amount")
-}
-```
-
-### **Automation and Monitoring**
-```{r automation, eval=FALSE}
-# Automated Benford monitoring system.
-# benford() returns rendered output items, not numbers, so an automated monitor should
-# compute the p-value with benford.analysis and use benford() for the human-readable
-# report alongside it.
-benford_monitor <- function(dataset, var_name, threshold = 0.05) {
-  report <- benford(data = dataset, var = var_name, digits = 2)  # for the write-up
-  bfd    <- benford.analysis::benford(dataset[[var_name]], number.of.digits = 2)
-  p      <- benford.analysis::chisq(bfd)$p.value
-
-  # Alert system
-  if (p < threshold) {
-    alert <- list(
-      timestamp = Sys.time(),
-      dataset = deparse(substitute(dataset)),
-      variable = var_name,
-      p_value = p,
-      risk_level = if (p < 0.01) "HIGH" else "MEDIUM"
-    )
-
-    # Log alert and notify stakeholders
-    return(alert)
-  }
-
-  return(NULL)
-}
-```
-
-## Integration with Other Techniques
-
-### **Combined Analytical Approaches**
-- **Data mining**: Pattern recognition algorithms
-- **Network analysis**: Transaction flow analysis
-- **Time series**: Temporal pattern detection
-- **Machine learning**: Anomaly detection models
-
-### **Risk Assessment Integration**
-- **Internal controls**: Control environment assessment
-- **Risk factors**: Fraud triangle analysis
-- **Historical patterns**: Trend analysis
-- **Benchmarking**: Industry comparisons
+### **The Mantissa Arc Test is significant but the chi-square test is not**
+The two tests look at different things, and the Assessment is based on the chi-square test. On data that follow Benford's Law, any test reaches p < 0.05 about once in twenty runs.
 
 # Conclusion
 
-Benford's Law analysis provides a powerful tool for data validation and fraud detection across diverse domains. When properly applied with appropriate datasets and careful interpretation, it can:
+Benford's Law analysis is an inexpensive screen for one specific property of a variable: whether its leading digits are distributed as expected for data spanning several orders of magnitude.
 
-## Key Benefits
+## Key Points
 
-1. **Early Warning System**: Detect potential fraud before extensive damage
-2. **Data Quality Assurance**: Validate research and business data
-3. **Cost-Effective Screening**: Efficient initial fraud screening tool
-4. **Objective Analysis**: Mathematical foundation reduces subjective bias
-5. **Broad Applicability**: Useful across many industries and data types
+1. **Check applicability first**: positive values, at least two orders of magnitude, at least 100 observations
+2. **Read the Assessment row**: it already accounts for range, sample size, and sparse bins
+3. **A departure is a signal, not a diagnosis**: it does not identify a cause and is never evidence of fraud on its own
+4. **No departure is not a clean bill of health**: the test examines leading digits only
+5. **Combine with direct checks**: `checkdata`, `dataquality`, and `outlierdetection` examine missingness, duplicates, ranges, and outliers
 
-## Success Factors
+## References
 
-1. **Proper Data Selection**: Use appropriate datasets that meet Benford conditions
-2. **Statistical Rigor**: Apply proper statistical methods and interpretation
-3. **Domain Expertise**: Combine with business knowledge and context
-4. **Follow-up Investigation**: Use as starting point, not final conclusion
-5. **Continuous Monitoring**: Implement ongoing surveillance systems
-
-## Final Recommendations
-
-- **Start with education**: Ensure team understands Benford's Law principles
-- **Pilot with known data**: Test with clean datasets to establish baselines
-- **Develop procedures**: Create standardized analysis and follow-up protocols
-- **Document everything**: Maintain detailed records of methodology and findings
-- **Stay current**: Keep up with latest research and best practices
-
-The ClinicoPath Benford analysis module provides a solid foundation for implementing these techniques in your research or auditing work. Combined with proper training and procedures, it can significantly enhance your data validation and fraud detection capabilities.
-
----
-
-*This comprehensive guide demonstrates the full capabilities of Benford's Law analysis in the ClinicoPath module, providing users with the theoretical foundation, practical skills, and professional standards needed for effective forensic data analysis and research validation.*
+- Nigrini MJ. *Benford's Law: Applications for Forensic Accounting, Auditing, and Fraud Detection*. Wiley; 2012. <https://doi.org/10.1002/9781119203094>
+- Alexander JC. Remarks on the use of Benford's Law. Working paper, Case Western Reserve University; 2009. <https://doi.org/10.2139/ssrn.1505147>
+- Hill TP. A statistical derivation of the significant-digit law. *Statistical Science*. 1995;10(4):354-363.
+- Durtschi C, Hillison W, Pacini C. The effective use of Benford's Law to assist in detecting fraud in accounting data. *Journal of Forensic Accounting*. 2004;5:17-34.

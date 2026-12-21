@@ -100,7 +100,7 @@ When reporting central tendency in clinical research:
 
 ### What Age Pyramids Show
 
-An age pyramid is a population distribution visualization that displays the frequency or percentage of individuals within age groups (typically 5-year or 10-year intervals), separated by biological sex. The traditional format places males on the left side and females on the right side, with age increasing from bottom (youngest) to top (oldest), creating a pyramid-like shape when populations are growing.
+An age pyramid is a population distribution visualization that displays the frequency or percentage of individuals within age groups (typically 5-year or 10-year intervals), separated by biological sex. The traditional format places males on the left side and females on the right side (the Age Pyramid analysis in this module draws females on the left and males on the right), with age increasing from bottom (youngest) to top (oldest), creating a pyramid-like shape when populations are growing.
 
 Age pyramids reveal critical information about population structure that has direct implications for healthcare planning, disease epidemiology, and public health policy.
 
@@ -182,7 +182,7 @@ Age pyramids reveal critical information about population structure that has dir
 
 **Scenario**: An age pyramid shows a large cohort currently aged 50-64 years.
 
-**Interpretation**: This cohort will soon enter the age range where cancer screening yields maximum benefit (colorectal cancer screening starting at 50, earlier lung cancer screening for high-risk individuals).
+**Interpretation**: This cohort is in the age range targeted by organized colorectal cancer screening (starting at 45 to 50 years, depending on the guideline) and, for high-risk individuals, lung cancer screening.
 
 **Action**: Expand capacity for colonoscopy, implement organized screening programs, ensure adequate pathology and radiology services to handle increased screening volume.
 
@@ -198,7 +198,7 @@ Age pyramids reveal critical information about population structure that has dir
 
 #### Understanding Disease Burden in Context
 
-**Scenario**: A low-income country shows an expansive pyramid with large young population, yet age-standardized cancer incidence appears low.
+**Scenario**: A low-income country shows an expansive pyramid with large young population, and crude cancer incidence appears low.
 
 **Interpretation**: Low crude cancer incidence may reflect young population structure rather than truly low cancer risk. Age-standardization is essential when comparing cancer rates between populations with different age structures.
 
@@ -213,7 +213,7 @@ When reporting on a pathology series (e.g., 200 consecutive breast cancer cases)
 - Whether certain age groups are over- or under-represented
 - Whether the age distribution matches expected incidence patterns for that disease
 
-*Example*: A breast cancer cohort showing a bimodal distribution (peaks at ages 45-49 and 65-69) suggests a mix of hormone receptor-positive (later peak) and potentially hereditary cases (earlier peak). This prompts consideration of BRCA testing for the younger cohort.
+*Example*: A breast cancer cohort showing a bimodal distribution (peaks at ages 45-49 and 65-69) may reflect a mix of early-onset and late-onset disease, which differ in receptor profile and in the share of hereditary cases. A cohort-level plot can raise that question; it is not a basis for genetic testing decisions in individual patients.
 
 #### Comparing Institutional Populations
 
@@ -408,17 +408,17 @@ One of the most common pitfalls in interpreting cross-tabulation results is conf
 
 |                  | Responder | Non-responder | Total |
 |------------------|-----------|---------------|-------|
-| Prior therapy    | 142       | 108           | 250   |
-| Treatment-naïve  | 155       | 95            | 250   |
-| **Total**        | 297       | 203           | 500   |
+| Prior therapy    | 426       | 324           | 750   |
+| Treatment-naïve  | 465       | 285           | 750   |
+| **Total**        | 891       | 609           | 1500  |
 
-**Statistical result**: χ²(1) = 4.21, p = .040
+**Statistical result**: χ²(1) = 4.20, p = .040
 
 **Interpretation**: The p-value < .05 indicates a statistically significant association between prior therapy status and response. However, is this clinically meaningful?
 
 **Calculate effect size**:
-- Response rate in prior therapy group: 142/250 = 56.8%
-- Response rate in treatment-naïve group: 155/250 = 62.0%
+- Response rate in prior therapy group: 426/750 = 56.8%
+- Response rate in treatment-naïve group: 465/750 = 62.0%
 - Absolute difference: 5.2 percentage points
 - Relative risk: 0.92 (95% CI: 0.84-1.00)
 
@@ -436,7 +436,7 @@ One of the most common pitfalls in interpreting cross-tabulation results is conf
 | Standard treatment    | 2             | 48               | 50    |
 | **Total**             | 10            | 90               | 100   |
 
-**Statistical result**: Fisher's exact test p = .091 (two-tailed)
+**Statistical result**: Fisher's exact test p = .092 (two-tailed)
 
 **Interpretation**: The p-value > .05 indicates no statistically significant association. However, is this clinically meaningful?
 
@@ -444,7 +444,7 @@ One of the most common pitfalls in interpreting cross-tabulation results is conf
 - Adverse event rate in experimental: 8/50 = 16.0%
 - Adverse event rate in standard: 2/50 = 4.0%
 - Absolute difference: 12 percentage points
-- Relative risk: 4.0 (95% CI: 0.88-18.2)
+- Relative risk: 4.0 (95% CI: 0.89-17.9)
 
 **Clinical significance judgment**: A 4-fold increase in adverse event rate (from 4% to 16%) is clinically concerning even though it does not reach statistical significance. The wide confidence interval reflects small sample size and uncertainty, but the point estimate suggests meaningful harm.
 
@@ -507,11 +507,11 @@ Where a = exposed with outcome, b = exposed without outcome, c = unexposed with 
 **Calculation**:
 - Odds in mutation present: 18/32 = 0.56
 - Odds in mutation absent: 12/88 = 0.14
-- OR = 0.56 / 0.14 = 4.0 (or (18×88)/(32×12) = 4.0)
+- OR = (18×88)/(32×12) = 4.1
 
-**Clinical interpretation**: The odds of disease are 4 times higher in individuals with the mutation compared to those without. Because disease is rare (30/150 = 20%), the OR approximates the relative risk: individuals with the mutation have approximately 4 times the risk of disease.
+**Clinical interpretation**: The odds of disease are about 4 times higher in individuals with the mutation compared to those without. In a case-control study the share of cases (here 30 of 150) is fixed by the design and says nothing about how common the disease is. If the disease is rare in the source population, the OR approximates the relative risk: individuals with the mutation have approximately 4 times the risk of disease.
 
-**Clinical application**: This OR magnitude (4.0) suggests a moderately strong association. If the mutation is prevalent and actionable, this finding supports:
+**Clinical application**: This OR magnitude (4.1) suggests a moderately strong association. If the mutation is prevalent and actionable, this finding supports:
 - Genetic screening programs
 - Enhanced surveillance for mutation carriers
 - Research into mutation-targeted therapies
@@ -554,10 +554,10 @@ Cross-tabulation of two variables does not account for confounding (third variab
 
 |              | Response | No response | Response rate |
 |--------------|----------|-------------|---------------|
-| Drug A       | 120      | 80          | 60.0%         |
-| Drug B       | 100      | 50          | 66.7%         |
+| Drug A       | 273      | 77          | 78.0%         |
+| Drug B       | 289      | 61          | 82.6%         |
 
-**Crude conclusion**: Drug B appears superior (66.7% vs. 60.0% response).
+**Crude conclusion**: Drug B appears superior (82.6% vs. 78.0% response).
 
 **Stratified analysis by tumor stage**:
 
@@ -565,17 +565,17 @@ Cross-tabulation of two variables does not account for confounding (third variab
 
 |        | Response | No response | Response rate |
 |--------|----------|-------------|---------------|
-| Drug A | 100      | 50          | 66.7%         |
-| Drug B | 80       | 20          | 80.0%         |
+| Drug A | 81       | 6           | 93.1%         |
+| Drug B | 234      | 36          | 86.7%         |
 
 **Advanced stage**:
 
 |        | Response | No response | Response rate |
 |--------|----------|-------------|---------------|
-| Drug A | 20       | 30          | 40.0%         |
-| Drug B | 20       | 30          | 40.0%         |
+| Drug A | 192      | 71          | 73.0%         |
+| Drug B | 55       | 25          | 68.8%         |
 
-**Stratified conclusion**: Within each tumor stage, Drug B is either superior (early stage: 80.0% vs. 66.7%) or equivalent (advanced stage: 40.0% vs. 40.0%). The crude analysis was confounded by tumor stage distribution: Drug A was preferentially used in advanced-stage disease (where response rates are inherently lower), creating the illusion of inferiority.
+**Stratified conclusion**: Within each tumor stage, Drug A has the higher response rate (early stage: 93.1% vs. 86.7%; advanced stage: 73.0% vs. 68.8%). The crude analysis was confounded by tumor stage distribution: Drug A was preferentially used in advanced-stage disease (263 of 350 patients, against 80 of 350 for Drug B), where response rates are inherently lower, creating the illusion of inferiority.
 
 **Clinical implication**: Always consider potential confounders (age, disease stage, comorbidities, performance status) when interpreting cross-tabulation results. Multivariable regression or propensity score matching may be needed to adjust for multiple confounders simultaneously.
 
@@ -590,7 +590,7 @@ Small sample sizes can produce both false negatives (Type II errors, missing tru
 | Group A   | 5     | 20       | 25    | 20%        |
 | Group B   | 2     | 23       | 25    | 8%         |
 
-Fisher's exact test: p = .227
+Fisher's exact test: p = .417
 
 **Interpretation**: The p-value > .05 suggests no statistically significant difference, but the point estimates suggest a 2.5-fold difference in event rates (20% vs. 8%). The study is simply underpowered to detect this difference with only 25 patients per group.
 
@@ -619,7 +619,7 @@ When conducting many cross-tabulations (e.g., testing association between each o
 6. **Confounding consideration**: Mention of potential confounders and whether adjustment was performed
 
 **Example of complete reporting**:
-> "Treatment response was significantly associated with biomarker status (Fisher's exact test p = .003). Among biomarker-positive patients, 72% (36/50) responded compared to 48% (24/50) of biomarker-negative patients (absolute difference 24 percentage points, relative risk 1.50, 95% CI 1.08-2.08). This effect remained significant after adjusting for age, disease stage, and prior therapy in multivariable logistic regression (adjusted OR 2.85, 95% CI 1.35-6.01, p = .006). The magnitude of effect (24% absolute difference) is clinically meaningful and supports biomarker-guided therapy selection."
+> "Treatment response was significantly associated with biomarker status (Fisher's exact test p = .024). Among biomarker-positive patients, 72% (36/50) responded compared to 48% (24/50) of biomarker-negative patients (absolute difference 24 percentage points, relative risk 1.50, 95% CI 1.07-2.10). This effect remained significant after adjusting for age, disease stage, and prior therapy in multivariable logistic regression (adjusted OR 2.85, 95% CI 1.35-6.01, p = .006). The magnitude of effect (24% absolute difference) is clinically meaningful and supports biomarker-guided therapy selection."
 
 ---
 

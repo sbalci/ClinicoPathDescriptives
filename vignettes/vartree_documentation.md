@@ -1,44 +1,63 @@
-# Variable Tree Analysis Documentation
+# Variable Tree Documentation
 
-This document provides a comprehensive overview of the Variable Tree Analysis module, detailing its features, user interface elements, and the underlying R functions.
+This note summarizes **Variable Tree** (`vartree`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `vartree()` from R.
+
+**Menu:** Exploration > ClinicoPath Descriptive Plots > Variable Tree
 
 ## Feature Summary
 
-The Variable Tree Analysis module generates enhanced variable trees using the `vtree` package. It visualizes hierarchical relationships between categorical variables, displaying counts, percentages, and optional statistical summaries within nodes. The module offers various styling options, pruning controls, and an automatic interpretation feature, making it suitable for exploring complex categorical data in clinical research.
+Generates hierarchical variable trees summarizing counts, percentages, optional continuous variable summaries (mean/SD or median/IQR), and ordered pattern or sequence tables across categorical variables. Supports pruning small subgroups, following or pruning below specific levels, reference-level percentages, and plain-language interpretation.
 
-## Feature Details
+## Options
 
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
+| Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
+| :--- | :--- | :--- | :--- | :--- |
+| `vars` | Variables for Tree Analysis | Variables | - | permitted: factor |
+| `percvar` | Reference Variable for Percentages | Variable | - | permitted: factor |
+| `percvarLevel` | Reference level | Level | - | a level of `percvar` |
+| `summaryvar` | Continuous Variable (for summary statistics) | Variable | - | permitted: numeric |
+| `summarystat` | Summary statistic | List | `"meansd"` | `meansd` = Mean and SD; `medianiqr` = Median and IQR |
+| `cdigits` | Summary decimal places | List | `"auto"` | `auto` = Auto (scale-aware); `0` = 0; `1` = 1; `2` = 2; `3` = 3; `4` = 4 |
+| `summarylocation` | Summary location | List | `"leafonly"` | `allnodes` = All nodes; `leafonly` = Leaf nodes only |
+| `style` | Visual style | List | `"default"` | `default` = Default; `clean` = Clean; `minimal` = Minimal |
+| `palette` | Color palette | List | `"default"` | `default` = Default; `colorblind` = Color-blind safe |
+| `prunebelow` | Prune Below | Variable | - | permitted: factor |
+| `pruneLevel1` | Level 1 | Level | - | a level of `prunebelow` |
+| `pruneLevel2` | Level 2 | Level | - | a level of `prunebelow` |
+| `follow` | Follow Below | Variable | - | permitted: factor |
+| `followLevel1` | Level 1 | Level | - | a level of `follow` |
+| `followLevel2` | Level 2 | Level | - | a level of `follow` |
+| `excl` | Missing-value exclusion (NA) | Bool | `FALSE` |  |
+| `vp` | Valid percentages | Bool | `TRUE` |  |
+| `horizontal` | Horizontal layout | Bool | `FALSE` |  |
+| `sline` | Same-line labels | Bool | `TRUE` |  |
+| `varnames` | Variable names | Bool | `FALSE` |  |
+| `nodelabel` | Node labels | Bool | `TRUE` |  |
+| `pct` | Percentages (reference affects exclusions) | Bool | `FALSE` |  |
+| `pctdigits` | Percentage decimals | Integer | `0` | 0 to 2 |
+| `showcount` | Counts | Bool | `TRUE` |  |
+| `legend` | Legend | Bool | `FALSE` |  |
+| `pattern` | Pattern tree | Bool | `FALSE` |  |
+| `sequence` | Sequence tree | Bool | `FALSE` |  |
+| `ptable` | Pattern table | Bool | `FALSE` |  |
+| `mytitle` | Root title | String | `""` |  |
+| `useprunesmaller` | Small-node pruning | Bool | `FALSE` |  |
+| `prunesmaller` | Prune counts < | Integer | `5` | at least 2 |
+| `showInterpretation` | Interpretation | Bool | `FALSE` |  |
+| `maxwidth` | Maximum width | Integer | `600` | at least 100 |
 
-| Feature                          | YAML Argument (`.a.yaml`)      | UI Label                               | Results Section (`.r.yaml`)         | R Function (`.b.R`)                  |
-| -------------------------------- | ------------------------------ | -------------------------------------- | ----------------------------------- | ------------------------------------ |
-| **Core Tree Generation**         |                                |                                        |                                     |                                      |
-| Variables                        | `vars`                         | Variables                              | `text1`                             | `.run`                               |
-| Variable for Percentage          | `percvar`                      | Variable for Percentage                | `text1`                             | `.run`                               |
-| Level for Percentage             | `percvarLevel`                 | Level                                  | `text1`                             | `.run`                               |
-| Continuous Variable for Summaries| `summaryvar`                   | Continuous Variable for Summaries      | `text1`                             | `.run`                               |
-| Summary Location                 | `summarylocation`              | Summary Location                       | `text1`                             | `.run`                               |
-| Visual Style                     | `style`                        | Visual Style                           | `text1`                             | `.run`                               |
-| Prune Below                      | `prunebelow`                   | Prune Below                            | `text1`                             | `.run`                               |
-| Level 1 (Prune)                  | `pruneLevel1`                  | Level 1                                | `text1`                             | `.run`                               |
-| Level 2 (Prune)                  | `pruneLevel2`                  | Level 2                                | `text1`                             | `.run`                               |
-| Follow Below                     | `follow`                       | Follow Below                           | `text1`                             | `.run`                               |
-| Level 1 (Follow)                 | `followLevel1`                 | Level 1                                | `text1`                             | `.run`                               |
-| Level 2 (Follow)                 | `followLevel2`                 | Level 2                                | `text1`                             | `.run`                               |
-| Exclude Missing (NA)             | `excl`                         | Exclude Missing (NA)                   | `text1`                             | `.run`                               |
-| Valid Percentages                | `vp`                           | Valid Percentages                      | `text1`                             | `.run`                               |
-| Horizontal Layout                | `horizontal`                   | Horizontal Layout                      | `text1`                             | `.run`                               |
-| Sameline                         | `sline`                        | Sameline                               | `text1`                             | `.run`                               |
-| Variable Names                   | `varnames`                     | Variable Names                         | `text1`                             | `.run`                               |
-| Node Labels                      | `nodelabel`                    | Node Labels                            | `text1`                             | `.run`                               |
-| Percentages                      | `pct`                          | Percentages                            | `text1`                             | `.run`                               |
-| Counts                           | `showcount`                    | Counts                                 | `text1`                             | `.run`                               |
-| Legends                          | `legend`                       | Legends                                | `text1`                             | `.run`                               |
-| Pattern Tree                     | `pattern`                      | Pattern Tree                           | `text1`                             | `.run`                               |
-| Sequence Tree                    | `sequence`                     | Sequence Tree                          | `text1`                             | `.run`                               |
-| Pattern Table                    | `ptable`                       | Pattern Table                          | `text2`                             | `.run`                               |
-| Root Title                       | `mytitle`                      | Root Title                             | `text1`                             | `.run`                               |
-| Prune Small Nodes                | `useprunesmaller`              | Prune Small Nodes                      | `text1`                             | `.run`                               |
-| Prune counts <                   | `prunesmaller`                 | Prune counts <                         | `text1`                             | `.run`                               |
-| **Interpretation**               |                                |                                        |                                     |                                      |
-| Show Interpretation              | `showInterpretation`           | Show Interpretation                    | `text1`                             | `.run`, `.generateInterpretation`    |
+`Level` options cannot have a default, so they are required arguments in R; pass `NULL` for one that does not apply.
+
+## Results
+
+| Result (`.r.yaml`) | Title | Type | Shown when |
+| :--- | :--- | :--- | :--- |
+| `todo` | To Do | Html | Always |
+| `text1` | Variable Tree | Html | Always |
+| `text2` | Pattern Table | Table | `(pattern && ptable)` |
+| `reportSentence` | Copy-Ready Report Sentence | Preformatted | `(showInterpretation)` |
+| `interpretation` | Clinical Interpretation | Html | `(showInterpretation)` |
+
+"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
+
+Errors, warnings, and notes are shown as notices at the top of the results.

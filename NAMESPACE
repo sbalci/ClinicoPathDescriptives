@@ -136,7 +136,6 @@ importFrom(janitor,
 )
 importFrom(jmvcore,
   .,
-  constructFormula,
   naOmit,
   select,
   toNumeric
@@ -192,6 +191,7 @@ importFrom(stringr,
   str_to_sentence,
   str_to_title
 )
+importFrom(svglite,svglite)
 importFrom(tableone,CreateTableOne)
 importFrom(tangram,html5)
 importFrom(tidyr,

@@ -8,7 +8,7 @@ output: html_document
 
 # Introduction
 
-The Chi-Square Post-Hoc Tests module in ClinicoPath provides comprehensive analysis for identifying specific group differences when an overall chi-square test of independence shows statistical significance. This is particularly valuable in clinicopathological research where researchers need to understand which specific combinations of categorical variables are driving significant associations.
+The Chi-Square Post-Hoc Tests analysis in ClinicoPathDescriptives provides comprehensive analysis for identifying specific group differences when an overall chi-square test of independence shows statistical significance. This is particularly valuable in clinicopathological research where researchers need to understand which specific combinations of categorical variables are driving significant associations.
 
 ## Clinical Motivation
 
@@ -73,9 +73,11 @@ The results show:
 2. **Contingency Table**: Displays observed frequencies for each combination
 3. **Post-Hoc Tests**: If significant, shows pairwise comparisons with adjusted p-values
 
-## Example 2: Tumor Grade by Lymph Node Status
+Sex by Group is a 2x2 table, so there are no pairwise sub-comparisons: the overall test is the only comparison, and the analysis says so in a notice. Pairwise results appear once a variable has three or more categories, as in the next example.
 
-A more clinically relevant example examining the relationship between tumor grade and lymph node metastasis:
+## Example 2: Tumor Grade by Lymphovascular Invasion
+
+A more clinically relevant example examining the relationship between tumor grade and lymphovascular invasion:
 
 ```{r grade-example}
 # Chi-square post-hoc test with clinical variables
@@ -166,7 +168,7 @@ chisqposttest(
 
 ```{r adjustment-comparison}
 # Create a comparison table of different methods
-adjustment_methods <- c("bonferroni", "holm", "fdr", "none")
+adjustment_methods <- c("bonferroni", "holm", "fdr")
 
 # Note: In practice, you would run these analyses and compare results
 # This is a conceptual example of how different methods affect conclusions
@@ -175,7 +177,7 @@ cat("Adjustment Method Comparison:\n")
 cat("- Bonferroni: Most conservative, lowest power\n")
 cat("- Holm: Good balance of Type I error control and power\n") 
 cat("- FDR: Higher power, controls false discovery rate\n")
-cat("- None: Highest power, no multiple comparison adjustment\n")
+cat("- None: disables pairwise testing; unadjusted pairwise comparisons are not offered\n")
 ```
 
 # Advanced Features
@@ -201,18 +203,21 @@ chisqposttest(
 ### Interpreting Expected Values
 
 - **Large deviations** indicate strong associations
-- **Values in parentheses** are expected frequencies under independence
+- **The Expected column** holds the expected frequencies under independence
 - **Observed >> Expected**: Positive association
 - **Observed << Expected**: Negative association
 
 ## Standardized Residuals Plot
 
-Two separate options control residuals output:
+These options control residuals output:
 
-- `plot` (default `FALSE`) draws the standardized residual heatmap.
+- `plot` (default `FALSE`) draws the adjusted standardized residual heatmap.
 - `showResiduals` (default `FALSE`) adds the residuals analysis tables.
-- `residualsCutoff` (default `2`) sets the |residual| threshold flagged as a
-  notable contribution to the chi-square statistic.
+- `residualsCriterion` (default `"bonferroni"`) chooses the critical value used
+  to flag a cell: a Bonferroni-corrected normal deviate that accounts for the
+  number of cells (2.64 for a 2x3 table, 2.96 for a 4x4), or `"fixed"`.
+- `residualsCutoff` (default `2`) is the critical value used when
+  `residualsCriterion = "fixed"`; it is ignored otherwise.
 
 ```{r residuals-plot-demo, eval=FALSE}
 chisqposttest(
@@ -226,7 +231,8 @@ chisqposttest(
   exp = FALSE,
   plot = TRUE,            # Generate residuals plot
   showResiduals = TRUE,   # Add residuals analysis tables
-  residualsCutoff = 2
+  residualsCriterion = "fixed",
+  residualsCutoff = 2     # used only with the fixed criterion
 )
 ```
 
@@ -236,7 +242,7 @@ When the residual plot is enabled:
 - **Blue cells**: Negative residuals (observed < expected)
 - **Red cells**: Positive residuals (observed > expected)
 - **Intensity**: Magnitude of standardized residuals
-- **|residual| > 2**: Suggests significant contribution to chi-square
+- **|residual| beyond the critical value**: The cell departs from independence more than chance would explain
 
 # Clinical Examples and Case Studies
 
@@ -305,10 +311,11 @@ chisqposttest(
 
 ### Clinical Implications
 
-Results help determine:
-- Overall treatment effectiveness
-- Whether treatment benefits are consistent across patient groups
-- Need for personalized treatment strategies
+Results describe:
+- Whether 5-year mortality is distributed differently in the treatment and control groups
+- The size of that association (effect size), not only its p-value
+
+An association in observational data is not proof of treatment effectiveness.
 
 ## Case Study 3: Pathological Features Association
 
@@ -331,16 +338,22 @@ chisqposttest(
 
 # Handling Missing Data
 
-## Strategies for Missing Data
+## How Missing Values Are Handled
+
+Rows with a missing value in the row, column or counts variable are always
+excluded before the contingency table is built, because counting missing values
+as a category of their own would add a row or column and change the degrees of
+freedom of the test. A notice reports how many rows were dropped. The `excl`
+option is kept so that saved analyses and existing scripts still load; setting
+it to `FALSE` does not re-admit missing values.
 
 ```{r missing-data}
 # Create dataset with missing values for demonstration
+set.seed(1)
 demo_data <- histopathology[1:100, ]
 demo_data$Sex[sample(1:100, 10)] <- NA
 demo_data$Group[sample(1:100, 8)] <- NA
 
-# Analysis excluding missing data
-cat("Analysis excluding missing data:\n")
 chisqposttest(
   data = demo_data,
   rows = "Sex",
@@ -348,21 +361,6 @@ chisqposttest(
   counts = NULL,
   posthoc = "fdr",
   sig = 0.05,
-  excl = TRUE,    # Exclude missing values
-  exp = FALSE,
-  plot = FALSE
-)
-
-# Analysis including missing data as category
-cat("\nAnalysis including missing data:\n")
-chisqposttest(
-  data = demo_data,
-  rows = "Sex",
-  cols = "Group",
-  counts = NULL,
-  posthoc = "fdr",
-  sig = 0.05,
-  excl = FALSE,   # Include missing values
   exp = FALSE,
   plot = FALSE
 )
@@ -370,10 +368,9 @@ chisqposttest(
 
 ### Recommendations for Missing Data
 
-1. **Exclude missing data** when missingness is random
-2. **Include as category** when missingness might be informative
+1. **Report how many rows were excluded** and why they were missing
+2. **If missingness may be informative**, recode it to an explicit category (for example "Unknown") before the analysis, and interpret that category with care
 3. **Consider imputation** for systematic missingness patterns
-4. **Report missing data patterns** in your analysis
 
 # Best Practices and Guidelines
 
@@ -383,6 +380,7 @@ chisqposttest(
 - **Expected frequencies**: >=5 in at least 80% of cells
 - **Minimum cell frequency**: >=1 in all cells
 - **Large samples**: More stable results and better power
+- **Sparse pairwise tables**: With `testSelection = "auto"` (default), a pairwise comparison whose expected counts fall below 5 is tested with Fisher's exact test
 
 ### Effect Size Interpretation
 - **Cramér's V**: Measure of association strength
@@ -416,18 +414,7 @@ cat("significance after multiple comparison adjustment.\n")
 
 # Advanced Applications
 
-## Integration with Other Analyses
-
-### Combining with Survival Analysis
-```{r integration-survival}
-# Chi-square post-hoc can inform survival analysis stratification
-cat("Use chi-square post-hoc results to:\n")
-cat("1. Identify meaningful subgroups for survival analysis\n")
-cat("2. Determine appropriate stratification variables\n") 
-cat("3. Guide covariate selection in Cox models\n")
-```
-
-### Biomarker Research Applications
+## Biomarker Research Applications
 ```{r biomarker-applications}
 cat("Common biomarker research applications:\n")
 cat("• Expression levels by tumor characteristics\n")
@@ -466,7 +453,7 @@ Chi-square post-hoc testing is a powerful tool for identifying specific patterns
 4. **Consider clinical context** when interpreting results
 5. **Validate findings** in independent datasets when possible
 
-The ClinicoPath chi-square post-hoc module provides comprehensive functionality for these analyses, supporting rigorous statistical practices in clinical and pathological research.
+The ClinicoPathDescriptives chi-square post-hoc analysis provides comprehensive functionality for these analyses, supporting rigorous statistical practices in clinical and pathological research.
 
 ## References
 
@@ -477,4 +464,4 @@ The ClinicoPath chi-square post-hoc module provides comprehensive functionality 
 
 ---
 
-*This vignette was created for the ClinicoPath jamovi module. For more information and updates, visit [https://github.com/sbalci/ClinicoPathJamoviModule](https://github.com/sbalci/ClinicoPathJamoviModule).*
+*This vignette was created for the ClinicoPathDescriptives jamovi module. For more information and updates, visit [https://github.com/sbalci/ClinicoPathJamoviModule](https://github.com/sbalci/ClinicoPathJamoviModule).*

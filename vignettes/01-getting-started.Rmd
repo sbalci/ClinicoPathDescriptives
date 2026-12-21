@@ -56,7 +56,7 @@ remotes::install_github("sbalci/ClinicoPathDescriptives")
 
 ### Install as jamovi Module
 
-Download the `.jmo` file from [Releases](https://github.com/sbalci/ClinicoPathDescriptives/releases) and install in jamovi via: `jamovi menu > Modules > Install from file`
+In jamovi (2.7.27 or later) open `Modules > jamovi library`, search for **ClinicoPathDescriptives** and click **Install**. A `.jmo` file can also be side-loaded from the same `Modules` menu.
 
 ## Loading the Package
 
@@ -129,12 +129,14 @@ reportcat(
 
 ## Cross-tabulation Analysis
 
-Create contingency tables with appropriate statistical tests:
+Compare variables across the levels of a grouping variable. Categorical
+variables are tested with the chi-square test by default (`pcat = "fisher"` for
+Fisher's exact test):
 
 ```{r}
 crosstable(
   data = histopathology,
-  vars = c("Grade"),
+  vars = c("Grade_Level"),
   group = "Group"
 )
 ```
@@ -143,7 +145,7 @@ crosstable(
 # Multiple variables cross-tabulation
 crosstable(
   data = histopathology,
-  vars = c("Grade", "TStage"),
+  vars = c("Grade_Level", "LVI", "Age"),
   group = "Group"
 )
 ```
@@ -213,14 +215,18 @@ venn(
 
 ### Benford's Law Analysis
 
-Assess data quality using Benford's law - useful for detecting fabricated data:
+Compare the leading digits of a positive variable that spans at least two orders
+of magnitude with Benford's law. A departure is a screening signal that the
+values deserve a closer look; it is never evidence of fraud on its own. Age,
+percentages and other narrow-range measurements are not suitable.
 
 ```{r}
-# Analyze first digits of age data (suitable for Benford's Law)
-# benford(
-#   data = histopathology,
-#   var = "Age"
-# )
+data(benford_test)
+
+benford(
+  data = benford_test,
+  var = "transaction_amount"
+)
 ```
 
 ### Variable Tree Summary
@@ -251,17 +257,7 @@ vartree(
 )
 ```
 
-## Working with Treatment Response Data
-
-Load the treatment response dataset for oncology-specific analyses:
-
-```{r}
-# Load treatment response data
-data(treatmentResponse)
-head(treatmentResponse)
-```
-
-### Waterfall Plot
+## Treatment Response Data
 
 > **Not in this module.** `waterfall()` and `swimmerplot()` ship with the **OncoPath**
 > module (`Analyses > OncoPath > Patient Follow-Up Plots`). The `treatmentResponse`
@@ -278,7 +274,7 @@ head(treatmentResponse)
 All functions in this package are also available through jamovi's graphical interface:
 
 1. **Install the module** in jamovi
-2. **Navigate to**: `Exploration > ClinicoPath Descriptives`
+2. **Navigate to** the `Exploration` menu; the analyses are grouped under ClinicoPath Descriptives, ClinicoPath Comparisons, ClinicoPath Descriptive Plots, ClinicoPath Data Quality and ClinicoPath Data Preparation
 3. **Select your analysis** function
 4. **Configure options** through the GUI
 5. **Generate results** with point-and-click ease
@@ -296,7 +292,6 @@ All functions in this package are also available through jamovi's graphical inte
 This vignette covered the basic functionality of ClinicoPathDescriptives. For more advanced usage, see:
 
 - **Clinical Workflow Vignette**: Complete analysis workflows for clinical research
-- **Treatment Response Analysis**: Advanced oncology analysis techniques  
 - **Data Quality and Exploration**: Comprehensive data assessment methods
 - **Visualization Gallery**: Advanced plotting techniques and customization
 
@@ -310,4 +305,4 @@ citation("ClinicoPathDescriptives")
 
 - 📖 [Documentation](https://www.serdarbalci.com/ClinicoPathDescriptives/)
 - 🐛 [Report Issues](https://github.com/sbalci/ClinicoPathJamoviModule/issues)
-- 🌐 [jamovi Module Hub](https://sbalci.github.io/ClinicoPathJamoviModule/)
+- 🌐 [jamovi Module Hub](https://www.serdarbalci.com/ClinicoPathJamoviModule/)

@@ -1,42 +1,46 @@
-# Cross-Tabulation Analysis Documentation
+# Cross Tables Documentation
 
-This document provides a comprehensive overview of the Cross-Tabulation Analysis module (crosstable), detailing its features, user interface elements, and the underlying R functions.
+This note summarizes **Cross Tables** (`crosstable`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `crosstable()` from R.
+
+**Menu:** Exploration > ClinicoPath Comparisons > Cross Tables
 
 ## Feature Summary
 
-The crosstable module is a fundamental tool for examining the relationship between two or more categorical variables. It generates contingency tables, calculates various association statistics, and provides visualizations to explore patterns and dependencies within the data.
+Generate publication-ready cross tables comparing continuous and categorical variables across groups in six styles (Comprehensive comparison, Clinical summary, Publication-ready, NEJM, Lancet, and hmisc) with style-appropriate hypothesis tests (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based F), optional multiple-testing correction in Publication-ready style (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli), unweighted two-group standardized mean differences, plain-language summaries, and data-quality warnings. Runs unweighted per row assuming independent observations (dataset weights are not applied; clustered multi-core or repeated-measure data require patient-level aggregation or mixed-effects models).
 
-The module's features can be broadly categorized as follows:
+Dataset weights are not applied; each row counts once.
 
-*   **Core Cross-Tabulation:** Create two-way or multi-way contingency tables.
-*   **Association Statistics:** Calculate chi-squared tests, Fisher's exact test, and other measures of association (e.g., Cramer's V, Phi coefficient).
-*   **Proportion and Percentage Display:** Show row, column, and total percentages within the table.
-*   **Visualization:** Generate bar plots or mosaic plots to visualize the cross-tabulated data.
-*   **Export Options:** Capabilities to save the cross-tabulation results and plots in various formats.
+## Options
 
-## Feature Details
+| Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
+| :--- | :--- | :--- | :--- | :--- |
+| `vars` | Dependent Variables | Variables | - |  |
+| `group` | Grouping Variable | Variable | - | permitted: factor |
+| `sty` | Table style | List | `"gtsummary"` | `arsenal` = Comprehensive comparison; `finalfit` = Clinical summary; `gtsummary` = Publication-ready; `nejm` = NEJM; `lancet` = Lancet; `hmisc` = hmisc |
+| `excl` | Missing-value exclusion (NA) | Bool | `FALSE` |  |
+| `cont` | Mean vs median | List | `"mean"` | `mean` = mean; `median` = median |
+| `pcat` | Chi-square vs Fisher's exact test | List | `"chisq"` | `chisq` = chisq; `fisher` = fisher |
+| `p_adjust` | P-value adjustment method | List | `"none"` | `none` = None; `bonferroni` = Bonferroni; `holm` = Holm; `BH` = Benjamini-Hochberg (FDR); `BY` = Benjamini-Yekutieli |
+| `showSMD` | Standardized mean differences (balance) | Bool | `FALSE` |  |
+| `showSummary` | Plain-language summary | Bool | `FALSE` |  |
 
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
+## Results
 
-| Feature                          | YAML Argument (`.a.yaml`)      | UI Label                               | Results Section (`.r.yaml`)         | R Function (`.b.R`)                  |
-| -------------------------------- | ------------------------------ | -------------------------------------- | ----------------------------------- | ------------------------------------ |
-| **Core Analysis**                |                                |                                        |                                     |                                      |
-| Row Variable                     | `rowVar`                       | Row Variable                           | `crosstableOverview`                | `.calculateCrossTable`               |
-| Column Variable                  | `colVar`                       | Column Variable                        | `crosstableOverview`                | `.calculateCrossTable`               |
-| Layer Variable                   | `layerVar`                     | Layer Variable (Optional)              | `crosstableOverview`                | `.calculateCrossTable`               |
-| **Table Content**                |                                |                                        |                                     |                                      |
-| Show Counts                      | `showCounts`                   | Show Counts                            | `crosstableResults`                 | `.populateCrossTable`                |
-| Show Row Percentages             | `showRowPercentages`           | Show Row Percentages                   | `crosstableResults`                 | `.populateCrossTable`                |
-| Show Column Percentages          | `showColPercentages`           | Show Column Percentages                | `crosstableResults`                 | `.populateCrossTable`                |
-| Show Total Percentages           | `showTotalPercentages`         | Show Total Percentages                 | `crosstableResults`                 | `.populateCrossTable`                |
-| **Statistical Tests**            |                                |                                        |                                     |                                      |
-| Perform Chi-squared Test         | `performChiSq`                 | Perform Chi-squared Test               | `chiSqResults`                      | `.performChiSqTest`                  |
-| Perform Fisher's Exact Test      | `performFisher`                | Perform Fisher's Exact Test            | `fisherResults`                     | `.performFisherTest`                 |
-| Show Association Measures        | `showAssociationMeasures`      | Show Association Measures              | `associationMeasures`               | `.calculateAssociationMeasures`      |
-| **Visualizations**               |                                |                                        |                                     |                                      |
-| Show Bar Plot                    | `showBarPlot`                  | Show Bar Plot                          | `crosstableBarPlot`                 | `.plotCrossTableBar`                 |
-| Show Mosaic Plot                 | `showMosaicPlot`               | Show Mosaic Plot                       | `crosstableMosaicPlot`              | `.plotCrossTableMosaic`              |
-| **Advanced Options**             |                                |                                        |                                     |                                      |
-| Missing Data Handling            | `missingDataHandling`          | Missing Data Handling                  | `advancedOptions`                   | `.handleMissingData`                 |
-| Export Results                   | `exportResults`                | Export Results                         | `exportOptions`                     | `.exportCrossTableResults`           |
-| Export Plot                      | `exportPlot`                   | Export Plot                            | `exportOptions`                     | `.exportCrossTablePlot`              |
+| Result (`.r.yaml`) | Title | Type | Shown when |
+| :--- | :--- | :--- | :--- |
+| `subtitle` | Cross Table - *group* | Preformatted | Always |
+| `todo` | To Do | Html | Always |
+| `todo2` | Method Note (Clinical summary) | Html | `(sty:finalfit)` |
+| `tablestyle1` | Cross Table - *group* | Html | `(sty:arsenal)` |
+| `finalfitTable` | Cross Table - *group* | Table | `(sty:finalfit)` |
+| `tablestyle3` | Cross Table - *group* | Html | `(sty:gtsummary)` |
+| `tablestyle4` | Cross Table - *group* | Html | `(sty:nejm \|\| sty:lancet \|\| sty:hmisc)` |
+| `summary` | Summary | Html | `(showSummary)` |
+| `qvalueExplanation` | Multiple Testing Adjustment Explanation | Html | Set by the analysis at run time |
+| `testInformation` | Multiple Testing Adjustment Guide | Html | Set by the analysis at run time |
+| `smdTable` | Standardized Mean Differences (Balance) | Table | `(showSMD)` |
+| `notes` | Notes | Preformatted | Set by the analysis at run time |
+
+"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
+
+Errors, warnings, and notes are shown as notices at the top of the results.

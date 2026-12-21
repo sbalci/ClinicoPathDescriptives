@@ -1,16 +1,34 @@
-# Summary of Categorical Variables Analysis Documentation
+# Summary of Categorical Variables Documentation
 
-This document provides a comprehensive overview of the Summary of Categorical Variables Analysis module, detailing its features, user interface elements, and the underlying R functions.
+This note summarizes **Summary of Categorical Variables** (`reportcat`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `reportcat()` from R.
+
+**Menu:** Exploration > ClinicoPath Descriptives > Summary of Categorical Variables
 
 ## Feature Summary
 
-This module generates a detailed summary of categorical variables, including counts, percentages, and missing value information. The output is presented in both textual and visual formats, making it easy to interpret the distribution of your data. It is designed to provide a quick and comprehensive overview of categorical data for clinical and research purposes.
+Summarizes categorical variables with counts, percentages of valid and of all cases, and missing-value information. Results are given as plain-language sentences for each variable, a category frequency table and a compact summary table. Dataset weights are applied when present.
 
-## Feature Details
+Dataset weights set in jamovi are applied.
 
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
+## Options
 
-| Feature                          | YAML Argument (`.a.yaml`)      | UI Label                               | Results Section (`.r.yaml`)         | R Function (`.b.R`)                  |
-| -------------------------------- | ------------------------------ | -------------------------------------- | ----------------------------------- | ------------------------------------ |
-| **Core Summary**                 |                                |                                        |                                     |                                      |
-| Variables                        | `vars`                         | Variables                              | `text`, `text1`                     | `.run`, `.catsummary`                |
+| Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
+| :--- | :--- | :--- | :--- | :--- |
+| `vars` | Variables | Variables | - | permitted: factor |
+
+## Results
+
+| Result (`.r.yaml`) | Title | Type | Shown when |
+| :--- | :--- | :--- | :--- |
+| `todo` | To Do | Html | Set by the analysis at run time |
+| `clinicalSummary` | Clinical Interpretation | Html | Set by the analysis at run time |
+| `aboutAnalysis` | About This Analysis | Html | Always |
+| `assumptions` | Data Quality & Assumptions | Html | Set by the analysis at run time |
+| `text` | Variable Summaries | Html | Set by the analysis at run time |
+| `frequencies` | Category Frequencies | Table | Set by the analysis at run time |
+| `text1` | Summary Table | Html | Set by the analysis at run time |
+| `reportSentences` | Copy-Ready Clinical Summary | Html | Set by the analysis at run time |
+
+"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
+
+Errors, warnings, and notes are shown as notices at the top of the results.

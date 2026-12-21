@@ -27,10 +27,10 @@ plain R code that reproduces the same recoding outside jamovi.
 
 Pathologists do this constantly, usually by hand:
 
-* Ki-67 labelling index into low / intermediate / high proliferation bands;
+* Ki-67 labeling index into low / intermediate / high proliferation bands;
 * ER / PR percentage into negative, low-positive, positive;
 * eGFR into CKD stages at the conventional 30 / 60 / 90 thresholds;
-* tumour size into pT-like strata;
+* tumor size into pT-like strata;
 * any laboratory analyte split at a reference cut-point before it goes into a
   cross-table or a Kaplan-Meier plot.
 
@@ -108,7 +108,7 @@ from `nbins`, because calling the result "quartiles" would then be wrong.
 
 `seq(min(x), max(x), length.out = nbins + 1)`. Bands are the same width on the
 measurement scale, so counts can be wildly unequal on a skewed variable such as
-tumour size. Use it when the width itself is the meaningful thing (10 mm steps),
+tumor size. Use it when the width itself is the meaningful thing (10 mm steps),
 not when you want comparable group sizes.
 
 ```{r}
@@ -151,7 +151,10 @@ the break points.
 
 Break points are `c(min(x), mean - sdmult * sd, mean, mean + sdmult * sd,
 max(x))`, i.e. **four** categories regardless of `nbins`. `sdmult` is a number
-between 0.5 and 3, default 1.
+between 0.5 and 3, default 1. On a skewed or bounded variable `mean - sdmult * sd`
+can fall at or below the minimum (or `mean + sdmult * sd` at or above the
+maximum); that boundary is then dropped, you get three (or two) categories, and
+a notice says which band fell outside the data.
 
 ```{r}
 res_sd <- categorize(
@@ -168,7 +171,7 @@ rule and warns you when it finds any, suggesting `quantile` or `jenks` instead.
 If the variable has zero variance the break points cannot be built and you get an
 explicit validation error rather than a silent result.
 
-### `median` - dichotomisation at the median
+### `median` - dichotomization at the median
 
 Break points are `c(min(x), median(x), max(x))`: two groups, `nbins` ignored.
 Convenient, ubiquitous in the pathology literature, and precisely the practice
@@ -188,12 +191,18 @@ res_med <- categorize(
 
 Fisher-Jenks natural breaks, computed with
 `classInt::classIntervals(x, n = nbins, style = "jenks")`. It places boundaries
-so that within-class variance is minimised, i.e. it cuts where the data are
+so that within-class variance is minimized, i.e. it cuts where the data are
 already sparse. Useful for a genuinely multimodal marker.
 
 `classInt` is consulted at run time; if it is not installed the analysis falls
 back to quantile break points and tells you so in a warning. Install it with
-`install.packages("classInt")` to get true Jenks optimisation.
+`install.packages("classInt")` to get true Jenks optimization.
+
+Up to 20,000 observations (or whenever there are 3,000 or fewer distinct
+values) the breaks are computed on all the data. Above both limits `classInt`
+works from a random subsample; `seed` (default `20240101`) fixes that subsample
+so repeated runs give the same break points, and a notice reports that
+subsampling was used.
 
 ```{r}
 res_jk <- categorize(
@@ -210,14 +219,14 @@ res_jk <- categorize(
 `quantile` and `jenks` only - `manual` takes its category count from the break
 points, `meansd` always produces four bands and `median` always produces two.
 
-## Labelling the categories
+## Labeling the categories
 
 `labels` has five levels:
 
 | `labels` | What you get |
 |---|---|
 | `auto` (default) | Interval notation built from the break points, e.g. `[0.0, 12.4]`, `(12.4, 20.7]` - brackets follow the closure options below |
-| `semantic` | 2 bins: Low / High. 3: Low / Medium / High. 4: Low / Medium-Low / Medium-High / High. 5: Very Low / Low / Medium / High / Very High. 6-7: the first *n* of Very Low, Low, Medium-Low, Medium, Medium-High, High, Very High. More than 7: `Level 1`, `Level 2`, ... |
+| `semantic` | 2 bins: Low / High. 3: Low / Medium / High. 4: Low / Medium-Low / Medium-High / High. 5: Very Low / Low / Medium / High / Very High. 6: Very Low / Low / Medium-Low / Medium-High / High / Very High. 7: Very Low / Low / Medium-Low / Medium / Medium-High / High / Very High. More than 7: `Level 1`, `Level 2`, ... |
 | `numbered` | `1`, `2`, `3`, ... |
 | `lettered` | `A`, `B`, `C`, ... |
 | `custom` | Your own names, from `customlabels` |
@@ -255,7 +264,7 @@ it falls, and they matter a great deal at a reporting threshold.
   `>=`.
 * `includelowest` (default `TRUE`) - the extreme interval is closed at the outer
   end so the minimum (with `rightclosed = TRUE`) or the maximum (with
-  `rightclosed = FALSE`) is not left uncategorised.
+  `rightclosed = FALSE`) is not left uncategorized.
 
 Both map directly onto `cut()`'s `right =` and `include.lowest =` arguments, and
 the bracket notation in the *Range* column of the frequency table follows
@@ -278,20 +287,24 @@ res_ge20 <- categorize(
 Low < Medium < High in every downstream table and plot. Turn it off only if a
 later analysis insists on an unordered factor.
 
-`excl` (default `TRUE`) excludes missing values when the break points are
-computed. Missing cases are still reported: the frequency table adds a
-*Missing* row, and percentages are calculated over valid observations only.
+`excl` (default `TRUE`) sets the denominator of the frequency table. Break
+points are always computed from the non-missing values, and missing cases are
+always reported in a *Missing* row. With `excl = TRUE` the percentages are taken
+over the categorized observations only and the *Missing* row carries no
+percentage; with `excl = FALSE` every row of the data is in the denominator, so
+the *Missing* row gets its own share.
 
 ## Outputs
 
 | Output | Contents |
 |---|---|
-| `todo` | Instructions before a variable is chosen; afterwards, the validation errors and the warning / information notices |
+| `todo` | Instructions before a variable is chosen. Errors, warnings and notes are shown as jamovi notices at the top of the results, not here |
 | `summaryText` | N total, N valid, N missing, range, mean, median, SD of the input variable |
-| `breakpointsTable` | Every break point, in order, rounded to 4 decimals |
-| `freqTable` | Category, range, count, percent, cumulative percent (plus a Missing row when needed) |
+| `breakpointsTable` | Every break point, in order |
+| `freqTable` | Category, range, count, percent, cumulative percent (plus a Missing row, and an Out of range row, when needed) |
 | `plot` | Histogram with density curve and the break points as red dashed lines, shown when `showplot = TRUE` (default) |
 | `rcode` | Copy-paste R that reproduces the recoding, shown when `showcode = TRUE` (default) |
+| `reportSentence` | A copy-ready methods and results sentence (method, break points, category frequencies), shown when `showsummary = TRUE` (default `FALSE`) |
 
 ```{r}
 res <- categorize(
@@ -314,15 +327,16 @@ res$rcode
 
 These are quality gates worth reading rather than dismissing:
 
-* **Small bins** - at least one category has fewer than 5 observations. Any test
-  built on that category will be unreliable.
+* **Small bins** - at least one category has fewer than 5 observations or less
+  than 2% of the sample. Any test built on that category will be unreliable.
 * **Severe bin imbalance** - one category holds more than 70% of the valid
   observations, which usually means the cut-points are in the wrong place.
 * **Bin collapse** - fewer distinct categories than `nbins` were achievable
   because of ties or limited range, so "quartiles" or "tertiles" is no longer an
   accurate description.
 * **Custom labels mismatch / duplicates** - label count does not match the
-  category count, or labels repeat; numbered labels are used instead.
+  category count, or labels repeat; `Category 1`, `Category 2`, ... are used
+  instead.
 * **Jenks fallback** - `classInt` is not installed and quantile breaks were used.
 * **Outlier sensitivity** - extreme values detected while using `meansd`.
 * **Completion note** - N, number of groups, method, and the Altman & Royston
@@ -364,9 +378,9 @@ table(path_data$Ki67_Index_cat)
 
 With `method = "manual"`, your break points are used exactly as entered and the
 range is then **extended** to the data minimum and maximum, so every observation
-lands in a category and no case is lost. Entering `30,60,90` on eGFR data
-spanning 12.3-109.2 therefore gives five break points - `12.26, 30, 60, 90,
-109.21` - and four bins, which is what CKD staging wants.
+lands in a category and no case is lost. Entering `30,60,90` on the example
+eGFR data, which span 1.6-139.0, therefore gives five break points - `1.61, 30,
+60, 90, 139.04` - and four bins, which is what CKD staging wants.
 
 That also means you get a bin below your lowest threshold and one above your
 highest. If you would rather **drop** those observations and keep only the range
@@ -374,7 +388,7 @@ you specified, set `excludeoutofrange = TRUE`:
 
 ```{r exclude-oor, eval=FALSE}
 categorize(
-    data              = ckd_data,
+    data              = path_data,
     var               = "eGFR",
     method            = "manual",
     breaks            = "30,60,90",
@@ -384,8 +398,9 @@ categorize(
 
 The break points are then exactly `30, 60, 90` (two bins), and observations
 below 30 or above 90 are excluded. The analysis reports how many went, split by
-direction - for example *"Excluded 60 observation(s) (33.3%) that fall outside
-the break points [30, 90]: 30 below and 30 above"* - so the loss is never
+direction - here *"Excluded 45 observations (18.8% of non-missing) that fall
+outside the break points (30 to 90): 12 below and 33 above"* - and the
+frequency table lists them in an *Out of range* row, so the loss is never
 silent.
 
 The option applies to `manual` only. The computed methods build their break
@@ -393,7 +408,7 @@ points from the data minimum and maximum, so nothing can fall outside them.
 
 ## Practical checklist
 
-1. Have a reason to categorise that is clinical, not statistical.
+1. Have a reason to categorize that is clinical, not statistical.
 2. Prefer an established threshold (`manual`) over a data-derived one.
 3. Check `rightclosed` against how your threshold is written (`>` vs `>=`).
 4. Read the break points table - especially after `manual`, where the outer

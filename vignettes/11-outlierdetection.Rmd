@@ -46,7 +46,12 @@ data("histopathology", package = "ClinicoPathDescriptives")
 ## Composite Detection (Default)
 
 Composite detection combines robust Z-score (MAD), IQR fences, and classical
-Mahalanobis distance.
+Mahalanobis distance. At the default threshold an observation is counted when at
+least 2 of the 3 methods flag it. Mahalanobis distance is the only one of the
+three that looks at the variables together, so an observation that is unusual
+only as a combination of values is not counted; a warning reports how many such
+observations there are and points to the multivariate category or a lower
+composite threshold.
 
 ```{r composite}
 res_comp <- outlierdetection(
@@ -85,7 +90,10 @@ methods detect observations that lie within each individual variable's range
 yet violate the joint distribution.
 
 - **Robust Mahalanobis (OGK):** Computed directly in base R following Maronna &
-  Zamar (2002). Collinear (rank-deficient) variable sets are rejected cleanly.
+  Zamar (2002).
+- **Linearly dependent variables:** A variable that can be computed exactly from
+  the others (a duplicated column, a unit conversion, a total of its parts)
+  stops the distance-based methods with a message naming the redundant variable.
 - **OPTICS:** Requires more than `2 * p` complete cases (`minPts = 2 * p`).
   When `n <= 2 * p`, multivariate mode stops with an actionable message and
   all-methods mode omits OPTICS with a notice.

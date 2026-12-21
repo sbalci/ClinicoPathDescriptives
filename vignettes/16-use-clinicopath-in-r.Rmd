@@ -58,7 +58,7 @@ agepyramid(
     gender = Sex,
     female = "Female",
     male = "Male",
-    age_groups = "custom",   # custom | pediatric | reproductive | geriatric | lifecourse
+    age_groups = "custom",   # custom | who | who_infant | pediatric | reproductive | geriatric | lifecourse
     bin_width = 5)
 ```
 
@@ -116,76 +116,28 @@ htmlTable::htmlTable(
 
 
 
-Age Pyramid
+## Passing variable names
 
-agepyramidClass
-	
+Column names can be given as strings (`age = "Age"`) or as bare names
+(`age = Age`). Because of this, a bare name is always read as a column name: if
+the names are stored in an R variable, unquote it with `!!` (or pass the
+arguments through `do.call()`), otherwise the analysis looks for a column called
+`my_vars`.
 
-Age Pyramid
+```{r}
+my_vars <- c("Age", "OverallTime")
 
-alluvial()
-	
+res <- summarydata(data = histopathology, vars = !!my_vars)
 
-Alluvial Diagrams
+# equivalent
+res <- do.call(summarydata, list(data = histopathology, vars = my_vars))
+```
 
-alluvialClass
-	
+## Reading results
 
-Alluvial Plot
+A result table is converted to a data frame with `$asDF`; percentage columns
+hold proportions (0-1). HTML results keep their text in `$content`.
 
-benford()
-	
-
-Benford Analysis
-
-crosstable()
-	
-
-Cross Tables
-
-crosstableClass
-	
-
-Cross Table
-
-histopathology
-	
-
-histopathology
-
-reportcat()
-	
-
-Summary of Categorical Variables
-
-reportcatClass
-	
-
-Summary of Categorical Variables
-
-summarydata()
-	
-
-Summary of Continuous Variables
-
-summarydataClass
-	
-
-Summary of Continuous Variables
-
-tableone()
-	
-
-Table One
-
-tableoneClass
-	
-
-Table One
-
-venn()
-	
-
-Venn Diagram
-
-vennClass 
+```{r}
+res$statistics$asDF
+```

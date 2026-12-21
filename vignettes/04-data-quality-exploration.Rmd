@@ -22,7 +22,7 @@ knitr::opts_chunk$set(
 
 ## Introduction
 
-Data quality assessment is fundamental to reliable clinical research. This vignette demonstrates comprehensive data exploration and quality assessment techniques using ClinicoPathDescriptives, including missing data analysis, distribution assessment, outlier detection, and fraud detection using Benford's law.
+Data quality assessment is fundamental to reliable clinical research. This vignette demonstrates comprehensive data exploration and quality assessment techniques using ClinicoPathDescriptives, including missing data analysis, distribution assessment, outlier detection, and leading-digit screening with Benford's law.
 
 ## Data Quality Framework
 
@@ -314,7 +314,9 @@ crosstable(
 
 ## Phase 4: Benford's Law Analysis
 
-Benford's law states that in naturally occurring datasets, the leading digit 1 appears about 30.1% of the time, digit 2 about 17.6%, and so on. Deviation from this pattern may indicate data fabrication.
+Benford's law states that in many naturally occurring datasets that span several orders of magnitude, the leading digit 1 appears about 30.1% of the time, digit 2 about 17.6%, and so on. A departure from this pattern is a screening signal: it shows that the values do not follow the Benford pattern, but it does not identify a cause and is never evidence of fabrication on its own.
+
+The `benford` analysis gives an assessment only when the variable is positive, has at least 100 observations, spans at least two orders of magnitude (largest value at least 100 times the smallest), and has an expected count of at least one in every digit bin. Otherwise it reports "Not assessable" or "Limited evidence". With two or three digits it reports "Not assessable at this digit count" when too many values are recorded with fewer significant digits than the analysis reads (whole numbers below 10, one-decimal laboratory values), and recommends 1-digit analysis.
 
 ### Financial Amount Analysis
 
@@ -330,19 +332,18 @@ financial_data <- data.frame(
 # Display data characteristics for Benford analysis
 cat("Financial data summary:\n")
 print(summary(financial_data$FinancialAmount))
-cat("\nRange ratio (should be > 10 for Benford's Law):", 
+cat("\nRange ratio (must be at least 100, i.e. two orders of magnitude):",
     max(financial_data$FinancialAmount)/min(financial_data$FinancialAmount), "\n")
-cat("Sample size:", nrow(financial_data), "\n")
+cat("Sample size (must be at least 100):", nrow(financial_data), "\n")
 
-# Note: Benford analysis would be performed here.
-# benford() takes only `var` and `digits` (Integer, default 2, range 1-3):
-# benford(data = financial_data, var = "FinancialAmount", digits = 2)
-cat("\nBenford's Law Analysis:\n")
-cat("This dataset would be suitable for Benford analysis due to:\n")
-cat("- Large range ratio (>", round(max(financial_data$FinancialAmount)/min(financial_data$FinancialAmount)), "x)\n")
-cat("- Sufficient sample size (n =", nrow(financial_data), ")\n")
-cat("- Naturally occurring positive values\n")
+# benford() takes only `var` and `digits` (Integer, default 2, range 1-3)
+benford_financial <- benford(data = financial_data, var = "FinancialAmount", digits = 2)
+
+# The Analysis Summary table; its last row is the Assessment
+benford_financial$summary$asDF
 ```
+
+These simulated amounts are log-normal over almost five orders of magnitude, and the Assessment is "No departure detected".
 
 ### Expense Amount Analysis (with Anomalies)
 
@@ -353,51 +354,51 @@ expense_data <- data.frame(
   ID = 1:250,
   ExpenseAmount = c(
     round(exp(rnorm(230, mean = 6, sd = 1.5)), 2),  # Natural expenses
-    rep(c(1000, 5000, 10000), c(7, 7, 6))  # Suspicious round numbers
+    rep(c(1000, 5000, 10000), c(7, 7, 6))  # Repeated round amounts
   )
 )
 
 # Display data characteristics
 cat("Expense data summary:\n")
 print(summary(expense_data$ExpenseAmount))
-cat("\nSuspicious round numbers analysis:\n")
+cat("\nRepeated round amounts:\n")
 round_numbers <- expense_data$ExpenseAmount[expense_data$ExpenseAmount %in% c(1000, 5000, 10000)]
-cat("Number of suspicious round amounts:", length(round_numbers), "\n")
-cat("Percentage of suspicious entries:", round(length(round_numbers)/nrow(expense_data)*100, 1), "%\n")
+cat("Number of repeated round amounts:", length(round_numbers), "\n")
+cat("Percentage of entries:", round(length(round_numbers)/nrow(expense_data)*100, 1), "%\n")
+cat("Range ratio:", round(max(expense_data$ExpenseAmount)/min(expense_data$ExpenseAmount)), "x\n")
 
-# Note: Benford analysis would be performed here
-# benford(data = expense_data, var = "ExpenseAmount", digits = 2)
-cat("\nBenford's Law Analysis Indicators:\n")
-cat("- Presence of suspicious round numbers suggests potential manipulation\n")
-cat("- High frequency of amounts ending in 000 may indicate fraud\n")
-cat("- Range ratio:", round(max(expense_data$ExpenseAmount)/min(expense_data$ExpenseAmount)), "x (suitable for Benford)\n")
+benford_expense <- benford(data = expense_data, var = "ExpenseAmount", digits = 2)
+benford_expense$summary$asDF
 ```
+
+With two leading digits the Assessment is "Departure detected": the 20 repeated amounts (8% of entries) pile up in the bins 10 and 50. The analysis reports the departure without knowing its cause. Repeated round amounts can come from fixed fees, estimates, or rounding conventions as easily as from anything improper, so the next step is to look at how those entries were recorded. With `digits = 1` the same data give "No departure detected", which shows that a first-digit screen can miss heaping on particular two-digit values.
 
 ### Overall Time Analysis
 
 ```{r}
 # Benford's law analysis for follow-up time
-# Note: OverallTime may not be suitable for Benford analysis due to limited range
+# OverallTime is not suitable for Benford analysis: its range is too narrow
 cat("Overall Time data summary:\n")
 print(summary(histopathology$OverallTime))
 cat("\nRange ratio:", max(histopathology$OverallTime, na.rm=TRUE)/min(histopathology$OverallTime, na.rm=TRUE), "\n")
 cat("Sample size:", sum(!is.na(histopathology$OverallTime)), "\n")
 
-# Note: Benford analysis would be performed here if data is suitable
-# benford(data = histopathology, var = "OverallTime", digits = 2)
-cat("\nBenford's Law Assessment:\n")
-cat("- Range ratio is", round(max(histopathology$OverallTime, na.rm=TRUE)/min(histopathology$OverallTime, na.rm=TRUE), 1), 
-    "(should be > 10 for optimal Benford analysis)\n")
-cat("- This dataset may have limited applicability for Benford's Law\n")
-cat("- Consider using financial or measurement data with broader ranges\n")
+# The analysis still runs, warns that the data span less than two orders of
+# magnitude, and reports the Assessment as "Not assessable"
+benford_time <- benford(data = histopathology, var = "OverallTime", digits = 2)
+benford_time$summary$asDF
 ```
 
-## Phase 5: Inter-rater Reliability Assessment
+Follow-up time here runs from 2.9 to 58.2 months, a range ratio of about 20 (1.3 orders of magnitude). Below two orders of magnitude the leading-digit frequencies are set by where the range starts and stops, so the test statistics are shown but not interpreted. The same applies to most single clinical measurements.
 
-### Rater Agreement Analysis
+## Phase 5: Rater Score Comparison
+
+This module describes and cross-tabulates rater scores. Agreement statistics such as kappa are provided by the separate meddecide module.
+
+### Rater Score Distributions
 
 ```{r}
-# Analyze inter-rater reliability data
+# Summarize the rater score columns
 rater_vars <- histopathology %>%
   select(starts_with("Rater")) %>%
   names()
@@ -439,10 +440,10 @@ if(length(rater_vars) > 0) {
 }
 ```
 
-### Agreement Cross-tabulation
+### Rater Cross-tabulation
 
 ```{r}
-# Cross-tabulate raters for agreement assessment
+# Cross-tabulate two raters
 if(length(rater_vars) >= 2) {
   crosstable(
     data = histopathology,
@@ -484,20 +485,23 @@ Above `sampleThreshold` rows (default `10000`), the analysis draws a random
 subsample of `sampleSize` rows (default `5000`) and works on that. This matters
 more here than for most statistics: a random subset can only reveal the outliers
 it happens to *contain*, so the reported count is a **lower bound**, not a
-complete list. On a 12,000-row dataset with four planted gross outliers, only the
-one that fell in the subsample could be found.
+complete list.
 
 The analysis says so in its own panel, reports the original N alongside the
 subsample, and names the proportion retained. If you are screening for individual
 erroneous values to verify against source records — rather than looking for a
 systematic pattern — raise `sampleThreshold` above your row count so the whole
-dataset is analysed:
+dataset is analyzed:
 
 ```{r outlier-full-dataset, eval=FALSE}
+# A 12,000-row example built by resampling the bundled data
+set.seed(1)
+big_cohort <- histopathology[sample(nrow(histopathology), 12000, replace = TRUE), ]
+
 outlierdetection(
   data            = big_cohort,
   vars            = c("Age", "MeasurementA"),
-  sampleThreshold = 100000    # above nrow(big_cohort): analyse every row
+  sampleThreshold = 100000    # above nrow(big_cohort): analyze every row
 )
 ```
 
@@ -551,12 +555,14 @@ kable(extreme_values,
       caption = "Extreme Value Counts by Variable")
 ```
 
-## Phase 7: Diagnostic Test Validation
+## Phase 7: Diagnostic Test Columns
 
-### Test Performance Analysis
+### Test Result Cross-tabulation
+
+A cross table shows how a new test and the reference standard were recorded against each other. Sensitivity, specificity, and related measures are provided by the separate meddecide module.
 
 ```{r}
-# Analyze diagnostic test performance if available
+# Cross-tabulate the test columns if available
 test_vars <- histopathology %>%
   select(contains("Test"), contains("Standard")) %>%
   names()
@@ -663,7 +669,7 @@ kable(recommendations,
 if(any(missing_summary$Missing_Count > 0)) {
   # Create missing data profile
   missing_profile <- histopathology %>%
-    summarise_all(~ifelse(is.na(.), "Missing", "Present")) %>%
+    mutate_all(~ifelse(is.na(.), "Missing", "Present")) %>%
     pivot_longer(everything(), names_to = "Variable", values_to = "Status") %>%
     count(Variable, Status) %>%
     pivot_wider(names_from = Status, values_from = n, values_fill = 0) %>%
@@ -679,19 +685,22 @@ if(any(missing_summary$Missing_Count > 0)) {
 }
 ```
 
-### Benford's Law Compliance Summary
+### Benford's Law Assessment Summary
 
 ```{r}
-# Summary of Benford's law results
+# Collect the Assessment row from the three Benford analyses run in Phase 4
+benford_assessment <- function(res) {
+  s <- res$summary$asDF
+  s$value[s$statistic == "Assessment"]
+}
+
 benford_summary <- data.frame(
-  Variable = c("MeasurementA", "MeasurementB", "OverallTime"),
-  Expected_Pattern = "Natural logarithmic distribution",
+  Variable = c("FinancialAmount", "ExpenseAmount", "OverallTime"),
   Assessment = c(
-    "Evaluate first digit distribution",
-    "Evaluate first digit distribution", 
-    "Evaluate first digit distribution"
-  ),
-  Recommendation = "Review any significant deviations from expected pattern"
+    benford_assessment(benford_financial),
+    benford_assessment(benford_expense),
+    benford_assessment(benford_time)
+  )
 )
 
 kable(benford_summary,
@@ -717,8 +726,8 @@ This comprehensive data quality assessment provides:
 1. **Completeness Evaluation**: Systematic missing data analysis
 2. **Consistency Checks**: Logical relationship validation
 3. **Accuracy Assessment**: Statistical distribution analysis and outlier detection
-4. **Fraud Detection**: Benford's law analysis for data integrity
-5. **Reliability Testing**: Inter-rater agreement evaluation
+4. **Leading-Digit Screening**: Benford's law analysis, where the variable is suitable for it
+5. **Rater Comparison**: Descriptive cross-tabulation of rater scores
 
 Regular data quality assessment using these techniques ensures reliable and trustworthy clinical research results.
 

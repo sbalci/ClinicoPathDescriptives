@@ -1,6 +1,6 @@
 ---
 title: "Vignette: Creating an Age Pyramid with ClinicoPathDescriptives"
-author: "Analysis by Gemini"
+author: "ClinicoPath Development Team"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
@@ -63,9 +63,9 @@ print(results1$plot)
 
 ## Example 2: Customizing Colors
 
-Bar colours are chosen with `color_palette`, which accepts `"standard"` (the
-default), `"colorblind"`, `"grayscale"` or `"custom"`. The `female_color` and
-`male_color` parameters are only honoured when `color_palette = "custom"`:
+Bar colors are chosen with `color_palette`, which accepts `"standard"` (the
+default), `"jamovi"`, `"colorblind"`, `"grayscale"` or `"custom"`. The `female_color` and
+`male_color` parameters are only honored when `color_palette = "custom"`:
 
 ```{r}
 # Age pyramid with custom colors
@@ -134,15 +134,16 @@ print(clinical_results$plot)
 
 ## Color Options
 
-`color_palette` selects the colour scheme:
+`color_palette` selects the color scheme:
 
 - `"standard"` (default) - the built-in pink/blue pair
-- `"colorblind"` - a colour-vision-deficiency safe pair
-- `"grayscale"` - print-friendly greys
+- `"jamovi"` - follows the palette set in jamovi's global plot settings
+- `"colorblind"` - a color-vision-deficiency safe pair
+- `"grayscale"` - print-friendly grays
 - `"custom"` - use `female_color` and `male_color`
 
 When `color_palette = "custom"`, `female_color` (default `"#E91E63"`) and
-`male_color` (default `"#2196F3"`) accept any string R recognises as a colour:
+`male_color` (default `"#2196F3"`) accept any string R recognizes as a color:
 
 - **Hex codes**: `"#FF5733"`, `"#3498DB"`
 - **Named colors**: `"red"`, `"blue"`, `"darkgreen"`
@@ -188,7 +189,7 @@ assigned:
   numbers of single years. This is the WHO/UN and demographic convention, and
   it is what the presets above assume.
 - `"right"` gives right-closed bands `(lower, upper]`, reproducing the
-  behaviour of releases before 1.0.52. Note that this makes the lowest band one
+  behavior of releases before 1.0.52. Note that this makes the lowest band one
   year wider than the others, which inflates the youngest bar of the pyramid.
 
 Leave this at `"left"` unless you are reproducing an older analysis.

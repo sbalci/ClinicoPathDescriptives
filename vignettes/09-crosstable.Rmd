@@ -1,6 +1,6 @@
 ---
 title: "Vignette: Generating a Publication-Ready 'Table 1' with crosstable"
-author: "Analysis by Gemini"
+author: "ClinicoPath Development Team"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
@@ -65,6 +65,8 @@ results <- crosstable(
 htmltools::HTML(results$tablestyle4$content)
 
 ```
+
+In the NEJM, Lancet and Hmisc styles a continuous variable shows the lower quartile, the median and the upper quartile, with decimals chosen from the scale of the variable. A categorical variable shows the proportion to three decimals followed by the count over the group total (for example `0.452 42/93`). A one-line legend under the table states this.
 
 
 

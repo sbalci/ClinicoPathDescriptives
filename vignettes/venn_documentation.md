@@ -1,40 +1,87 @@
-# Venn Diagram Analysis Documentation
+# Venn Diagram Documentation
 
-This document provides a comprehensive overview of the Venn Diagram Analysis module, detailing its features, user interface elements, and the underlying R functions.
+This note summarizes **Venn Diagram** (`venn`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `venn()` from R.
+
+**Menu:** Exploration > ClinicoPath Descriptive Plots > Venn Diagram
 
 ## Feature Summary
 
-The Venn Diagram Analysis module generates Venn diagrams and Upset plots to visualize overlaps and intersections between categorical variables. It allows users to define a "true" level for each variable, converting them into logical (boolean) values for analysis. The module supports up to four variables for Venn diagrams and provides advanced customization options for Upset plots using `ComplexUpset`.
+Visualizes set overlaps across two to seven categorical variables using classic and advanced Venn diagrams and UpSet plots (UpSetR and ComplexUpset). Reports per-set positive counts, inclusive and exclusive intersection tables, case-level membership patterns, and optional saved membership group assignments.
 
-The module's features can be broadly categorized as follows:
+## Options
 
-*   **Overlap Visualization:** Generates Venn diagrams for up to four variables and Upset plots for visualizing set intersections.
-*   **Data Transformation:** Converts categorical variables into logical indicators based on a user-defined "true" level.
-*   **Upset Plot Customization:** Offers a choice between `UpSetR` (classic) and `ComplexUpset` (advanced) for Upset plots, with options for sorting, minimum intersection size, and statistical annotations.
-*   **Summary Statistics:** Provides a table summarizing the counts and percentages of the "true" level for each selected variable.
+| Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
+| :--- | :--- | :--- | :--- | :--- |
+| `var1` | Variable 1 (required) | Variable | - | permitted: factor |
+| `var1true` | True level | Level | - | a level of `var1` |
+| `var2` | Variable 2 (required) | Variable | - | permitted: factor |
+| `var2true` | True level | Level | - | a level of `var2` |
+| `var3` | Variable 3 (optional) | Variable | - | permitted: factor |
+| `var3true` | True level | Level | - | a level of `var3` |
+| `var4` | Variable 4 (optional) | Variable | - | permitted: factor |
+| `var4true` | True level | Level | - | a level of `var4` |
+| `var5` | Variable 5 (optional) | Variable | - | permitted: factor |
+| `var5true` | True level | Level | - | a level of `var5` |
+| `var6` | Variable 6 (optional) | Variable | - | permitted: factor |
+| `var6true` | True level | Level | - | a level of `var6` |
+| `var7` | Variable 7 (optional) | Variable | - | permitted: factor |
+| `var7true` | True level | Level | - | a level of `var7` |
+| `show_upsetR` | Classic UpSet plot | Bool | `FALSE` |  |
+| `show_complexUpset` | Annotated UpSet plot | Bool | `FALSE` |  |
+| `show_ggvenn` | Classic Venn diagram | Bool | `TRUE` |  |
+| `show_ggVennDiagram` | Advanced Venn diagram | Bool | `FALSE` |  |
+| `sortBy` | Sort intersections by | List | `"freq"` | `freq` = Frequency; `degree` = Degree; `none` = None |
+| `minSize` | Minimum intersection size | Integer | `0` | at least 0 |
+| `showAnnotations` | Intersection labels (classic counts, annotated percentages) | Bool | `FALSE` |  |
+| `explanatory` | All explanatory panels | Bool | `FALSE` |  |
+| `aboutAnalysis` | About this analysis | Bool | `FALSE` |  |
+| `clinicalSummary` | Clinical summary | Bool | `FALSE` |  |
+| `reportSentences` | Report sentences | Bool | `FALSE` |  |
+| `assumptions` | Assumptions | Bool | `FALSE` |  |
+| `shapeType` | Venn diagram shape | List | `"auto"` | `auto` = Automatic; `circle` = Circle; `ellipse` = Ellipse; `polygon` = Polygon; `triangle` = Triangle |
+| `regionLabels` | Region labels | List | `"count"` | `count` = Count; `percent` = Percent; `both` = Both count and percent; `none` = None |
+| `labelGeometry` | Label style | List | `"label"` | `label` = Label (with background); `text` = Text (no background) |
+| `labelPrecisionDigits` | Percentage decimal places | Integer | `1` | 0 to 3 |
+| `setNameSize` | Set name size | Number | `5` | 1 to 20 |
+| `labelSize` | Region label size | Number | `4` | 1 to 20 |
+| `edgeSize` | Edge line width | Number | `1` | 0.1 to 5 |
+| `edgeColor` | Edge color | String | `"black"` |  |
+| `edgeLineType` | Edge line type | List | `"solid"` | `solid` = Solid; `dashed` = Dashed; `dotted` = Dotted; `dotdash` = Dot-dash; `longdash` = Long dash; `twodash` = Two dash |
+| `edgeAlpha` | Edge transparency | Number | `1` | 0 to 1 |
+| `fillAlpha` | Fill transparency | Number | `0.5` | 0 to 1 |
+| `showSetLabels` | Set names | Bool | `TRUE` |  |
+| `setLabelColor` | Set label color | String | `"black"` |  |
+| `fillColorMapping` | Fill color mapping | Bool | `TRUE` |  |
+| `colorPalette` | Color palette | List | `"default"` | `default` = Default; `Blues` = Blues (Sequential); `Greens` = Greens (Sequential); `OrRd` = Orange-Red (Sequential); `YlGnBu` = Yellow-Green-Blue (Sequential); `PuBu` = Purple-Blue (Sequential); `YlOrRd` = Yellow-Orange-Red (Sequential); `viridis` = Viridis (Perceptually Uniform); `plasma` = Plasma (Perceptually Uniform); `magma` = Magma (Perceptually Uniform); `inferno` = Inferno (Perceptually Uniform); `cividis` = Cividis (Colorblind-Safe) |
+| `showSetCalculations` | Set calculations | Bool | `FALSE` |  |
+| `calculateOverlap` | Overlap calculations | Bool | `FALSE` |  |
+| `calculateDiscern` | Unique member calculations | Bool | `FALSE` |  |
+| `calculateUnite` | Union calculations | Bool | `FALSE` |  |
+| `showMembershipTable` | Membership table | Bool | `FALSE` |  |
+| `membershipGroups` | Add membership groups to data | Output | - | adds a column to the dataset (jamovi only) |
+| `showGlossary` | Statistical glossary | Bool | `FALSE` |  |
 
-## Feature Details
+`Level` options cannot have a default, so they are required arguments in R; pass `NULL` for one that does not apply.
 
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
+## Results
 
-| Feature                          | YAML Argument (`.a.yaml`)      | UI Label                               | Results Section (`.r.yaml`)         | R Function (`.b.R`)                  |
-| -------------------------------- | ------------------------------ | -------------------------------------- | ----------------------------------- | ------------------------------------ |
-| **Overlap Visualization**        |                                |                                        |                                     |                                      |
-| Variable 1 (Required)            | `var1`                         | Variable 1 (Required)                  | `plot`, `plot2`, `summary`          | `.run`, `.plot`, `.plot2`            |
-| Select True Level (Var1)         | `var1true`                     | Select True Level                      | `plot`, `plot2`, `summary`          | `.run`                               |
-| Variable 2 (Required)            | `var2`                         | Variable 2 (Required)                  | `plot`, `plot2`, `summary`          | `.run`, `.plot`, `.plot2`            |
-| Select True Level (Var2)         | `var2true`                     | Select True Level                      | `plot`, `plot2`, `summary`          | `.run`                               |
-| Variable 3 (Optional)            | `var3`                         | Variable 3 (Optional)                  | `plot`, `plot2`, `summary`          | `.run`, `.plot`, `.plot2`            |
-| Select True Level (Var3)         | `var3true`                     | Select True Level                      | `plot`, `plot2`, `summary`          | `.run`                               |
-| Variable 4 (Optional)            | `var4`                         | Variable 4 (Optional)                  | `plot`, `plot2`, `summary`          | `.run`, `.plot`, `.plot2`            |
-| Select True Level (Var4)         | `var4true`                     | Select True Level                      | `plot`, `plot2`, `summary`          | `.run`                               |
-| **Upset Plot Customization**     |                                |                                        |                                     |                                      |
-| Show UpSetR Plot                 | `show_upsetR`                  | Show UpSetR Plot                       | `plotUpsetR`                        | `.plotUpsetR`                        |
-| Show ComplexUpset Plot           | `show_complexUpset`            | Show ComplexUpset Plot                 | `plotComplexUpset`                  | `.plotComplexUpset`                  |
-| Show ggvenn Plot                 | `show_ggvenn`                  | Show ggvenn Plot                       | `plotGgvenn`                        | `.plotGgvenn`                        |
-| Show ggVennDiagram Plot          | `show_ggVennDiagram`           | Show ggVennDiagram Plot                | `plotGgVennDiagram`                 | `.plotGgVennDiagram`                 |
-| Sort Intersections By            | `sortBy`                       | Sort Intersections By                  | `plotUpsetR`, `plotComplexUpset`    | `.plotUpsetR`, `.plotComplexUpset`   |
-| Minimum Intersection Size        | `minSize`                      | Minimum Intersection Size              | `plotUpsetR`, `plotComplexUpset`    | `.plotUpsetR`, `.plotComplexUpset`   |
-| Show Statistical Annotations     | `showAnnotations`              | Show Statistical Annotations           | `plotUpsetR`, `plotComplexUpset`    | `.plotUpsetR`, `.plotComplexUpset`   |
-| **Summary Statistics**           |                                |                                        |                                     |                                      |
-| Summary of True Counts Table     | `summary`                      | Summary of True Counts                 | `summary`                           | `.run`                               |
+| Result (`.r.yaml`) | Title | Type | Shown when |
+| :--- | :--- | :--- | :--- |
+| `welcome` | Welcome | Html | Always |
+| `summary` | Summary of True Counts | Table | Always |
+| `plotGgvenn` | Classic Venn Diagram | Image | `(show_ggvenn)` |
+| `plotGgVennDiagram` | Advanced Venn Diagram | Image | `(show_ggVennDiagram)` |
+| `plotUpsetR` | Classic UpSet Plot | Image | `(show_upsetR)` |
+| `plotComplexUpset` | Annotated UpSet Plot | Image | `(show_complexUpset)` |
+| `aboutAnalysis` | About This Analysis | Html | `(aboutAnalysis \|\| explanatory)` |
+| `clinicalSummary` | Clinical Summary | Html | `(clinicalSummary \|\| explanatory)` |
+| `reportSentences` | Copy-Ready Clinical Summary | Html | `(reportSentences \|\| explanatory)` |
+| `assumptions` | Interpretation Guide & Assumptions | Html | `(assumptions \|\| explanatory)` |
+| `setCalculations` | Set Calculations | Html | `(showSetCalculations)` |
+| `membershipTable` | Membership Table | Table | `(showMembershipTable)` |
+| `membershipGroups` | Add Membership Groups to Data | Output | Always |
+| `glossary` | Statistical Glossary | Html | `(showGlossary)` |
+
+"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
+
+Errors, warnings, and notes are shown as notices at the top of the results.

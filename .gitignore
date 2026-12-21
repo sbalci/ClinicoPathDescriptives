@@ -46,3 +46,6 @@ backups/
 tests/testthat/_problems/
 tests/testthat/testthat-problems.rds
 .claude/settings.local.json
+
+# graphics-device droppings from tests and scripts - never commit
+Rplots.pdf

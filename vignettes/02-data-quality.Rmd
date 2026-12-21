@@ -107,7 +107,7 @@ for(var in categorical_vars) {
 }
 ```
 
-## Phase 3: Quality Assessment with ClinicoPath Functions
+## Phase 3: Quality Assessment with ClinicoPathDescriptives Functions
 
 ### Cross-tabulation Analysis
 
@@ -115,7 +115,7 @@ for(var in categorical_vars) {
 # Example of proper crosstable usage
 crosstable(
   data = histopathology,
-  vars = c("Grade", "TStage"),
+  vars = c("Grade_Level", "LVI"),
   group = "Group"
 )
 ```
@@ -124,7 +124,8 @@ crosstable(
 
 ```{r}
 # Example of proper summarydata usage.
-# summarydata() takes only: vars, distr, decimal_places, outliers, report_sentences.
+# summarydata() takes: vars, distr, decimal_places, outliers, report_sentences,
+# show_guidance.
 summarydata(
   data = histopathology,
   vars = c("Age", "OverallTime"),
@@ -150,8 +151,8 @@ reportcat(
 ### Benford's Law Analysis
 
 ```{r eval=FALSE}
-# Fraud detection using Benford's law
-# Create a dataset suitable for Benford analysis
+# Leading-digit screening with Benford's law.
+# The variable must be positive and span at least two orders of magnitude.
 set.seed(123)
 benford_data <- data.frame(
   financial_amounts = round(rlnorm(300, 8, 2))
@@ -164,18 +165,14 @@ benford(
 )
 ```
 
+A departure from Benford's law is a screening signal that the values deserve a
+closer look (rounding, unit changes, thresholds, mixed sources). It is never
+evidence of fraud on its own.
+
 ### Agreement Analysis
 
-> **Not in this module.** `agreement()` is provided by the **meddecide** module, not by
-> ClinicoPathDescriptives. The chunk below is reference-only and is not evaluated.
-
-```{r eval=FALSE}
-# Requires the meddecide module to be installed
-# meddecide::agreement(
-#   data = histopathology,
-#   vars = c("Rater 1", "Rater 2")
-# )
-```
+Inter-rater agreement analyses are not part of ClinicoPathDescriptives; they are
+provided by the **meddecide** module.
 
 ## Best Practices Summary
 
@@ -185,13 +182,12 @@ benford(
 2. **Consistency**: Verify logical relationships between variables
 3. **Accuracy**: Assess distribution normality and outliers
 4. **Validity**: Confirm data formats and ranges
-5. **Reliability**: Test inter-rater agreement when applicable
+5. **Reliability**: Test inter-rater agreement when applicable (meddecide module)
 
-### Quality Thresholds
+### Quality Thresholds (Rules of Thumb)
 
 - **Missing Data**: < 5% excellent, 5-10% good, 10-20% acceptable
-- **Agreement**: κ > 0.8 excellent, 0.6-0.8 good, 0.4-0.6 moderate
-- **Benford Compliance**: Chi-square p > 0.05 suggests natural data
+- **Benford screening**: "No departure detected" means the digits are compatible with Benford's law; it does not prove the data are genuine. "Departure detected" is a reason to check the data source, not a finding of fraud
 
 ## Conclusion
 

@@ -1,6 +1,6 @@
 ---
 title: "Vignette: Generating a 'Table 1' with ClinicoPathDescriptives"
-author: "Analysis by Gemini"
+author: "ClinicoPath Development Team"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
@@ -50,13 +50,14 @@ results <- tableone(
     data = histopathology,
     vars = vars(Age, Sex, Grade, LVI), # From dplyr
     # Or: vars = c("Age", "Sex", "Grade", "LVI"),
-    sty = "t2",  # t1 = tableone (default), t2 = gtsummary, t3 = arsenal, t4 = janitor
+    sty = "t2",  # t1 Standard medical format (default) | t2 Publication-ready descriptives |
+                 # t3 Comprehensive descriptive table | t4 Simple frequency tables
     excl = FALSE # Do not exclude NAs for this example to show how they are handled
 )
 # tableone() accepts: vars, sty ("t1"-"t4"), excl, nonnormal, showSummary, showAbout, showReportSentence.
 
 # To render in a Quarto/R Markdown document for HTML output:
-# The object 'results$tablestyle2' (for gtsummary) contains HTML.
+# The object 'results$tablestyle2' (style t2) contains HTML.
 # If results$tablestyle2 is a pre-rendered HTML string or kable object:
 # htmltools::HTML(results$tablestyle2$content) # or just results$tablestyle2 if it's already raw HTML
 # In an interactive RStudio session, it might print directly to the Viewer.

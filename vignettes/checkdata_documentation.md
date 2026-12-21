@@ -1,37 +1,50 @@
-# Data Quality Assessment Analysis Documentation
+# Single Variable Quality Check Documentation
 
-This document provides a comprehensive overview of the Data Quality Assessment module, detailing its features, user interface elements, and the underlying R functions.
+This note summarizes **Single Variable Quality Check** (`checkdata`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `checkdata()` from R.
+
+**Menu:** Exploration > ClinicoPath Data Quality > Single Variable Quality Check
 
 ## Feature Summary
 
-The Data Quality Assessment module is a powerful tool for evaluating the quality of a single variable within a dataset. It provides insights into data completeness, identifies potential outliers, analyzes data distribution, detects duplicate values, and uncovers underlying data patterns. This module is crucial for ensuring data integrity and reliability in clinical research.
+Screens a single variable for data-quality problems before it is used in analysis: completeness and the shape of its missingness, consensus outlier detection (requires at least 4 complete values; at n = 10 or more a point is flagged only when at least 2 capable methods agree; below n = 10, or when fewer than 2 capable methods remain because Z-score |z| > 3 is unreachable below n = 11 and MAD is zero, single-method flags are shown, labeled informative-only and excluded from the grade; the MAD-based method is unavailable when the MAD is zero), distribution summaries, duplicate or repeated values, and optional plausibility checks for common clinical measurements (age, weight, height, hemoglobin, creatinine). Reports a heuristic letter grade with a transparent component-by-component penalty breakdown. The grade uses rule-of-thumb thresholds and is not an externally validated quality metric; treat it as a screening aid, not a verdict.
 
-The module's features can be broadly categorized as follows:
+Dataset weights are not applied; each row counts once.
 
-*   **Completeness Analysis:** Quantifies missing values and provides an interpretation of data completeness.
-*   **Outlier Detection:** Identifies potential outliers using statistical methods (e.g., Z-score) and assesses their severity.
-*   **Distribution Analysis:** Provides descriptive statistics (mean, median, SD, skewness, etc.) and interprets the shape and variability of the data.
-*   **Duplicate Value Identification:** Lists and counts duplicate entries, indicating potential data entry errors or data redundancy.
-*   **Pattern Analysis:** Explores patterns in missing data, categorical data quality, and clinical validity, offering recommendations for improvement.
-*   **Overall Quality Grading:** Assigns a comprehensive quality grade (A, B, C, D) with detailed recommendations for data improvement.
+## Options
 
-## Feature Details
+| Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
+| :--- | :--- | :--- | :--- | :--- |
+| `var` | Variable to Check | Variable | - |  |
+| `showOutliers` | Outlier analysis | Bool | `TRUE` |  |
+| `showDistribution` | Distribution analysis | Bool | `FALSE` |  |
+| `showDuplicates` | Duplicate analysis | Bool | `FALSE` |  |
+| `showPatterns` | Data patterns | Bool | `FALSE` |  |
+| `rareCategoryThreshold` | Rare category threshold (%) | Number | `5` | 0.1 to 20 |
+| `clinicalValidation` | Clinical plausibility checks | Bool | `TRUE` |  |
+| `outlierTransform` | Outlier-detection transformation | List | `"none"` | `none` = None (use raw data); `log` = Log transform (for right-skewed); `sqrt` = Square root transform |
+| `mcarTest` | MCAR testability explanation | Bool | `FALSE` |  |
+| `cvMinMean` | Minimum mean for CV calculation | Number | `0.01` | 0 to 10 |
+| `showSummary` | Natural-language summary | Bool | `FALSE` |  |
+| `showAbout` | About this analysis | Bool | `FALSE` |  |
+| `showCaveats` | Caveats & assumptions | Bool | `FALSE` |  |
 
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
+## Results
 
-| Feature                          | YAML Argument (`.a.yaml`)      | UI Label                               | Results Section (`.r.yaml`)         | R Function (`.b.R`)                  |
-| -------------------------------- | ------------------------------ | -------------------------------------- | ----------------------------------- | ------------------------------------ |
-| **Input**                        |                                |                                        |                                     |                                      |
-| Variable to Check                | `var`                          | Variable to Check                      | `qualityText`, `missingVals`, `outliers`, `distribution`, `duplicates`, `patterns` | `.run`, `.validateData`              |
-| **Analysis Options**             |                                |                                        |                                     |                                      |
-| Show Outlier Analysis            | `showOutliers`                 | Show Outlier Analysis                  | `outliers`                          | `.run`, `.advancedOutlierDetection`  |
-| Show Distribution Analysis       | `showDistribution`             | Show Distribution Analysis             | `distribution`                      | `.run`                               |
-| Show Duplicate Analysis          | `showDuplicates`               | Show Duplicate Analysis                | `duplicates`                        | `.run`                               |
-| Show Data Patterns               | `showPatterns`                 | Show Data Patterns                     | `patterns`                          | `.run`, `.analyzeMissingPatterns`, `.analyzeCategoricalQuality`, `.clinicalContextValidation` |
-| **Results Sections**             |                                |                                        |                                     |                                      |
-| Quality Assessment Summary       | (N/A)                          | (N/A)                                  | `qualityText`                       | `.run`                               |
-| Missing Data Analysis            | (N/A)                          | (N/A)                                  | `missingVals`                       | `.run`                               |
-| Outlier Detection                | (N/A)                          | (N/A)                                  | `outliers`                          | `.run`                               |
-| Distribution Analysis            | (N/A)                          | (N/A)                                  | `distribution`                      | `.run`                               |
-| Duplicate Values                 | (N/A)                          | (N/A)                                  | `duplicates`                        | `.run`                               |
-| Data Patterns                    | (N/A)                          | (N/A)                                  | `patterns`                          | `.run`                               |
+| Result (`.r.yaml`) | Title | Type | Shown when |
+| :--- | :--- | :--- | :--- |
+| `todo` | Getting Started | Html | Always |
+| `qualityText` | Quality Assessment Summary | Preformatted | Always |
+| `missingVals` | Missing Data Analysis | Table | Always |
+| `noOutliers` | Outlier Detection (Consensus: >=2 methods) | Html | `(showOutliers)` |
+| `outliers` | Outlier Detection (Consensus: >=2 methods) | Table | `(showOutliers)` |
+| `outlierMethodSummary` | Outlier Detection Method Summary (Heuristic) | Table | `(showOutliers)` |
+| `distribution` | Distribution Analysis | Table | `(showDistribution)` |
+| `duplicates` | Duplicate Values | Table | `(showDuplicates)` |
+| `patterns` | Data Patterns | Table | `(showPatterns)` |
+| `naturalSummary` | Natural-Language Summary | Html | `(showSummary)` |
+| `aboutAnalysis` | About This Analysis | Html | `(showAbout)` |
+| `caveatsAssumptions` | Caveats & Assumptions | Html | `(showCaveats)` |
+
+"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
+
+Errors, warnings, and notes are shown as notices at the top of the results.

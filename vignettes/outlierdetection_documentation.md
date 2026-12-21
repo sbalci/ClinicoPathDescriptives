@@ -1,30 +1,53 @@
-# Advanced Outlier Detection Analysis Documentation
+# Outlier Detection Documentation
 
-This document provides a comprehensive overview of the Advanced Outlier Detection module, detailing its features, user interface elements, and the underlying R functions.
+This note summarizes **Outlier Detection** (`outlierdetection`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `outlierdetection()` from R.
+
+**Menu:** Exploration > ClinicoPath Data Quality > Outlier Detection
 
 ## Feature Summary
 
-This module performs advanced outlier detection using multiple statistical methods from the `easystats performance` package. It offers comprehensive outlier detection through univariate methods (Z-scores, IQR, confidence intervals), multivariate methods (Mahalanobis distance, MCD, OPTICS, LOF), and composite scoring across multiple algorithms. This tool is ideal for clinical research data quality control and preprocessing, complementing existing data quality assessment modules with state-of-the-art outlier detection capabilities.
+Screen continuous variables for univariate, multivariate, and composite outliers using standard and robust Z-scores (MAD), IQR fences, interval cut-offs (ETI and HDI), classical and robust Mahalanobis distance (OGK), minimum covariance determinant (MCD), invariant coordinate selection (ICS), OPTICS, and local outlier factor (LOF). Combines methods through composite voting and reports flagged observations, diagnostic plots, and row-aligned exclusion flags or scores.
 
-## Feature Details
+Dataset weights are not applied; each row counts once.
 
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
+## Options
 
-| Feature                          | YAML Argument (`.a.yaml`)      | UI Label                               | Results Section (`.r.yaml`)         | R Function (`.b.R`)                  |
-| -------------------------------- | ------------------------------ | -------------------------------------- | ----------------------------------- | ------------------------------------ |
-| **Variable Selection**           |                                |                                        |                                     |                                      |
-| Variables for Analysis           | `vars`                         | Variables for Analysis                 | `plot`, `outlier_table`, `method_comparison`, `exclusion_summary`, `interpretation` | `.run`, `.perform_outlier_detection` |
-| **Detection Method Configuration**|                                |                                        |                                     |                                      |
-| Detection Method Category        | `method_category`              | Detection Method Category              | `plot`, `outlier_table`, `method_comparison`, `exclusion_summary`, `interpretation` | `.run`, `.perform_outlier_detection`, `.get_method_description` |
-| Univariate Methods               | `univariate_methods`           | Univariate Methods                     | `plot`, `outlier_table`, `method_comparison`, `exclusion_summary`, `interpretation` | `.run`, `.perform_outlier_detection`, `.get_univariate_threshold`, `.get_method_description` |
-| Multivariate Methods             | `multivariate_methods`         | Multivariate Methods                   | `plot`, `outlier_table`, `method_comparison`, `exclusion_summary`, `interpretation` | `.run`, `.perform_outlier_detection`, `.get_method_description` |
-| Composite Score Threshold        | `composite_threshold`          | Composite Score Threshold              | `plot`, `outlier_table`, `method_comparison`, `exclusion_summary`, `interpretation` | `.run`, `.perform_outlier_detection` |
-| Z-Score Threshold                | `zscore_threshold`             | Z-Score Threshold                      | `plot`, `outlier_table`, `method_comparison`, `exclusion_summary`, `interpretation` | `.run`, `.get_univariate_threshold`  |
-| IQR Multiplier                   | `iqr_multiplier`               | IQR Multiplier                         | `plot`, `outlier_table`, `method_comparison`, `exclusion_summary`, `interpretation` | `.run`, `.get_univariate_threshold`  |
-| Confidence Level for Intervals   | `confidence_level`             | Confidence Level for Intervals         | `plot`, `outlier_table`, `method_comparison`, `exclusion_summary`, `interpretation` | `.run`, `.get_univariate_threshold`  |
-| **Output Options**               |                                |                                        |                                     |                                      |
-| Show Outlier Summary Table       | `show_outlier_table`           | Show Outlier Summary Table             | `outlier_table`                     | `.generate_outlier_table`            |
-| Show Method Comparison           | `show_method_comparison`       | Show Method Comparison                 | `method_comparison`                 | `.generate_method_comparison`        |
-| Show Exclusion Recommendations   | `show_exclusion_summary`       | Show Exclusion Recommendations         | `exclusion_summary`                 | `.generate_exclusion_summary`        |
-| Show Outlier Visualization       | `show_visualization`           | Show Outlier Visualization             | `plot`                              | `.plot`                              |
-| Show Analysis Interpretation     | `show_interpretation`          | Show Analysis Interpretation           | `interpretation`                    | `.generate_interpretation_guide`     |
+| Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
+| :--- | :--- | :--- | :--- | :--- |
+| `vars` | Variables for Analysis | Variables | - | permitted: numeric |
+| `method_category` | Detection method category | List | `"composite"` | `univariate` = Univariate methods; `multivariate` = Multivariate methods; `composite` = Composite (multiple methods); `all` = All methods |
+| `univariate_methods` | Univariate method | List | `"zscore_robust"` | `zscore_robust` = Robust Z-score (MAD-based); `zscore` = Standard Z-score; `iqr` = Interquartile range (IQR); `eti` = Equal-tailed interval; `hdi` = Highest density interval |
+| `multivariate_methods` | Multivariate method | List | `"mahalanobis"` | `mahalanobis` = Mahalanobis distance; `mahalanobis_robust` = Robust Mahalanobis distance; `mcd` = Minimum covariance determinant (MCD); `optics` = OPTICS clustering; `lof` = Local outlier factor (LOF) |
+| `composite_threshold` | Composite score threshold | Number | `0.5` | 0.1 to 1.0 |
+| `zscore_threshold` | Z-score threshold | Number | `3.29` | 1.0 to 5.0 |
+| `iqr_multiplier` | IQR multiplier | Number | `1.7` | 1.0 to 3.0 |
+| `confidence_level` | Confidence level for intervals | Number | `0.999` | 0.9 to 0.999 |
+| `show_outlier_table` | Outlier summary table | Bool | `TRUE` |  |
+| `show_method_comparison` | Method comparison | Bool | `FALSE` |  |
+| `show_exclusion_summary` | Exclusion recommendations | Bool | `FALSE` |  |
+| `show_visualization` | Outlier visualization | Bool | `FALSE` |  |
+| `show_interpretation` | Analysis interpretation | Bool | `FALSE` |  |
+| `sampleThreshold` | Subsample above (rows) | Integer | `10000` | 1000 to 1000000 |
+| `sampleSize` | Rows to analyze when subsampling | Integer | `5000` | 100 to 1000000 |
+| `seed` | Random seed | Integer | `123` | 1 to 2147483647 |
+| `save_outlier_flag` | Outlier flag | Output | - | adds a column to the dataset (jamovi only) |
+| `save_outlier_score` | Outlier score | Output | - | adds a column to the dataset (jamovi only) |
+
+## Results
+
+| Result (`.r.yaml`) | Title | Type | Shown when |
+| :--- | :--- | :--- | :--- |
+| `todo` | Instructions | Html | Always |
+| `plot` | Outlier Detection Plot | Image | `(show_visualization)` |
+| `outlier_summary` | Outlier Detection Summary | Html | `(show_outlier_table)` |
+| `outlier_table` | Outlier Detection Results | Table | `(show_outlier_table)` |
+| `method_comparison` | Method Comparison | Table | `(show_method_comparison)` |
+| `exclusion_summary` | Exclusion Summary | Table | `(show_exclusion_summary)` |
+| `exclusion_recommendations` | Exclusion Recommendations | Html | `(show_exclusion_summary)` |
+| `interpretation` | Analysis Interpretation | Html | `(show_interpretation)` |
+| `save_outlier_flag` | Outlier Flag | Output | Always |
+| `save_outlier_score` | Outlier Score | Output | Always |
+
+"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
+
+Errors, warnings, and notes are shown as notices at the top of the results.

@@ -6,7 +6,7 @@ jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-12-05'
+date: '2026-12-21'
 type: R
 description: >-
   Descriptive analysis and data quality functions from the ClinicoPath jamovi
@@ -65,8 +65,13 @@ analyses:
     menuTitle: Age Pyramid
     ribbon: analyses
     category: analyses
-    description: |
-      Generates an age pyramid from an age variable and a gender variable.
+    description: >
+      Draws an age pyramid from an age variable and a gender variable, and
+      tabulates the counts and percentages in each age band. Age bands can be
+      set by width, by custom break points or from presets (WHO, pediatric,
+      reproductive, geriatric, life course), and percentages can be taken within
+      each gender or of the whole cohort. Dataset weights are applied when
+      present.
   - title: Alluvial Diagrams
     name: alluvial
     ns: ClinicoPathDescriptives
@@ -106,16 +111,17 @@ analyses:
     menuSubgroup: ClinicoPath Comparisons
     menuTitle: Chi-Square Post-Hoc Tests
     description: >
-      Performs Chi-Square test and post-hoc pairwise comparisons. Post-hoc
-      pairwise comparisons are ONLY performed when the overall chi-square test
-      is significant (p < α). This enforces proper statistical workflow and
-      prevents data dredging. Selecting 'None' for post-hoc method DISABLES all
-      pairwise testing. If you want unadjusted pairwise comparisons, this
-      feature is not available (by design, as it would encourage inappropriate
-      multiple testing). The chi-square statistic, the pairwise p-values and
-      their adjustment are checked against base R (chisq.test, fisher.test,
-      p.adjust) in the package tests. Read the pairwise results together with
-      the effect sizes and the residuals, not from the p-values alone.
+      Tests the association between two categorical variables with a chi-square
+      or Fisher's exact test, then locates it with adjusted standardized
+      residuals and pairwise comparisons corrected for multiple testing
+      (Bonferroni, Holm or FDR). Pairwise comparisons are run only when the
+      overall test is significant, and unadjusted pairwise p-values are not
+      offered, because either would invite selective reporting. Choosing no
+      post-hoc method turns pairwise testing off. The chi-square statistic, the
+      pairwise p-values and their adjustment are checked against base R
+      (chisq.test, fisher.test, p.adjust) in the package tests. Read the
+      pairwise results together with the effect sizes and the residuals, not
+      from the p-values alone.
   - title: Cross Tables
     name: crosstable
     ns: ClinicoPathDescriptives
@@ -126,7 +132,7 @@ analyses:
     description: >
       Generate publication-ready cross tables comparing continuous and
       categorical variables across groups in six styles (Comprehensive
-      comparison, Clinical summary, Publication-ready, NEJM, Lancet, and hmisc)
+      comparison, Clinical summary, Publication-ready, NEJM, Lancet, and Hmisc)
       with style-appropriate hypothesis tests (chi-square, Fisher's exact,
       ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based F), optional
       multiple-testing correction in Publication-ready style (Bonferroni, Holm,
@@ -170,10 +176,10 @@ analyses:
     menuSubgroup: ClinicoPath Descriptives
     menuTitle: Summary of Categorical Variables
     description: >
-      Generates a detailed summary of categorical variables including counts,
-      percentages, and missing value information. The output is presented in
-      both textual and visual formats, making it easy to interpret the
-      distribution of your data.
+      Summarizes categorical variables with counts, percentages of valid and of
+      all cases, and missing-value information. Results are given as
+      plain-language sentences for each variable, a category frequency table and
+      a compact summary table. Dataset weights are applied when present.
   - title: Summary of Continuous Variables
     name: summarydata
     ns: ClinicoPathDescriptives
@@ -235,58 +241,62 @@ datasets:
       PNI.
     tags:
       - Table One
-      - Data Summary
       - Cross Tables
+      - Summary of Continuous Variables
+      - Summary of Categorical Variables
       - Alluvial Diagrams
-      - Venn Diagrams
+      - Venn Diagram
       - Age Pyramid
       - Variable Tree
-      - Categorical Variables Report
   - name: Table One
     path: tableone_test.omv
-    description: Example analysis for Table One function.
+    description: >-
+      Baseline characteristics of 150 patients shown in each of the four Table
+      One styles.
     tags:
       - Table One
-      - Data Summary
   - name: Age Pyramid
     path: agepyramid_test.omv
-    description: Example dataset for the Age Pyramid analysis.
+    description: Age distribution by sex drawn as a population pyramid.
     tags:
       - Age Pyramid
   - name: Benford Analysis
     path: benford_test.omv
-    description: Example dataset for the Benford Analysis analysis.
+    description: >-
+      Leading-digit distributions of positive-valued measurements compared with
+      Benford's Law.
     tags:
       - Benford Analysis
-  - name: Data Quality Check
+  - name: Single Variable Quality Check
     path: checkdata_test.omv
-    description: Example dataset for the Data Quality Check analysis.
+    description: Completeness, outliers and distribution checks for one variable at a time.
     tags:
-      - Data Quality Check
-  - name: Data Quality
+      - Single Variable Quality Check
+  - name: Multi-Variable Visual Quality
     path: dataquality_test.omv
-    description: Example dataset for the Data Quality analysis.
+    description: >-
+      Missing values, duplicates and variable types across several variables at
+      once.
     tags:
-      - Data Quality
-  - name: Categorical Variables Report
+      - Multi-Variable Visual Quality
+  - name: Summary of Categorical Variables
     path: reportcat_test.omv
-    description: Example dataset for the Categorical Variables Report analysis.
+    description: Counts and percentages for categorical variables, with missing values.
     tags:
-      - Categorical Variables Report
-  - name: Continuous Variables Summary
+      - Summary of Categorical Variables
+  - name: Summary of Continuous Variables
     path: summarydata_test.omv
-    description: Example dataset for the Continuous Variables Summary analysis.
+    description: Mean, median and spread of symmetric and skewed laboratory measurements.
     tags:
-      - Continuous Variables Summary
+      - Summary of Continuous Variables
   - name: Treatment Response
     path: treatmentResponse.omv
     description: >-
       Summarize response values and check their distribution and possible
       outliers.
     tags:
-      - Treatment Response
-      - Continuous Variables Summary
-      - Data Quality Check
+      - Summary of Continuous Variables
+      - Single Variable Quality Check
 usesNative: true
 minApp: 2.7.27
 menuIcons:

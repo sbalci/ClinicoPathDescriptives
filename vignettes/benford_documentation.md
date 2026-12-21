@@ -1,28 +1,39 @@
-# Benford's Law Analysis Documentation
+# Benford Analysis Documentation
 
-This document provides a comprehensive overview of the Benford's Law Analysis module, detailing its features, user interface elements, and the underlying R functions.
+This note summarizes **Benford Analysis** (`benford`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `benford()` from R.
+
+**Menu:** Exploration > ClinicoPath Data Quality > Benford Analysis
 
 ## Feature Summary
 
-The Benford's Law Analysis module is a tool for forensic accounting, auditing, and fraud detection. It tests whether the distribution of the first digits of a numeric variable conforms to Benford's Law, which can indicate data manipulation or anomalies. The module provides the Benford's Law distribution, identifies potential suspects, and visualizes the observed vs. expected digit frequencies.
+Compares the leading digits of a positive numeric variable against Benford's Law, using a chi-square goodness-of-fit test, the Mantissa Arc Test and Nigrini's MAD conformity classification. The assessment requires a span of at least two orders of magnitude, at least 100 observations and an expected count of at least one in every digit bin. With sparse bins the approximate chi-square p-value is descriptive only. MAD labels inform the assessment only when their cut-offs exceed sampling noise. A departure does not identify a cause.
 
-The module's features can be broadly categorized as follows:
+A departure is a screening signal and is not evidence of fraud. The analysis stops when the variable contains zeros or negative values or has fewer than 30 valid observations. Leading-digit statistics are computed directly in the module; `benford.analysis` is used only to draw the diagnostic plot.
 
-*   **Benford's Law Conformance Test:** Compares the observed first digit distribution of a numeric variable against Benford's Law.
-*   **Suspect Identification:** Highlights data points that significantly deviate from the expected Benford distribution, indicating potential anomalies.
-*   **Statistical Output:** Presents the Benford's Law distribution and statistical summaries.
-*   **Visualizations:** Generates a plot comparing observed and expected first digit frequencies.
+Dataset weights are not applied; each row counts once.
 
-## Feature Details
+## Options
 
-The following table provides a detailed mapping of the module's features, from the user interface to the underlying R functions.
+| Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
+| :--- | :--- | :--- | :--- | :--- |
+| `var` | Variable | Variable | - | permitted: numeric |
+| `digits` | Number of digits | Integer | `2` | 1 to 3 |
 
-| Feature                          | YAML Argument (`.a.yaml`)      | UI Label                               | Results Section (`.r.yaml`)         | R Function (`.b.R`)                  |
-| -------------------------------- | ------------------------------ | -------------------------------------- | ----------------------------------- | ------------------------------------ |
-| **Core Analysis**                |                                |                                        |                                     |                                      |
-| Variable to Analyze              | `var`                          | Variable                               | (Input)                             | `benford.analysis::benford`          |
-| **Output Options**               |                                |                                        |                                     |                                      |
-| Benford Analysis Output          | (N/A)                          | Benford Analysis                       | `text`                              | `benford.analysis::benford`          |
-| Suspects Output                  | (N/A)                          | Suspects                               | `text2`                             | `benford.analysis::getSuspects`      |
-| Benford Analysis Plot            | (N/A)                          | Benford Analysis Plot                  | `plot`                              | `.plot`                              |
-| Instructions                     | (N/A)                          | Instructions                           | `todo`                              | (Internal message)                   |
+## Results
+
+| Result (`.r.yaml`) | Title | Type | Shown when |
+| :--- | :--- | :--- | :--- |
+| `welcome` | Getting Started | Html | Set by the analysis at run time |
+| `explanation` | About Benford's Law in Clinical Data | Html | Always |
+| `summary` | Analysis Summary | Table | Always |
+| `todo` | Guidelines | Html | Always |
+| `text` | Detailed Analysis Results | Preformatted | Always |
+| `digitDistribution` | Leading-Digit Distribution | Table | Always |
+| `text2` | Leading-Digit Bin Membership | Preformatted | Always |
+| `binMembership` | Observations in the Two Selected Bins | Table | Always |
+| `reportSentence` | Clinical Report | Html | Always |
+| `plot` | Digit Distribution Analysis | Image | Always |
+
+"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
+
+Errors, warnings, and notes are shown as notices at the top of the results.

@@ -1,6 +1,6 @@
 ---
 title: "Vignette: Descriptive Analysis of Continuous Variables in Clinical Data"
-author: "Analysis by Gemini"
+author: "ClinicoPath Development Team"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
@@ -41,12 +41,12 @@ head(brca_data)
 library(ClinicoPathDescriptives)
 
 # Run the summarydata analysis with distribution diagnostics enabled.
-# summarydata takes exactly five options besides `data`:
-#   vars, distr, decimal_places, outliers, report_sentences
+# summarydata takes six options besides `data`:
+#   vars, distr, decimal_places, outliers, report_sentences, show_guidance
 results <- summarydata(
     data = brca_data,
     vars = c("AgeAtDiagnosis", "TumorSize_mm", "Ki67_Index"),
-    distr = TRUE,            # normality tests + distribution diagnostics (default FALSE)
+    distr = TRUE,            # Shapiro-Wilk, skewness, kurtosis (default FALSE)
     decimal_places = 2,      # default 2
     outliers = TRUE,         # outlier report (default FALSE)
     report_sentences = TRUE  # copy-ready sentences (default FALSE)

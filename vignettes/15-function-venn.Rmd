@@ -25,8 +25,8 @@ using:
 - **Advanced Venn diagram (`ggVennDiagram`)** — 2 to 7 sets, customizable
   region labels and shapes, using all analyzed cases (`total_n`) as the
   percentage denominator across every table and plot.
-- **UpSet plots (`UpSetR` and `ComplexUpset`)** — scalable intersection charts
-  for 3 to 7 sets where overlapping circles become hard to read.
+- **UpSet plots (`UpSetR` and `ComplexUpset`)** — scalable intersection charts,
+  most useful with three or more sets, where overlapping circles become hard to read.
 - **Intersection & membership tables** — per-set positive counts, inclusive and
   exclusive intersection counts, and case-level membership patterns (plus
   optional saved membership group column in jamovi).
