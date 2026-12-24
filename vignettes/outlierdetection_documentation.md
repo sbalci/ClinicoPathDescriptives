@@ -10,6 +10,29 @@ Screen continuous variables for univariate, multivariate, and composite outliers
 
 Dataset weights are not applied; each row counts once.
 
+The default composite combines robust Z, IQR and, with several variables,
+classical Mahalanobis distance. At 0.5, two of three votes suffice. If just
+two methods are active, one vote suffices. ICS is available only through
+**All methods**, subject to package availability. The output uses spreadsheet
+row numbers even when a measurement itself is named `Row`.
+
+Screening uses finite complete rows across selected variables. A sample
+of 5,000 is drawn by default above 10,000 complete rows. A sample can
+produce either more or fewer flags than a full-data run because cutoffs
+are re-estimated. To screen every complete row, raise `sampleThreshold`
+or `sampleSize` sufficiently. Saved outputs are missing for unevaluated
+rows. A flag prompts review and never establishes a reason for exclusion.
+
+See the [outlier guide](11-outlierdetection.Rmd).
+
+To check the **Standard Z-score** option, run the same measurements in
+two units related by a positive scale factor. For example, multiply each
+recorded length in centimetres by 10 to express it in millimetres. Keep
+the same records and cutoff. The flagged row numbers should agree.
+The calculation centers and scales the data before computing the standard
+deviation. Rounding measurements during conversion can change a borderline
+flag. Check the original values before excluding a record.
+
 ## Options
 
 | Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
@@ -51,3 +74,7 @@ Dataset weights are not applied; each row counts once.
 "Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
 
 Errors, warnings, and notes are shown as notices at the top of the results.
+
+## Changelog
+
+The 1.2.0 guide clarifies active method votes, complete cases and sampled counts.

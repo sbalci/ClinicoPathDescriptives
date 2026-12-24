@@ -1,26 +1,35 @@
 # Cross Tables Documentation
 
-This note summarizes **Cross Tables** (`crosstable`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `crosstable()` from R.
+**Exploration > ClinicoPath Comparisons > Cross Tables**
 
-**Menu:** Exploration > ClinicoPath Comparisons > Cross Tables
+Use one independent observation per row. This analysis ignores dataset weights. It excludes missing group membership, then uses each variable's available records by default. `excl = TRUE` uses complete cases across retained variables. Specify numeric category codes as factors. If the recorded categories include `(Missing)`, Publication-ready uses a distinct label for actual missing observations.
 
-## Feature Summary
+- **Publication-ready** uses Wilcoxon rank-sum for two groups and Kruskal–Wallis for more, even when showing means. `pcat = "chisq"` uses uncorrected Pearson or Fisher if any expected count falls below 5. Only this style supports `p_adjust`.
+- **Comprehensive comparison** and **Clinical summary** use pooled one-way ANOVA for means and Kruskal–Wallis for medians. The latter style applies Yates correction to 2 × 2 chi-square tests. All three styles accept `pcat = "fisher"`.
+- **NEJM, Lancet and Hmisc** show quartiles, use an F test on ranks and uncorrected Pearson, and ignore `cont` and `pcat`.
+- `showSMD` requires two groups. Continuous SMDs use the first mean minus the second, divided by the square root of the average sample variance. Categorical results give only the magnitude. Numeric codes are treated as continuous for SMDs even when a style displays categories.
 
-Generate publication-ready cross tables comparing continuous and categorical variables across groups in six styles (Comprehensive comparison, Clinical summary, Publication-ready, NEJM, Lancet, and hmisc) with style-appropriate hypothesis tests (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based F), optional multiple-testing correction in Publication-ready style (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli), unweighted two-group standardized mean differences, plain-language summaries, and data-quality warnings. Runs unweighted per row assuming independent observations (dataset weights are not applied; clustered multi-core or repeated-measure data require patient-level aggregation or mixed-effects models).
+## Read the group columns
 
-Dataset weights are not applied; each row counts once.
+Keep the grouping variable separate from the dependent variables. Check that at least two populated groups remain after filtering and missing-value exclusion. If a group is named *Overall* or *Total*, its column describes that group. Any pooled column has a distinct heading.
+
+In **NEJM**, **Lancet** and **Hmisc**, a fraction of 2/10 means two observations in that category among ten recorded results for the variable in that group. The group can contain additional records with missing results. **Comprehensive comparison** uses a separate missing-count label if the recorded categories include *N-Miss*.
+
+For ordinary ANOVA, all groups can have different means while each has zero standard deviation. In that case **Comprehensive comparison** and **Clinical summary** show the descriptive results and explain why the ANOVA p-value is unavailable.
+
+[Worked examples in jamovi and R](09-crosstable.Rmd)
 
 ## Options
 
 | Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
 | :--- | :--- | :--- | :--- | :--- |
-| `vars` | Dependent Variables | Variables | - |  |
-| `group` | Grouping Variable | Variable | - | permitted: factor |
-| `sty` | Table style | List | `"gtsummary"` | `arsenal` = Comprehensive comparison; `finalfit` = Clinical summary; `gtsummary` = Publication-ready; `nejm` = NEJM; `lancet` = Lancet; `hmisc` = hmisc |
+| `vars` | Dependent Variables | Variables | `NULL` |  |
+| `group` | Grouping Variable | Variable | `NULL` | factor |
+| `sty` | Table style | List | `"gtsummary"` | `arsenal` = Comprehensive comparison, `finalfit` = Clinical summary, `gtsummary` = Publication-ready, `nejm` = NEJM, `lancet` = Lancet, `hmisc` = Hmisc |
 | `excl` | Missing-value exclusion (NA) | Bool | `FALSE` |  |
-| `cont` | Mean vs median | List | `"mean"` | `mean` = mean; `median` = median |
-| `pcat` | Chi-square vs Fisher's exact test | List | `"chisq"` | `chisq` = chisq; `fisher` = fisher |
-| `p_adjust` | P-value adjustment method | List | `"none"` | `none` = None; `bonferroni` = Bonferroni; `holm` = Holm; `BH` = Benjamini-Hochberg (FDR); `BY` = Benjamini-Yekutieli |
+| `cont` | Mean vs median | List | `"mean"` | `mean` = Mean (SD), `median` = Median (Q1, Q3) |
+| `pcat` | Chi-square vs Fisher's exact test | List | `"chisq"` | `chisq` = Chi-square test, `fisher` = Fisher's exact test |
+| `p_adjust` | P-value adjustment method | List | `"none"` | `none` = None, `bonferroni` = Bonferroni, `holm` = Holm, `BH` = Benjamini-Hochberg (FDR), `BY` = Benjamini-Yekutieli |
 | `showSMD` | Standardized mean differences (balance) | Bool | `FALSE` |  |
 | `showSummary` | Plain-language summary | Bool | `FALSE` |  |
 
@@ -28,19 +37,15 @@ Dataset weights are not applied; each row counts once.
 
 | Result (`.r.yaml`) | Title | Type | Shown when |
 | :--- | :--- | :--- | :--- |
-| `subtitle` | Cross Table - *group* | Preformatted | Always |
-| `todo` | To Do | Html | Always |
+| `todo` | To Do | Html | Incomplete selection |
 | `todo2` | Method Note (Clinical summary) | Html | `(sty:finalfit)` |
 | `tablestyle1` | Cross Table - *group* | Html | `(sty:arsenal)` |
 | `finalfitTable` | Cross Table - *group* | Table | `(sty:finalfit)` |
 | `tablestyle3` | Cross Table - *group* | Html | `(sty:gtsummary)` |
 | `tablestyle4` | Cross Table - *group* | Html | `(sty:nejm \|\| sty:lancet \|\| sty:hmisc)` |
 | `summary` | Summary | Html | `(showSummary)` |
-| `qvalueExplanation` | Multiple Testing Adjustment Explanation | Html | Set by the analysis at run time |
-| `testInformation` | Multiple Testing Adjustment Guide | Html | Set by the analysis at run time |
+| `qvalueExplanation` | Multiple Testing Adjustment Explanation | Html | Publication-ready with adjustment |
 | `smdTable` | Standardized Mean Differences (Balance) | Table | `(showSMD)` |
 | `notes` | Notes | Preformatted | Set by the analysis at run time |
 
-"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
-
-Errors, warnings, and notes are shown as notices at the top of the results.
+The visibility rules refer to selected options. A visible table can have no rows when the data do not support the requested calculation. Read the notices and table notes before reporting results.

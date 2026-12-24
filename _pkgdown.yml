@@ -10,6 +10,9 @@ repo:
     issue: https://github.com/sbalci/ClinicoPathJamoviModule/issues/
 
 reference:
+  - title: Package overview
+    contents:
+      - ClinicoPathDescriptives-package
   - title: Descriptive Tables
     contents:
       - tableone
@@ -35,10 +38,16 @@ reference:
     contents:
       - categorize
 
+  - title: Analysis classes
+    desc: Internal R6 interfaces used by jamovi. For scripted analysis use the functions above.
+    contents:
+      - matches("Class$")
+
 articles:
   - title: Getting Started & Workflows
     navbar: ~
     contents:
+      - 00-guided-examples
       - 01-getting-started
       - 01-introduction
       - 02-data-quality

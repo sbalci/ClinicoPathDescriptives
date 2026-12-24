@@ -1,30 +1,55 @@
 # Variable Tree Documentation
 
-This note summarizes **Variable Tree** (`vartree`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `vartree()` from R.
-
-**Menu:** Exploration > ClinicoPath Descriptive Plots > Variable Tree
+Open **Exploration > ClinicoPath Descriptive Plots > Variable Tree**.
+The tables below pair jamovi controls with arguments and results in `vartree()`.
 
 ## Feature Summary
 
-Generates hierarchical variable trees summarizing counts, percentages, optional continuous variable summaries (mean/SD or median/IQR), and ordered pattern or sequence tables across categorical variables. Supports pruning small subgroups, following or pruning below specific levels, reference-level percentages, and plain-language interpretation.
+A tree displays subgroup counts and optional percentages or summaries.
+In `histopathologyDescriptives.omv`, try `Race` followed by `Sex`, then
+reverse the order. A first split answers a different question from a
+split within a subgroup. Sequence arrows follow the order supplied.
+Turn off dataset weighting to count source records. Empty labels form a
+separate category shown as `(Blank)` with a suffix if needed. Recode them
+as missing if that is what they mean. The report distinguishes visible
+combinations from the total observed before pruning.
+
+- In ordinary trees, `vp = TRUE` excludes missing values for the current
+  split from the parent denominator. The first split of a multi-variable
+  pattern tree and its table use the analyzed sample size.
+- With percentages active, `percvarLevel` reports the fraction of known
+  `percvar` values matching that level in the subgroup. When `excl = TRUE`,
+  missing active reference or summary values can remove a row from the tree.
+- In a pattern table with three records and no pruning, two records sharing
+  a pattern give 66.7% at one decimal place. The result stays numeric
+  with a decimal point or a decimal comma.
+- A node with one usable measurement has a mean but no sample SD. Report
+  the measurement units for both values when an SD is available.
+- Small-node pruning hides counts strictly below `prunesmaller`. It leaves
+  the denominator unchanged. Check the rendered nodes before quoting the
+  report sentence, especially after pruning or if a summary variable lacks
+  usable values.
+
+See [Hierarchical variable trees](13-vartree.Rmd) for the pattern table
+and reference denominator example.
 
 ## Options
 
 | Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
 | :--- | :--- | :--- | :--- | :--- |
-| `vars` | Variables for Tree Analysis | Variables | - | permitted: factor |
-| `percvar` | Reference Variable for Percentages | Variable | - | permitted: factor |
+| `vars` | Variables | Variables | - | permitted: factor |
+| `percvar` | Variable for percentage | Variable | - | permitted: factor |
 | `percvarLevel` | Reference level | Level | - | a level of `percvar` |
-| `summaryvar` | Continuous Variable (for summary statistics) | Variable | - | permitted: numeric |
+| `summaryvar` | Continuous variable for summaries | Variable | - | permitted: numeric |
 | `summarystat` | Summary statistic | List | `"meansd"` | `meansd` = Mean and SD; `medianiqr` = Median and IQR |
 | `cdigits` | Summary decimal places | List | `"auto"` | `auto` = Auto (scale-aware); `0` = 0; `1` = 1; `2` = 2; `3` = 3; `4` = 4 |
 | `summarylocation` | Summary location | List | `"leafonly"` | `allnodes` = All nodes; `leafonly` = Leaf nodes only |
 | `style` | Visual style | List | `"default"` | `default` = Default; `clean` = Clean; `minimal` = Minimal |
 | `palette` | Color palette | List | `"default"` | `default` = Default; `colorblind` = Color-blind safe |
-| `prunebelow` | Prune Below | Variable | - | permitted: factor |
+| `prunebelow` | Prune below | Variable | - | permitted: factor |
 | `pruneLevel1` | Level 1 | Level | - | a level of `prunebelow` |
 | `pruneLevel2` | Level 2 | Level | - | a level of `prunebelow` |
-| `follow` | Follow Below | Variable | - | permitted: factor |
+| `follow` | Follow below | Variable | - | permitted: factor |
 | `followLevel1` | Level 1 | Level | - | a level of `follow` |
 | `followLevel2` | Level 2 | Level | - | a level of `follow` |
 | `excl` | Missing-value exclusion (NA) | Bool | `FALSE` |  |
@@ -46,7 +71,7 @@ Generates hierarchical variable trees summarizing counts, percentages, optional 
 | `showInterpretation` | Interpretation | Bool | `FALSE` |  |
 | `maxwidth` | Maximum width | Integer | `600` | at least 100 |
 
-`Level` options cannot have a default, so they are required arguments in R; pass `NULL` for one that does not apply.
+Pass every `Level` argument when calling the analysis from R. Use `NULL` for unused levels.
 
 ## Results
 
@@ -58,6 +83,11 @@ Generates hierarchical variable trees summarizing counts, percentages, optional 
 | `reportSentence` | Copy-Ready Report Sentence | Preformatted | `(showInterpretation)` |
 | `interpretation` | Clinical Interpretation | Html | `(showInterpretation)` |
 
-"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
+The last column indicates which option enables a result. A condition such as
+`option:value` requires that specific selection. Read any notices above the
+results before interpreting the output.
 
-Errors, warnings, and notes are shown as notices at the top of the results.
+## Changelog
+
+The 1.2.0 guide clarifies the workbook settings, handling of incomplete
+records and interpretation of counts and percentages.

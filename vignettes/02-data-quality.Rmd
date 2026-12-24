@@ -46,27 +46,24 @@ cat("Observations:", nrow(histopathology), "\n\n")
 
 ### Missing Data Analysis
 
+Record why each value is missing. For example, a test that was never indicated
+and a measurement lost during data entry require different follow-up. Compare
+rates by site and group, even when the overall percentage is small.
+
 ```{r}
 # Calculate missing data percentages
 missing_summary <- histopathology %>%
   summarise_all(~sum(is.na(.))) %>%
   pivot_longer(everything(), names_to = "Variable", values_to = "Missing_Count") %>%
   mutate(
-    Missing_Percentage = round(Missing_Count / nrow(histopathology) * 100, 1),
-    Data_Quality = case_when(
-      Missing_Percentage == 0 ~ "Complete",
-      Missing_Percentage <= 5 ~ "Excellent", 
-      Missing_Percentage <= 10 ~ "Good",
-      Missing_Percentage <= 20 ~ "Acceptable",
-      TRUE ~ "Poor"
-    )
+    Missing_Percentage = 100 * Missing_Count / nrow(histopathology)
   ) %>%
   arrange(desc(Missing_Percentage))
 
 # Display missing data summary
 kable(missing_summary %>% filter(Missing_Count > 0),
       caption = "Missing Data Summary",
-      col.names = c("Variable", "Missing Count", "Missing %", "Quality Rating"))
+      col.names = c("Variable", "Missing Count", "Missing %"), digits = 1)
 ```
 
 ## Phase 2: Distribution Assessment
@@ -80,7 +77,7 @@ continuous_vars <- c("Age", "OverallTime", "MeasurementA", "MeasurementB")
 # Basic summary statistics
 summary(histopathology[continuous_vars])
 
-# Check for normality and distribution patterns
+# Summarize location and spread. These two numbers cannot establish normality.
 cat("\nDistribution Assessment:\n")
 for(var in continuous_vars) {
   if(var %in% names(histopathology)) {
@@ -161,7 +158,8 @@ benford_data <- data.frame(
 # Run Benford analysis
 benford(
   data = benford_data,
-  var = "financial_amounts"
+  var = "financial_amounts",
+  digits = 1  # nine bins for this sample size
 )
 ```
 
@@ -171,8 +169,7 @@ evidence of fraud on its own.
 
 ### Agreement Analysis
 
-Inter-rater agreement analyses are not part of ClinicoPathDescriptives; they are
-provided by the **meddecide** module.
+The **meddecide** module provides inter-rater agreement analyses.
 
 ## Best Practices Summary
 
@@ -180,18 +177,36 @@ provided by the **meddecide** module.
 
 1. **Completeness**: Check for missing data patterns
 2. **Consistency**: Verify logical relationships between variables
-3. **Accuracy**: Assess distribution normality and outliers
+3. **Accuracy** — Verify selected values against source records
 4. **Validity**: Confirm data formats and ranges
 5. **Reliability**: Test inter-rater agreement when applicable (meddecide module)
 
-### Quality Thresholds (Rules of Thumb)
+### Reading the flags
 
-- **Missing Data**: < 5% excellent, 5-10% good, 10-20% acceptable
-- **Benford screening**: "No departure detected" means the digits are compatible with Benford's law; it does not prove the data are genuine. "Departure detected" is a reason to check the data source, not a finding of fraud
+Set a review threshold that reflects the importance of each variable in your
+study. The percentage missing alone cannot establish whether restricting an
+analysis to complete cases will introduce bias.
+
+Try **Multi-Variable Visual Quality** in `dataquality_test.omv` to see how the
+threshold works. Then compare the single-variable screens in `checkdata_test.omv`.
+A grade A variable can still have a failed plausibility check, so read the
+component breakdown. For example, the creatinine rule is a heuristic.
+A measurement of 12 mg/L and one of 1.2 mg/dL receive the same assessment.
+Confirm the units and study population before interpreting a flag.
+
+For **Little's MCAR test**, compare the reported **Test N** with the full
+sample size. A record with no observed eligible numeric measurement still
+counts toward the descriptive missingness rates. The test uses records
+with at least one observed eligible measurement. A complete case requires
+every selected variable to be observed.
+
+For Benford screening, “No departure detected” concerns only the leading
+digits. Check recording precision and expected bin counts before interpreting
+the result.
 
 ## Conclusion
 
-Regular data quality assessment using these techniques ensures reliable and trustworthy clinical research results. For detailed function usage and advanced examples, consult the individual function vignettes.
+Document the source checks, corrections and unresolved uncertainties alongside the analysis. For detailed function usage and advanced examples, consult the individual function vignettes.
 
 ## Best Practices
 

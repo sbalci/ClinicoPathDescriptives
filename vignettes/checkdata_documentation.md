@@ -6,9 +6,40 @@ This note summarizes **Single Variable Quality Check** (`checkdata`): what it do
 
 ## Feature Summary
 
-Screens a single variable for data-quality problems before it is used in analysis: completeness and the shape of its missingness, consensus outlier detection (requires at least 4 complete values; at n = 10 or more a point is flagged only when at least 2 capable methods agree; below n = 10, or when fewer than 2 capable methods remain because Z-score |z| > 3 is unreachable below n = 11 and MAD is zero, single-method flags are shown, labeled informative-only and excluded from the grade; the MAD-based method is unavailable when the MAD is zero), distribution summaries, duplicate or repeated values, and optional plausibility checks for common clinical measurements (age, weight, height, hemoglobin, creatinine). Reports a heuristic letter grade with a transparent component-by-component penalty breakdown. The grade uses rule-of-thumb thresholds and is not an externally validated quality metric; treat it as a screening aid, not a verdict.
+Screens one variable for missingness, outliers, repeated values,
+distributional features and possible clinical unit or range issues. The
+screen needs four observed values for outlier detection. At ten or more
+values, two usable rules must agree for a consensus flag. Fewer observations
+or fewer than two usable rules yield informative flags only, with no outlier
+penalty. A zero MAD disables modified Z. A sample Z-score cannot exceed
+three in magnitude with ten or fewer observations. The letter grade uses
+heuristic penalties. It has no established clinical calibration.
 
 Dataset weights are not applied; each row counts once.
+
+Open `checkdata_test.omv` to compare the expanded categorical screen
+for `study_site` with the numeric screens for `age_perfect` and
+`alt_high_outliers`. Enable **Data patterns** to inspect individual issues.
+The MCAR option explains the limitation of a single variable. It performs
+no formal MCAR test. Runs and final-quarter checks depend on row order.
+
+Clinical rules use the variable name and sometimes the median. Verify
+units before interpreting flags. Age in hours skips the years rule.
+Grade A can coexist with a failed plausibility check. Review the component
+penalties and flagged measurements. Disable the rules for unsupported units.
+
+The creatinine screen uses the same **heuristic** in all four units. Its
+inclusive range is 0.3–10 mg/dL, equivalent to 3–100 mg/L, 26.52–884 µmol/L
+or 0.02652–0.884 mmol/L. The [National Kidney Foundation](https://www.kidney.org/recommendations-implementing-ckd-epi-2021-race-free-egfr-calculation-guidelines-clinical)
+gives the conversion of 1 mg/dL to 88.4 µmol/L. The module uses these
+limits to prompt a data review. Consult the laboratory's reference interval
+for clinical interpretation. Results retain the original measurement units.
+
+Use the counts alongside percentages. For example, one missing observation
+among 2,001 records appears as 0.050%. Extra decimals distinguish a small
+nonzero rate from complete data.
+
+See the [single-variable guide](01-comprehensive-data-quality.Rmd).
 
 ## Options
 
@@ -48,3 +79,7 @@ Dataset weights are not applied; each row counts once.
 "Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
 
 Errors, warnings, and notes are shown as notices at the top of the results.
+
+## Changelog
+
+The 1.2.0 guide clarifies units, grade A caveats and missingness checks.

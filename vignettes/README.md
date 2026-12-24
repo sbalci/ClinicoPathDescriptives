@@ -6,6 +6,11 @@
 
 ## Getting Started & Workflows
 
+Start in **☰ → Open → Data Library → ClinicoPathDescriptives**. The
+[guided workbook article](00-guided-examples.Rmd) maps the nine files to all
+14 analyses and shows how to check the numbers. The workbook names in the
+[README](../README.md) link to the files themselves.
+
 - [`01-getting-started.Rmd`](01-getting-started.Rmd) — Quick start across the 14 descriptive analyses
 - [`01-introduction.Rmd`](01-introduction.Rmd) — Overview of ClinicoPathDescriptives
 - [`02-data-quality.Rmd`](02-data-quality.Rmd) — End-to-end data quality workflow

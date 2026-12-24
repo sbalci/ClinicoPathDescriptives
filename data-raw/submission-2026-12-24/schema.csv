@@ -1,0 +1,15 @@
+analysis,options,ui_named,results,citations,code_lines,header,ui_coverage,direct_option,direct_result
+agepyramid,25,25,7,3,1658,25,25,25,7
+alluvial,22,22,4,4,1627,22,22,22,4
+benford,2,2,10,5,1038,2,2,2,10
+categorize,18,18,8,8,1436,18,18,18,8
+checkdata,13,13,12,11,2767,13,13,13,12
+chisqposttest,21,21,18,10,2118,21,21,21,18
+crosstable,9,9,10,17,1848,9,9,9,7
+dataquality,11,11,10,14,1807,11,11,11,10
+outlierdetection,18,18,10,8,2159,18,18,14,10
+reportcat,1,1,8,4,1391,1,1,1,8
+summarydata,6,6,9,9,1091,6,6,6,9
+tableone,7,7,9,7,1017,7,7,7,9
+vartree,33,33,5,4,1742,33,33,33,5
+venn,48,48,14,7,2035,48,48,48,14

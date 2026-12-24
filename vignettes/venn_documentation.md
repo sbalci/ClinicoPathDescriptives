@@ -1,30 +1,54 @@
 # Venn Diagram Documentation
 
-This note summarizes **Venn Diagram** (`venn`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `venn()` from R.
-
-**Menu:** Exploration > ClinicoPath Descriptive Plots > Venn Diagram
+Open **Exploration > ClinicoPath Descriptive Plots > Venn Diagram**.
+The tables below pair jamovi controls with arguments and results in `venn()`.
 
 ## Feature Summary
 
-Visualizes set overlaps across two to seven categorical variables using classic and advanced Venn diagrams and UpSet plots (UpSetR and ComplexUpset). Reports per-set positive counts, inclusive and exclusive intersection tables, case-level membership patterns, and optional saved membership group assignments.
+Choose a positive level for each of two to seven categorical variables.
+The analysis counts unweighted records with all selected variables observed.
+Other recorded levels are treated as negative. Check how unavailable and
+indeterminate codes are stored. Numeric `NaN` and missing values are
+excluded. A recorded text label `"NaN"` remains a selectable level.
+If that label means unavailable, mark it missing before selecting levels.
+
+In `histopathologyDescriptives.omv` choose `Present` for `LVI` and `PNI`.
+In the corresponding R data, both are present in 37 of 248 complete records.
+Adding `PreinvasiveComponent` gives 247 complete records and 36 positive for
+both original sets. Ten of these are positive for all three.
+
+- **Overlap calculations** reports inclusive counts. An exclusive region
+  excludes records positive for additional sets. The denominator for
+  percentages includes complete records outside all sets.
+- Use classic Venn for two to four variables. With more sets choose the
+  advanced Venn diagram or an UpSet plot. Filtering bars with `minSize` can
+  hide combinations without changing the summary denominator.
+- The membership table displays at most 100 analyzed records. Save
+  `membershipGroups` in jamovi for the full assignment. Rows excluded for
+  missing data remain missing. A change to a true level can change each
+  row's group. Check the saved assignment against the membership table.
+- Report the count alongside rare percentages. One shared positive record
+  among 2,500 is 0.04%. The clinical and report text retain that precision.
+
+See [Venn diagrams and UpSet plots](15-function-venn.Rmd) for the counts.
 
 ## Options
 
 | Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
 | :--- | :--- | :--- | :--- | :--- |
-| `var1` | Variable 1 (required) | Variable | - | permitted: factor |
+| `var1` | Variable 1 (required) | Variable | - | permitted: factor, numeric |
 | `var1true` | True level | Level | - | a level of `var1` |
-| `var2` | Variable 2 (required) | Variable | - | permitted: factor |
+| `var2` | Variable 2 (required) | Variable | - | permitted: factor, numeric |
 | `var2true` | True level | Level | - | a level of `var2` |
-| `var3` | Variable 3 (optional) | Variable | - | permitted: factor |
+| `var3` | Variable 3 (optional) | Variable | - | permitted: factor, numeric |
 | `var3true` | True level | Level | - | a level of `var3` |
-| `var4` | Variable 4 (optional) | Variable | - | permitted: factor |
+| `var4` | Variable 4 (optional) | Variable | - | permitted: factor, numeric |
 | `var4true` | True level | Level | - | a level of `var4` |
-| `var5` | Variable 5 (optional) | Variable | - | permitted: factor |
+| `var5` | Variable 5 (optional) | Variable | - | permitted: factor, numeric |
 | `var5true` | True level | Level | - | a level of `var5` |
-| `var6` | Variable 6 (optional) | Variable | - | permitted: factor |
+| `var6` | Variable 6 (optional) | Variable | - | permitted: factor, numeric |
 | `var6true` | True level | Level | - | a level of `var6` |
-| `var7` | Variable 7 (optional) | Variable | - | permitted: factor |
+| `var7` | Variable 7 (optional) | Variable | - | permitted: factor, numeric |
 | `var7true` | True level | Level | - | a level of `var7` |
 | `show_upsetR` | Classic UpSet plot | Bool | `FALSE` |  |
 | `show_complexUpset` | Annotated UpSet plot | Bool | `FALSE` |  |
@@ -47,8 +71,8 @@ Visualizes set overlaps across two to seven categorical variables using classic 
 | `edgeSize` | Edge line width | Number | `1` | 0.1 to 5 |
 | `edgeColor` | Edge color | String | `"black"` |  |
 | `edgeLineType` | Edge line type | List | `"solid"` | `solid` = Solid; `dashed` = Dashed; `dotted` = Dotted; `dotdash` = Dot-dash; `longdash` = Long dash; `twodash` = Two dash |
-| `edgeAlpha` | Edge transparency | Number | `1` | 0 to 1 |
-| `fillAlpha` | Fill transparency | Number | `0.5` | 0 to 1 |
+| `edgeAlpha` | Edge opacity | Number | `1` | 0 to 1 |
+| `fillAlpha` | Fill opacity | Number | `0.5` | 0 to 1 |
 | `showSetLabels` | Set names | Bool | `TRUE` |  |
 | `setLabelColor` | Set label color | String | `"black"` |  |
 | `fillColorMapping` | Fill color mapping | Bool | `TRUE` |  |
@@ -58,10 +82,10 @@ Visualizes set overlaps across two to seven categorical variables using classic 
 | `calculateDiscern` | Unique member calculations | Bool | `FALSE` |  |
 | `calculateUnite` | Union calculations | Bool | `FALSE` |  |
 | `showMembershipTable` | Membership table | Bool | `FALSE` |  |
-| `membershipGroups` | Add membership groups to data | Output | - | adds a column to the dataset (jamovi only) |
+| `membershipGroups` | Membership groups | Output | - | adds a column to the dataset (jamovi only) |
 | `showGlossary` | Statistical glossary | Bool | `FALSE` |  |
 
-`Level` options cannot have a default, so they are required arguments in R; pass `NULL` for one that does not apply.
+Pass every `Level` argument when calling the analysis from R. Use `NULL` for unused levels.
 
 ## Results
 
@@ -82,6 +106,11 @@ Visualizes set overlaps across two to seven categorical variables using classic 
 | `membershipGroups` | Add Membership Groups to Data | Output | Always |
 | `glossary` | Statistical Glossary | Html | `(showGlossary)` |
 
-"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
+The last column indicates which option enables a result. A condition such as
+`option:value` requires that specific selection. Read any notices above the
+results before interpreting the output.
 
-Errors, warnings, and notes are shown as notices at the top of the results.
+## Changelog
+
+The 1.2.0 guide clarifies the workbook settings, handling of incomplete
+records and interpretation of counts and percentages.

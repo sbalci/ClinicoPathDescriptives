@@ -1,4 +1,34 @@
-# ClinicoPathDescriptives 1.2.0 (2026-12-21)
+# ClinicoPathDescriptives 1.2.0 (2026-12-23)
+
+## Corrections from the submission review
+
+- Cross Tables keeps real groups named Overall, Total or All groups separate from the pooled column. Missing values have a distinct label even when a recorded category is called N-Miss. When there is no within-group variation, the mean comparison retains descriptive summaries and omits the undefined ANOVA and its significance statement.
+- Multi-Variable Visual Quality uses rows with at least one observed eligible measurement for Little’s test and shows the test sample size. All rows still contribute to missingness summaries. Duplicate checks treat numeric NA and NaN alike.
+- Single Variable Quality Check uses the existing creatinine screening limits of 0.3 to 10 mg/dL across supported units. This changes flags near the previous SI limits. The limits are heuristic prompts for data review.
+- Standard Z-scores and variable-tree standard deviations now handle extreme scales. Benford eligibility is consistent at the two-order-of-magnitude boundary. Categorize reproduces the numeric codes in its R example.
+- Chi-Square Post-Hoc Tests retains enough decimal places to show which side of the selected threshold the p-value falls on. Small nonzero percentages and incomplete coverage remain distinguishable from 0% and 100%.
+- Age Pyramid separates weighted totals from record counts. Age Pyramid and Alluvial report unusable weight totals. The Alluvial condensation panel refreshes after changing the engine or weight.
+- Categorical summaries recognize blank Unicode spaces. Continuous summaries explain skipped IQR screening with tied measurements and handle very large histogram estimates. Table One identifies missing counts and percentages by layout.
+- Changing variables or positive levels clears obsolete rows, notes, plots and saved membership flags. Configured analyses that cannot produce a result now report failure to R callers. The Turkish catalog and decimal-comma formatting have been updated.
+
+## Guided examples and interpretation
+
+- All nine Data Library workbooks now open with an exercise. Together they contain 27 saved analyses covering all 14 functions.
+- **Histopathology Data Including Analysis** adds grade by group with expected counts, a residual plot, adjusted residuals and detailed Holm comparisons. **Summary of Continuous Variables** adds quantile groups for tied ages and composite outlier screening with the method comparison table.
+- **Benford Analysis** starts with one digit for population size and two for PSA. The guide shows how to change just the digit count on the same variable.
+- The histopathology workbook labels the redundant copy of `Death` as `Death_duplicate` and explains which field to use for the age pyramid. The previous label `Gender2` was misleading.
+- The updated articles explain valid and total percentages, complete-case selection, frequency weights and missing outcome status. The clinical workflow keeps unknown observations out of the known-status denominator.
+
+### Corrections from release testing
+
+- Chi-Square Post-Hoc Tests and GG Alluvial apply matching frequencies once and reject conflicting weight sources. Four rows with counts 32, 18, 23 and 27 represent 100 cases even when the same dataset weight is active.
+- Multi-Variable Visual Quality puts incomplete measurements first when fitting Little’s test and withholds the test if it cannot distinguish the missing-data patterns. Both quality checks count blank labels as missing. Duplicate guidance asks users to verify patient, visit and specimen identifiers.
+- Single Variable Quality Check recognizes additional metric units, skips age in hours and avoids contradictory reassurance after a failed plausibility check. Both quality checks distinguish entirely unobserved fields from partial missingness.
+- Outlier Detection keeps interval flags independent of column names such as `Row`. A sample can yield more or fewer flags than a full analysis. Venn excludes numeric NaN while retaining a recorded text category called “NaN”.
+- Continuous summaries use centered calculations for large offsets. Benford Analysis recognizes a range of exactly two orders of magnitude. Cross Tables distinguishes a recorded `(Missing)` category from missing observations. Table One and categorical summaries clarify weighted denominators.
+- The chi-square detail panel increases p-value precision near the decision threshold. Changing inputs clears obsolete notes and age pyramid results. Reselecting variables restores the results, including the visible Variable Tree panels. The tree also handles blank labels and reports when pruning hides the combinations.
+- Removed an unused import and a hidden duplicate Cross Tables result. The R package now declares minimum versions for gt, jmvcore and naniar.
+
 
 ## Highlights & New Features
 

@@ -1,0 +1,74 @@
+datasets:
+  - name: Histopathology Data Including Analysis
+    path: histopathologyDescriptives.omv
+    description: >-
+      Compare denominators across nine analyses. Explore LVI and PNI overlap,
+      then compare grade by group with expected counts, residuals and Holm
+      tests.
+    tags:
+      - Table One
+      - Cross Tables
+      - Summary of Continuous Variables
+      - Summary of Categorical Variables
+      - Alluvial Diagrams
+      - Venn Diagram
+      - Age Pyramid
+      - Variable Tree
+      - Chi-Square Post-Hoc Tests
+  - name: Table One
+    path: tableone_test.omv
+    description: >-
+      Compare four table styles and see why complete-case selection retains 123
+      of 150 records in the laboratory panel.
+    tags:
+      - Table One
+  - name: Age Pyramid
+    path: agepyramid_test.omv
+    description: Compare two plots of 485 recorded ages by sex. Change the age bands.
+    tags:
+      - Age Pyramid
+  - name: Benford Analysis
+    path: benford_test.omv
+    description: >-
+      Explore one leading digit for population size and two for PSA. Check
+      exclusions and the effect of sampling noise.
+    tags:
+      - Benford Analysis
+  - name: Single Variable Quality Check
+    path: checkdata_test.omv
+    description: >-
+      Compare a categorical site code, age and ALT. Explore rare categories,
+      numeric flags and the limits of plausibility checks.
+    tags:
+      - Single Variable Quality Check
+  - name: Multi-Variable Visual Quality
+    path: dataquality_test.omv
+    description: >-
+      Investigate why only 21 of 205 rows are complete across the selected
+      variables. Inspect missingness patterns, duplicates and data types.
+    tags:
+      - Multi-Variable Visual Quality
+  - name: Summary of Categorical Variables
+    path: reportcat_test.omv
+    description: >-
+      Compare valid and total percentages for a biomarker measured in 120 of 300
+      records. Identify two empty variables.
+    tags:
+      - Summary of Categorical Variables
+  - name: Summary of Continuous Variables
+    path: summarydata_test.omv
+    description: >-
+      Compare distributions, split tied ages into quantile groups and inspect
+      three outlier methods on two laboratory variables.
+    tags:
+      - Summary of Continuous Variables
+      - Categorize Continuous Variables
+      - Outlier Detection
+  - name: Treatment Response
+    path: treatmentResponse.omv
+    description: >-
+      Compare IQR and consensus screening for 238 recorded response values and
+      account for the 12 missing measurements.
+    tags:
+      - Summary of Continuous Variables
+      - Single Variable Quality Check

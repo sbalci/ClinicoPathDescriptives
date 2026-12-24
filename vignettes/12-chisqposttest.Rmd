@@ -1,467 +1,195 @@
 ---
 title: "Chi-Square Post-Hoc Tests for Clinicopathological Research"
-subtitle: "Comprehensive Guide to Pairwise Comparisons in Contingency Tables"
 author: "ClinicoPath Module"
-date: "`r Sys.Date()`"
-output: html_document
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Chi-Square Post-Hoc Tests for Clinicopathological Research}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
 ---
 
-# Introduction
+## Which grades differ in their distribution across groups?
 
-The Chi-Square Post-Hoc Tests analysis in ClinicoPathDescriptives provides comprehensive analysis for identifying specific group differences when an overall chi-square test of independence shows statistical significance. This is particularly valuable in clinicopathological research where researchers need to understand which specific combinations of categorical variables are driving significant associations.
+In jamovi, open **Histopathology Data Including Analysis** and double-click
+the last analysis. The saved example uses `Grade_Level` for **Rows**, `Group`
+for **Columns** and **Holm** for pairwise adjustment. **Expected values**,
+**Residuals analysis**, **Residual plot** and **Detailed comparison tables**
+are enabled. Turn on **Assumptions check** to explore the additional output.
+Leave **Counts** empty and dataset weights off for these individual records.
 
-## Clinical Motivation
+Use this analysis for two categorical variables with mutually exclusive
+levels and independent observations. A patient contributing several biopsies
+can violate independence. Define a patient-level observation or choose a model
+for clustered data. An ordered grade is treated as a category here. A test for
+a linear trend would address a different question.
 
-In clinical and pathological research, we often encounter scenarios where:
-
-- **Treatment response varies by patient characteristics** (e.g., sex, age group, tumor stage)
-- **Biomarker expression differs across diagnostic categories** (e.g., hormone receptor status by tumor grade)
-- **Complications occur differentially across treatment modalities** (e.g., surgical complications by surgeon experience level)
-- **Survival outcomes vary by multiple pathological features** (e.g., lymph node status by tumor size categories)
-
-When an overall chi-square test indicates a significant association, post-hoc testing helps identify which specific group comparisons are driving this significance, while controlling for multiple comparisons.
-
-## When to Use Chi-Square Post-Hoc Tests
-
-Chi-square post-hoc tests are appropriate when:
-
-1. **Overall chi-square test is significant** (p < 0.05)
-2. **At least one variable has >=3 categories** (otherwise, no post-hoc testing needed)
-3. **Sample sizes are adequate** (expected frequencies >=5 in most cells)
-4. **Variables are categorical** (nominal or ordinal)
-5. **Observations are independent**
-
-## Package Setup
-
-```{r setup}
+```{r grade-by-group}
 library(ClinicoPathDescriptives)
-library(dplyr)
-library(knitr)
+data("histopathology", package = "ClinicoPathDescriptives")
 
-# Load the histopathology dataset
-data("histopathology")
-
-# Display dataset structure
-str(histopathology[, c("Sex", "Race", "Group", "Grade_Level", "LVI", "PNI", "Mortality5yr")])
-```
-
-# Basic Chi-Square Post-Hoc Analysis
-
-## Example 1: Treatment Group by Sex
-
-Let's start with a basic example examining whether treatment group assignment varies by patient sex.
-
-```{r basic-example}
-# Basic chi-square post-hoc test
-chisqposttest(
+grades <- chisqposttest(
   data = histopathology,
-  rows = "Sex",
-  cols = "Group",
-  counts = NULL,
-  posthoc = "bonferroni",
-  sig = 0.05,
-  excl = TRUE,
-  exp = FALSE,
-  plot = FALSE
+  rows = "Grade_Level", cols = "Group",
+  posthoc = "holm", sig = 0.05, testSelection = "auto",
+  exp = TRUE, showResiduals = TRUE, showDetailedTables = TRUE,
+  showAssumptionsCheck = TRUE
 )
+grades$contingencyTable$asDF
+grades$chisqTable$asDF
 ```
 
-### Interpretation
+The R example has 248 complete observations out of 250. Under independence,
+the expected count for high grade in the control group is
+`93 × 119 / 248 = 44.625`. The observed count is 56. Pearson's overall test
+gives χ² = 9.219 with 2 degrees of freedom and p = 0.00996. The association
+describes the sample. Grade may have been assessed before treatment, and
+these counts cannot establish a treatment effect.
 
-The results show:
-1. **Overall Chi-Square Test**: Tests whether there's any association between sex and treatment group
-2. **Contingency Table**: Displays observed frequencies for each combination
-3. **Post-Hoc Tests**: If significant, shows pairwise comparisons with adjusted p-values
+Records with a missing row category, column category or required frequency
+are excluded. The compatibility argument `excl = FALSE` leaves that rule in
+place. Verify the missing-value codes on import. Adding an explicit
+*Unknown* level changes the hypothesis and can change the degrees of freedom.
 
-Sex by Group is a 2x2 table, so there are no pairwise sub-comparisons: the overall test is the only comparison, and the analysis says so in a notice. Pairwise results appear once a variable has three or more categories, as in the next example.
+The overall decision uses the unrounded p-value. For example, the
+two columns of a 2 × 2 table contain counts (5, 22) and (21, 19).
+Uncorrected Pearson gives p ≈ 0.005115. At a prespecified significance
+level of 0.0051 the result is above the threshold. Reporting only
+0.005 would suggest the opposite decision. Inspect the numeric p-value
+in the test table when drafting a report.
 
-## Example 2: Tumor Grade by Lymphovascular Invasion
+## Read the comparisons and residuals separately
 
-A more clinically relevant example examining the relationship between tumor grade and lymphovascular invasion:
+```{r grade-comparisons}
+pairs <- grades$posthocTable$asDF
+pairs[, c("comparison", "test_method", "p", "padj", "effect_size")]
+grades$residualCells$asDF
+```
 
-```{r grade-example}
-# Chi-square post-hoc test with clinical variables
-chisqposttest(
-  data = histopathology,
-  rows = "Grade_Level",
-  cols = "LVI",  # Lymphovascular invasion
-  counts = NULL,
-  posthoc = "fdr",
-  sig = 0.05,
-  excl = TRUE,
-  exp = TRUE,    # Show expected values
-  plot = FALSE
+**Pairwise tests** run when the overall p-value is below `sig` and at least
+one variable has three or more observed levels. Each grade pair retains the
+group columns. Here 56/93 high-grade cases (60.2%) are in the control group,
+compared with 30/78 moderate-grade cases (38.5%) and 33/77 low-grade cases
+(42.9%). The Holm-adjusted p-values are 0.0138 for high versus moderate,
+0.0482 for high versus low and 0.5775 for low versus moderate. A large p-value
+leaves uncertainty about the size of a difference.
+
+If both variables have at least three levels, the module adjusts row and
+column comparisons together. A 3 × 3 table generates six tests. A 2 × 2
+table needs only the overall test. More than 500 comparisons disables
+pairwise testing. Choose the correction before examining results.
+
+| `posthoc` | What it does |
+|---|---|
+| `"bonferroni"` (default) | Multiplies each raw p-value by the family size, capped at 1, for family-wise error control. |
+| `"holm"` | Uses a step-down correction for family-wise error control. |
+| `"fdr"` | Uses Benjamini–Hochberg to target the expected false discovery proportion under its dependence assumptions. |
+| `"none"` | Disables pairwise tests. |
+
+The numeric `p` column holds the original comparison p-values. Use `padj`
+for decisions within this family. Additional analyses across markers or
+subgroups may require a wider multiplicity plan.
+
+**Adjusted standardized residuals** show where counts exceeded or fell below
+their expectations in the whole table. The high-grade cells have residuals
+of about +2.99 for control and −2.99 for treatment. A single excess forces
+changes elsewhere because the margins constrain the counts. These two
+residuals do not represent independent discoveries.
+
+- Enable **Residual plot** (`plot = TRUE`) for a heatmap. The sign gives the
+  direction of the deviation and its absolute value gives the magnitude.
+- The default `residualsCriterion = "bonferroni"` uses a two-sided normal
+  cutoff adjusted for the number of cells (one contrast for a 2 × 2 table).
+  With six cells and `sig = 0.05` the cutoff is about 2.64.
+- `residualsCriterion = "fixed"` uses `residualsCutoff` (default 2) as an
+  exploratory threshold with no correction for the number of cells. Sparse
+  tables can make the normal approximation unreliable even with an exact
+  overall test.
+
+## Choose the test and report uncertainty
+
+With `testSelection = "auto"` the overall test is **uncorrected Pearson**
+even for a sparse table. Inspect expected counts before relying on its
+approximation. A pairwise table with any expected count below 5 triggers
+Fisher's test in automatic mode. `"chisquare"` requests Pearson throughout.
+`"fisher"` requests Fisher's test for the whole table and the pairs.
+
+```{r sparse-example}
+biopsies <- data.frame(
+  arm = factor(c("A", "A", "B", "B")),
+  event = factor(c("Present", "Absent", "Present", "Absent")),
+  cases = c(3, 17, 0, 18)
 )
-```
-
-### Clinical Significance
-
-This analysis helps determine:
-- Whether tumor grade is associated with lymphovascular invasion
-- Which specific grade categories show significant differences
-- Expected vs. observed frequencies for each combination
-
-# Multiple Comparison Adjustments
-
-## Understanding Adjustment Methods
-
-When performing multiple pairwise comparisons, we need to adjust p-values to control the family-wise error rate:
-
-### Bonferroni Correction
-- **Most conservative** approach
-- Multiplies each p-value by the number of comparisons
-- **Use when**: You want strong control of Type I error
-
-```{r bonferroni}
-chisqposttest(
-  data = histopathology,
-  rows = "Race",
-  cols = "Mortality5yr",
-  counts = NULL,
-  posthoc = "bonferroni",
-  sig = 0.05,
-  excl = TRUE,
-  exp = FALSE,
-  plot = FALSE
+sparse <- chisqposttest(
+  data = biopsies, rows = "arm", cols = "event", counts = "cases",
+  testSelection = "fisher", posthoc = "none", exp = TRUE, seed = 42
 )
+sparse$chisqTable$asDF
 ```
 
-### False Discovery Rate (FDR)
-- **Less conservative** than Bonferroni
-- Controls the expected proportion of false discoveries
-- **Use when**: You want to balance Type I and Type II errors
+In this synthetic example 3 of 20 versus 0 of 18 had the event. Fisher's
+two-sided p-value is about 0.232. With so few events the data leave substantial
+uncertainty. Report both denominators and the zero count.
 
-```{r fdr}
-chisqposttest(
-  data = histopathology,
-  rows = "Race",
-  cols = "Mortality5yr",
-  counts = NULL,
-  posthoc = "fdr",
-  sig = 0.05,
-  excl = TRUE,
-  exp = FALSE,
-  plot = FALSE
+If exact computation fails, the analysis tries a seeded Monte Carlo estimate
+and can fall back to Pearson with a warning. Check the method actually shown
+for each test and report the seed and simulation count for simulated results.
+
+Pairwise effect sizes are nonnegative association measures (absolute phi for
+2 × 2 tables or Cramér's V for larger subtables). Use the observed proportions
+to convey direction. `phiCI = TRUE` requests pointwise 95% bootstrap intervals.
+Record the `seed` for reproducibility. An interval can be unstable near zero
+or with sparse cells. Its coverage is separate from the p-value adjustment.
+
+## Count aggregated cases once
+
+**Turn off dataset weights before selecting Counts.** Use one nonnegative
+whole-number frequency for each combination of categories. Selecting the same
+column for dataset weights and **Counts** applies its frequency once.
+Different sources stop the analysis. Resolve the discrepancy before
+interpreting a p-value. Percentages, survey weights
+and patient identifiers are unsuitable as counts.
+
+```{r aggregated-counts}
+freq <- data.frame(
+  grade = factor(c("I", "II", "I", "II")),
+  site = factor(c("A", "A", "B", "B")),
+  cases = c(32, 18, 23, 27)
 )
-```
-
-### Holm Method
-- **Step-down procedure**
-- More powerful than Bonferroni while maintaining family-wise error control
-- **Use when**: You want more power than Bonferroni but still strong control
-
-```{r holm}
-chisqposttest(
-  data = histopathology,
-  rows = "Race",
-  cols = "Mortality5yr",
-  counts = NULL,
-  posthoc = "holm",
-  sig = 0.05,
-  excl = TRUE,
-  exp = FALSE,
-  plot = FALSE
+counted <- chisqposttest(
+  data = freq, rows = "grade", cols = "site", counts = "cases",
+  posthoc = "none", exp = TRUE, exportResults = TRUE
 )
-```
+counted$contingencyTable$asDF
+counted$chisqTable$asDF
+stopifnot(sum(counted$contingencyTable$asDF$observed) == sum(freq$cases))
 
-## Comparison of Adjustment Methods
-
-```{r adjustment-comparison}
-# Create a comparison table of different methods
-adjustment_methods <- c("bonferroni", "holm", "fdr")
-
-# Note: In practice, you would run these analyses and compare results
-# This is a conceptual example of how different methods affect conclusions
-
-cat("Adjustment Method Comparison:\n")
-cat("- Bonferroni: Most conservative, lowest power\n")
-cat("- Holm: Good balance of Type I error control and power\n") 
-cat("- FDR: Higher power, controls false discovery rate\n")
-cat("- None: disables pairwise testing; unadjusted pairwise comparisons are not offered\n")
-```
-
-# Advanced Features
-
-## Including Expected Values
-
-Expected values help assess the magnitude of deviations from independence:
-
-```{r expected-values}
-chisqposttest(
-  data = histopathology,
-  rows = "PNI",  # Perineural invasion
-  cols = "Grade_Level",
-  counts = NULL,
-  posthoc = "fdr",
-  sig = 0.05,
-  excl = TRUE,
-  exp = TRUE,     # Show expected values
-  plot = FALSE
+# Check the same four rows with the same dataset weight enabled.
+attr(freq, "jmv-weights") <- as.integer(freq$cases)
+attr(freq, "jmv-weights-name") <- "cases"
+matched <- chisqposttest(
+  data = freq, rows = "grade", cols = "site", counts = "cases",
+  posthoc = "none", exp = TRUE, exportResults = TRUE
 )
+stopifnot(identical(matched$contingencyTable$asDF, counted$contingencyTable$asDF))
 ```
 
-### Interpreting Expected Values
+Here four input rows represent 100 cases. The overall Pearson p-value is
+about 0.0704. Check the grand total before interpreting a saved analysis.
+For large tables the displayed cell lists are limited to 250 cells, so verify
+the total from the complete input after exclusions.
 
-- **Large deviations** indicate strong associations
-- **The Expected column** holds the expected frequencies under independence
-- **Observed >> Expected**: Positive association
-- **Observed << Expected**: Negative association
-
-## Standardized Residuals Plot
-
-These options control residuals output:
-
-- `plot` (default `FALSE`) draws the adjusted standardized residual heatmap.
-- `showResiduals` (default `FALSE`) adds the residuals analysis tables.
-- `residualsCriterion` (default `"bonferroni"`) chooses the critical value used
-  to flag a cell: a Bonferroni-corrected normal deviate that accounts for the
-  number of cells (2.64 for a 2x3 table, 2.96 for a 4x4), or `"fixed"`.
-- `residualsCutoff` (default `2`) is the critical value used when
-  `residualsCriterion = "fixed"`; it is ignored otherwise.
-
-```{r residuals-plot-demo, eval=FALSE}
-chisqposttest(
-  data = histopathology,
-  rows = "Grade_Level",
-  cols = "LVI",
-  counts = NULL,
-  posthoc = "fdr",
-  sig = 0.05,
-  excl = TRUE,
-  exp = FALSE,
-  plot = TRUE,            # Generate residuals plot
-  showResiduals = TRUE,   # Add residuals analysis tables
-  residualsCriterion = "fixed",
-  residualsCutoff = 2     # used only with the fixed criterion
-)
-```
-
-### Plot Interpretation
-
-When the residual plot is enabled:
-- **Blue cells**: Negative residuals (observed < expected)
-- **Red cells**: Positive residuals (observed > expected)
-- **Intensity**: Magnitude of standardized residuals
-- **|residual| beyond the critical value**: The cell departs from independence more than chance would explain
-
-# Clinical Examples and Case Studies
-
-## Case Study 1: Biomarker Expression by Tumor Stage
-
-Investigating whether a biomarker's expression varies across tumor stages:
-
-```{r biomarker-case}
-# Create a more realistic clinical scenario
-# Using Grade and TStage as proxies for biomarker expression levels
-
-# First, let's create meaningful categories
-histopathology_clinical <- histopathology %>%
-  mutate(
-    TStage_Category = case_when(
-      TStage <= 1 ~ "Early (T1)",
-      TStage == 2 ~ "Intermediate (T2)", 
-      TStage >= 3 ~ "Advanced (T3-T4)"
-    ),
-    Grade_Category = case_when(
-      Grade == 1 ~ "Well Differentiated",
-      Grade == 2 ~ "Moderately Differentiated",
-      Grade == 3 ~ "Poorly Differentiated"
-    )
-  )
-
-# Analyze the relationship
-chisqposttest(
-  data = histopathology_clinical,
-  rows = "TStage_Category",
-  cols = "Grade_Category",
-  counts = NULL,
-  posthoc = "fdr",
-  sig = 0.05,
-  excl = TRUE,
-  exp = TRUE,
-  plot = FALSE   # set TRUE for the residual heatmap
-)
-```
-
-### Clinical Interpretation
-
-This analysis reveals:
-- Whether tumor stage and grade are associated (overall chi-square)
-- Which specific stage-grade combinations are over/under-represented
-- Clinical implications for prognosis and treatment planning
-
-## Case Study 2: Treatment Response by Patient Characteristics
-
-Examining treatment efficacy across patient subgroups:
-
-```{r treatment-response}
-# Analyze treatment response by patient demographics
-chisqposttest(
-  data = histopathology,
-  rows = "Group",        # Treatment vs Control
-  cols = "Mortality5yr", # 5-year mortality outcome
-  counts = NULL,
-  posthoc = "bonferroni",
-  sig = 0.05,
-  excl = TRUE,
-  exp = TRUE,
-  plot = FALSE   # set TRUE for the residual heatmap
-)
-```
-
-### Clinical Implications
-
-Results describe:
-- Whether 5-year mortality is distributed differently in the treatment and control groups
-- The size of that association (effect size), not only its p-value
-
-An association in observational data is not proof of treatment effectiveness.
-
-## Case Study 3: Pathological Features Association
-
-Investigating relationships between multiple pathological features:
-
-```{r pathological-features}
-# Multiple pathological features analysis
-chisqposttest(
-  data = histopathology,
-  rows = "LVI",          # Lymphovascular invasion
-  cols = "PNI",          # Perineural invasion
-  counts = NULL,
-  posthoc = "holm",
-  sig = 0.05,
-  excl = TRUE,
-  exp = TRUE,
-  plot = FALSE   # set TRUE for the residual heatmap
-)
-```
-
-# Handling Missing Data
-
-## How Missing Values Are Handled
-
-Rows with a missing value in the row, column or counts variable are always
-excluded before the contingency table is built, because counting missing values
-as a category of their own would add a row or column and change the degrees of
-freedom of the test. A notice reports how many rows were dropped. The `excl`
-option is kept so that saved analyses and existing scripts still load; setting
-it to `FALSE` does not re-admit missing values.
-
-```{r missing-data}
-# Create dataset with missing values for demonstration
-set.seed(1)
-demo_data <- histopathology[1:100, ]
-demo_data$Sex[sample(1:100, 10)] <- NA
-demo_data$Group[sample(1:100, 8)] <- NA
-
-chisqposttest(
-  data = demo_data,
-  rows = "Sex",
-  cols = "Group",
-  counts = NULL,
-  posthoc = "fdr",
-  sig = 0.05,
-  exp = FALSE,
-  plot = FALSE
-)
-```
-
-### Recommendations for Missing Data
-
-1. **Report how many rows were excluded** and why they were missing
-2. **If missingness may be informative**, recode it to an explicit category (for example "Unknown") before the analysis, and interpret that category with care
-3. **Consider imputation** for systematic missingness patterns
-
-# Best Practices and Guidelines
-
-## Statistical Considerations
-
-### Sample Size Requirements
-- **Expected frequencies**: >=5 in at least 80% of cells
-- **Minimum cell frequency**: >=1 in all cells
-- **Large samples**: More stable results and better power
-- **Sparse pairwise tables**: With `testSelection = "auto"` (default), a pairwise comparison whose expected counts fall below 5 is tested with Fisher's exact test
-
-### Effect Size Interpretation
-- **Cramér's V**: Measure of association strength
-  - 0.1 = small effect
-  - 0.3 = medium effect  
-  - 0.5 = large effect
-
-## Clinical Reporting Guidelines
-
-### Essential Elements to Report
-
-1. **Overall chi-square results**: χ², df, p-value
-2. **Sample sizes**: For each group and overall
-3. **Adjustment method**: Justification for choice
-4. **Significant comparisons**: With adjusted p-values
-5. **Effect sizes**: Clinical meaningfulness
-6. **Missing data handling**: Exclusions and rationale
-
-### Example Results Section
-
-```{r results-reporting}
-cat("Sample Results Reporting:\n\n")
-cat("The overall chi-square test revealed a significant association between\n")
-cat("tumor grade and lymphovascular invasion (χ² = X.XX, df = X, p < 0.05).\n")
-cat("Post-hoc pairwise comparisons using FDR adjustment showed that\n") 
-cat("poorly differentiated tumors had significantly higher rates of\n")
-cat("lymphovascular invasion compared to well differentiated tumors\n")
-cat("(adjusted p = 0.XXX). No other pairwise comparisons reached statistical\n")
-cat("significance after multiple comparison adjustment.\n")
-```
-
-# Advanced Applications
-
-## Biomarker Research Applications
-```{r biomarker-applications}
-cat("Common biomarker research applications:\n")
-cat("• Expression levels by tumor characteristics\n")
-cat("• Mutation status by histological features\n")
-cat("• Treatment response by biomarker profiles\n")
-cat("• Progression patterns by molecular subtypes\n")
-```
-
-## Quality Control and Validation
-
-### Assumption Checking
-```{r assumptions}
-cat("Key assumptions to verify:\n")
-cat("1. Independence of observations\n")
-cat("2. Adequate expected frequencies\n")
-cat("3. Appropriate variable coding\n")
-cat("4. Random sampling from population\n")
-```
-
-### Sensitivity Analyses
-```{r sensitivity}
-cat("Consider sensitivity analyses:\n")
-cat("• Different significance thresholds\n")
-cat("• Alternative adjustment methods\n")
-cat("• Missing data handling approaches\n")
-cat("• Subgroup analyses by key variables\n")
-```
-
-# Conclusion
-
-Chi-square post-hoc testing is a powerful tool for identifying specific patterns of association in categorical data. Key takeaways for clinicopathological research:
-
-1. **Use post-hoc tests** only when overall chi-square is significant
-2. **Choose adjustment methods** based on your research priorities
-3. **Report effect sizes** alongside statistical significance
-4. **Consider clinical context** when interpreting results
-5. **Validate findings** in independent datasets when possible
-
-The ClinicoPathDescriptives chi-square post-hoc analysis provides comprehensive functionality for these analyses, supporting rigorous statistical practices in clinical and pathological research.
+**Detailed results table** (`exportResults`) adds a table in the results
+pane. Use the numeric overall and pairwise tables for further calculations,
+especially when a rounded p-value is close to `sig`. The optional educational
+panels, glossary, clinical summary and report sentences can help explain the
+output. Check each draft against the group labels, counts, method actually
+used and adjusted p-values.
 
 ## References
 
-- Agresti, A. (2018). *An Introduction to Categorical Data Analysis*. 3rd Edition.
-- Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate. *Journal of the Royal Statistical Society*, 57(1), 289-300.
-- Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6(2), 65-70.
+- Agresti, A. (2018). *An Introduction to Categorical Data Analysis*. 3rd edition.
+- Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate.
+  *Journal of the Royal Statistical Society, Series B*, 57(1), 289–300.
+- Holm, S. (1979). A simple sequentially rejective multiple test procedure.
+  *Scandinavian Journal of Statistics*, 6(2), 65–70.
 - Cramér, H. (1946). *Mathematical Methods of Statistics*. Princeton University Press.
-
----
-
-*This vignette was created for the ClinicoPathDescriptives jamovi module. For more information and updates, visit [https://github.com/sbalci/ClinicoPathJamoviModule](https://github.com/sbalci/ClinicoPathJamoviModule).*

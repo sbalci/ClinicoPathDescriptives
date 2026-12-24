@@ -5,13 +5,38 @@
 [![License: GPL (>= 2)](https://img.shields.io/badge/License-GPL%20(%3E%3D%202)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 [![jamovi](https://img.shields.io/badge/jamovi-module-blue)](https://www.jamovi.org)
 
-## Overview
+ClinicoPathDescriptives provides 14 analyses for describing a cohort, checking data quality and comparing groups in jamovi or R. In jamovi, find the analyses under **Exploration**.
 
-**ClinicoPathDescriptives** is an R package and jamovi module designed specifically for descriptive analysis, data profiling, and population visualization in clinicopathological research. As the descriptive analytics engine of the **ClinicoPath** ecosystem, it bridges statistical methodology and clinical research workflows through both programmatic R functions and an intuitive graphical interface in jamovi (under the **Exploration** menu).
+## Start with a saved example
 
-The package emphasizes reproducible research workflows, publication-ready baseline tables, interactive data validation, and natural language interpretation of results—making descriptive statistics accessible to clinicians, pathologists, and researchers.
+Open **☰ → Open → Data Library → ClinicoPathDescriptives**. Double-click a result to see its settings. Save a copy before experimenting, change one setting at a time and compare the new denominator with the one in the introductory note.
 
----
+| Data Library example | What to try |
+|---|---|
+| [Histopathology Data Including Analysis](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/histopathologyDescriptives.omv) | Compare the Table One and Cross Tables populations. Inspect both summaries, the alluvial diagram, age pyramid, variable tree and Venn diagram. In Chi-Square Post-Hoc Tests, switch Holm to Bonferroni. |
+| [Table One](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/tableone_test.omv) | Compare four layouts. Turn off complete-case exclusion in the laboratory panel and check which denominators change. |
+| [Summary of Categorical Variables](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/reportcat_test.omv) | For `biomarker_optional`, explain why 40 high results represent 33.3% of recorded results and 13.3% of all rows. |
+| [Summary of Continuous Variables](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/summarydata_test.omv) | Compare symmetric and skewed measurements. Change the age binning method in Categorize Continuous Variables. Compare the three votes in Outlier Detection. |
+| [Age Pyramid](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/agepyramid_test.omv) | Change five-year bands to ten-year bands. Compare the two plots and the counts. |
+| [Single Variable Quality Check](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/checkdata_test.omv) | Compare site, age and ALT. Change the rare-category threshold for the site variable. |
+| [Multi-Variable Visual Quality](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/dataquality_test.omv) | Remove the variable with the highest missing fraction and recalculate the complete-case count. |
+| [Benford Analysis](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/benford_test.omv) | Compare one and two leading digits on the same variable. Check the usable sample size and precision warnings. |
+| [Treatment Response](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/treatmentResponse.omv) | Compare IQR screening with consensus flags for 238 recorded values. Account for the other 12 rows. |
+
+The [guided workbook article](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/00-guided-examples.html) gives worked answers and R checks for the nine files. The [vignette index](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/index.html) links to individual analyses.
+
+### Before interpreting a result
+
+- Define the observation unit. Several specimens from one person may be dependent. A repeated value alone is insufficient reason to delete a record.
+- Use one frequency source. If the same dataset weight is selected under **Counts** or **Weight Variable**, Chi-Square Post-Hoc Tests and GG Alluvial apply it once. Different sources trigger an error. Check the total against the source frequencies after exclusions.
+- Declare missing values and verify units before screening. Review flags against source records. The heuristic quality score and clinical plausibility checks cannot establish whether a measurement is clinically valid.
+- Compare like denominators. A recorded outcome proportion ignores follow-up time and censoring. A p-value alone cannot establish clinical importance or treatment benefit.
+
+### Three checks before reporting a result
+
+1. **Which observations contributed?** In Multi-Variable Visual Quality, compare all rows, complete cases and the sample used by Little’s test. A row with every eligible numeric field missing contributes to missingness summaries alone. A partially observed row can still inform the test.
+2. **Is the group summary plausible?** In Cross Tables, check a group against the source rows. A study arm called *Overall* keeps its own statistics. When the selected mean comparison has no within-group variation, report the descriptive results and why the F test was omitted.
+3. **Does the unit match the column?** Single Variable Quality Check applies the same creatinine screen in mg/dL, mg/L, µmol/L and mmol/L. A flagged result calls for verification of the units, specimen and source record. Clinical interpretation requires the appropriate laboratory reference information.
 
 ## Analysis Suite (14 Analyses)
 
@@ -20,12 +45,12 @@ ClinicoPathDescriptives provides **14 distinct analyses** organized into five fu
 | Category | Analysis | Function | Key Clinical Features |
 | :--- | :--- | :--- | :--- |
 | **Descriptive Tables** | **Table One** | `tableone` | Overall-cohort baseline characteristics, counts, continuous summaries, and missing values in four output styles (`t1`–`t4`). |
-| **Descriptive Tables** | **Continuous Summaries** | `summarydata` | Descriptive statistics for continuous variables with Type-1 distribution diagnostics, scale-safe 1.5 x IQR outlier screening, and draft statistical summary sentences. |
+| **Descriptive Tables** | **Continuous Summaries** | `summarydata` | Descriptive statistics for continuous variables with Type-1 distribution diagnostics, 1.5 × IQR outlier screening, and draft statistical summary sentences. |
 | **Descriptive Tables** | **Categorical Summaries** | `reportcat` | Unweighted and weighted frequency and percentage distributions for categorical variables with clinical context and formatted summary text. |
 | **Comparisons** | **Cross Tables** | `crosstable` | Compare categorical and continuous variables across groups in six styles with hypothesis tests, optional multiple-testing correction, unweighted two-group SMDs, and data-quality warnings. |
 | **Comparisons** | **Chi-Square Post-Hoc Tests** | `chisqposttest` | Overall chi-square or Fisher's exact test, adjusted standardized residuals, and omnibus-gated pairwise comparisons with Bonferroni, Holm, or FDR adjustments and bootstrap Cramér's V intervals. |
 | **Visualizations** | **Age Pyramid** | `agepyramid` | Demographic and cohort population pyramid plots with flexible age binning or presets, unweighted or weighted counts/percentages, split by sex or subgroup. |
-| **Visualizations** | **Alluvial Diagrams** | `alluvial` | Categorical flow diagrams visualizing patient journeys, disease staging transitions, and multi-line therapy trajectories with GG Alluvial and Easy Alluvial engines. |
+| **Visualizations** | **Alluvial Diagrams** | `alluvial` | Show joint frequencies across selected categories. Interpret flows as transitions only when the axes represent successive observations of the same units. |
 | **Visualizations** | **Variable Tree** | `vartree` | Hierarchical data structure trees summarizing counts, percentages, optional continuous variable summaries, and ordered pattern/sequence tables with subgroup pruning. |
 | **Visualizations** | **Venn Diagram** | `venn` | Explore overlap between two to seven categorical sets with classic and advanced Venn diagrams, UpSetR and ComplexUpset plots, intersection tables, and saved membership columns. |
 | **Data Quality** | **Multi-Variable Visual Quality** | `dataquality` | Multi-variable data health dashboard summarizing missingness patterns, Little's MCAR test, duplicates, constant variables, outliers, and visual quality overviews. |
@@ -71,7 +96,15 @@ tableone_result <- ClinicoPathDescriptives::tableone(
   showSummary = TRUE
 )
 
-# 2. Cross-tabulation of categorical variable LVI by Sex with chi-square test
+# 2. Check grade by group using individual records and Holm adjustment
+grade <- ClinicoPathDescriptives::chisqposttest(
+  data = histopathology, rows = "Grade_Level", cols = "Group",
+  posthoc = "holm", exp = TRUE, showResiduals = TRUE
+)
+grade$chisqTable$asDF
+grade$posthocTable$asDF
+
+# 3. Cross-tabulation of LVI by Sex
 crosstable_result <- ClinicoPathDescriptives::crosstable(
   data = histopathology,
   vars = "LVI",
@@ -79,14 +112,14 @@ crosstable_result <- ClinicoPathDescriptives::crosstable(
   pcat = "chisq"
 )
 
-# 3. Alluvial diagram of Sex and histological Grade_Level
+# 4. Alluvial diagram of Sex and histological Grade_Level
 alluvial_plot <- ClinicoPathDescriptives::alluvial(
   data = histopathology,
   vars = c("Sex", "Grade_Level"),
   showFlowTable = TRUE
 )
 
-# 4. Demographic age pyramid
+# 5. Demographic age pyramid
 pyramid_plot <- ClinicoPathDescriptives::agepyramid(
   data = histopathology,
   age = "Age",
@@ -97,10 +130,6 @@ pyramid_plot <- ClinicoPathDescriptives::agepyramid(
 ```
 
 ---
-
-### Saved examples in jamovi
-
-In the Data Library, open **Histopathology Data Including Analysis** to compare groups, view the age pyramid by sex, and inspect overlap between LVI and PNI. **Treatment Response** summarizes response values and checks their distribution and possible outliers. **Benford Analysis** provides separate positive-valued examples. Additional saved examples are included for **Table One**, **Age Pyramid**, **Single Variable Quality Check**, **Multi-Variable Visual Quality**, **Summary of Categorical Variables**, and **Summary of Continuous Variables**.
 
 ## Documentation & Resources
 

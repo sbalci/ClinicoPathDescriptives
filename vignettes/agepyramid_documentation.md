@@ -1,14 +1,35 @@
 # Age Pyramid Documentation
 
-This note summarizes **Age Pyramid** (`agepyramid`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `agepyramid()` from R.
-
-**Menu:** Exploration > ClinicoPath Descriptive Plots > Age Pyramid
+Open **Exploration > ClinicoPath Descriptive Plots > Age Pyramid**.
+The tables below pair jamovi controls with arguments and results in `agepyramid()`.
 
 ## Feature Summary
 
-Draws an age pyramid from an age variable and a gender variable, and tabulates the counts and percentages in each age band. Age bands can be set by width, by custom break points or from presets (WHO, pediatric, reproductive, geriatric, life course), and percentages can be taken within each gender or of the whole cohort. Dataset weights are applied when present.
+Draws age bands for the selected levels of a sex or gender variable. Use age in years and select each level explicitly. If only one
+level is observed, specify that side and supply `NULL` for the other one
+in R. Review the excluded rows in `dataInfo`.
 
-Dataset weights set in jamovi are applied.
+The `agepyramid_test.omv` exercise uses `age` and `gender`. With the
+five-year preset, 485 records have usable ages. The 13 female observations
+below 5 years represent 5.1% of the 257 female observations, or 2.7% of the
+485 analyzed observations. `pct_base` determines the denominator and
+`plot_values` determines whether the bars show counts or percentages.
+
+- Presets use left-closed bands. The geriatric preset retains a group below 65.
+  The five-year preset combines all ages 85 and above. These groupings do
+  not standardize rates.
+- In custom mode, valid `custom_breaks` override `bin_width`. Ages below the
+  first break are excluded. The last band is open-ended.
+- When dataset weights are active, the table and bars use sums of positive
+  weights, retaining fractional weights. Missing or zero weights are excluded.
+  Report the analyzed row count separately. Two of four rows can account
+  for 60% of the total weight. The natural-language summary identifies
+  the weight denominator, including when only one observation contributes.
+- Space custom breaks far enough apart to give the bands distinct labels.
+  If the total weight is too large, divide every weight by the same
+  positive factor and report the units used for the new totals.
+
+See [Creating an age pyramid](06-agepyramid.Rmd) for the comparison.
 
 ## Options
 
@@ -40,7 +61,7 @@ Dataset weights set in jamovi are applied.
 | `showSummary` | Natural-language summary | Bool | `FALSE` |  |
 | `showExplanations` | Method notes and caveats | Bool | `FALSE` |  |
 
-`Level` options cannot have a default, so they are required arguments in R; pass `NULL` for one that does not apply.
+Pass every `Level` argument when calling the analysis from R. Use `NULL` for unused levels.
 
 ## Results
 
@@ -54,6 +75,11 @@ Dataset weights set in jamovi are applied.
 | `summary` | Summary | Html | `(showSummary)` |
 | `explanations` | Method Notes & Caveats | Html | `(showExplanations)` |
 
-"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
+The last column indicates which option enables a result. A condition such as
+`option:value` requires that specific selection. Read any notices above the
+results before interpreting the output.
 
-Errors, warnings, and notes are shown as notices at the top of the results.
+## Changelog
+
+The 1.2.0 guide clarifies the workbook settings, handling of incomplete
+records and interpretation of counts and percentages.

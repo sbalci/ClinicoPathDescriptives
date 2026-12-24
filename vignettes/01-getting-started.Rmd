@@ -28,6 +28,19 @@ knitr::opts_chunk$set(
 )
 ```
 
+## First five minutes in jamovi
+
+Go to **☰ → Open → Data Library → ClinicoPathDescriptives** and choose
+**Summary of Categorical Variables**. Find `biomarker_optional`. The 40
+high results have two percentages because 180 of 300 records lack a result.
+Double-click the analysis to see the selected variables. Keep only that marker
+and compare the same two percentages. They should stay at 33.3% of valid
+results and 13.3% of all rows.
+
+Next open **Summary of Continuous Variables**. Scroll past the two summaries
+to try **Categorize Continuous Variables** and **Outlier Detection**.
+The [guided exercises](00-guided-examples.html) explain each setting.
+
 ## Introduction
 
 ClinicoPathDescriptives is a comprehensive R package designed for descriptive analysis in clinicopathological research. It provides both programmatic R functions and a graphical user interface through jamovi, making advanced statistical analysis accessible to researchers with varying levels of programming experience.
@@ -68,7 +81,7 @@ library(ggplot2)  # For additional plotting
 
 ## Example Dataset
 
-The package includes a comprehensive histopathology dataset with 250 cancer patients and 38 variables including demographics, pathological features, biomarkers, and outcomes.
+The R dataset has 250 example records and 38 variables. The jamovi workbook also contains `Gender2`. Use the column names shown in each example. In particular, `Grade` and `Grade_Level` are distinct fields in these data.
 
 ```{r}
 # Load the example dataset
@@ -259,14 +272,15 @@ vartree(
 
 ## Treatment Response Data
 
-> **Not in this module.** `waterfall()` and `swimmerplot()` ship with the **OncoPath**
-> module (`Analyses > OncoPath > Patient Follow-Up Plots`). The `treatmentResponse`
-> dataset is bundled here for convenience, but the plotting analyses are not.
+The **Treatment Response** workbook compares two screening rules on the same
+measurements. Compare the flags with the records before making exclusions.
+**OncoPath** provides waterfall and swimmer plots.
 
 ```{r}
 # The bundled dataset has two columns: PatientID and ResponseValue
 data(treatmentResponse)
-head(treatmentResponse)
+summarydata(data = treatmentResponse, vars = "ResponseValue", outliers = TRUE)
+checkdata(data = treatmentResponse, var = "ResponseValue", clinicalValidation = FALSE)
 ```
 
 ## Integration with jamovi

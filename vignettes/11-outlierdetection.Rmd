@@ -27,8 +27,9 @@ composite methods:
   highest density intervals (HDI).
 - **Multivariate methods:** Classical Mahalanobis distance, robust Mahalanobis
   distance (base-R Orthogonalized Gnanadesikan-Kettenring, OGK), minimum
-  covariance determinant (MCD), invariant coordinate selection (ICS), OPTICS
-  clustering, and local outlier factor (LOF).
+  covariance determinant (MCD), OPTICS clustering, and local outlier factor
+  (LOF). Invariant coordinate selection (ICS) is available only through
+  **All methods**, when its dependencies are available.
 - **Composite and all-methods voting:** Flags observations marked by at least a
   chosen proportion of active methods (default 50%).
 
@@ -43,13 +44,28 @@ library(ClinicoPathDescriptives)
 data("histopathology", package = "ClinicoPathDescriptives")
 ```
 
+## Which rows are screened?
+
+The analysis uses rows with finite values on all selected variables. If more
+than 10,000 rows qualify, it samples 5,000 by default (`seed = 123`). Because
+cutoffs are estimated from the analyzed rows, a sample can yield **more or
+fewer flags** than a full analysis. Report the number screened alongside
+the number flagged. For individual review, set `sampleThreshold` or
+`sampleSize` high enough to cover all complete rows. In jamovi, incomplete
+or unsampled rows have missing saved scores and flags. A missing flag gives
+no information about whether a record is unusual.
+
 ## Composite Detection (Default)
 
 Composite detection combines robust Z-score (MAD), IQR fences, and classical
 Mahalanobis distance. At the default threshold an observation is counted when at
-least 2 of the 3 methods flag it. Mahalanobis distance is the only one of the
-three that looks at the variables together, so an observation that is unusual
-only as a combination of values is not counted; a warning reports how many such
+least 2 of the 3 methods flag it, provided all three ran. With one variable,
+the two active methods each carry half the vote, so one flag suffices at 0.5.
+Check the list of active methods when the analysis omits a rule, for example
+because the median absolute deviation is zero.
+
+Mahalanobis distance is the only one of the three that looks at the variables together, so an observation that is unusual
+only as a combination of values can go uncounted. A warning reports how many such
 observations there are and points to the multivariate category or a lower
 composite threshold.
 
@@ -69,7 +85,15 @@ res_comp$outlier_table
 ## Univariate Screening
 
 For a single skewed laboratory or biomarker measurement, robust Z-score (MAD) or
-IQR fences avoid inflation from extreme values.
+IQR fences can reduce the influence of extreme observations on the cutoff.
+The defaults use 3.29 for the absolute Z-score and 1.7 for the IQR multiplier.
+Neither gives a clinical reference interval.
+
+With several selected variables, a single univariate method can flag a row
+because of any one measurement. ETI and HDI use empirical intervals. Even
+ordinary samples can have observations outside those intervals, especially
+the minimum and maximum for ETI. A measurement named `Row` is distinct
+from the spreadsheet row numbers used to locate flagged observations.
 
 ```{r univariate}
 res_uni <- outlierdetection(
@@ -80,14 +104,22 @@ res_uni <- outlierdetection(
   show_outlier_table = TRUE
 )
 
-res_uni$exclusion_summary
+res_uni$outlier_table
 ```
 
-## Multivariate Screening (MCD and Robust OGK)
+To check the **Standard Z-score** option, run the same measurements in
+two units related by a positive scale factor. For example, multiply each
+recorded length in centimetres by 10 to express it in millimetres. Keep
+the same records and cutoff. The flagged row numbers should agree.
+The calculation centers and scales the data before computing the standard
+deviation. Rounding measurements during conversion can change a borderline
+flag. Check the original values before excluding a record.
+
+## Multivariate Screening with Robust OGK
 
 When screening multiple correlated measurements simultaneously, multivariate
 methods detect observations that lie within each individual variable's range
-yet violate the joint distribution.
+yet are unusual in combination.
 
 - **Robust Mahalanobis (OGK):** Computed directly in base R following Maronna &
   Zamar (2002).
@@ -113,7 +145,7 @@ res_ogk$exclusion_summary
 
 ## Clinical Interpretation Guidance
 
-Flagged observations are **candidates for data review**, not automatic
-exclusions. Verify whether an outlier reflects a transcription/unit error, a
-true biological extreme, or skewness before removing any record from a
-clinical analysis.
+Use flags to prioritize **source record review**. Check the measurement unit,
+transcription and clinical context. Keep genuine extreme values and document
+the handling of errors. A label from the exclusion panel alone cannot justify
+removing a record from a clinical analysis.

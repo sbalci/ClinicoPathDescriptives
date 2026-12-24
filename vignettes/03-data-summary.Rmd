@@ -16,7 +16,6 @@ This vignette focuses on the functions that generate tables and textual summarie
 
 ```{r load, eval=FALSE}
 library(ClinicoPathDescriptives)
-library(dplyr)   # for vars()
 data(histopathology)
 ```
 
@@ -29,7 +28,7 @@ variables. Beyond `vars` it accepts `distr`, `decimal_places`, `outliers`,
 ```{r cont-sum, eval=FALSE}
 summarydata(
   data = histopathology,
-  vars = vars(Age, OverallTime),  # `vars` is restricted to numeric variables
+  vars = c("Age", "OverallTime"),  # `vars` is restricted to numeric variables
   distr = TRUE,
   decimal_places = 2
 )
@@ -44,7 +43,7 @@ argument only accepts categorical variables, so use `Grade_Level` (character) ra
 ```{r cat-sum, eval=FALSE}
 reportcat(
   data = histopathology,
-  vars = vars(Sex, Grade_Level)
+  vars = c("Sex", "Grade_Level")
 )
 ```
 
@@ -52,14 +51,16 @@ reportcat(
 
 Use `crosstable()` to create cross tabulations with statistical tests. The `group`
 argument defines the column variable and must be categorical. Styles (`sty`) are
-`arsenal`, `finalfit`, `gtsummary` (default), `nejm`, `lancet` and `hmisc`. The
-`cont` and `pcat` options are honored by the `arsenal`, `finalfit` and
-`gtsummary` styles; `nejm`, `lancet` and `hmisc` apply their own built-in tests.
+`arsenal`, `finalfit`, `gtsummary` (default), `nejm`, `lancet` and `hmisc`. In `arsenal` and `finalfit`, `cont` selects a summary and test. In
+`gtsummary`, it changes the display while the continuous test remains
+rank-based. A requested chi-square test can switch to Fisher's exact test in
+`gtsummary` when expected counts are sparse. The three journal layouts
+apply their own tests. See [Cross Tables](09-crosstable.html) for details.
 
 ```{r crosstable-vig, eval=FALSE}
 crosstable(
   data = histopathology,
-  vars = vars(Sex, Age),
+  vars = c("Sex", "Age"),
   group = "PreinvasiveComponent",
   sty = "arsenal",
   excl = TRUE,
@@ -78,7 +79,7 @@ table, `t4` = Simple frequency tables.
 ```{r tableone-vig, eval=FALSE}
 tableone(
   data = histopathology,
-  vars = vars(Sex, PreinvasiveComponent, LVI, PNI, Grade, Age),
+  vars = c("Sex", "PreinvasiveComponent", "LVI", "PNI", "Grade_Level", "Age"),
   sty = "t3",
   excl = TRUE
 )

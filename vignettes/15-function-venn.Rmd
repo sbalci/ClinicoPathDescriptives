@@ -10,6 +10,7 @@ vignette: >
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
+  fig.width = 9, fig.height = 6.5,
   comment = "#>",
   warning = FALSE,
   message = FALSE
@@ -19,7 +20,7 @@ knitr::opts_chunk$set(
 ## Overview
 
 `venn()` visualizes co-occurrence across **two to seven** categorical variables
-using:
+in several ways.
 
 - **Classic Venn diagram (`ggvenn`)** — up to 4 sets, with an Okabe-Ito palette.
 - **Advanced Venn diagram (`ggVennDiagram`)** — 2 to 7 sets, customizable
@@ -27,9 +28,25 @@ using:
   percentage denominator across every table and plot.
 - **UpSet plots (`UpSetR` and `ComplexUpset`)** — scalable intersection charts,
   most useful with three or more sets, where overlapping circles become hard to read.
-- **Intersection & membership tables** — per-set positive counts, inclusive and
-  exclusive intersection counts, and case-level membership patterns (plus
-  optional saved membership group column in jamovi).
+- **Summary, set calculations and membership table** — positive counts per set,
+  inclusive intersections, unique members and row-level membership. In jamovi
+  you can also save membership groups in a new column.
+
+### Try the jamovi workbook
+
+Open `histopathologyDescriptives.omv` and select **Venn Diagram** under
+**Exploration > ClinicoPath Descriptive Plots**. Choose `LVI` and `PNI`
+and select **Present** as the true level for both. These represent
+lymphovascular and perineural invasion. In the packaged R data, 37 of 248
+complete records meet both criteria. Add `PreinvasiveComponent` with true
+level **Present**. Before comparing the two pictures, check **Total Count** again.
+
+One recorded level per variable counts as positive. Other observed levels
+count as negative, so first resolve codes for unknown, indeterminate and
+untested status. Use proper missing values for unavailable results. Numeric `NaN` and missing values are
+excluded. A recorded text label `"NaN"` remains a selectable level.
+If that label means unavailable, mark it missing before selecting levels.
+Use one record per intended unit. Venn uses unweighted records.
 
 Because `var1true` through `var7true` are jamovi `Level` options (which never
 carry schema defaults), pass `NULL` for unused slots when calling `venn()` from R.
@@ -60,32 +77,69 @@ res_venn <- venn(
   show_ggVennDiagram = TRUE,
   show_upsetR = TRUE,
   show_complexUpset = TRUE,
+  showAnnotations = TRUE,
+  showSetCalculations = TRUE,
+  calculateOverlap = TRUE,
+  calculateDiscern = TRUE,
+  calculateUnite = TRUE,
   regionLabels = "both",
   labelPrecisionDigits = 1
 )
 
 res_venn$summary
+print(res_venn$plotGgVennDiagram)
+print(res_venn$plotComplexUpset)
+
+markers <- histopathology[c("LVI", "PNI", "PreinvasiveComponent")]
+observed <- markers[complete.cases(markers), ]
+with(observed, table(LVI, PNI, PreinvasiveComponent))
 ```
+
+The third variable excludes one additional record that met both original
+criteria. The three-set analysis has 247 complete records.
+
+| Question | How to read the result | Count |
+| --- | --- | ---: |
+| Are both LVI and PNI present, regardless of the third finding? | Inclusive overlap in **Set calculations** | 36 |
+| Are only LVI and PNI present? | Exclusive two-set region | 26 |
+| Are all three present? | Central region | 10 |
+| Is at least one present? | Union | 170 |
+| Are all three absent? | Outside the union | 77 |
+
+The inclusive count already contains the ten records in the center. Adding
+the center again double-counts them. A large overlap alone says nothing about
+causation, diagnostic accuracy or agreement beyond chance.
 
 ## Interpreting Denominators and Missing Values
 
-- **Complete cases on selected sets only:** Rows missing one of the selected
-  variables are excluded with a clear notice; missingness in unselected columns
-  does not drop rows.
-- **Uniform denominator:** Percentages in the summary table, prose panels,
-  `ggvenn`, `ggVennDiagram`, and `ComplexUpset` all use the same analyzed-case
-  denominator (`total_n`), including the all-negative complement.
-- **Reserved column names:** Columns named `x`, `y`, `color`, `intersection`,
-  etc. are aliased safely inside `UpSetR` and `ComplexUpset` while keeping the
-  original variable labels on the plot axes.
+Only the selected variables determine completeness. The summary and region
+percentages include complete records outside the union in the denominator.
+The LVI and PNI only region therefore represents 26/247 = 10.5%.
+Per-set percentages can add to more than 100% because sets overlap.
+For rare findings, keep the numerator and denominator with the percentage.
+One shared positive result in 2,500 complete records is 0.04%. The
+clinical summary and report sentences retain extra decimal places near
+zero and 100%. A diagram label can round more coarsely depending on
+**Percentage decimal places**.
+
+The classic UpSet plot omits the all-negative combination. The annotated plot
+can show it. `minSize` filters displayed intersections, so totals from the
+visible bars alone may undercount the analyzed sample. `showAnnotations`
+adds counts in the classic plot and percentages in the annotated plot.
 
 ## Membership Table and Five-to-Seven Set Workflows
 
-For five or more sets, disable classic `ggvenn` (which caps at 4 sets) and rely
-on `ComplexUpset` or `UpSetR`. Turn on `showMembershipTable = TRUE` to inspect
-case-level membership patterns (capped at the first 500 rows for display; in
-jamovi, enable **Add membership groups to data** to save the assignment for
-every row).
+For five or more sets, disable classic `ggvenn` and choose an UpSet plot or
+the advanced Venn diagram. `showMembershipTable = TRUE` displays the first
+**100** analyzed records. In jamovi, **Membership groups** saves
+assignments for all analyzed records. Excluded rows remain missing. Use
+the row number to match a record to the source data.
+
+Try changing the true level for LVI from `Present` to `Absent`. A record
+with both markers present now belongs to PNI alone in a two-set analysis.
+Compare the membership table with the saved column for that record.
+Return the level to `Present` before interpreting overlap of positive
+findings. Clearing a true level pauses the analysis until you select one.
 
 ```{r membership}
 res_mem <- venn(
@@ -104,5 +158,12 @@ res_mem <- venn(
   showMembershipTable = TRUE
 )
 
+res_mem$summary
 head(res_mem$membershipTable$asDF)
 ```
+
+## Changelog
+
+The 1.2.0 guide distinguishes inclusive overlaps from exclusive regions,
+shows how adding a set changes the denominator and corrects the membership
+display limit.

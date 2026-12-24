@@ -1,0 +1,373 @@
+"file","test","failed","skipped","error","warning","passed"
+"test-clinicopath-descriptives-1-2-0-followup-detect.R","outlierdetection: the IQR rule is refused when more than two thirds of a variable is one value",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-1-2-0-followup-detect.R","outlierdetection: the composite vote leaves the IQR rule out for a heavily tied variable",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-1-2-0-followup-detect.R","categorize: the report sentence prints the median and range at the precision of the labels",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-1-2-0-followup-detect.R","benford: the Detailed Analysis Results block prints plain decimals",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-1-2-0-followup-detect.R","benford: the share of observations in the two bins has one precision in the summary row and the listing",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-1-2-0-followup-detect.R","no user-facing sentence of the three analyses carries a plural shortcut",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-1-2-0-followup-detect.R","benford: the non-finite notice agrees in number with its count",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-1-2-0-followup-detect.R","categorize: counts of one read as singular sentences",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-1-2-0-followup-detect.R","outlierdetection: the summary agrees in number with its counts",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-1-2-0-followup-detect.R","benford: the diagnostic plot keeps its text at 8 px or more on a 72 ppi device",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","no sentence of the four analyses uses a '(s)' plural shortcut",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","vartree: switching counts off leaves no dangling separator after the node label",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","vartree and tableone: a missing value is called Missing in the tree, the pattern layer, the tables and the notice",0,FALSE,FALSE,0,15
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","vartree: exclusion, pruning and rounding notices agree with their counts",0,FALSE,FALSE,0,9
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","agepyramid: the small-sample notice and the summary are whole sentences for one band and for several",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","agepyramid: exclusion notices say '1 observation' for one row and 'observations' for several",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","agepyramid: percentage cells hold the unrounded share of the chosen base",0,FALSE,FALSE,0,11
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","alluvial: the 'Ignored by' sentence names only options moved away from their default",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","alluvial: weight and tie sentences agree with their counts",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","venn: advisories and the pairwise caveat agree with the number of variables they name",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","venn: the UpSetR plot keeps every label at 8 pt or more, with and without annotations",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","venn: the advanced diagram widens its x axis for a long set name",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-1-2-0-followup-plots.R","alluvial and venn: text layers of the plots are 8 pt or more",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","checkdata uses the singular for a single observation and a single category",0,FALSE,FALSE,0,14
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","checkdata does not penalize infants in an age column recorded in decimal years",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","checkdata counts a blank label as missing, not as a category",0,FALSE,FALSE,0,15
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","checkdata does not call the CV of a coded variable appropriate while advising an ordinal analysis",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","summarydata prints a sub-precision statistic the same way in the summary table and in the text",0,FALSE,FALSE,0,26
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","reportcat does not print a range when every variable has the same missing rate",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","reportcat sentences round an exact tie the way the results table prints it",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","dataquality text rounds an exact tie the way the Variable Quality Summary table prints it",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","summarydata prints the sparkline minimum and maximum as plain numbers",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","the four analyses write whole singular and plural sentences, never '(s)'",0,FALSE,FALSE,0,12
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","checkdata does not report or grade a coefficient of variation for a variable with negative values",0,FALSE,FALSE,0,9
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","checkdata grade A text agrees with a deducted outlier penalty and with the listed concerns",0,FALSE,FALSE,0,12
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","checkdata passes the modal frequency as a whole number",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","the IQR outlier rule is not applied when Q1 = Q3, and the output says so",0,FALSE,FALSE,0,24
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","summarydata and checkdata do not apply the IQR rule when more than two thirds of the values are tied",0,FALSE,FALSE,0,14
+"test-clinicopath-descriptives-1-2-0-followup-quality.R","dataquality: the missing-patterns plot reserves room for the rotated labels of its last columns",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","crosstable finalfit: each p-value carries the name of the test that produced it",0,FALSE,FALSE,0,10
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","crosstable: a measurement with few distinct non-integer values stays continuous in every style",0,FALSE,FALSE,0,12
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","crosstable arsenal: a small-scale variable is not printed as 0.0 (0.0)",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","crosstable gtsummary: a small-scale variable is not printed as 0.00 (0.00)",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","crosstable finalfit: a note names the variables too small for its one decimal",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","crosstable NEJM, Lancet and Hmisc: the legend says what the F statistic of a continuous row is",0,FALSE,FALSE,0,10
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","crosstable: the layout engine takes no unused formula argument",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","chisqposttest: a pair with identical distributions is explained, not shown as a bare test",0,FALSE,FALSE,0,9
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","chisqposttest counts mode: the missing-value notice counts observations, not table rows",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","chisqposttest: observed counts are whole-number cells, with no decimals to print",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","chisqposttest and tableone: the welcome text does not name a module the user may not have",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","crosstable NEJM: the grouping variable is not captioned as the dependent variable, and the heading is not repeated",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","crosstable: one variable or one ignored setting is written in the singular, several in the plural",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","chisqposttest: one cell or one significant pair is written in the singular, several in the plural",0,FALSE,FALSE,0,9
+"test-clinicopath-descriptives-1-2-0-followup-tables.R","tableone: the summary writes 'Categorical: 1' and one percentage precision throughout",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-audit.R","audited YAML definitions have internally consistent option names",0,FALSE,FALSE,0,28
+"test-clinicopath-descriptives-audit.R","release and dependency metadata satisfy the audit",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-audit.R","citation references resolve with exact casing",0,FALSE,FALSE,0,20
+"test-clinicopath-descriptives-audit.R","result visibility and invalidation match audited behavior",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-audit.R","alluvial caches prepared data and preserves an external fill",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-audit.R","alluvial rejects invalid weight roles before aggregation",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-audit.R","HTML table backends escape data-derived labels",0,FALSE,FALSE,0,16
+"test-clinicopath-descriptives-audit.R","crosstable retains all data-quality messages when appending output",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-audit.R","categorize source literals round-trip special characters",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-audit.R","chi-square chunk sizing and generated source handle both dimensions",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-audit.R","MCAR diagnostics have explicit safe preconditions",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-audit.R","audited source removes obsolete and fragile patterns",0,FALSE,FALSE,0,11
+"test-clinicopath-descriptives-audit.R","audited backends do not import whole third-party namespaces",0,FALSE,FALSE,0,14
+"test-clinicopath-descriptives-audit.R","audited checkbox labels use noun phrases",0,FALSE,FALSE,0,14
+"test-clinicopath-descriptives-audit.R","seed-dependent Descriptives results show the seed and reproduce with it",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-audit.R","the venn summary table is scaffolded before .run()",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-audit.R","audited descriptions do not promise unreleased features",0,FALSE,FALSE,0,14
+"test-clinicopath-descriptives-audit.R","outlierdetection keeps a compact plot state, redraws without data, and lets reject() through",0,FALSE,FALSE,0,25
+"test-clinicopath-descriptives-audit.R","dataquality plot states hold no rows and redraw from the re-read dataset",0,FALSE,FALSE,0,27
+"test-clinicopath-descriptives-audit.R","images draw from state without a dataset, and requiresData is declared only where data is read",0,FALSE,FALSE,0,19
+"test-clinicopath-descriptives-audit.R","chisqposttest residual heatmap redraws from stored residuals without the dataset",0,FALSE,FALSE,0,10
+"test-clinicopath-descriptives-audit.R","translatable strings carry no leading or trailing separator",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-audit.R","no TODO or FIXME comments remain in the analyses' R files",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-audit.R","translation catalog holds this module's strings and Turkish templates take the English arguments",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-audit.R","variable boxes come first, all in one top-level supplier",0,FALSE,FALSE,0,42
+"test-clinicopath-descriptives-audit.R","ClinicoPathDescriptives tabular results are native Tables, not HTML or printed text",0,FALSE,FALSE,0,49
+"test-clinicopath-descriptives-audit.R","checkdata and dataquality avoid nested .() clauses and leading-dash translations under pseudo-translation",0,FALSE,FALSE,0,42
+"test-clinicopath-descriptives-audit.R","dataquality and outlierdetection translate whole sentences, not words filled into them",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-audit.R","outlierdetection mahalanobis_robust and all-methods run without bigutilsr and match Maronna-Zamar OGK",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-audit.R","outputs left unfilled by a stopped or gated analysis say why",0,FALSE,FALSE,0,19
+"test-clinicopath-descriptives-audit.R","frequency and finalfit grids are Table results with typed cells",0,FALSE,FALSE,0,25
+"test-clinicopath-descriptives-audit.R","checkdata pattern rows follow the data, not the options",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-audit.R","notice text keeps the words between '<name' and a later '>'",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-audit.R","reportcat summary sends the reader to no panel that was removed",0,FALSE,FALSE,0,12
+"test-clinicopath-descriptives-audit.R","benford: a few stray values do not make a narrow variable assessable",0,FALSE,FALSE,0,31
+"test-clinicopath-descriptives-audit.R","chisqposttest: 2x2 residual flags agree with the overall test",0,FALSE,FALSE,0,13
+"test-clinicopath-descriptives-audit.R","descriptive wrappers show guidance or identify a missing column before analysis",0,FALSE,FALSE,0,53
+"test-clinicopath-descriptives-audit.R","crosstable repairs the gtsummary table style without rewriting cell text",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-audit.R","venn shows requested static help even while waiting for true levels",0,FALSE,FALSE,0,14
+"test-clinicopath-descriptives-audit.R","Turkish summaries and ggvenn warnings retain the counts and statistical labels",0,FALSE,FALSE,0,51
+"test-clinicopath-descriptives-audit.R","outlierdetection clears restored setup text when variables are selected",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-audit.R","reportcat separates the row count from weighted counts and percentages",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-audit.R","tableone distinguishes a recorded blank from missing and literal labels",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-audit.R","summarydata counts only completed Shapiro-Wilk tests for its notice",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-audit.R","chisqposttest qualifies sparse Pearson text without changing the test",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-audit.R","crosstable flags unreliable sparse comparisons only for affected styles",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-audit.R","crosstable serializes undefined differences as blank numeric cells",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-audit.R","creatinine plausibility and grade are invariant to explicit SI units",0,FALSE,FALSE,0,20
+"test-clinicopath-descriptives-audit.R","Data Quality carries Little's result into the summary and advice independently of rates",0,FALSE,FALSE,0,16
+"test-clinicopath-descriptives-audit.R","Tukey flags and their drivers survive offsets without classifying fence ties",0,FALSE,FALSE,0,29
+"test-clinicopath-descriptives-audit.R","Venn preserves every pattern for columns named like paste arguments",0,FALSE,FALSE,0,27
+"test-clinicopath-descriptives-audit.R","Venn flags crowded percentage labels using the effective intersection filter",0,FALSE,FALSE,0,10
+"test-clinicopath-descriptives-audit.R","categorize generated code round-trips precise manual breaks and boundary ties",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-audit.R","age pyramid keeps small positive weights visible across all reports",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-audit.R","variable tree distinguishes literal NA from missing values in tables and nodes",0,FALSE,FALSE,0,10
+"test-clinicopath-descriptives-audit.R","Benford keeps sparse statistics descriptive and exports typed rows",0,FALSE,FALSE,0,19
+"test-clinicopath-descriptives-audit.R","checkdata separates validation findings and category frequency from heuristic grades",0,FALSE,FALSE,0,12
+"test-clinicopath-descriptives-audit.R","data quality reports coincident quartiles and publishes each warning once",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-audit.R","outlier detection separates invalid input, collapsed fences and completion",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-audit.R","agepyramid explains quantile conventions and recovers after identical levels",0,FALSE,FALSE,0,9
+"test-clinicopath-descriptives-audit.R","alluvial distinguishes paths per 100 rows and names the weight denominator",0,FALSE,FALSE,0,9
+"test-clinicopath-descriptives-audit.R","categorize preserves narrow ranges and handles pending and invalid settings",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-audit.R","vartree explains descendant percentages and reference exclusions, then recovers",0,FALSE,FALSE,0,10
+"test-clinicopath-descriptives-audit.R","Venn saves distinct and stable groups for colliding display labels",0,FALSE,FALSE,0,17
+"test-clinicopath-descriptives-audit.R","sparse pairwise Pearson evidence is qualified independently of the overall test",0,FALSE,FALSE,0,25
+"test-clinicopath-descriptives-audit.R","table analyses identify the missing selector and refuse invalid counts once",0,FALSE,FALSE,0,9
+"test-clinicopath-descriptives-audit.R","finalfit retains summaries when Fisher cannot run and discloses variable denominators",0,FALSE,FALSE,0,11
+"test-clinicopath-descriptives-audit.R","category frequencies separate contributing rows from weight totals",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-audit.R","continuous statistics retain numeric precision, bases and missing SD",0,FALSE,FALSE,0,9
+"test-clinicopath-descriptives-audit.R","Table One rejects complete case loss and localizes display precision",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-audit.R","packaged Descriptives examples retain their columns and documented calls",0,FALSE,FALSE,0,14
+"test-clinicopath-descriptives-audit.R","Data Quality discards previous results on configured empty data and recovers",0,FALSE,FALSE,0,17
+"test-clinicopath-descriptives-audit.R","continuous and baseline tables clear stale results on failure and recover",0,FALSE,FALSE,0,18
+"test-clinicopath-descriptives-audit.R","cell display limits retain the full chi-square statistic and clear on rerun",0,FALSE,FALSE,0,9
+"test-clinicopath-descriptives-audit.R","detailed post-hoc output stops between complete pairs",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-audit.R","crosstable guards untestable tangram p-values, excl all-NA cols, duplicate vars, finalfit notes, smdTable labels, and zero-SD ANOVA",0,FALSE,FALSE,0,12
+"test-clinicopath-descriptives-audit.R","outlierdetection rejects collinear OGK, guards OPTICS n <= 2p, and declares weightsSupport none",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-audit.R","summarydata and checkdata use scale-safe IQR fences, compound SI units, and rareCategoryThreshold clearWith",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-audit.R","benford and dataquality declare weightsSupport none and dataquality catches pattern collinearity",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-audit.R","chisqposttest validates seed cap, V=1 CI boundary, bracketed notes, clearWith sig, phi_ci visibility, and sparse pct",0,FALSE,FALSE,0,11
+"test-clinicopath-descriptives-audit.R","categorize reportSentence discloses total denominator when excl = FALSE with missing values",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-audit.R","agepyramid rejects NaN weights and uses tolerance for modal band ties",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-audit.R","vartree reports pruned leaf summaries truthfully and toggles todo/text1 visibility",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-audit.R","venn aliases reserved column names in UpSetR/ComplexUpset, strips ggtheme scales, and trims regionLabels",0,FALSE,FALSE,0,10
+"test-clinicopath-descriptives-audit.R","tableone deduplicates vars, preserves bracketed skipped notes, and documents t1-t4",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-audit.R","run-time Table notes use init = FALSE and survive ProtoBuf round-trip",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-audit.R","shared helpers handle uppercase tags in .noticeText() and empty templates in .pasteT()",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","benford: the 3-digit cut-off is not printed in scientific notation and the MAD resolves the cut-offs",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","benford: a small chi-square departure at large n is not attributed to a localized cause",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","benford: values with two significant digits are sent to 2-digit, not 1-digit, analysis",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","benford: an unexpected error is reported as R gave it, not guessed from English words",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","benford: the About panel does not call MAD the primary measure, and the zero-row notice names a possible cause",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","categorize: a whole-number column typed Nominal is categorized on its recorded values",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","categorize: the random-seed footnote prints a round seed in full",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","categorize: advice for small or unbalanced median groups does not recommend quantile binning",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","categorize: a value dropped at a manual outer break is not said to be at the data minimum",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","categorize: report and completion sentences carry counts without spliced noun phrases",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","categorize: a run that stops early keeps the user's name on the saved column",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","outlierdetection: the skewness notice no longer recommends the Robust Z-score",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","outlierdetection: Mahalanobis distance says when the sample is too small for it to flag anything",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","outlierdetection: one variable under Multivariate methods gives quiet guidance, not an error",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","outlierdetection: flag columns are integers and the score scale is explained",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","outlierdetection: the report sentence states the cut-offs and the rows lost to missing values",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","outlierdetection: the instructions panel lists only the methods the Multivariate list offers",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","outlierdetection: one outlier is reported in the singular, and missing data carry no verdict",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-detect.R","outlierdetection: one outlier among more than 20000 rows is not printed as 0 percent",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-i18n.R","reportcat in Turkish prints each percentage with one percent sign",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: a degenerate IQR rule is not a capable method (0/1 indicator, 8% events)",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: with no flag, the single capable method is named as the Z-score",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: the MAD row says it is scaled by 1.4826",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: a grade-A skewed variable is not called suitable for standard analysis",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: a clean 9-value variable is lowered by sample size, not told to clean its data",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: a 90/10 binary factor is not told to check flagged values",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: Mean and Median labels say what their trigger measures",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: pattern and rule labels are translated, not derived from internal keys",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: the transform note does not mention a bound that is never reported",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: the frequency table title says when only the 20 most frequent categories are listed",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: About and Patterns no longer claim a missingness-mechanism assessment",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: duplicate values of a decimal column are not printed in scientific notation",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","checkdata: the reference list includes the source the Distribution note cites",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","dataquality: the summary table defines its row count and denominators",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","dataquality: with Recommended Actions off, the summary does not point at them",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","dataquality: the zero-IQR note keeps a bracketed column name whole",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","dataquality: the sample-size bullet is whole sentences",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","dataquality: storage-type counts do not claim the variables are ready for analysis",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","reportcat: a checkpoint restart inside the per-variable summaries escapes with its code",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","reportcat: an identifier-like variable lists 100 levels and says how many were left out",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","reportcat: weighted data are not described as one independent case per row",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","reportcat: decimal-coded dose levels are not called continuous",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","summarydata: a Nominal-typed whole-number column is summarised from its recorded values",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","summarydata: a sentinel value does not produce thousands of histogram bars",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","summarydata: the variable that forces the plain table is named",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","summarydata: rewritten axis labels lose the stretched textLength",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","summarydata: a checkpoint restart is not swallowed by the visual-summary handler",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","summarydata: the visual table has translated headers and no thousands separator",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","summarydata: the inline plots draw in the theme text colour, not fixed black",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-quality.R","summarydata: one missing value is singular, and a constant column is not called tied",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","agepyramid: a single-gender summary does not say both columns sum to 100%",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","agepyramid: a custom colour with surrounding spaces is drawn trimmed",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","agepyramid: ages above 120 in different bands are not said to share the top band",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","agepyramid: notices quote the Data Summary row label verbatim",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","agepyramid: whole counts reach the table as integers",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","agepyramid: a deliberate single-gender cohort gets an INFO, not a check-your-levels warning",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","alluvial: a Nominal integer weight column is used with its recorded values",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","alluvial: round weight totals are printed in fixed notation",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","alluvial: GG Alluvial does not claim it would bin numeric variables",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","alluvial: the count axis title is the translatable 'Count'",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","alluvial: ignored options are named by the labels the panel shows",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","alluvial: the condensation panel says paths, as the rest of the analysis does",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","alluvial: Plot orientation overriding Flow direction is said",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","alluvial: Easy Alluvial keeps one row per path in the saved plot state",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","vartree: a root title equal to a level keeps the overall summary on the root",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","vartree: a node whose children are all pruned carries the leaf summary",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","vartree: with counts off the root title and N are separated",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","vartree: the legend shows no percentages while Percentages is off",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","vartree: hidden-node counts are called branches",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","vartree: glossary and interpretation state the valid-percentage denominator",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","vartree: option-gated items stay hidden while no variable is selected",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","vartree: the synthetic pattern layer has a translated heading",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","vartree: a tree above vtree's node limit gets a message the user can act on",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","venn: the annotated UpSet matrix is not titled Intersection Size",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","venn: the classic UpSet plot says it leaves out all-negative cases",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","venn: the minimum-size notice mentions bar percentages only when they are drawn",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","venn: a variable name starting with < is not read as a tag in table cells",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","venn: the membership table renders at most 100 case rows",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","venn: a jamovi restart escapes the membership table writer",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","venn: notices name the plots by their checkbox titles",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-r3plots.R","venn: yaml labels, bindings and references match what the analysis does",0,FALSE,FALSE,0,22
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","crosstable 1/3: messages name the styles and controls by their panel titles",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","crosstable 4: an r x c table meeting Cochran's rule is not called unreliable",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","crosstable 5: the coded-category note no longer offers to keep codes continuous",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","crosstable 6: the Clinical summary method note admits the variance check it runs",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","crosstable 7/13: one adjustment panel, and q-values are not called larger than p",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","crosstable 9: no complete row is reported as such, with the working remedy",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","crosstable 10/11: the summary names multiplicity and reads in the singular",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","crosstable 12: a group named Total or Overall does not share the all-rows header",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","crosstable 14: percentages keep their decimal",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","crosstable 15: an untestable row in the NEJM style has a blank, not NA, statistic",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","crosstable 16: a variable named label works in the Clinical summary style",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","crosstable 18: an empty (filtered) dataset is not called incomplete",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","tableone 1: a small median keeps the decimals its quartiles need",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","tableone 2/3: dropped variables and a failed frequency table are native notices",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","tableone 3: threshold warnings are banners, not a Warnings list in the panel",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","tableone 4/11/12: summary wording points up, states the denominator, counts what is shown",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","tableone 5: data-quality advice names the styles by their titles",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","tableone 7: a restart inside the frequency-table loop is not reported as a janitor error",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","tableone 8: the Comprehensive style prints the spread of an INR to two decimals",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","tableone 9: a long label does not push the Missing column into a second block",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","tableone 10: an empty (filtered) dataset is not told to load a dataset",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","chisqposttest 2: the per-comparison level is printed in fixed notation",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","chisqposttest 4: an exact overall test is not flagged for small n in the Assumptions panel",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","chisqposttest 5/12: the detailed results table holds text values in fixed notation",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","chisqposttest 6: a bracketed level does not cut the homogeneous-pair note",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","chisqposttest 7: a large seed is printed as an integer",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","chisqposttest 9: a restart escapes a pairwise evaluation; a failed pair is reported",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","chisqposttest 10: guidance sentences hold whatever the overall test showed",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-audit-tables.R","chisqposttest 11: the detailed comparison panel does not repeat the table's numbers",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-detect.R","benford: values recorded with one significant digit are not read as a 2-digit departure",0,FALSE,FALSE,0,16
+"test-clinicopath-descriptives-release-1-2-0-detect.R","benford: the marginal MAD band gives one verdict in the Assessment row and its sentence",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-release-1-2-0-detect.R","benford: 1-digit analysis is not advised to switch to 1-digit analysis",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-detect.R","benford: an expected count below one is not printed as 1.00",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-detect.R","benford: the bin-membership count is not labelled as flagged observations",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-detect.R","outlierdetection: the default composite names a row that only Mahalanobis distance flags",0,FALSE,FALSE,0,12
+"test-clinicopath-descriptives-release-1-2-0-detect.R","outlierdetection: the equal-tailed interval says when its flags are the extremes by construction",0,FALSE,FALSE,0,12
+"test-clinicopath-descriptives-release-1-2-0-detect.R","outlierdetection: linearly dependent variables are rejected with the cause named",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-detect.R","outlierdetection: a two-method composite says that either method is enough",0,FALSE,FALSE,0,1
+"test-clinicopath-descriptives-release-1-2-0-detect.R","outlierdetection: the IQR rule on a variable that is mostly one value carries a warning",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-detect.R","categorize: large non-round break points are labelled without spurious decimals",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-detect.R","categorize: the report sentence names the all-rows denominator when rows are out of range",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-detect.R","categorize: the Missing row of the frequency table has an empty Range cell",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-detect.R","categorize: one user-defined interval does not raise the bin-imbalance warning",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-plots.R","alluvial: translucent flow shading draws with the Easy Alluvial engine instead of an error panel",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-plots.R","venn: a minimum intersection size keeps every selected set in the annotated UpSet plot and reports what it hides",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-plots.R","venn: the report sentence for a single analyzed case says 'case', not 'cases'",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-plots.R","vartree: cases removed only because the summary variable is missing are counted in a notice",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-plots.R","vartree: a one-observation summary leaves the SD out instead of printing SD=NA",0,FALSE,FALSE,0,9
+"test-clinicopath-descriptives-release-1-2-0-plots.R","vartree: a category literally named NA is labelled as a category when missing values are excluded",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-plots.R","agepyramid: empty age bands inside the observed range are announced when they are not drawn",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-release-1-2-0-plots.R","agepyramid: an age column named .weight is read as age, not overwritten by the weights",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-plots.R","agepyramid: a single analyzed observation is described in the singular",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-quality.R","checkdata fills the CV-suppression threshold instead of printing {min_mean}",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-quality.R","checkdata does not judge weight loss by the body-weight rule, and assesses 'Height in cm'",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-quality.R","checkdata gives one balance verdict, from the entropy index shown in the Distribution table",0,FALSE,FALSE,0,9
+"test-clinicopath-descriptives-release-1-2-0-quality.R","checkdata checks right-skewed data containing zeros on the square-root scale and says so",0,FALSE,FALSE,0,11
+"test-clinicopath-descriptives-release-1-2-0-quality.R","checkdata describes the share of distinct values without calling it variability",0,FALSE,FALSE,0,12
+"test-clinicopath-descriptives-release-1-2-0-quality.R","checkdata Grade A summary does not call the data issue-free when consensus outliers are listed",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-release-1-2-0-quality.R","checkdata reports rare categories by count and shortens identifier-length level lists",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-quality.R","dataquality explains why the Data Types plot stripes an F/M column",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-quality.R","dataquality does not offer imputation for a variable with no observed value",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-quality.R","dataquality says the value-level duplicate count is summed over the selected variables",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-quality.R","summarydata text panels keep significant digits for small-magnitude variables",0,FALSE,FALSE,0,7
+"test-clinicopath-descriptives-release-1-2-0-quality.R","summarydata high-missingness notice is grammatical with one available observation",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-quality.R","reportcat prints fractional weighted counts to four significant digits",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-quality.R","reportcat discloses rows whose weight is missing",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-quality.R","reportcat clinical summary does not round a rate the notice calls above 20% down to 20.0%",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-quality.R","reportcat does not list every level of an all-unique variable as the most frequent",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-shared.R",".fmt fills placeholders whose names contain an underscore",0,FALSE,FALSE,0,4
+"test-clinicopath-descriptives-release-1-2-0-shared.R","no shipped sentence shows a raw {under_score} placeholder",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-tables.R","crosstable arsenal: a group level named Total shows that group, not the whole cohort",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-tables.R","crosstable arsenal: the all-groups column never shares its name with a group level",0,FALSE,FALSE,0,8
+"test-clinicopath-descriptives-release-1-2-0-tables.R","crosstable finalfit: a group level named Total builds the table with that group's values",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-tables.R","crosstable arsenal and finalfit: other reserved group labels keep each group's values",0,FALSE,FALSE,0,18
+"test-clinicopath-descriptives-release-1-2-0-tables.R","crosstable NEJM, Lancet and Hmisc: proportions are not rounded to one decimal",0,FALSE,FALSE,0,12
+"test-clinicopath-descriptives-release-1-2-0-tables.R","crosstable NEJM, Lancet and Hmisc: the table says what its cells contain",0,FALSE,FALSE,0,2
+"test-clinicopath-descriptives-release-1-2-0-tables.R","crosstable SMD: a categorical variable has no signed SMD, only its size",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-tables.R","crosstable SMD: with three or more groups the cells are empty, not missing",0,FALSE,FALSE,0,9
+"test-clinicopath-descriptives-release-1-2-0-tables.R","crosstable summary: a p-value just under 0.05 is not printed as 0.050",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-tables.R","crosstable summary: only the tests that were run are named",0,FALSE,FALSE,0,5
+"test-clinicopath-descriptives-release-1-2-0-tables.R","crosstable finalfit: the median row is labelled Q1 to Q3, which is what it shows",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-tables.R","chisqposttest: a significant test is not flagged as an assumption problem for low power",0,FALSE,FALSE,0,10
+"test-clinicopath-descriptives-release-1-2-0-tables.R","chisqposttest: the Methods sentence mentions Fisher only when a pairwise test used it",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-tables.R","chisqposttest: a table with more than 500 pairs says why no pairwise test was run",0,FALSE,FALSE,0,6
+"test-clinicopath-descriptives-release-1-2-0-tables.R","tableone arsenal style: a small-scale variable does not force its decimals on the others",0,FALSE,FALSE,0,3
+"test-clinicopath-descriptives-release-1-2-0-tables.R","tableone gtsummary style: small-scale quartiles keep more than one significant figure",0,FALSE,FALSE,0,3
+"test-cpd-repair-displays.R","age pyramid clears both tables, images and text before rejecting a rerun",0,FALSE,FALSE,0,28
+"test-cpd-repair-displays.R","GG Alluvial uses an explicit frequency column exactly once",0,FALSE,FALSE,0,9
+"test-cpd-repair-displays.R","weighted diagrams restart from the same source rows when options change",0,FALSE,FALSE,0,29
+"test-cpd-repair-displays.R","blank split labels remain distinct from missing and recorded categories",0,FALSE,FALSE,0,4
+"test-cpd-repair-displays.R","tree reports separate observed combinations from visible combinations",0,FALSE,FALSE,0,10
+"test-cpd-repair-displays.R","tree summaries distinguish no finite values from small finite counts",0,FALSE,FALSE,0,11
+"test-cpd-repair-displays.R","tree re-selection restores the requested results and serialized visibility",0,FALSE,FALSE,0,27
+"test-cpd-repair-displays.R","Venn excludes numeric NaN and retains the label NaN for every positive level",0,FALSE,FALSE,0,20
+"test-cpd-repair-input.R","one explicit frequency source must match the active dataset weights",0,FALSE,FALSE,0,9
+"test-cpd-repair-input.R","clearing and restoring variables preserves selected input and computed results",0,FALSE,FALSE,0,23
+"test-cpd-repair-quality.R","Little's test is invariant to late missing columns and refuses mask overflow",0,FALSE,FALSE,0,18
+"test-cpd-repair-quality.R","single-variable MCAR guidance directs users to the guarded multivariable test",0,FALSE,FALSE,0,5
+"test-cpd-repair-quality.R","blank labels are missing, literal NA labels are observed, matching visits are reviewed",0,FALSE,FALSE,0,24
+"test-cpd-repair-quality.R","explicit units override heuristics while the measurement scale is preserved",0,FALSE,FALSE,0,23
+"test-cpd-repair-quality.R","a clinical failure cannot coexist with an all-clear or a size-only explanation",0,FALSE,FALSE,0,6
+"test-cpd-repair-quality.R","a fully missing field does not trigger generic imputation advice or leave stale notes",0,FALSE,FALSE,0,6
+"test-cpd-repair-quality.R","interval flags and drivers do not depend on a column named Row",0,FALSE,FALSE,0,14
+"test-cpd-repair-quality.R","sample scores describe only sampled rows and the full count can be smaller",0,FALSE,FALSE,0,4
+"test-cpd-repair-quality.R","the Benford span threshold includes exactly 100-fold at every scale",0,FALSE,FALSE,0,9
+"test-cpd-repair-tables.R","Chi-square counts and the same dataset frequency are applied once",0,FALSE,FALSE,0,18
+"test-cpd-repair-tables.R","Detailed p-values preserve the decision near alpha",0,FALSE,FALSE,0,7
+"test-cpd-repair-tables.R","Pairwise notes disappear when a new overall test does not justify pairs",0,FALSE,FALSE,0,3
+"test-cpd-repair-tables.R","Publication-ready Cross Tables distinguishes literal and missing categories",0,FALSE,FALSE,0,4
+"test-cpd-repair-tables.R","SD, centered moments and Shapiro-Wilk preserve a representable shift",0,FALSE,FALSE,0,6
+"test-cpd-repair-tables.R","Categorical summaries distinguish positive-weight support from incomplete source rows",0,FALSE,FALSE,0,7
+"test-cpd-repair-tables.R","Table One distinguishes input rows from expanded frequencies and exclusions",0,FALSE,FALSE,0,18
+"test-cpd-repair-tables.R","Reusing a weighted analysis preserves cell frequencies after dropping zero weights",0,FALSE,FALSE,0,15
+"test-cpd-repair-tables.R","Weighted selection preserves shape checks and ignores unselected columns",0,FALSE,FALSE,0,8
+"test-cpd-repair-tables.R","SD display keeps small representable differences under a large shift",0,FALSE,FALSE,0,5
+"test-cpd-submission-plots.R","age summary distinguishes the weight denominator from observation counts",0,FALSE,FALSE,0,8
+"test-cpd-submission-plots.R","indistinguishable age break labels cannot combine distinct bins",0,FALSE,FALSE,0,2
+"test-cpd-submission-plots.R","alluvial validates the plotted total and isolates optional panel failures",0,FALSE,FALSE,0,4
+"test-cpd-submission-plots.R","alluvial condensation responds to the row basis and clears configured errors",0,FALSE,FALSE,0,12
+"test-cpd-submission-plots.R","variable trees preserve caller decimal conventions and numeric percentages",0,FALSE,FALSE,0,5
+"test-cpd-submission-plots.R","variable tree node and table SD tolerate large and small units",0,FALSE,FALSE,0,4
+"test-cpd-submission-plots.R","Venn clinical and report sentences preserve rare and nearly universal shares",0,FALSE,FALSE,0,6
+"test-cpd-submission-plots.R","Venn reuses membership output only while its input selections match",0,FALSE,FALSE,0,8
+"test-cpd-submission-plots.R","serialized condensation state is discarded after engine or weight changes",0,FALSE,FALSE,0,7
+"test-cpd-submission-quality.R","one-digit Benford assessment is stable at decimal decade boundaries",0,FALSE,FALSE,0,12
+"test-cpd-submission-quality.R","Benford locale, selection reset, fatal rejection and recovery agree",0,FALSE,FALSE,0,17
+"test-cpd-submission-quality.R","categorize R recipe uses recorded values for coded factors and numeric data",0,FALSE,FALSE,0,8
+"test-cpd-submission-quality.R","categorize preserves manual entry guidance and rejects invalid configured data",0,FALSE,FALSE,0,11
+"test-cpd-submission-quality.R","creatinine flags agree in four units at either side of both bounds",0,FALSE,FALSE,0,40
+"test-cpd-submission-quality.R","missingness near endpoints remains distinct from exact zero and 100 percent",0,FALSE,FALSE,0,8
+"test-cpd-submission-quality.R","Little's fit uses only rows informative for the eligible variables",0,FALSE,FALSE,0,10
+"test-cpd-submission-quality.R","quality summary row keys exactly match the current selection and order",0,FALSE,FALSE,0,5
+"test-cpd-submission-quality.R","row duplication uses a single missing key for numeric NA and NaN",0,FALSE,FALSE,0,6
+"test-cpd-submission-quality.R","configured fatal inputs fail through jamovi's noThrow handler",0,FALSE,FALSE,0,10
+"test-cpd-submission-quality.R","serialized cleared Benford results and changed quality rows restore without old data",0,FALSE,FALSE,0,7
+"test-cpd-submission-statistics.R","narrative p-values preserve the decision at nonstandard significance levels",0,FALSE,FALSE,0,26
+"test-cpd-submission-statistics.R","standard Z flags, scores and drivers survive changes in origin and units",0,FALSE,FALSE,0,16
+"test-cpd-submission-statistics.R","outlier screening rejects a configured analysis with zero rows",0,FALSE,FALSE,0,2
+"test-cpd-submission-tables.R","Cross Tables keeps a real Overall stratum separate in every tangram style",0,FALSE,FALSE,0,24
+"test-cpd-submission-tables.R","Aggregate and real group labels stay distinct across table styles",0,FALSE,FALSE,0,5
+"test-cpd-submission-tables.R","Unestimable ordinary ANOVA keeps descriptive rows and other tests",0,FALSE,FALSE,0,13
+"test-cpd-submission-tables.R","Missingness captions and denominators distinguish recorded observations",0,FALSE,FALSE,0,4
+"test-cpd-submission-tables.R","Configured failures reject while welcome and partial selections still guide",0,FALSE,FALSE,0,10
+"test-cpd-submission-tables.R","Categorical tables treat Unicode blanks as missing and reset truncation notes",0,FALSE,FALSE,0,9
+"test-cpd-submission-tables.R","Continuous tie guard states the observed fraction and does not predict flags",0,FALSE,FALSE,0,4
+"test-cpd-submission-tables.R","Missing percentages retain non-zero tails in all summary panels",0,FALSE,FALSE,0,10
+"test-cpd-submission-tables.R","Table One summary describes the correct style-specific missing measure",0,FALSE,FALSE,0,4
+"test-cpd-submission-tables.R","Table One rejects total frequency failure and keeps other completed columns",0,FALSE,FALSE,0,6
+"test-zzz-dependency-declaration.R","runtime dependencies are declared at the correct strength",0,FALSE,FALSE,0,3
+"test-zzz-dependency-declaration.R","bare symbols used as functions resolve from the package namespace",0,FALSE,FALSE,0,2

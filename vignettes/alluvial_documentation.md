@@ -1,23 +1,48 @@
 # Alluvial Diagrams Documentation
 
-This note summarizes **Alluvial Diagrams** (`alluvial`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `alluvial()` from R.
-
-**Menu:** Exploration > ClinicoPath Descriptive Plots > Alluvial Diagrams
+Open **Exploration > ClinicoPath Descriptive Plots > Alluvial Diagrams**.
+The tables below pair jamovi controls with arguments and results in `alluvial()`.
 
 ## Feature Summary
 
-Draws an alluvial diagram: a flow picture of how cases move between the categories of several categorical variables. Ribbon width is the number of cases taking that path; with the GG Alluvial engine and a weight variable it is the total of that weight over those cases, while the Easy Alluvial engine always counts cases. Every axis variable is drawn with its own recorded values as the strata.
+Each ribbon represents records with a particular combination of categories.
+The order of the axes is chosen by the analyst. Interpret it as a time
+sequence only for measurements recorded in that order.
+
+In `histopathologyDescriptives.omv` select `TStage`, `LVI`, `PNI` and
+`Mortality5yr`. With missing-value exclusion and the flow table enabled,
+the corresponding R dataset has 246 complete records across those four
+columns. The most frequent path has 23 records (9.35%).
+
+- Easy Alluvial counts rows. GG Alluvial can use a numeric `weight`.
+  If the active dataset weight matches the explicit weight, GG Alluvial
+  counts it once. Conflicting weights stop the analysis. Check the total
+  against the source. A weight sum can differ from the number of people.
+- Missing or zero explicit weights do not contribute to weighted ribbons.
+  With `excl = TRUE`, missing values in an active GG Alluvial fill variable
+  also exclude records. With `excl = FALSE`, missing categories remain visible.
+- The condensation plot counts paths per 100 rows. Starting with
+  `condensationvar` it adds the axis producing the fewest paths at each step.
+  With an explicit GG Alluvial weight, the panel counts each source row
+  once. Otherwise active dataset frequencies expand rows first. Three
+  distinct source rows with frequencies 1, 2 and 3 give 100 or 50 paths
+  per 100 rows respectively. The panel can also use a different subset
+  from the main diagram. Review the sample notice.
+- Invalid axes and conflicting weights stop the analysis. If only the
+  condensation variable is unsuitable, the main diagram remains available.
+
+See [Alluvial diagrams](05-alluvial.Rmd) for a frequency example.
 
 ## Options
 
 | Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
 | :--- | :--- | :--- | :--- | :--- |
 | `vars` | Variables | Variables | - |  |
-| `condensationvar` | Condensation Variable | Variable | - |  |
+| `condensationvar` | Condensation variable | Variable | - |  |
 | `excl` | Missing-value exclusion (NA) | Bool | `FALSE` |  |
 | `marg` | Marginal plots | Bool | `FALSE` |  |
 | `fill` | Fill by | List | `"first_variable"` | `first_variable` = First variable; `last_variable` = Last variable; `all_flows` = All flows; `values` = Values |
-| `fillGgalluvial` | Fill Variable (GG Alluvial) | Variable | - |  |
+| `fillGgalluvial` | Fill by (GG Alluvial) | Variable | - |  |
 | `orient` | Plot orientation | List | `"vert"` | `horr` = Horizontal; `vert` = Vertical |
 | `usetitle` | Custom title | Bool | `FALSE` |  |
 | `mytitle` | Title | String | `"Alluvial Plot"` |  |
@@ -28,7 +53,7 @@ Draws an alluvial diagram: a flow picture of how cases move between the categori
 | `themeStyle` | Theme style | List | `"jamovi"` | `jamovi` = jamovi (follow global); `default` = Default; `minimal` = Minimal; `classic` = Classic; `grey` = Gray; `bw` = Black & White |
 | `enhancedGradients` | Translucent flow shading | Bool | `FALSE` |  |
 | `plotSubtitle` | Plot subtitle | String | `""` |  |
-| `weight` | Weight Variable (Optional) | Variable | - | permitted: numeric |
+| `weight` | Weight variable | Variable | - | permitted: numeric |
 | `sankeyStyle` | Sankey styling | Bool | `FALSE` |  |
 | `curveType` | Curve type | List | `"cubic"` | `cubic` = Cubic (smooth); `linear` = Linear; `quintic` = Quintic (very smooth); `sine` = Sine; `arctangent` = Arctangent; `sigmoid` = Sigmoid (S-shaped) |
 | `flowDirection` | Flow direction | List | `"left_right"` | `left_right` = Left to Right; `top_bottom` = Top to Bottom; `right_left` = Right to Left; `bottom_top` = Bottom to Top |
@@ -44,6 +69,11 @@ Draws an alluvial diagram: a flow picture of how cases move between the categori
 | `plot` | Alluvial Diagrams | Image | Always |
 | `plot2` | Condensation Plot *condensationvar* | Image | `(condensationvar)` |
 
-"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
+The last column indicates which option enables a result. A condition such as
+`option:value` requires that specific selection. Read any notices above the
+results before interpreting the output.
 
-Errors, warnings, and notes are shown as notices at the top of the results.
+## Changelog
+
+The 1.2.0 guide clarifies the workbook settings, handling of incomplete
+records and interpretation of counts and percentages.

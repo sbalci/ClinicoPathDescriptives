@@ -1,0 +1,227 @@
+"file","test","failed","error","skipped","warning","passed"
+"test-cpd-repair-displays.R","age pyramid clears both tables, images and text before rejecting a rerun",0,FALSE,FALSE,0,28
+"test-cpd-repair-displays.R","GG Alluvial uses an explicit frequency column exactly once",0,FALSE,FALSE,0,9
+"test-cpd-repair-displays.R","weighted diagrams restart from the same source rows when options change",0,FALSE,FALSE,0,29
+"test-cpd-repair-displays.R","blank split labels remain distinct from missing and recorded categories",0,FALSE,FALSE,0,4
+"test-cpd-repair-displays.R","tree reports separate observed combinations from visible combinations",0,FALSE,FALSE,0,10
+"test-cpd-repair-displays.R","tree summaries distinguish no finite values from small finite counts",0,FALSE,FALSE,0,11
+"test-cpd-repair-displays.R","tree re-selection restores the requested results and serialized visibility",0,FALSE,FALSE,0,27
+"test-cpd-repair-displays.R","Venn excludes numeric NaN and retains the label NaN for every positive level",0,FALSE,FALSE,0,20
+"test-cpd-repair-input.R","one explicit frequency source must match the active dataset weights",0,FALSE,FALSE,0,9
+"test-cpd-repair-input.R","clearing and restoring variables preserves selected input and computed results",0,FALSE,FALSE,0,23
+"test-cpd-repair-quality.R","Little's test is invariant to late missing columns and refuses mask overflow",0,FALSE,FALSE,0,18
+"test-cpd-repair-quality.R","single-variable MCAR guidance directs users to the guarded multivariable test",0,FALSE,FALSE,0,5
+"test-cpd-repair-quality.R","blank labels are missing, literal NA labels are observed, matching visits are reviewed",0,FALSE,FALSE,0,24
+"test-cpd-repair-quality.R","explicit units override heuristics while the measurement scale is preserved",0,FALSE,FALSE,0,23
+"test-cpd-repair-quality.R","a clinical failure cannot coexist with an all-clear or a size-only explanation",0,FALSE,FALSE,0,6
+"test-cpd-repair-quality.R","a fully missing field does not trigger generic imputation advice or leave stale notes",0,FALSE,FALSE,0,6
+"test-cpd-repair-quality.R","interval flags and drivers do not depend on a column named Row",0,FALSE,FALSE,0,14
+"test-cpd-repair-quality.R","sample scores describe only sampled rows and the full count can be smaller",0,FALSE,FALSE,0,4
+"test-cpd-repair-quality.R","the Benford span threshold includes exactly 100-fold at every scale",0,FALSE,FALSE,0,9
+"test-cpd-repair-tables.R","Chi-square counts and the same dataset frequency are applied once",0,FALSE,FALSE,0,18
+"test-cpd-repair-tables.R","Detailed p-values preserve the decision near alpha",0,FALSE,FALSE,0,7
+"test-cpd-repair-tables.R","Pairwise notes disappear when a new overall test does not justify pairs",0,FALSE,FALSE,0,3
+"test-cpd-repair-tables.R","Publication-ready Cross Tables distinguishes literal and missing categories",0,FALSE,FALSE,0,4
+"test-cpd-repair-tables.R","SD, centered moments and Shapiro-Wilk preserve a representable shift",0,FALSE,FALSE,0,6
+"test-cpd-repair-tables.R","Categorical summaries distinguish positive-weight support from incomplete source rows",0,FALSE,FALSE,0,7
+"test-cpd-repair-tables.R","Table One distinguishes input rows from expanded frequencies and exclusions",0,FALSE,FALSE,0,18
+"test-cpd-repair-tables.R","Reusing a weighted analysis preserves cell frequencies after dropping zero weights",0,FALSE,FALSE,0,15
+"test-cpd-repair-tables.R","Weighted selection preserves shape checks and ignores unselected columns",0,FALSE,FALSE,0,8
+"test-cpd-repair-tables.R","SD display keeps small representable differences under a large shift",0,FALSE,FALSE,0,5
+"test-cpd-submission-plots.R","age summary distinguishes the weight denominator from observation counts",0,FALSE,FALSE,0,8
+"test-cpd-submission-plots.R","indistinguishable age break labels cannot combine distinct bins",0,FALSE,FALSE,0,2
+"test-cpd-submission-plots.R","alluvial validates the plotted total and isolates optional panel failures",0,FALSE,FALSE,0,4
+"test-cpd-submission-plots.R","alluvial condensation responds to the row basis and clears configured errors",0,FALSE,FALSE,0,12
+"test-cpd-submission-plots.R","variable trees preserve caller decimal conventions and numeric percentages",0,FALSE,FALSE,0,5
+"test-cpd-submission-plots.R","variable tree node and table SD tolerate large and small units",0,FALSE,FALSE,0,4
+"test-cpd-submission-plots.R","Venn clinical and report sentences preserve rare and nearly universal shares",0,FALSE,FALSE,0,6
+"test-cpd-submission-plots.R","Venn reuses membership output only while its input selections match",0,FALSE,FALSE,0,8
+"test-cpd-submission-plots.R","serialized condensation state is discarded after engine or weight changes",0,FALSE,FALSE,0,7
+"test-cpd-submission-quality.R","one-digit Benford assessment is stable at decimal decade boundaries",0,FALSE,FALSE,0,12
+"test-cpd-submission-quality.R","Benford locale, selection reset, fatal rejection and recovery agree",0,FALSE,FALSE,0,17
+"test-cpd-submission-quality.R","categorize R recipe uses recorded values for coded factors and numeric data",0,FALSE,FALSE,0,8
+"test-cpd-submission-quality.R","categorize preserves manual entry guidance and rejects invalid configured data",0,FALSE,FALSE,0,11
+"test-cpd-submission-quality.R","creatinine flags agree in four units at either side of both bounds",0,FALSE,FALSE,0,40
+"test-cpd-submission-quality.R","missingness near endpoints remains distinct from exact zero and 100 percent",0,FALSE,FALSE,0,8
+"test-cpd-submission-quality.R","Little's fit uses only rows informative for the eligible variables",0,FALSE,FALSE,0,10
+"test-cpd-submission-quality.R","quality summary row keys exactly match the current selection and order",0,FALSE,FALSE,0,5
+"test-cpd-submission-quality.R","row duplication uses a single missing key for numeric NA and NaN",0,FALSE,FALSE,0,6
+"test-cpd-submission-quality.R","configured fatal inputs fail through jamovi's noThrow handler",0,FALSE,FALSE,0,10
+"test-cpd-submission-quality.R","serialized cleared Benford results and changed quality rows restore without old data",0,FALSE,FALSE,0,7
+"test-cpd-submission-statistics.R","narrative p-values preserve the decision at nonstandard significance levels",0,FALSE,FALSE,0,26
+"test-cpd-submission-statistics.R","standard Z flags, scores and drivers survive changes in origin and units",0,FALSE,FALSE,0,16
+"test-cpd-submission-statistics.R","outlier screening rejects a configured analysis with zero rows",0,FALSE,FALSE,0,2
+"test-cpd-submission-tables.R","Cross Tables keeps a real Overall stratum separate in every tangram style",0,FALSE,FALSE,0,24
+"test-cpd-submission-tables.R","Aggregate and real group labels stay distinct across table styles",0,FALSE,FALSE,0,5
+"test-cpd-submission-tables.R","Unestimable ordinary ANOVA keeps descriptive rows and other tests",0,FALSE,FALSE,0,13
+"test-cpd-submission-tables.R","Missingness captions and denominators distinguish recorded observations",0,FALSE,FALSE,0,4
+"test-cpd-submission-tables.R","Configured failures reject while welcome and partial selections still guide",0,FALSE,FALSE,0,10
+"test-cpd-submission-tables.R","Categorical tables treat Unicode blanks as missing and reset truncation notes",0,FALSE,FALSE,0,9
+"test-cpd-submission-tables.R","Continuous tie guard states the observed fraction and does not predict flags",0,FALSE,FALSE,0,4
+"test-cpd-submission-tables.R","Missing percentages retain non-zero tails in all summary panels",0,FALSE,FALSE,0,10
+"test-cpd-submission-tables.R","Table One summary describes the correct style-specific missing measure",0,FALSE,FALSE,0,4
+"test-cpd-submission-tables.R","Table One rejects total frequency failure and keeps other completed columns",0,FALSE,FALSE,0,6
+"test-crosstable-daily-fixes.R","VAL-crosstable-01 genuine NA levels use the selected missing-data policy",0,FALSE,FALSE,0,22
+"test-crosstable-daily-fixes.R","VAL-crosstable-02 normal returns and option changes clear old results",0,FALSE,FALSE,0,21
+"test-crosstable-daily-fixes.R","VAL-crosstable-03 restored options cannot insert executable syntax",0,FALSE,FALSE,0,65
+"test-crosstable-daily-fixes.R","VAL-crosstable-04 FDR prose states an expected upper bound and BY dependence",0,FALSE,FALSE,0,12
+"test-crosstable-validation.R","C01 C02 gtsummary continuous & categorical summaries match hand arithmetic",0,FALSE,FALSE,0,5
+"test-crosstable-validation.R","C03 C04 gtsummary Wilcoxon, KW, Pearson and auto-Fisher p-values match independent oracles",0,FALSE,FALSE,0,5
+"test-crosstable-validation.R","C05 gtsummary multiple-testing adjustments match stats::p.adjust exactly",0,FALSE,FALSE,0,8
+"test-crosstable-validation.R","C08 C09 arsenal ANOVA, Kruskal-Wallis, Pearson and Fisher match hand arithmetic",0,FALSE,FALSE,0,5
+"test-crosstable-validation.R","C11 C12 finalfit ANOVA, KW, Yates 2x2, Pearson 3x2, and Fisher match hand arithmetic",0,FALSE,FALSE,0,5
+"test-crosstable-validation.R","C14 C15 tangram nejm/lancet/hmisc rank-F & Pearson tests match closed forms and summary",0,FALSE,FALSE,0,15
+"test-crosstable-validation.R","C16 C17 C18 C19 SMD matches closed-form hand arithmetic, tableone, and balance boundaries",0,FALSE,FALSE,0,15
+"test-crosstable-validation.R","C16 C17 C18 metamorphic invariants: permutation, group swap, affine scale, monotone transform",0,FALSE,FALSE,0,6
+"test-crosstable-validation.R","C20 C21 excl=TRUE ignores unselected NA columns and normalizes NA factor levels across all styles",0,FALSE,FALSE,0,20
+"test-crosstable-validation.R","C25 C27 guard thresholds fire cleanly at threshold-1, threshold, threshold+1",0,FALSE,FALSE,0,5
+"test-crosstable-validation.R","C32 asSource() generates executable R syntax reproducing identical SMDs and summary",0,FALSE,FALSE,0,2
+"test-crosstable-validation.R","C09 VAL-crosstable-01 arsenal honours pcat on ordered factors instead of silent trend test",0,FALSE,FALSE,0,3
+"test-crosstable-validation.R","C17 VAL-crosstable-02 binary SMD preserves factor level order and sign when Arm 1 lacks level 1",0,FALSE,FALSE,0,2
+"test-crosstable-validation.R","C06 VAL-crosstable-03 logical columns are treated as categorical in gtsummary",0,FALSE,FALSE,0,2
+"test-crosstable-validation.R","C09 C04 VAL-crosstable-04 unused factor levels do not blank arsenal p-values or force Fisher in gtsummary",0,FALSE,FALSE,0,3
+"test-crosstable-validation.R","C28 VAL-crosstable-05 grouping variable included in vars is cleanly rejected across all styles",0,FALSE,FALSE,0,4
+"test-crosstable-validation.R","C24 C30 VAL-crosstable-06 FWER summary uses 'adjusted p' (not 'q') and counts only tested variables",0,FALSE,FALSE,0,2
+"test-crosstable-validation.R","C28 VAL-crosstable-08 large sparse 4x4 Fisher in gtsummary reports valid p or explicit error",0,FALSE,FALSE,0,1
+"test-crosstable-validation.R","C26 C27 VAL-crosstable-09 chi-square and 2x2 Yates notices only fire for variables tested by chi-square",0,FALSE,FALSE,0,2
+"test-crosstable-validation.R","C21 C23 C13 VAL-crosstable-10 missing group rows (excl=FALSE) do not inflate summary N or tangram N",0,FALSE,FALSE,0,3
+"test-crosstable-validation.R","C24 VAL-crosstable-11 finalfit summary preserves unrounded p < 0.05 when p rounds to 0.050",0,FALSE,FALSE,0,1
+"test-crosstable-validation.R","C01 VAL-crosstable-12 gtsummary column headers include % unit after style_percent(p)",0,FALSE,FALSE,0,2
+"test-crosstable-validation.R","C07 VAL-crosstable-14 arsenal prints integer counts without trailing .0",0,FALSE,FALSE,0,1
+"test-crosstable-validation.R","C30 VAL-crosstable-17 todo2 is hidden when vars or group is unset under finalfit",0,FALSE,FALSE,0,1
+"test-crosstable-validation.R","C19 VAL-crosstable-15 SMD table note explains complete-separation NA cells",0,FALSE,FALSE,0,2
+"test-crosstable-validation.R","C30 VAL-crosstable-16 welcome and FWER prose are factually accurate",0,FALSE,FALSE,0,2
+"test-crosstable-validation.R","C27 VAL-crosstable-19 skewness guard uses consistent denominator at small n",0,FALSE,FALSE,0,1
+"test-crosstable-validation.R","AUD-crosstable-06 weightsSupport='none' preserves all rows and warns on attached continuous weights",0,FALSE,FALSE,0,3
+"test-crosstable-validation.R","AUD-crosstable-07 one-arm all-NA variable warns without crashing finalfit, arsenal, or gtsummary",0,FALSE,FALSE,0,9
+"test-crosstable-validation.R","VAL-crosstable-07 Behrens-Fisher unequal-variance warning fires for pooled ANOVA styles",0,FALSE,FALSE,0,4
+"test-crosstable-validation.R","VAL-crosstable-13 AUD-crosstable-09 VAL-crosstable-18 quantile type, independence disclosure, and panel titles",0,FALSE,FALSE,0,7
+"test-crosstable-validation.R","R reserved-word column names (In, Repeat, Function) succeed across all 6 styles",0,FALSE,FALSE,0,24
+"test-crosstable-validation.R","Completion note counts analyzed variables after omitting all-NA columns and preserves RNG state",0,FALSE,FALSE,0,3
+"test-crosstable-validation.R","Security fixes: arsenal notest() passes jmvcore::asFormula and asSource() strips malicious vector names",0,FALSE,FALSE,0,4
+"test-crosstable-validation.R","gtsummary preserves original variable labels after factor coercion on coded/char/logical columns",0,FALSE,FALSE,0,6
+"test-crosstable-validation.R","smdTable stays style-independent and avoids unpopulated NA rows for dropped/constant/all-NA vars",0,FALSE,FALSE,0,6
+"test-outlierdetection-release-review.R","the per-observation table renders for datasets larger than 100 rows",0,FALSE,FALSE,0,2
+"test-outlierdetection-release-review.R","reported row numbers point at the original rows after subsampling",0,FALSE,FALSE,0,3
+"test-outlierdetection-release-review.R","the plain-language summary states the real dataset size",0,FALSE,FALSE,0,5
+"test-outlierdetection-release-review.R","an unsampled dataset gets no sampling language",0,FALSE,FALSE,0,3
+"test-outlierdetection-release-review.R","reject() messages substitute their placeholder",0,FALSE,FALSE,0,4
+"test-outlierdetection-release-review.R","package-missing messages do not tell jamovi users to install packages",0,FALSE,FALSE,0,1
+"test-outlierdetection-release-review.R","outlier flags match performance::check_outliers directly",0,FALSE,FALSE,0,1
+"test-outlierdetection-release-review.R","the module's thresholds are the performance package defaults",0,FALSE,FALSE,0,6
+"test-outlierdetection-release-review.R","subsampling threshold and size are exposed as options",0,FALSE,FALSE,0,8
+"test-outlierdetection-release-review.R","reading a not-yet-compiled option falls back instead of crashing",0,FALSE,FALSE,0,4
+"test-outlierdetection-release-review.R","the default sampling behaviour is unchanged",0,FALSE,FALSE,0,4
+"test-outlierdetection-release-review.R","multivariate methods reproduce their reference implementations",0,FALSE,FALSE,0,6
+"test-outlierdetection-release-review.R","choosing LOF warns that it flags more liberally",0,FALSE,FALSE,0,4
+"test-outlierdetection-release-review.R","sampleSize larger than sampleThreshold is honoured, not clamped",0,FALSE,FALSE,0,3
+"test-outlierdetection-release-review.R","the method comparison table reports each method's own flag count",0,FALSE,FALSE,0,7
+"test-outlierdetection-validation.R","C01 standard Z-score matches exact arithmetic and Samuelson ceiling",0,FALSE,FALSE,0,5
+"test-outlierdetection-validation.R","C02 robust Z-score matches exact normal-consistent MAD formula",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","C03 IQR matches exact Hyndman-Fan type-7 Tukey fences on binary-exact boundary",0,FALSE,FALSE,0,3
+"test-outlierdetection-validation.R","C04 ETI matches independent type-7 quantile interval oracle",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","C05 HDI matches independent shortest-window oracle when estimable and flaggable",0,FALSE,FALSE,0,1
+"test-outlierdetection-validation.R","C06 Mahalanobis distance matches independent base matrix solve and MASS::cats",0,FALSE,FALSE,0,3
+"test-outlierdetection-validation.R","C08 MCD reproduces MASS::cov.mcd(0.75*n) and catches planted outliers like robustbase::covMcd",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","C10 LOF matches independent hand-coded Breunig et al. (2000) algorithm",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","C11 composite and C15 method_comparison match independent base-R composition on histopathology",0,FALSE,FALSE,0,5
+"test-outlierdetection-validation.R","C16 exclusion_summary cross-output invariants and expected normal flag rates hold",0,FALSE,FALSE,0,4
+"test-outlierdetection-validation.R","C21 metamorphic invariances, option wiring, and RNG restoration hold",0,FALSE,FALSE,0,4
+"test-outlierdetection-validation.R","C22 boundary/degenerate inputs and jamovi integer-nominal factors behave safely",0,FALSE,FALSE,0,4
+"test-outlierdetection-validation.R","C19 plot redraw succeeds with private$.data = NULL (requiresData: false)",0,FALSE,FALSE,0,1
+"test-outlierdetection-validation.R","C05 VAL-outlierdetection-01 HDI dead zone n=1000..1999 at ci=0.999 and IEEE-754 exact boundary n=20 ci=0.90",0,FALSE,FALSE,0,4
+"test-outlierdetection-validation.R","C17 VAL-outlierdetection-02 single-variable composite summary does not claim Mahalanobis or unqualified Z-score",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","C13 VAL-outlierdetection-03 >100 flagged rows cap sorts by outlier strength, not row order",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","C14/C15 VAL-outlierdetection-04 method_category=all discloses single-method all-NA failure without 0% or Outlier/Proportion contradiction",0,FALSE,FALSE,0,3
+"test-outlierdetection-validation.R","C02/C03 VAL-outlierdetection-05 zero-inflated MAD==0 and IQR==0 are guarded instead of silently flagging all non-zero rows",0,FALSE,FALSE,0,7
+"test-outlierdetection-validation.R","C08 VAL-outlierdetection-06 MCD advisory states true 25% breakdown (percentage_central=0.75), not ~50%",0,FALSE,FALSE,0,3
+"test-outlierdetection-validation.R","C07 VAL-outlierdetection-07 mahalanobis_robust documents OGK algorithm and elevated clean-MVN FPR",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","C09 VAL-outlierdetection-08 OPTICS discloses zero-power unimodal fallback",0,FALSE,FALSE,0,1
+"test-outlierdetection-validation.R","C19 VAL-outlierdetection-09 plot sets binary=TRUE for single methods, aligns row indices, and preserves legend after ggtheme",0,FALSE,FALSE,0,3
+"test-outlierdetection-validation.R","C13 VAL-outlierdetection-10 native outlier_table does not double-escape HTML entities in variable names",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","C10 VAL-outlierdetection-11 LOF all-NA refusal does not blame confidence_level",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","C03 VAL-outlierdetection-12 IQR exact decimal lower fence x=9.00 not falsely flagged by IEEE-754 noise",0,FALSE,FALSE,0,1
+"test-outlierdetection-validation.R","C21 VAL-outlierdetection-13 sampleThreshold < n <= sampleSize does not emit contradictory subsampling warning",0,FALSE,FALSE,0,1
+"test-outlierdetection-validation.R","C17 VAL-outlierdetection-14 & IR-06 outlier_summary never prints 1 outlier as 0% and compares against expected rate",0,FALSE,FALSE,0,4
+"test-outlierdetection-validation.R","C18 VAL-outlierdetection-15 skewness warning does not recommend Robust Z-score when already selected and uses standard skewness",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","C23 VAL-outlierdetection-16 .r.yaml refs cite executed packages (bayestestR, maronna2002, ICS, ICSOutlier) and omit unused robustbase/bigutilsr",0,FALSE,FALSE,0,3
+"test-outlierdetection-validation.R","IR-outlierdetection-01 IQR and composite remain scale-equivariant at femtomolar scale (1e-14)",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","IR-outlierdetection-03 interpretation accurately describes 2-method logical OR vs 3-method consensus",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","IR-outlierdetection-04 Report Sentence omits failed LOF and does not claim multiple methods when 1 survives",0,FALSE,FALSE,0,3
+"test-outlierdetection-validation.R","IR-outlierdetection-05 standard Z uses finite centered coordinates at 1e160",0,FALSE,FALSE,0,1
+"test-outlierdetection-validation.R","IR-outlierdetection-08 valid -> n=0 lifecycle transition hides stale dynamic outlier_table columns",0,FALSE,FALSE,0,4
+"test-outlierdetection-validation.R","IR-outlierdetection-09 expected flag rate uses exact qnorm(0.75) and discloses Mahalanobis 0.10% MVN rate",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","REV-01 UI enables show_method_comparison only for multi-method categories and todo has clearWith",0,FALSE,FALSE,0,3
+"test-outlierdetection-validation.R","REV-02 permissive threshold advisories are reachable and scoped to active methods",0,FALSE,FALSE,0,5
+"test-outlierdetection-validation.R","REV-03 Driven by column populates for hdi, composite (univariate + multivariate-only), and all",0,FALSE,FALSE,0,9
+"test-outlierdetection-validation.R","REV-04 save_outlier_flag and save_outlier_score align strictly to original row IDs across NAs, filters, and subsampling",0,FALSE,FALSE,0,14
+"test-outlierdetection-validation.R","REV-05 plot round-trip redraw and deterministic visual thinning above 20,000 points work cleanly",0,FALSE,FALSE,0,2
+"test-outlierdetection-validation.R","REV-06 ETI/HDI quantile-cap notices have no splice/placeholder artifacts and source files are pure ASCII",0,FALSE,FALSE,0,8
+"test-outlierdetection-validation.R","REV-07 withr::with_seed preserves caller RNG state and clearWith A->B invalidates cleanly",0,FALSE,FALSE,0,6
+"test-outlierdetection-validation.R","FIX-01 .sourcifyOption escapes vars/options, seed bounds enforce int32, and all-methods is quiet",0,FALSE,FALSE,0,17
+"test-vartree-validation.R","C01: node counts, unused level omission, and non-alphabetical level order match hand count",0,FALSE,FALSE,0,4
+"test-vartree-validation.R","C02: valid percentages (vp=TRUE) exclude NA from parent denominator and omit NA pct",0,FALSE,FALSE,0,8
+"test-vartree-validation.R","C03: raw percentages (vp=FALSE) include NA in parent denominator and show NA pct",0,FALSE,FALSE,0,7
+"test-vartree-validation.R","C04: reference-level percentages (percvar) and mv counts match hand arithmetic",0,FALSE,FALSE,0,4
+"test-vartree-validation.R","C05: subgroup mean, sample SD (n-1), no SD below two values, and mv match base R stats",0,FALSE,FALSE,0,7
+"test-vartree-validation.R","C06: hierarchical summarylocation switches cleanly between leafonly (7) and allnodes (12)",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","C07: unpruned Pattern Table matches base R tabulation on canonical datasets::Titanic",0,FALSE,FALSE,0,3
+"test-vartree-validation.R","C08: excl=TRUE removes incomplete cases across active vars and reports exact case loss",0,FALSE,FALSE,0,4
+"test-vartree-validation.R","C10: prunebelow and follow truncate only target branches; outside var warns without changing N",0,FALSE,FALSE,0,4
+"test-vartree-validation.R","C15: guard boundaries fire at exact threshold - 1 / threshold / threshold + 1",0,FALSE,FALSE,0,11
+"test-vartree-validation.R","C17: visual style clean/minimal, maxwidth aspect ratio, and display options behave correctly",0,FALSE,FALSE,0,4
+"test-vartree-validation.R","C18 & C22: result visibility, bundled histopathology defaults, and asSource() R syntax export",0,FALSE,FALSE,0,6
+"test-vartree-validation.R","C21: metamorphic invariants (permutation, irrelevant column, scaling, shifting, duplication)",0,FALSE,FALSE,0,4
+"test-vartree-validation.R","C07: VAL-vartree-01 ptable + useprunesmaller labels surviving patterns correctly",0,FALSE,FALSE,0,3
+"test-vartree-validation.R","C16: VAL-vartree-02 literal string level 'NA' with 0 missing values is not treated as missing",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","C04: VAL-vartree-03 percvarLevel with underscore alongside space-containing sibling level",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C08: VAL-vartree-04 inactive percvar with excl=TRUE must not drop rows",0,FALSE,FALSE,0,4
+"test-vartree-validation.R","C06: VAL-vartree-05 summaryvar in pattern/sequence mode displays mean/SD under default leafonly",0,FALSE,FALSE,0,4
+"test-vartree-validation.R","C11: VAL-vartree-06 pattern mode documentation matches ordered-tuple behavior of vtree",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","C11: VAL-vartree-07 space-in-level combinations do not collide in pattern/sequence mode",0,FALSE,FALSE,0,3
+"test-vartree-validation.R","C16: VAL-vartree-08 user columns named 'Pattern' or 'Sequence' are not overwritten in SVG",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","C16: VAL-vartree-09 user categorical column named 'n' or 'pct' preserved in Pattern Table",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C09: VAL-vartree-10 1-var pattern/sequence mode with NA and prunesmaller agrees with SVG",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C12: VAL-vartree-11 denominator notice accurate for multi-variable pattern/sequence mode with NAs",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C04: VAL-vartree-12 percvarLevel containing '@' or '#' does not crash vtree",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","C07: VAL-vartree-13 ptable + summaryvar + useprunesmaller populates table cleanly",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C20: VAL-vartree-14 addNA() explicit NA factor level excluded under excl=TRUE",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C20: VAL-vartree-15 1e12 scale summaryvar preserves accurate mean (2.5e+12, not 2.e+12)",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C05: VAL-vartree-16 small-scale clinical biomarker (Troponin 0.004 vs 0.036) not collapsed to 0.0",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C09: VAL-vartree-17 follow + useprunesmaller counts only nodes within followed subtree",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C15: VAL-vartree-18 small-pct warning fires for non-NA children under NA parent when vp=TRUE",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C15: VAL-vartree-19 small mean/SD warning fires on sparse non-missing summaryvar count",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C17: VAL-vartree-20 legend=TRUE renders a legend even with default varnames=FALSE",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C06: VAL-vartree-21 prunebelow terminal node receives leafonly summary",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C10: VAL-vartree-22 no-op prunebelow (last var or nonexistent level) does not suppress warnings",0,FALSE,FALSE,0,3
+"test-vartree-validation.R","C07: VAL-vartree-23 1-variable Pattern Table preserves variable name as column header",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C14: VAL-vartree-24 interpretation and summary reflect actual pct and showcount settings",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","C16: VAL-vartree-25 Pattern Table does not double-escape HTML characters (&, <, >)",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","C13: VAL-vartree-26 reportSentence discloses prunebelow / follow truncation",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C17: VAL-vartree-27 pattern=TRUE + palette='colorblind' avoids Green fallback palette",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C17: VAL-vartree-28 style='minimal' respects user's sline=FALSE setting",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C07: VAL-vartree-29 ptable shows 'NA' explicitly and strips vsplitwidth newlines from titles",0,FALSE,FALSE,0,3
+"test-vartree-validation.R","C11: VAL-vartree-30 pattern=TRUE & sequence=TRUE does not emit contradictory notices",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C16: VAL-vartree-31 Large Tree Complexity notice displays original variable labels",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","C05 & C02: new recommendations (median/IQR, explicit cdigits, pctdigits) match base R",0,FALSE,FALSE,0,3
+"test-vartree-validation.R","IR-vartree-01: percvar also in vars with literal 'NA' level computes exact rate",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","IR-vartree-02: percvar also in vars under NBSP collision guard computes exact rate",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","IR-vartree-03: cdigits='auto' keeps sub-1 subgroups distinguishable despite >=1 outlier",0,FALSE,FALSE,0,4
+"test-vartree-validation.R","IR-vartree-04: prunebelow targeting literal 'NA' does not mask real-NA prunesmaller notice",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","IR-vartree-05: medianiqr small-subgroup warning does not mislabel as Mean and SD / SD=NA",0,FALSE,FALSE,0,3
+"test-vartree-validation.R","IR-vartree-06: ptable=TRUE with pct=FALSE still fires small-pct and denominator notices",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","IR-vartree-07: duplicate reserved column c('Pattern','Pattern') in pattern=TRUE runs cleanly",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","IR-vartree-08: all-hidden blank figure does not claim summaries were displayed",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","IR-vartree-10: Pattern Table IQR uses comma separator matching SVG (no double hyphen)",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","IR-vartree-11: prunebelow on final variable in pattern=TRUE warns",0,FALSE,FALSE,0,1
+"test-vartree-validation.R","IR-vartree-12: clinical labels with ~, *, ^ preserve literal characters in SVG",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","IR-vartree-13: .populatePatternTable updates pct column format across re-runs",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","CF-full: notices are ordered by severity priority and omit Analysis Complete when all branches hidden",0,FALSE,FALSE,0,5
+"test-vartree-validation.R","CF-full: maxwidth below 100 pt is rejected by OptionInteger and clamped defensively in backend",0,FALSE,FALSE,0,4
+"test-vartree-validation.R","RF-review: high-cardinality prod(levels) > 1e6 still reports pruning and All Branches Hidden",0,FALSE,FALSE,0,3
+"test-vartree-validation.R","RF-review: ptable stays hidden and empty when pattern mode is off",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","RF-review: non-finite summaryvar warns, excludes Inf/NaN, and prints NA instead of NaN",0,FALSE,FALSE,0,11
+"test-vartree-validation.R","RF-review: showInterpretation defaults to FALSE so educational prose stays hidden by default",0,FALSE,FALSE,0,2
+"test-vartree-validation.R","SEC-G1: .sourcifyOption escapes strings/vars and drops undeclared names and list payloads",0,FALSE,FALSE,0,22
+"test-vartree-validation.R","SEC-I: non-scalar mytitle runs without warning under run(noThrow = TRUE)",0,FALSE,FALSE,0,4
+"test-vartree-validation.R","FF-apply: duplicate vars warns cleanly and updated vartree_test percvar example renders reference percentages",0,FALSE,FALSE,0,3

@@ -1,10 +1,10 @@
 ---
-title: "Vignette: Creating an Age Pyramid with ClinicoPathDescriptives"
+title: "Creating an Age Pyramid with ClinicoPathDescriptives"
 author: "ClinicoPath Development Team"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Vignette: Creating an Age Pyramid with ClinicoPathDescriptives}
+  %\VignetteIndexEntry{Creating an Age Pyramid with ClinicoPathDescriptives}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -12,13 +12,54 @@ vignette: >
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   echo = TRUE,
-  eval = FALSE,
+  eval = TRUE,
+  fig.width = 8, fig.height = 6,
   collapse = TRUE,
   comment = "#>"
 )
 ```
 
-```{r}
+## Start with the jamovi workbook
+
+Open `agepyramid_test.omv` and select **Age Pyramid** under
+**Exploration > ClinicoPath Descriptive Plots**. Use `age` in years and
+`gender` as the grouping column. Choose `Female` and `Male` explicitly.
+For the following exercise choose the **WHO/UN standard** preset, enable
+**Split-panel pyramid**, and switch **Bar values** to **Percentages**.
+
+```{r workbook}
+library(ClinicoPathDescriptives)
+data("agepyramid_test", package = "ClinicoPathDescriptives")
+pyramid <- agepyramid(
+  data = agepyramid_test,
+  age = "age", gender = "gender",
+  female = "Female", male = "Male",
+  age_groups = "who",
+  enableGGCharts = TRUE,
+  plot_values = "percent",
+  pct_base = "within_gender",
+  showSummary = TRUE, showExplanations = TRUE
+)
+pyramid$dataInfo$asDF
+tail(pyramid$pyramidTable$asDF, 3)
+print(pyramid$plotGGCharts)
+```
+
+In the R data, 15 of 500 records lack an age. The two columns contain
+257 female and 228 male observations. In the youngest band, 13 female
+observations account for 13/257 = 5.1% of that column. Switch **Percentage
+base** to **Of all observations**. The same 13 observations now account for
+13/485 = 2.7% of the analyzed cohort. Counts stay fixed. The two plots
+show the same data in different layouts.
+
+Use the recorded category names and report what the source column measures.
+The two-sided display can omit other levels. Check **Data Summary** before
+describing the cohort. When only one level is observed, assign it explicitly
+and supply `NULL` for the unused side in R.
+
+## Example 1. Create a ten-year age pyramid
+
+```{r simulated-cohort}
 # Create a sample data frame
 set.seed(123) # for reproducibility
 cohort_data <- data.frame(
@@ -32,17 +73,7 @@ head(cohort_data)
 ```
 
 
-```{r}
-# This code simulates how the jamovi module would be called in an R environment.
-# You would need the ClinicoPathDescriptives package installed.
-
-# Load the library
-library(ClinicoPathDescriptives)
-
-# Example 1: Basic age pyramid analysis
-# NOTE: `female` and `male` are `Level` options. jamovi forbids defaults on
-# `Level`, so BOTH are required arguments of the R wrapper and must be passed
-# explicitly (pass NULL if the corresponding level is not present in the data).
+```{r ten-year-bands}
 results1 <- agepyramid(
     data = cohort_data,
     age = "age",
@@ -53,21 +84,19 @@ results1 <- agepyramid(
     plot_title = "Age Distribution of Study Cohort"
 )
 
-# To view the results:
-# View the summary table
 print(results1$pyramidTable)
 
 # View the plot
 print(results1$plot)
 ```
 
-## Example 2: Customizing Colors
+## Example 2. Customizing Colors
 
 Bar colors are chosen with `color_palette`, which accepts `"standard"` (the
 default), `"jamovi"`, `"colorblind"`, `"grayscale"` or `"custom"`. The `female_color` and
-`male_color` parameters are only honored when `color_palette = "custom"`:
+`male_color` settings take effect when `color_palette = "custom"`.
 
-```{r}
+```{r custom-colors}
 # Age pyramid with custom colors
 results2 <- agepyramid(
     data = cohort_data,
@@ -86,9 +115,9 @@ results2 <- agepyramid(
 print(results2$plot)
 ```
 
-## Example 3: Different Age Bin Sizes
+## Example 3. Different Age Bin Sizes
 
-```{r}
+```{r two-year-bands, fig.height=9}
 # Compare different bin widths
 # Fine granularity with 2-year bins
 results3 <- agepyramid(
@@ -107,11 +136,11 @@ results3 <- agepyramid(
 print(results3$plot)
 ```
 
-## Example 4: Using Real Clinical Data
+## Example 4. Use the histopathology teaching data
 
-```{r}
+```{r histopathology-pyramid}
 # Load the histopathology dataset
-data(histopathology)
+data("histopathology", package = "ClinicoPathDescriptives")
 
 # Create age pyramid for clinical cohort
 clinical_results <- agepyramid(
@@ -134,8 +163,6 @@ print(clinical_results$plot)
 
 ## Color Options
 
-`color_palette` selects the color scheme:
-
 - `"standard"` (default) - the built-in pink/blue pair
 - `"jamovi"` - follows the palette set in jamovi's global plot settings
 - `"colorblind"` - a color-vision-deficiency safe pair
@@ -143,10 +170,8 @@ print(clinical_results$plot)
 - `"custom"` - use `female_color` and `male_color`
 
 When `color_palette = "custom"`, `female_color` (default `"#E91E63"`) and
-`male_color` (default `"#2196F3"`) accept any string R recognizes as a color:
-
-- **Hex codes**: `"#FF5733"`, `"#3498DB"`
-- **Named colors**: `"red"`, `"blue"`, `"darkgreen"`
+`male_color` (default `"#2196F3"`) accept hex codes such as `"#FF5733"` or
+R color names such as `"darkgreen"`.
 
 ## Age Grouping
 
@@ -156,51 +181,86 @@ When `color_palette = "custom"`, `female_color` (default `"#E91E63"`) and
 points), `"who"`, `"who_infant"`, `"pediatric"`, `"reproductive"`,
 `"geriatric"` or `"lifecourse"`.
 
-### WHO/UN standard age bands
+With custom breaks such as `"0,18,45,65"` the last band remains open-ended
+and `bin_width` is ignored. Starting the list at 18 excludes records below
+18. Age presets instead retain bands outside the range of special interest.
+For example, `"geriatric"` puts all ages below 65 in one band. To restrict
+the study to older adults, apply an explicit sample filter. Bars show counts
+or proportions per band, so bands covering different numbers of years cannot
+be compared as frequencies per year.
 
-Two presets give the published standard groupings:
+### Five-year and infant age bands
 
-- `"who"` - the WHO/UN standard five-year bands `0-4, 5-9, ... 80-84, 85+`
-  (18 groups). These are the groups of the WHO World Standard Population
-  (Ahmad OB *et al.*, *Age standardization of rates: a new WHO standard*,
-  GPE Discussion Paper 31, WHO 2001) and the UN convention for population
-  pyramids.
-- `"who_infant"` - the WHO abridged life-table grouping, which reports infants
-  separately from young children: `<1, 1-4, 5-9, ... 85+`.
+- `"who"` gives 17 five-year bands from birth to under 85, plus a single
+  open-ended band for ages 85 and over.
+- `"who_infant"` splits the first interval into ages below 1 and ages 1 to
+  under 5. Use years consistently, so six months is 0.5 years.
 
-```{r who-preset, eval=FALSE}
-agepyramid(
+These presets group ages. The analysis does not apply population age
+standardization. Check that the final open-ended band matches the age
+grouping required for your comparison.
+
+```{r who-preset}
+standard_bands <- agepyramid(
     data       = histopathology,
     age        = "Age",
     gender     = "Sex",
     female     = "Female",
     male       = "Male",
-    age_groups = "who"        # 0-4, 5-9, ... 85+
+    age_groups = "who",
+    show_empty_bands = TRUE
 )
+standard_bands$pyramidTable$asDF
 ```
 
 ### Which bin edge is closed
 
-`age_interval` controls how an age that falls exactly on a boundary is
-assigned:
+Presets always use left-closed bands. For **Custom**, choose `age_interval`.
 
-- `"left"` (the default) gives left-closed bands `[lower, upper)`. A person
-  aged exactly 65 starts the `65-69` band, and equal-width bands hold equal
-  numbers of single years. This is the WHO/UN and demographic convention, and
-  it is what the presets above assume.
-- `"right"` gives right-closed bands `(lower, upper]`, reproducing the
-  behavior of releases before 1.0.52. Note that this makes the lowest band one
-  year wider than the others, which inflates the youngest bar of the pyramid.
+- `"left"` includes the lower endpoint and excludes the upper endpoint.
+  Age 65 starts the band from 65 to under 70.
+- `"right"` includes the upper endpoint. The lowest band also includes
+  its lower endpoint. With five-year breaks starting at zero, whole-year
+  ages 0 through 5 contribute to the first band, then 6 through 10 to
+  the next. Compare those widths before interpreting a larger first bar.
 
-Leave this at `"left"` unless you are reproducing an older analysis.
+Set `show_empty_bands = TRUE` to keep gaps visible. For example, leaving out
+an empty 50–54 band can place the 45–49 and 55–59 bands side by side.
 
 ## Interpretation
 
-The age pyramid plot shows:
-- **Population distribution** by age groups and gender
-- **Age structure** of your study cohort
-- **Gender balance** across different age ranges
-- **Data completeness** for demographic analysis
+Use one row per person if the figure describes people. With dataset weights
+active, the bars and percentage calculations use sums of positive weights,
+including fractions. Missing and zero weights do not contribute. Report the
+analyzed row count separately from the total weight. These descriptive
+summaries do not estimate survey-design variance or confidence intervals.
 
-The accompanying table provides exact counts for each age group and gender category.
+The summary uses interpolated quartiles (R type 7) for equal weights. With
+unequal weights it uses the first age reaching the requested cumulative
+weight fraction, averaging adjacent distinct ages at exact boundaries.
 
+To check the denominator, enter the following four teaching records and
+select `Weight` as the dataset weight. Set **Percentage base** to
+**Of all observations** and enable **Natural-language summary**.
+
+| Age | Gender | Weight |
+| ---: | --- | ---: |
+| 20 | Female | 0.50 |
+| 21 | Male | 0.25 |
+| 31 | Female | 0.10 |
+| 32 | Male | 0.15 |
+
+Two of four records are female. Their combined weight is 0.60 out of
+1.00, so their share of the total weight is 60%. Turn weighting off to see
+the share of records, 50%. If only the first weight is positive, the
+summary describes one contributing observation with a total weight of 0.50.
+
+If the custom range excludes everyone or two adjacent boundaries produce
+indistinguishable labels, correct the breaks and rerun. If the total
+weight exceeds the numeric range, divide all weights by the same positive
+factor. The percentages stay the same. Report the new units for totals.
+
+## Changelog
+
+The 1.2.0 guide adds a workbook example, compares percentage denominators and
+explains missing ages, weights, open-ended bands and boundary ages.

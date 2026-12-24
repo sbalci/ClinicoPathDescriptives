@@ -2,13 +2,17 @@
 title: "Visualization Gallery for Clinical Research"
 author: "ClinicoPath Development Team"
 date: "`r Sys.Date()`"
-output: html_document
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Visualization Gallery for Clinical Research}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   echo = TRUE,
-  eval = FALSE,
+  eval = TRUE,
   collapse = TRUE,
   comment = "#>",
   fig.width = 10,
@@ -20,73 +24,67 @@ knitr::opts_chunk$set(
 
 ## Introduction
 
-Effective data visualization is crucial for communicating clinical research findings. This vignette showcases the comprehensive visualization capabilities of ClinicoPathDescriptives, demonstrating how to create publication-ready figures for various types of clinical data analysis.
+Start with the question a reader will ask. The same record contributes
+differently to each display. Open `histopathologyDescriptives.omv` in the
+jamovi Data Library to try the first four analyses. The R examples use
+the packaged `histopathology` teaching data with dataset weights off.
 
-## Visualization Philosophy
+| Question | Display | Check first |
+| --- | --- | --- |
+| Which ages are represented? | Age Pyramid | Missing ages, band widths and percentage base |
+| Which combinations occur most often? | Alluvial Diagrams | The flow table and its denominator |
+| Which findings occur together? | Venn Diagram or UpSet | Selected positive levels and complete records |
+| What fraction of a subgroup has a finding? | Variable Tree | Parent count or reference denominator |
+| Do leading digits warrant a closer look? | Benford Analysis | Whether the measurement process and range are suitable |
 
-### Design Principles
+## Design principles
 
-1. **Clarity**: Clear, unambiguous representation of data
-2. **Accuracy**: Truthful representation without distortion
-3. **Efficiency**: Maximum information with minimum ink
-4. **Aesthetics**: Professional appearance suitable for publication
-5. **Context**: Appropriate for clinical research audience
+Give each figure its own analyzed sample size. The same 250 source rows can
+produce several different denominators. Compare complete and missing counts
+before interpreting a difference between panels.
 
 ```{r setup}
 library(ClinicoPathDescriptives)
-library(dplyr)
-library(ggplot2)
-library(knitr)
+data("histopathology", package = "ClinicoPathDescriptives")
 
-# Load datasets
-data(histopathology)
-
-# Prepare enhanced dataset for visualization examples
-viz_data <- histopathology %>%
-  mutate(
-    Age_Group = case_when(
-      Age < 40 ~ "< 40 years",
-      Age >= 40 & Age < 60 ~ "40-59 years", 
-      Age >= 60 ~ ">= 60 years"
-    ),
-    Outcome_Status = case_when(
-      Outcome == 1 ~ "Event Occurred",
-      Outcome == 0 ~ "Event-Free",
-      TRUE ~ "Unknown"
-    ),
-    Risk_Profile = case_when(
-      Grade == "3" & LymphNodeMetastasis == "Present" ~ "High Risk",
-      Grade == "3" | LymphNodeMetastasis == "Present" ~ "Intermediate Risk",
-      TRUE ~ "Low Risk"
-    ),
-    Treatment_Response = case_when(
-      Group == "Treatment" & Outcome == 0 ~ "Treatment Success",
-      Group == "Treatment" & Outcome == 1 ~ "Treatment Failure", 
-      Group == "Control" & Outcome == 0 ~ "Control Success",
-      TRUE ~ "Control Failure"
-    )
-  )
-
-cat("Enhanced dataset prepared with", nrow(viz_data), "patients and", ncol(viz_data), "variables\n")
+viz_data <- histopathology
+viz_data$Age_Group <- cut(
+  viz_data$Age, breaks = c(0, 40, 60, Inf), right = FALSE,
+  labels = c("Under 40", "40-59", "60 or older")
+)
+viz_data$Grade <- factor(viz_data$Grade)
+viz_data$TStage <- factor(viz_data$TStage)
+colSums(is.na(viz_data[c("Age", "Sex", "LVI", "PNI", "TStage", "Mortality5yr")]))
 ```
 
-## Section 1: Demographic Visualizations
+The derivation leaves missing ages unavailable. A blank measurement gives
+no basis for assigning the record to a low category. The age bands here
+illustrate how to group a variable for display.
+
+## Section 1. Demographic visualizations
 
 ### Age Pyramid - Population Structure
 
 `female` and `male` are `Level` options, so both are required arguments of the R
 wrapper and must name the levels of `gender` explicitly.
 
-```{r}
-# Classic age pyramid showing population structure
-agepyramid(
+```{r age-pyramid}
+age_plot <- agepyramid(
   data = viz_data,
   age = "Age",
   gender = "Sex",
   female = "Female",
   male = "Male"
 )
+age_plot$dataInfo$asDF
+print(age_plot$plot)
 ```
+
+Two records lack age or sex, leaving 248 records for the unweighted pyramid.
+When using dataset weights, report both the analyzed row count and total
+weight. With `plot_values = "percent"`, `pct_base = "within_gender"` compares
+age distributions within the two columns and `pct_base = "total"` compares
+their contributions to the full analyzed sample.
 
 ### Changing the Age Bands
 
@@ -95,9 +93,8 @@ the analysis once per subset. What you can vary is how ages are binned, via
 `age_groups` (`custom`, `who`, `who_infant`, `pediatric`, `reproductive`,
 `geriatric`, `lifecourse`), `bin_width`, or `custom_breaks`.
 
-```{r}
-# Ten-year bins instead of the default five
-agepyramid(
+```{r ten-year-bands}
+ten_year <- agepyramid(
   data = viz_data,
   age = "Age",
   gender = "Sex",
@@ -106,13 +103,16 @@ agepyramid(
   age_groups = "custom",
   bin_width = 10
 )
+ten_year$pyramidTable$asDF
 ```
 
-### Clinically Meaningful Bands
+### More detail at older ages
 
-```{r}
-# Geriatric-oriented age bands with a colorblind-friendly palette
-agepyramid(
+The geriatric preset retains people under 65 in a single broad band.
+A larger bar in that band can reflect the number of years covered.
+
+```{r older-ages}
+older <- agepyramid(
   data = viz_data,
   age = "Age",
   gender = "Sex",
@@ -120,190 +120,169 @@ agepyramid(
   male = "Male",
   age_groups = "geriatric",
   color_palette = "colorblind",
-  plot_title = "Age Pyramid - Geriatric Bands"
+  plot_title = "Age distribution with finer bands from 65 years"
 )
+print(older$plot)
 ```
 
-## Section 2: Categorical Relationship Visualizations
+## Section 2. Categorical relationships
 
-### Alluvial Diagrams - Treatment Pathway Analysis
+### Compare categories across records
 
-```{r}
-# Basic treatment pathway flow
-alluvial(
+Choose group, grade and lymph node status as axes. The order groups similar
+records visually and does not establish disease progression or a treatment
+effect. Each row follows one path. Check whether the recorded group is the
+unit you intend to compare.
+
+```{r alluvial-groups}
+groups <- alluvial(
   data = viz_data,
   vars = c("Group", "Grade", "LymphNodeMetastasis"),
-  condensationvar = "Outcome_Status"
+  showFlowTable = TRUE
 )
+head(groups$flowTable$asDF)
+print(groups$plot)
 ```
 
-### Complex Pathological Progression
+### Compare complete paths
 
-```{r}
-# Detailed pathological progression analysis
-alluvial(
+For the workbook example, activate missing-value exclusion and compare the
+flow table with a direct count of complete rows. The optional condensation
+panel counts paths as axes are added. It can have a different sample when
+the additional condensation variable has missing values.
+
+```{r complete-paths}
+paths <- alluvial(
   data = viz_data,
-  vars = c("Grade", "TStage", "LVI", "PNI"),
-  condensationvar = "LymphNodeMetastasis"
+  vars = c("TStage", "LVI", "PNI", "Mortality5yr"),
+  condensationvar = "LymphNodeMetastasis",
+  excl = TRUE,
+  showFlowTable = TRUE
 )
+sum(paths$flowTable$asDF$n)
+sum(complete.cases(viz_data[c("TStage", "LVI", "PNI", "Mortality5yr")]))
+print(paths$plot)
 ```
 
-### Treatment Response Flow
+Both checks give 246. A path percentage uses all plotted records. To display
+frequency totals from aggregated data, use **GG Alluvial** with one explicit
+**Weight Variable** and turn off dataset weighting. If you select the same column
+in both places, GG Alluvial counts it once. It rejects conflicting weights.
 
-```{r}
-# Treatment response pathway
-alluvial(
+## Section 3. Set relationships
+
+### Three findings
+
+Lymphovascular invasion (LVI), perineural invasion (PNI) and lymph node
+metastasis are recorded as Present or Absent. Select **Present** as the
+positive level for each. Only complete records across these sets contribute.
+The denominator includes records with all three findings absent. Venn uses
+unweighted records. In R, supply `NULL` for unused true levels.
+
+```{r three-findings}
+three <- venn(
   data = viz_data,
-  vars = c("Age_Group", "Risk_Profile", "Group"),
-  condensationvar = "Treatment_Response"
+  var1 = "LVI", var1true = "Present",
+  var2 = "PNI", var2true = "Present",
+  var3 = "LymphNodeMetastasis", var3true = "Present",
+  var4true = NULL, var5true = NULL, var6true = NULL, var7true = NULL,
+  showSetCalculations = TRUE, calculateOverlap = TRUE
 )
+three$summary$asDF
+print(three$plotGgvenn)
 ```
 
-## Section 3: Set Relationship Visualizations
+### Four findings
 
-### Venn Diagrams - Biomarker Overlap
+Add grade 3 as a fourth set. Grades 1 and 2 are both outside this set.
+A missing grade excludes the row. Compare **Total Count** between runs before
+comparing overlap counts. Annotated UpSet bars count exact combinations,
+while an inclusive pair overlap also includes records meeting other criteria.
 
-```{r}
-# Prepare binary indicators for Venn analysis
-venn_data <- viz_data %>%
-  mutate(
-    LVI_Present = ifelse(LVI == "Present", 1, 0),
-    PNI_Present = ifelse(PNI == "Present", 1, 0),
-    LN_Positive = ifelse(LymphNodeMetastasis == "Present", 1, 0),
-    High_Grade = ifelse(Grade == "3", 1, 0)
-  )
-
-# Three-way Venn diagram of invasion markers
-# var1true .. var7true are Level options, so all seven are required arguments of
-# the R wrapper - pass NULL for the sets you are not using.
-venn(
-  data = venn_data,
-  var1 = "LVI_Present",
-  var1true = "1",
-  var2 = "PNI_Present",
-  var2true = "1",
-  var3 = "LN_Positive",
-  var3true = "1",
-  var4 = NULL,
-  var4true = NULL,
-  var5 = NULL,
-  var5true = NULL,
-  var6 = NULL,
-  var6true = NULL,
-  var7 = NULL,
-  var7true = NULL
+```{r four-findings}
+four <- venn(
+  data = viz_data,
+  var1 = "LVI", var1true = "Present",
+  var2 = "PNI", var2true = "Present",
+  var3 = "LymphNodeMetastasis", var3true = "Present",
+  var4 = "Grade", var4true = "3",
+  var5true = NULL, var6true = NULL, var7true = NULL,
+  show_ggvenn = FALSE, show_complexUpset = TRUE, showAnnotations = TRUE
 )
+four$summary$asDF
+print(four$plotComplexUpset)
 ```
 
-### Four-way Set Analysis
+## Section 4. Hierarchical data
 
-```{r}
-# Four-way analysis including grade
-venn(
-  data = venn_data,
-  var1 = "LVI_Present",
-  var1true = "1",
-  var2 = "PNI_Present",
-  var2true = "1",
-  var3 = "LN_Positive",
-  var3true = "1",
-  var4 = "High_Grade",
-  var4true = "1",
-  var5 = NULL,
-  var5true = NULL,
-  var6 = NULL,
-  var6true = NULL,
-  var7 = NULL,
-  var7true = NULL
+### Start with a parent group
+
+The first split separates recorded groups. Each later percentage describes
+the branch above it. With **Valid percentages** on, the denominator excludes
+missing values for the current split. Turn off dataset weights to count
+original records.
+
+```{r hierarchical-tree}
+branches <- vartree(
+  data = viz_data,
+  vars = c("Group", "Age_Group", "Sex"),
+  percvarLevel = NULL, pruneLevel1 = NULL, pruneLevel2 = NULL,
+  followLevel1 = NULL, followLevel2 = NULL,
+  excl = FALSE, vp = TRUE, pct = TRUE, horizontal = TRUE,
+  showInterpretation = TRUE
 )
+branches$reportSentence
 ```
 
-## Section 4: Hierarchical Data Visualization
-
-### Variable Tree - Data Structure Overview
-
-```{r}
-# Comprehensive variable tree
-tryCatch({
-  vartree(
-    data = viz_data,
-    vars = c("Group", "Age_Group", "Sex"),
-    percvar = NULL,
-    percvarLevel = NULL,
-    summaryvar = NULL,
-    prunebelow = NULL,
-    pruneLevel1 = NULL,
-    pruneLevel2 = NULL,
-    follow = NULL,
-    followLevel1 = NULL,
-    followLevel2 = NULL,
-    excl = FALSE,
-    vp = TRUE,
-    horizontal = FALSE,
-    sline = TRUE,
-    varnames = FALSE,
-    nodelabel = TRUE,
-    pct = FALSE
-  )
-}, error = function(e) {
-  cat("Variable tree visualization temporarily unavailable due to rendering issues.\n")
-  cat("Error:", e$message, "\n")
-})
+```{r tree-figure, results='asis', echo=FALSE}
+if (knitr::is_html_output()) {
+  tree_html <- branches$text1$content
+  tree_html <- sub("(?s)<[?]xml.*?<svg", "<svg", tree_html, perl = TRUE)
+  cat(tree_html)
+}
 ```
 
-### Outcome-focused Tree
+### Change to a pattern table
 
-```{r}
-# Tree focused on outcome predictors
-tryCatch({
-  vartree(
-    data = viz_data,
-    vars = c("Treatment_Response", "Risk_Profile", "Age_Group"),
-    percvar = NULL,
-    percvarLevel = NULL,
-    summaryvar = NULL,
-    prunebelow = NULL,
-    pruneLevel1 = NULL,
-    pruneLevel2 = NULL,
-    follow = NULL,
-    followLevel1 = NULL,
-    followLevel2 = NULL,
-    excl = FALSE,
-    vp = TRUE,
-    horizontal = FALSE,
-    sline = TRUE,
-    varnames = FALSE,
-    nodelabel = TRUE,
-    pct = FALSE
-  )
-}, error = function(e) {
-  cat("Variable tree visualization temporarily unavailable due to rendering issues.\n")
-  cat("Error:", e$message, "\n")
-})
+For multiple variables, a pattern table reports the share of the analyzed
+sample with each observed combination. Adding a continuous summary describes
+the recorded values in each pattern. Check the number of usable measurements
+before comparing medians.
+
+```{r pattern-tree}
+patterns <- vartree(
+  data = viz_data,
+  vars = c("LVI", "PNI"),
+  summaryvar = "Age", summarystat = "medianiqr",
+  percvarLevel = NULL, pruneLevel1 = NULL, pruneLevel2 = NULL,
+  followLevel1 = NULL, followLevel2 = NULL,
+  pattern = TRUE, ptable = TRUE, pct = TRUE, pctdigits = 1
+)
+patterns$text2$asDF
 ```
 
-> **Note:** waterfall and swimmer plots for treatment response are provided by the separate **OncoPath** module, not by ClinicoPathDescriptives.
-
-## Section 5: Data Quality Visualizations
+## Section 5. Data quality
 
 ### Benford's Law Analysis
 
-The Benford plot is drawn when the analysis completes, which requires a positive
-variable. An assessment additionally needs at least 100 observations and a span
-of at least two orders of magnitude, so the examples use `benford_test`, the
-example dataset shipped for this analysis. Most single clinical measurements
-(for example follow-up time in `histopathology`) span too narrow a range and are
-reported as "Not assessable".
+Use `benford_test.omv` to explore the leading digits of positive values.
+First assess whether Benford's law is a reasonable reference for the data
+collection process. Assigned codes, fixed limits or a narrow measurement
+range can make a comparison uninformative. The module requires at least 100
+usable observations, a span of at least two orders of magnitude and an
+expected count of at least one in every digit bin for an assessment.
+A departure alone cannot identify the cause.
 
-```{r}
+```{r leading-pairs}
 data("benford_test", package = "ClinicoPathDescriptives")
 
-# First-two-digits analysis (the default)
-benford(
+pairs_result <- benford(
   data = benford_test,
   var = "transaction_amount",
   digits = 2
 )
+head(pairs_result$digitDistribution$asDF)
+print(pairs_result$plot)
 ```
 
 ### First-digit Benford Analysis
@@ -311,161 +290,84 @@ benford(
 `benford` takes a single variable at a time. `digits` selects how many leading
 digits are analyzed and accepts 1, 2 or 3 only.
 
-```{r}
-# First digit only
-benford(
+```{r leading-digit}
+single_digit <- benford(
   data = benford_test,
   var = "hospital_charges",
   digits = 1
 )
+single_digit$digitDistribution$asDF
+print(single_digit$plot)
 ```
 
-## Section 6: Advanced Composite Visualizations
+## Section 6. Composite categories
 
-### Multi-dimensional Analysis
+### Compare two measurements
 
-```{r}
-# Complex alluvial showing multiple relationships
-alluvial(
-  data = viz_data %>% sample_n(200),
-  vars = c("Age_Group", "Sex", "Risk_Profile", "Group", "Outcome_Status"),
-  condensationvar = "Outcome_Status"
+The next illustration uses sample medians to label measurements A and B.
+A value equal to the median belongs to the lower group. If either measurement
+is missing, the pair remains missing. These are sample-dependent display
+categories with no established clinical threshold. Keep the numerical
+measurements for quantitative analysis.
+
+```{r composite-labels}
+above_a <- viz_data$MeasurementA > median(viz_data$MeasurementA, na.rm = TRUE)
+above_b <- viz_data$MeasurementB > median(viz_data$MeasurementB, na.rm = TRUE)
+viz_data$Pair <- interaction(
+  factor(above_a, levels = c(FALSE, TRUE), labels = c("A lower", "A higher")),
+  factor(above_b, levels = c(FALSE, TRUE), labels = c("B lower", "B higher")),
+  sep = " / "
 )
-```
-
-### Biomarker Integration Visualization
-
-```{r}
-# Create biomarker categories for visualization
-biomarker_viz <- viz_data %>%
-  mutate(
-    Measurement_Profile = case_when(
-      MeasurementA > median(MeasurementA, na.rm = TRUE) & 
-      MeasurementB > median(MeasurementB, na.rm = TRUE) ~ "High-High",
-      MeasurementA > median(MeasurementA, na.rm = TRUE) & 
-      MeasurementB <= median(MeasurementB, na.rm = TRUE) ~ "High-Low",
-      MeasurementA <= median(MeasurementA, na.rm = TRUE) & 
-      MeasurementB > median(MeasurementB, na.rm = TRUE) ~ "Low-High",
-      TRUE ~ "Low-Low"
-    )
-  )
-
-# Biomarker-outcome relationship
-alluvial(
-  data = biomarker_viz,
-  vars = c("Measurement_Profile", "Risk_Profile", "Treatment_Response"),
-  condensationvar = "Treatment_Response"
+table(viz_data$Pair, useNA = "ifany")
+composite <- alluvial(
+  data = viz_data,
+  vars = c("Age_Group", "Pair", "Group"),
+  showFlowTable = TRUE
 )
+head(composite$flowTable$asDF)
 ```
 
-## Section 7: Publication-Ready Customization
+## Section 7. Figure design
 
-### Color Scheme Guidelines
+Choose a palette that remains distinguishable in grayscale, combine color
+with counts or labels, and check the exported figure at publication size.
+Give each panel a separate denominator. A caption for the complete-path
+example could read as follows.
 
-```{r}
-# Demonstrate color considerations for publications
-cat("Recommended color schemes for clinical research:\n\n")
-cat("• Treatment groups: Blue (#2E86AB) vs Orange (#F24236)\n")
-cat("• Risk levels: Green (#00CC66) → Yellow (#FFCC00) → Red (#FF3300)\n") 
-cat("• Outcomes: Success (#4CAF50) vs Failure (#F44336)\n")
-cat("• Demographics: Standard accessible palette\n")
-cat("• Pathology: Sequential color scales for severity\n\n")
-cat("All visualizations should be colorblind-friendly and print well in grayscale.\n")
-```
+> **Distribution of stage, invasion and recorded five-year status.** Ribbons
+> count records sharing the same combination of tumor stage, lymphovascular
+> invasion, perineural invasion and recorded five-year status. Four of 250
+> records lacked at least one selected value. The diagram describes the 246
+> complete records. It does not estimate survival probabilities.
 
-### Figure Legend Best Practices
+## Section 8. Compare panels with the same sample
 
-```{r}
-# Example of comprehensive figure annotation
-example_figure_legend <- "
-Figure 1. Baseline Characteristics and Outcomes of the Study Cohort (N=250)
+If panels must describe exactly the same records, select their shared
+complete cases once and report which columns defined eligibility. Examine
+the discarded rows before using this more restrictive sample.
 
-Panel A: Age pyramid showing the number of female and male patients in each 
-five-year age band.
-
-Panel B: Alluvial diagram depicting patient flow from baseline characteristics 
-through treatment assignment to clinical outcomes. Ribbon width represents the 
-number of patients following each path.
-
-Panel C: Venn diagram showing the overlap of lymphovascular invasion, perineural 
-invasion, and lymph node metastasis.
-
-Abbreviations: LVI, lymphovascular invasion; PNI, perineural invasion.
-"
-
-cat(example_figure_legend)
-```
-
-## Section 8: Workflow Integration
-
-### Complete Analysis Pipeline Visualization
-
-```{r}
-# Demonstrate integrated workflow visualization
-workflow_demo <- viz_data %>%
-  filter(!is.na(Risk_Profile) & !is.na(Treatment_Response))
-
-# Patient journey from enrollment to outcome  
-alluvial(
-  data = workflow_demo,
-  vars = c("Sex", "Age_Group", "Risk_Profile", "Group", "Treatment_Response"),
-  condensationvar = "Treatment_Response"
+```{r shared-sample}
+eligible <- complete.cases(viz_data[c("Age", "Sex", "TStage", "LVI", "PNI", "Mortality5yr")])
+shared <- viz_data[eligible, ]
+c(included = nrow(shared), excluded = sum(!eligible))
+shared_paths <- alluvial(
+  data = shared,
+  vars = c("Sex", "Age_Group", "TStage", "LVI", "PNI"),
+  showFlowTable = TRUE
 )
-```
-
-### Multi-panel Figure Concept
-
-```{r}
-cat("Multi-panel figure recommendations for manuscripts:\n\n")
-cat("Panel A: Demographics (Age pyramid)\n")
-cat("Panel B: Baseline characteristics (Alluvial: risk → treatment assignment)\n") 
-cat("Panel C: Outcome relationships (Venn diagram of risk factors)\n")
-cat("Panel D: Cohort structure (Variable tree)\n\n")
-cat("This approach provides comprehensive visual narrative of study results.\n")
+sum(shared_paths$flowTable$asDF$n)
 ```
 
 ## Implementation in jamovi
 
-All visualizations in this gallery are available through jamovi's interface:
+Under **Exploration > ClinicoPath Descriptive Plots**, choose **Age Pyramid**,
+**Alluvial Diagrams**, **Venn Diagram** or **Variable Tree**. For the digit
+comparison, choose **Exploration > ClinicoPath Data Quality > Benford Analysis**.
+`Age_Group` and `Pair` are derived in the R examples and must be created before
+you can select them in jamovi.
 
-### Navigation Path
+## Changelog
 
-- **Demographics**: `Exploration > ClinicoPath Descriptive Plots > Age Pyramid`
-- **Relationships**: `Exploration > ClinicoPath Descriptive Plots > Alluvial Diagrams`
-- **Set Analysis**: `Exploration > ClinicoPath Descriptive Plots > Venn Diagram`
-- **Data Structure**: `Exploration > ClinicoPath Descriptive Plots > Variable Tree`
-- **Quality Assessment**: `Exploration > ClinicoPath Data Quality > Benford Analysis`
-
-### jamovi Advantages for Visualization
-
-1. **Interactive Parameter Adjustment**: Real-time preview of visualization changes
-2. **Export Options**: Multiple formats for manuscripts and presentations
-3. **No Programming Required**: Point-and-click creation of complex visualizations
-4. **Consistent Styling**: Automatic application of publication-ready themes
-5. **Reproducible Output**: Saved analyses for consistent figure generation
-
-## Best Practices Summary
-
-### Design Guidelines
-
-1. **Choose appropriate visualization types** for your data structure
-2. **Maintain consistent color schemes** across related figures
-3. **Include comprehensive legends** and annotations
-4. **Optimize for your target audience** (clinical vs. research)
-5. **Test readability** in grayscale and for colorblind viewers
-
-### Technical Considerations
-
-1. **Resolution**: Use vector formats (SVG, PDF) for scalable figures
-2. **Size**: Plan for journal column widths and presentation screens
-3. **Accessibility**: Ensure compliance with accessibility standards
-4. **File Formats**: Match journal requirements for submission
-
-### Clinical Research Specific
-
-1. **Patient Privacy**: Never include identifiable information in visualizations
-2. **Statistical Accuracy**: Ensure visualizations accurately represent data
-3. **Regulatory Compliance**: Follow guidelines for clinical trial reporting
-4. **Peer Review**: Design with peer review process in mind
-
-This visualization gallery demonstrates the plots available in ClinicoPathDescriptives (age pyramid, alluvial diagram, Venn and UpSet plots, variable tree, and the Benford diagnostic plot), with examples that can be adapted for publication figures.
+The 1.2.0 gallery uses recorded categories and explicit missing values. It
+adds a shared-sample example and distinguishes descriptive frequencies from
+risk estimates and treatment effects.

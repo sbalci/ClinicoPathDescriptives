@@ -19,7 +19,12 @@ knitr::opts_chunk$set(
 
 # Introduction
 
-The ClinicoPathDescriptives module provides comprehensive tools for descriptive statistics specifically designed for clinical and pathological research. This module bridges the gap between traditional statistical analysis and specialized needs of medical researchers, offering clinically meaningful output formats and interpretations.
+Begin with a question about the data. For a description of the whole cohort,
+choose Table One. For a comparison across groups, choose Cross Tables.
+For a particular cell in a contingency table, inspect the observed and
+expected counts in Chi-Square Post-Hoc Tests. All three are saved in
+**Histopathology Data Including Analysis** in the jamovi Data Library.
+The [workbook exercises](00-guided-examples.html) show why their sample sizes differ.
 
 ## What is ClinicoPathDescriptives?
 
@@ -50,7 +55,7 @@ data(histopathology)
 # Basic Table One
 tableone(
   data = histopathology,
-  vars = c("Grade", "Age", "MeasurementA"),
+  vars = c("Grade_Level", "Age", "MeasurementA"),
   sty = "t1",   # t1 Standard medical format | t2 Publication-ready descriptives |
                 # t3 Comprehensive descriptive table | t4 Simple frequency tables
   excl = FALSE
@@ -65,7 +70,7 @@ tableone(
 # Enhanced cross-tabulation with medical formatting
 crosstable(
   data = histopathology,
-  vars = c("Grade", "LVI"),
+  vars = c("Grade_Level", "LVI"),
   group = "Group",  # must be a factor - `Outcome` is stored as numeric 0/1
   sty = "gtsummary", # arsenal | finalfit | gtsummary | nejm | lancet | hmisc
   pcat = "chisq"    # chisq | fisher
@@ -179,7 +184,7 @@ table_one <- tableone(
 # 4. Create cross-tabulations
 cross_tab <- crosstable(
   data = histopathology,
-  vars = c("Grade"),
+  vars = "Grade_Level",
   group = "Group"
 )
 
@@ -240,8 +245,8 @@ Clinicopathological Research. R package version 1.2.0.
 https://www.serdarbalci.com/ClinicoPathDescriptives/ doi:10.5281/zenodo.3997188
 ```
 
-## Conclusion
+## Reporting
 
-ClinicoPathDescriptives provides a comprehensive suite of tools specifically designed for clinical and pathological research. By combining statistical rigor with clinical relevance, it helps researchers prepare publication-ready descriptive results.
-
-The module's integration with jamovi makes advanced statistical analysis accessible to clinical researchers regardless of their programming background, while R users benefit from programmatic access and reproducible workflows.
+Give the number of records contributing to each result. Explain missing
+values and exclusions, the test actually run, and any adjustment for multiple
+comparisons. Review the generated prose against the table before quoting it.

@@ -156,7 +156,6 @@ importFrom(moments,
 importFrom(naniar,mcar_test)
 importFrom(patchwork,plot_annotation)
 importFrom(performance,check_outliers)
-importFrom(purrr,map)
 importFrom(pwr,pwr.chisq.test)
 importFrom(rlang,
   .data,

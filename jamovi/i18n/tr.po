@@ -252,11 +252,16 @@ msgstr ""
 "tekdüzeliğini test eder. Tüm testler yayımlanmış Benford Yasası "
 "literatüründendir (Nigrini, 2012)."
 
+#: R/vartree.b.R
+msgid "(Blank)"
+msgstr "(Boş)"
+
 #: R/alluvial.b.R
 msgid "(Missing {k})"
 msgstr "(Eksik {k})"
 
 #: R/alluvial.b.R
+#: R/crosstable.b.R
 msgid "(Missing)"
 msgstr "(Eksik)"
 
@@ -360,6 +365,14 @@ msgstr "{comparison}: test"
 #: R/summarydata.b.R
 msgid "{count} observations flagged (values: {values})."
 msgstr "{count} gözlem işaretlendi (değerler: {values})."
+
+#: R/summarydata.b.R
+msgid ""
+"{count} of {total} observed values are identical. The 1.5{times}IQR rule was "
+"skipped because this exceeds two thirds."
+msgstr ""
+"Gözlenen {total} değerin {count} tanesi aynı. Bu oran üçte ikiyi aştığı için "
+"1,5{times}IQR kuralı uygulanmadı."
 
 #: R/reportcat.b.R
 msgid "{count} of these levels have no observations."
@@ -1269,17 +1282,6 @@ msgstr ""
 
 #: R/summarydata.b.R
 msgid ""
-"{variable} has more than two thirds of its values tied, so the 1.5{times}IQR "
-"outlier rule was not applied to it: the fences lie close to the tied value "
-"and would flag a large share of the other observations."
-msgstr ""
-"{variable} değişkeninde değerlerin üçte ikisinden fazlası birbirine eşit "
-"olduğundan 1.5{times}IQR aykırı değer kuralı bu değişkene uygulanmadı: "
-"sınırlar bu eşit değere yakın düşer ve diğer gözlemlerin büyük bir bölümünü "
-"işaretlerdi."
-
-#: R/summarydata.b.R
-msgid ""
 "{variable} has only {available} non-missing observations; descriptive "
 "estimates are unstable, normality cannot be assessed, and the output should "
 "not be used for clinical inference."
@@ -1363,6 +1365,10 @@ msgstr ""
 #: R/reportcat.b.R
 msgid "{variable}: only the first {shown} of {total} categories are listed."
 msgstr "{variable}: {total} kategorinin yalnızca ilk {shown} tanesi listelenmiştir."
+
+#: R/summarydata.b.R
+msgid "{variable}. {reason}"
+msgstr "{variable}. {reason}"
 
 #: R/tableone.b.R
 msgid "{variables}, and {n} other variable"
@@ -2103,18 +2109,6 @@ msgstr ""
 "<strong>Açıklamalı UpSet grafiği (ComplexUpset):</strong> Yüzde etiketleri "
 "ve en küçük boyuta göre filtreleme içeren gelişmiş UpSet grafiği"
 
-#: R/outlierdetection.b.R
-msgid ""
-"<strong>Because only %d of %d observations were analyzed, this count is a "
-"lower bound:</strong> outliers among the %d rows that were not sampled "
-"cannot be detected. Analyze the full dataset, or fewer variables at a time, "
-"if you need a complete list."
-msgstr ""
-"<strong>%d / %d gözlem analiz edildiğinden bu sayı bir alt "
-"sınırdır:</strong> Örneklenmeyen %d satırdaki aykırı değerler saptanamaz. "
-"Eksiksiz bir liste gerekiyorsa tam veri setini veya bir seferde daha az "
-"değişkeni analiz edin."
-
 #: R/venn.b.R
 msgid ""
 "<strong>Biomarker Analysis:</strong> Assess multi-marker expression patterns "
@@ -2791,6 +2785,17 @@ msgstr ""
 
 #: R/outlierdetection.b.R
 msgid ""
+"<strong>Only %d of %d complete cases were analyzed.</strong> Outliers in "
+"unsampled rows cannot be detected in this run. Fitting the rules to all "
+"complete cases may flag more or fewer observations."
+msgstr ""
+"<strong>Eksiksiz %2$d gözlemden yalnızca %1$d tanesi analiz edildi.</strong> "
+"Bu analizde örnekleme alınmayan satırlardaki aykırı değerler saptanamaz. "
+"Kurallar tüm eksiksiz gözlemlerle yeniden hesaplandığında daha çok veya daha "
+"az gözlem işaretlenebilir."
+
+#: R/outlierdetection.b.R
+msgid ""
 "<strong>OPTICS omitted (n ≤ 2p):</strong> OPTICS requires more than %d "
 "complete cases for %d variables (minPts = 2 x p), and only %d are available. "
 "OPTICS was omitted from this run because it would otherwise leave every "
@@ -3067,19 +3072,6 @@ msgid ""
 msgstr ""
 "<strong>Analiz Edilecek Değişkenler:</strong> Aykırı değer açısından analiz "
 "edilecek sürekli değişkenleri seçin"
-
-#: R/outlierdetection.b.R
-msgid ""
-"<strong>What this costs you:</strong> A random subsample shows systematic "
-"problems well, but it can only find the outliers it happens to contain - "
-"roughly {v1}% of them here. If you are screening for individual erroneous "
-"values to verify against source records, analyze the full dataset instead."
-msgstr ""
-"<strong>Bunun maliyeti:</strong> Rastgele bir alt örneklem sistematik "
-"sorunları iyi gösterir, ancak yalnızca içinde barındırdığı aykırı değerleri "
-"bulabilir - burada bunların yaklaşık %{v1} kadarı. Kaynak kayıtlarla "
-"doğrulamak üzere tekil hatalı değerleri tarıyorsanız bunun yerine tam veri "
-"setini analiz edin."
 
 #: R/outlierdetection.b.R
 msgid "<strong>What this means:</strong> {actionText}"
@@ -3635,13 +3627,12 @@ msgstr ""
 
 #: R/dataquality.b.R
 msgid ""
-"A high %Duplicates is expected for categorical variables with few levels (a "
-"binary variable in n=500 reads about 99.6%) and only signals a problem for "
-"identifier variables."
+"A high %Duplicates is expected for categorical variables with few levels. "
+"Repeated identifiers may represent legitimate visits or specimens."
 msgstr ""
-"Az düzeyli kategorik değişkenlerde yüksek bir tekrar yüzdesi beklenir (n=500 "
-"için ikili bir değişkende yaklaşık %99.6). Bu durum yalnızca kimlik "
-"değişkenlerinde bir soruna işaret eder."
+"Az sayıda düzeyi olan kategorik değişkenlerde yinelenen değer yüzdesinin "
+"yüksek olması beklenir. Aynı kimlik numarası farklı başvurulara veya "
+"örneklere ait olabilir."
 
 #: R/agepyramid.b.R
 msgid "A large share of the rows was excluded"
@@ -3663,6 +3654,14 @@ msgid ""
 msgstr ""
 "Renkle gösterilecek değişkeni seçen dolgu seçeneği. Varsayılan "
 "'first_variable'."
+
+#: R/vartree.b.R
+msgid ""
+"A mean requires at least one finite observation per node. An SD requires at "
+"least two."
+msgstr ""
+"Ortalama için düğüm başına en az bir, standart sapma için en az iki sonlu "
+"gözlem gerekir."
 
 #: R/categorize.b.R
 msgid ""
@@ -4001,6 +4000,10 @@ msgid "Adjust visualization options as needed"
 msgstr "Görselleştirme seçeneklerini gerektiği gibi ayarlayın"
 
 #: R/crosstable.b.R
+msgid "adjusted p"
+msgstr "düzeltilmiş p"
+
+#: R/crosstable.b.R
 msgid ""
 "Adjusted p < 0.05: Meets the conventional α = 0.05 FWER threshold across the "
 "tested variables."
@@ -4161,9 +4164,11 @@ msgstr "Yaş aralığı sınırları"
 msgid "Age band boundaries:"
 msgstr "Yaş aralığı sınırları:"
 
-#: package/datasets/AgePyramid.description
-msgid "Age distribution by sex drawn as a population pyramid."
-msgstr "Cinsiyete göre yaş dağılımının nüfus piramidi olarak çizimi."
+#: R/agepyramid.b.R
+msgid ""
+"Age boundaries are too close to distinguish in the table. Use more widely "
+"spaced breaks."
+msgstr "Yaş sınırları tabloda ayırt edilemeyecek kadar yakın. Aralıkları genişletin."
 
 #: R/agepyramid.b.R
 #: agepyramid/results/pyramidTable.columns.title
@@ -4308,9 +4313,21 @@ msgstr ""
 "Analiz edilen tüm olgular erkekti ({mCount}, analiz edilen gözlemlerin "
 "%100'ü)."
 
+#: R/reportcat.b.R
+msgid "All analyzed variables are complete among rows with positive weight."
+msgstr "Ağırlığı pozitif olan satırlarda analiz edilen tüm değişkenler eksiksizdir."
+
 #: R/outlierdetection.b.R
 msgid "All Available Methods"
 msgstr "Mevcut Tüm Yöntemler"
+
+#: R/vartree.b.R
+msgid ""
+"All branches are hidden. Lower the minimum count to see the tree and its "
+"interpretation."
+msgstr ""
+"Tüm dallar gizlendi. Ağacı ve yorumunu görmek için en düşük gözlem sayısını "
+"azaltın."
 
 #: R/vartree.b.R
 msgid "All Branches Hidden"
@@ -4693,6 +4710,16 @@ msgstr "Açıklamalı UpSet grafiği"
 msgid "Annotated UpSet Plot of Selected Variables"
 msgstr "Seçilen Değişkenlerin Açıklamalı UpSet Grafiği"
 
+#: R/crosstable.b.R
+msgid ""
+"ANOVA was omitted for {variables} because there is no within-group variation "
+"to estimate the residual variance. Only descriptive results are shown for "
+"these variables."
+msgstr ""
+"Grup içinde değişkenlik olmadığı için hata varyansı tahmin edilemedi. Bu "
+"nedenle {variables} için ANOVA uygulanmadı. Bu değişkenler için yalnızca "
+"betimsel sonuçlar gösterilir."
+
 #: R/checkdata.b.R
 msgid ""
 "Applies hard-coded plausibility ranges for five implemented clinical "
@@ -4723,6 +4750,22 @@ msgid ""
 msgstr ""
 "Renk paleti Varsayılan iken yumuşatılmış kenarlı yarı saydam akış "
 "gölgelendirmesi uygular."
+
+#: R/tableone.b.R
+msgid ""
+"Applying frequency weights to {rows} source rows gives a total of {n} before "
+"exclusions."
+msgstr ""
+"{rows} kaynak satıra frekans ağırlıkları uygulandığında dışlamalar "
+"öncesindeki toplam {n} olur."
+
+#: R/tableone.b.R
+msgid ""
+"Applying frequency weights to 1 source row gives a total of {n} before "
+"exclusions."
+msgstr ""
+"1 kaynak satıra frekans ağırlıkları uygulandığında dışlamalar öncesindeki "
+"toplam {n} olur."
 
 #: R/benford.b.R
 msgid ""
@@ -4861,20 +4904,11 @@ msgstr "En az 4 tam gözlem gereklidir; bu değişkende n={n}."
 
 #: R/vartree.b.R
 msgid ""
-"At least one displayed subgroup has a non-missing count of only {n} for "
-"'{variable}', and Mean and SD are printed there in the same form as for "
-"large nodes. SD is undefined for a single case and is left out there, and a "
-"summary over two cases carries almost no precision. Summaries describe only "
-"the non-missing values of '{variable}' within each node. Read the node count "
-"and mv=N next to each summary before using it."
+"At least one displayed node has no finite values for '{variable}'. Its "
+"summary is unavailable. The node count still includes those rows."
 msgstr ""
-"Görüntülenen alt gruplardan en az birinde '{variable}' için eksik olmayan "
-"gözlem sayısı yalnızca {n} ve Ortalama ile SS orada büyük düğümlerdekiyle "
-"aynı biçimde yazdırılıyor. Tek bir olgu için SS tanımsızdır ve orada "
-"yazdırılmaz; iki olgu üzerinden hesaplanan bir özet ise neredeyse hiç "
-"kesinlik taşımaz. Özetler, her düğümde yalnızca '{variable}' değişkeninin "
-"eksik olmayan değerlerini tanımlar. Kullanmadan önce her özetin yanındaki "
-"düğüm sayısını ve mv=N değerini okuyun."
+"Gösterilen düğümlerden en az birinde '{variable}' için sonlu değer yok. Bu "
+"düğüm için özet hesaplanamıyor. İlgili satırlar düğüm sayısına dahildir."
 
 #: R/vartree.b.R
 msgid ""
@@ -4896,6 +4930,12 @@ msgstr ""
 #: R/chisqposttest.b.R
 msgid "At least one expected count is below 1"
 msgstr "En az bir beklenen sayı 1'in altında"
+
+#: R/reportcat.b.R
+msgid "At least one selected value is missing in {incomplete} of {rows} source rows."
+msgstr ""
+"{rows} kaynak satırın {incomplete} tanesinde seçilen değerlerden en az biri "
+"eksiktir."
 
 #: R/crosstable.b.R
 msgid "At p < 0.05, %d of %d variables differed between the groups: %s."
@@ -5021,14 +5061,6 @@ msgstr ""
 "Kalite değerlendirmesine göre analizden önce verilerinizi iyileştirmek için "
 "şu adımları uygulayabilirsiniz:"
 
-#: package/datasets/TableOne.description
-msgid ""
-"Baseline characteristics of 150 patients shown in each of the four Table One "
-"styles."
-msgstr ""
-"150 hastanın başlangıç özellikleri, dört Tablo Bir stilinin her birinde "
-"gösterilir."
-
 #: R/dataquality.b.R
 msgid "Basic analyses acceptable; check event counts before multivariable modeling"
 msgstr ""
@@ -5042,14 +5074,6 @@ msgstr "Temel Kalite Kontrolleri"
 #: vartree/ui[1].label
 msgid "Basic Tree Options"
 msgstr "Temel Ağaç Seçenekleri"
-
-#: R/outlierdetection.b.R
-msgid ""
-"Because a subsample was analyzed, this count is a lower bound on the "
-"outliers present in the full dataset."
-msgstr ""
-"Bir alt örneklem analiz edildiğinden bu sayı tam veri setindeki aykırı "
-"değerler için bir alt sınırdır."
 
 #: R/checkdata.b.R
 msgid "Below magnitude thresholds"
@@ -5235,6 +5259,10 @@ msgstr "siyah"
 #: alluvial/options/themeStyle/bw.title
 msgid "Black & White"
 msgstr "Siyah-Beyaz"
+
+#: R/vartree.b.R
+msgid "Blank Category Labels"
+msgstr "Boş kategori etiketleri"
 
 #: R/dataquality.b.R
 msgid "Blank cell (NA in R):"
@@ -5871,14 +5899,6 @@ msgstr ""
 "homojenliği vb.)"
 
 #: R/dataquality.b.R
-msgid ""
-"Check for ID assignment errors or add patient ID to the selection before "
-"deduplicating"
-msgstr ""
-"Yinelenen kayıtları ayıklamadan önce kimlik atama hatalarını kontrol edin "
-"veya hasta kimliğini seçime ekleyin"
-
-#: R/dataquality.b.R
 msgid "Check for missing-value sentinels:"
 msgstr "Eksik değerleri temsil eden özel kodları kontrol edin:"
 
@@ -5887,17 +5907,16 @@ msgid "Check for rounding, grouping, or measurement intervals"
 msgstr "Yuvarlama, gruplama veya ölçüm aralıklarını kontrol edin"
 
 #: R/dataquality.b.R
-msgid ""
-"Check if duplicates represent same patient (data entry error), repeated "
-"specimens/visits, or distinct patients sharing missing values (NA)"
-msgstr ""
-"Tekrarların aynı hastaya (veri giriş hatası), yinelenen örneklere veya "
-"ziyaretlere ya da aynı değerleri eksik (NA) olan farklı hastalara ait olup "
-"olmadığını kontrol edin"
-
-#: R/dataquality.b.R
 msgid "Check missing-value matches:"
 msgstr "Eksik değer eşleşmelerini kontrol edin:"
+
+#: R/checkdata.b.R
+msgid ""
+"check source records and import settings to establish why every value is "
+"missing"
+msgstr ""
+"tüm değerlerin neden eksik olduğunu belirlemek için kaynak kayıtları ve içe "
+"aktarma ayarlarını kontrol edin"
 
 #: R/dataquality.b.R
 msgid "Check spelling/formatting:"
@@ -5915,11 +5934,27 @@ msgstr "Frekans tablosunu ve dağılım grafiğini kontrol edin"
 
 #: R/dataquality.b.R
 msgid ""
+"Check the source records, import settings and reasons for noncollection "
+"before reselecting these fields."
+msgstr ""
+"Bu alanları yeniden seçmeden önce kaynak kayıtlarını, içe aktarma ayarlarını "
+"ve verilerin toplanmama nedenlerini inceleyin."
+
+#: R/dataquality.b.R
+msgid ""
 "Check whether repeated values reflect normal rounding or sensor/entry "
 "artifacts"
 msgstr ""
 "Tekrarlanan değerlerin olağan yuvarlamadan mı yoksa sensör veya veri giriş "
 "sorunlarından mı kaynaklandığını kontrol edin"
+
+#: R/dataquality.b.R
+msgid ""
+"Check which patient, visit, specimen or lesion each row represents against "
+"source records."
+msgstr ""
+"Kaynak kayıtlardan her satırın hangi hastaya, başvuruya, örneğe veya lezyona "
+"ait olduğunu kontrol edin."
 
 #: R/vartree.b.R
 msgid "Checking data completeness and coding before modeling"
@@ -6675,11 +6710,69 @@ msgstr "En sık yol: {path} ({total} olgunun {n} tanesi, %{pct})."
 msgid "Comorbidity relationships"
 msgstr "Komorbidite ilişkileri"
 
+#: package/datasets/SingleVariableQualityCheck.description
+msgid ""
+"Compare a categorical site code, age and ALT. Explore rare categories, "
+"numeric flags and the limits of plausibility checks."
+msgstr ""
+"Merkez kodu, yaş ve ALT sonuçlarını karşılaştırın. Nadir kategorileri, "
+"işaretlenen sayısal değerleri ve klinik uygunluk kontrollerinin sınırlarını "
+"inceleyin."
+
 #: R/dataquality.b.R
 msgid "Compare baseline characteristics between complete vs. incomplete cases"
 msgstr ""
 "Verileri eksiksiz olan olgularla eksik olanların başlangıç özelliklerini "
 "karşılaştırın"
+
+#: package/datasets/HistopathologyDataIncludingAnalysis.description
+msgid ""
+"Compare denominators across nine analyses. Explore LVI and PNI overlap, then "
+"compare grade by group with expected counts, residuals and Holm tests."
+msgstr ""
+"Dokuz analizde kullanılan paydaları karşılaştırın. LVI ve PNI birlikteliğini "
+"inceleyin. Ardından beklenen sayılar, artıklar ve Holm düzeltmeli testlerle "
+"gruplara göre derece dağılımını karşılaştırın."
+
+#: package/datasets/SummaryofContinuousVariables.description
+msgid ""
+"Compare distributions, split tied ages into quantile groups and inspect "
+"three outlier methods on two laboratory variables."
+msgstr ""
+"Dağılımları karşılaştırın, eşit yaş değerlerini birlikte tutarak yaşları "
+"kantillere göre gruplandırın ve iki laboratuvar değişkeni üzerinde üç aykırı "
+"değer saptama yöntemini inceleyin."
+
+#: package/datasets/TableOne.description
+msgid ""
+"Compare four table styles and see why complete-case selection retains 123 of "
+"150 records in the laboratory panel."
+msgstr ""
+"Dört tablo biçimini karşılaştırın. Laboratuvar verilerinde yalnızca eksiksiz "
+"kayıtlar seçildiğinde 150 kaydın neden 123’ünün kaldığını inceleyin."
+
+#: package/datasets/TreatmentResponse.description
+msgid ""
+"Compare IQR and consensus screening for 238 recorded response values and "
+"account for the 12 missing measurements."
+msgstr ""
+"Kaydedilmiş 238 yanıt değerinde çeyrekler arası aralık ve yöntemler arası "
+"uzlaşıya dayalı taramaları karşılaştırın. Eksik 12 ölçümü de hesaba katın."
+
+#: package/datasets/AgePyramid.description
+msgid "Compare two plots of 485 recorded ages by sex. Change the age bands."
+msgstr ""
+"Yaşı kaydedilmiş 485 kişinin cinsiyete göre yaş dağılımını iki grafikte "
+"karşılaştırın. Yaş aralıklarını değiştirin."
+
+#: package/datasets/SummaryofCategoricalVariables.description
+msgid ""
+"Compare valid and total percentages for a biomarker measured in 120 of 300 "
+"records. Identify two empty variables."
+msgstr ""
+"300 kaydın 120’sinde ölçülen bir biyobelirteç için geçerli kayıtlar ve tüm "
+"kayıtlar üzerinden hesaplanan yüzdeleri karşılaştırın. İki boş değişkeni "
+"belirleyin."
 
 #: dataquality/options/row_level_duplicates.title
 msgid "Compare whole rows"
@@ -6776,12 +6869,6 @@ msgstr "Tamlık değerlendirmesi"
 #: R/checkdata.b.R
 msgid "Completeness Grade:"
 msgstr "Tamlık Derecesi:"
-
-#: package/datasets/SingleVariableQualityCheck.description
-msgid "Completeness, outliers and distribution checks for one variable at a time."
-msgstr ""
-"Her seferinde tek bir değişken için eksiksizlik, aykırı değer ve dağılım "
-"kontrolleri."
 
 #: R/dataquality.b.R
 msgid ""
@@ -6961,6 +7048,10 @@ msgstr ""
 #: R/crosstable.b.R
 msgid "Confirmatory studies where false positives are costly."
 msgstr "Yanlış pozitif sonuçların maliyetinin yüksek olduğu doğrulayıcı çalışmalar."
+
+#: R/alluvial.b.R
+msgid "Conflicting Weights"
+msgstr "Çelişen ağırlıklar"
 
 #: R/benford.b.R
 msgid "Conformity: {label}"
@@ -7284,10 +7375,12 @@ msgstr ""
 msgid ""
 "Continuous variables show the lower quartile, the median and the upper "
 "quartile. Categorical variables show the proportion followed by the count "
-"over the group total."
+"over the number of non-missing observations in that group for that variable."
 msgstr ""
-"Sürekli değişkenlerde alt çeyrek, medyan ve üst çeyrek gösterilir. Kategorik "
-"değişkenlerde önce oran, ardından sayının grup toplamına oranı gösterilir."
+"Sürekli değişkenler için alt çeyrek, medyan ve üst çeyrek gösterilir. "
+"Kategorik değişkenler için önce oran, ardından sayı ve payda gösterilir. "
+"Payda, o grupta ilgili değişken için değeri kaydedilmiş gözlemlerin "
+"sayısıdır."
 
 #: R/summarydata.b.R
 msgid ""
@@ -7461,10 +7554,6 @@ msgstr ""
 "Sayılar ve yüzdeler '{name}' değişkeniyle ağırlıklandırıldı (1 satır, toplam "
 "ağırlık {total})."
 
-#: package/datasets/SummaryofCategoricalVariables.description
-msgid "Counts and percentages for categorical variables, with missing values."
-msgstr "Kategorik değişkenler için eksik değerlerle birlikte sayılar ve yüzdeler."
-
 #: R/vartree.b.R
 msgid ""
 "Counts and percentages per subgroup, and optionally the mean and SD of one "
@@ -7482,6 +7571,15 @@ msgid ""
 msgstr ""
 "Alt grup başına sayılar ve yüzdeler ile isteğe bağlı olarak her alt grupta "
 "bir sürekli değişkenin medyanı ve IQR'si. Model kurmaz ve test yapmaz."
+
+#: R/chisqposttest.b.R
+msgid ""
+"Counts and the active dataset weights differ. Turn off dataset weights or "
+"clear Counts before rerunning the analysis."
+msgstr ""
+"Sayımlar ile etkin veri kümesi ağırlıkları farklı. Analizi yeniden "
+"çalıştırmadan önce veri kümesi ağırlıklarını kapatın veya Sayımlar seçimini "
+"temizleyin."
 
 #: R/reportcat.b.R
 msgid "Counts are weighted. Missing is the percentage of total weight."
@@ -7510,6 +7608,15 @@ msgstr ""
 "artar. Eşit genişlikte olmayan hazır ayarlar veya özel sınırlar "
 "kullanıldığında eşit genişlikteki aralıkları karşılaştırın ya da sayımları "
 "yıl cinsinden aralık genişliğine bölün."
+
+#: R/tableone.b.R
+msgid ""
+"Counts represent replicated observations under frequency weights. Check the "
+"unit of observation before interpreting totals as patient counts."
+msgstr ""
+"Sayımlar, frekans ağırlıklarına göre yinelenen gözlemleri temsil eder. "
+"Toplamları hasta sayısı olarak yorumlamadan önce gözlem birimini kontrol "
+"edin."
 
 #: R/checkdata.b.R
 msgid ""
@@ -7557,10 +7664,18 @@ msgstr "Araştırma makaleleri için başlangıç özellikleri tabloları oluşt
 
 #: R/checkdata.b.R
 msgid ""
-"Creatinine falls outside the 0.03-1 mmol/L plausibility range. Verify the "
-"measurement units."
+"Creatinine falls outside the 0.02652-0.884 mmol/L plausibility range. Verify "
+"the measurement units."
 msgstr ""
-"Kreatinin değeri 0,03-1 mmol/L aralığının dışında. Ölçüm birimlerini "
+"Kreatinin değeri 0,02652-0,884 mmol/L aralığının dışında. Ölçüm birimlerini "
+"doğrulayın."
+
+#: R/checkdata.b.R
+msgid ""
+"Creatinine falls outside the 26.52-884 {mu}mol/L plausibility range. Verify "
+"the measurement units."
+msgstr ""
+"Kreatinin değeri 26,52-884 {mu}mol/L aralığının dışında. Ölçüm birimlerini "
 "doğrulayın."
 
 #: R/chisqposttest.b.R
@@ -8049,6 +8164,15 @@ msgstr ""
 "ağırlıklarını toplar. Ağırlıklandırma yalnızca tanımlayıcı nokta "
 "tahminlerini düzeltir; örneklem tasarımı varyansı veya güven aralığı "
 "hesaplamaz."
+
+#: R/alluvial.b.R
+msgid ""
+"Dataset weights are active. Ribbon widths, flow table counts and "
+"condensation ratios use rows after jamovi expands the dataset frequencies."
+msgstr ""
+"Veri kümesi ağırlıkları etkin. Şerit genişlikleri, akış tablosu sayımları ve "
+"yoğunlaştırma oranları, jamovi veri kümesindeki frekansları satırlara "
+"açtıktan sonra elde edilen satırları kullanır."
 
 #: R/agepyramid.b.R
 msgid "Dataset weights are applied"
@@ -8797,6 +8921,16 @@ msgstr ""
 "Her değişken bir alüvyal diyagramda yalnızca bir kez yer alabilir. Şu "
 "değişkenlerin yinelenen seçimini kaldırın: {variables}."
 
+#: R/tableone.b.R
+msgid ""
+"Each variable is summarized using its recorded values. Denominators can "
+"differ by variable. The Missing column shows the missing percentage for each "
+"variable."
+msgstr ""
+"Her değişken kaydedilmiş değerlerine göre özetlenir. Paydalar değişkene göre "
+"farklılık gösterebilir. Eksik sütunu her değişkenin eksik değer yüzdesini "
+"gösterir."
+
 #: R/alluvial.b.R
 msgid "Each variable works best with about 3-7 categories for readability"
 msgstr ""
@@ -8843,10 +8977,6 @@ msgstr "Etki Büyüklüğü (Phi/V)"
 #: R/chisqposttest.b.R
 msgid "Effect size (Phi/V) = %s"
 msgstr "Etki büyüklüğü (Phi/V) = %s"
-
-#: R/chisqposttest.b.R
-msgid "Effect size interpretation:"
-msgstr "Etki büyüklüğü yorumu:"
 
 #: R/chisqposttest.b.R
 msgid ""
@@ -8901,6 +9031,14 @@ msgstr ""
 "aykırı değerleri incelerken yaş eksenindeki boşlukların görünür kalması için "
 "'Boş ara yaş aralıkları' seçeneğini etkinleştirin."
 
+#: R/dataquality.b.R
+msgid ""
+"Empty and whitespace-only labels count as missing. The literal label 'NA' "
+"counts as an observed value."
+msgstr ""
+"Boş veya yalnızca boşluk karakterlerinden oluşan etiketler eksik sayılır. "
+"'NA' metin etiketi gözlenen bir değerdir."
+
 #: R/agepyramid.b.R
 msgid "Empty bands:"
 msgstr "Boş aralıklar:"
@@ -8908,10 +9046,6 @@ msgstr "Boş aralıklar:"
 #: R/crosstable.b.R
 msgid "Empty cells detected in %s × %s table. Results may be unstable."
 msgstr "%s × %s tablosunda boş hücreler saptandı. Sonuçlar kararsız olabilir."
-
-#: R/outlierdetection.b.R
-msgid "Empty Dataset"
-msgstr "Boş Veri Seti"
 
 #: agepyramid/options/show_empty_bands.title
 msgid "Empty intermediate age bands"
@@ -8930,6 +9064,14 @@ msgstr ""
 #: R/agepyramid.b.R
 msgid "Empty intermediate age bands:"
 msgstr "Boş ara yaş aralıkları:"
+
+#: R/vartree.b.R
+msgid ""
+"Empty text labels are shown as '{label}' and counted as a separate category. "
+"Missing values follow the missing-value exclusion setting."
+msgstr ""
+"Boş metin etiketleri '{label}' olarak gösterilir ve ayrı bir kategori olarak "
+"sayılır. Eksik değerler için eksik değerleri dışlama ayarı geçerlidir."
 
 #: R/summarydata.b.R
 msgid "Enable 'Distribution diagnostics' for normality assessment"
@@ -9129,6 +9271,14 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
+"Every selected variable is empty or all-missing among rows with positive "
+"weight. Check the weights and selected variables."
+msgstr ""
+"Ağırlığı pozitif olan satırlarda seçilen tüm değişkenler boş veya tamamen "
+"eksik. Ağırlıkları ve seçilen değişkenleri kontrol edin."
+
+#: R/reportcat.b.R
+msgid ""
 "Every selected variable was empty or all-missing, so there is nothing to "
 "summarize: {vars}. Select at least one variable that has observed categories."
 msgstr ""
@@ -9291,6 +9441,14 @@ msgstr ""
 "hiçbir kategoride sayılmaz. Dış kesme noktalarını genişletip tüm olguları "
 "korumak için 'Aralık dışı değer hariç tutma' seçeneğini kapatın."
 
+#: R/reportcat.b.R
+msgid ""
+"Excluded {vars} because no category was recorded among rows with positive "
+"weight."
+msgstr ""
+"Ağırlığı pozitif olan satırlarda hiçbir kategori kaydedilmediği için {vars} "
+"dışlandı."
+
 #: R/categorize.b.R
 msgid ""
 "Excluded from categorization: {nmiss} missing and {noor} non-categorized "
@@ -9411,11 +9569,14 @@ msgstr "Örüntüleri keşfetmeyi amaçlayan keşifsel analizlerde."
 msgid "Exploratory assessment of distributional features"
 msgstr "Dağılım özelliklerinin keşifsel değerlendirmesi"
 
-#: package/datasets/HistopathologyDataIncludingAnalysis.description
-msgid "Explore patient characteristics, age by sex and overlap between LVI and PNI."
+#: package/datasets/BenfordAnalysis.description
+msgid ""
+"Explore one leading digit for population size and two for PSA. Check "
+"exclusions and the effect of sampling noise."
 msgstr ""
-"Hasta özelliklerini, cinsiyete göre yaş dağılımını ve LVI ile PNI "
-"birlikteliğini inceleyin."
+"Nüfus büyüklüğünün ilk basamağını ve PSA değerlerinin ilk iki basamağını "
+"inceleyin. Dışlanan değerleri ve örnekleme değişkenliğinin etkisini "
+"değerlendirin."
 
 #: R/alluvial.b.R
 msgid "Explore patterns across age/sex/location categories"
@@ -9443,13 +9604,13 @@ msgstr "çok yüksek eksik veri oranı (%30-50)"
 
 #: R/checkdata.b.R
 msgid ""
-"Extensive missing data: %.1f%% missing values. Results may be unreliable; "
+"Extensive missing data: %s%% missing values. Results may be unreliable; "
 "investigate missing data mechanisms (MCAR/MAR/MNAR) and plan imputation "
 "before analysis."
 msgstr ""
-"Kapsamlı eksik veri: %%%.1f eksik değer. Sonuçlar güvenilmez olabilir; "
-"analizden önce eksik veri mekanizmalarını (MCAR/MAR/MNAR) araştırın ve atama "
-"(imputation) planlayın."
+"Eksik değer oranı çok yüksek (%s%%). Sonuçlar güvenilir olmayabilir. "
+"Analizden önce eksik veri mekanizmalarını (MCAR/MAR/MNAR) araştırın ve değer "
+"atama yöntemini planlayın."
 
 #: R/checkdata.b.R
 msgid "Extreme"
@@ -10021,20 +10182,27 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
+"For {variable}, '{category}' accounted for the largest share of valid weight "
+"({n} of {valid}, {percent})."
+msgstr ""
+"{variable} için geçerli ağırlık toplamında en büyük pay '{category}' "
+"kategorisine aitti ({valid} içinde {n}, {percent})."
+
+#: R/reportcat.b.R
+msgid ""
+"For {variable}, {categories} tied for the largest share of valid weight ({n} "
+"of {valid} each, {percent} each)."
+msgstr ""
+"{variable} için geçerli ağırlık toplamında en büyük payı {categories} "
+"kategorileri eşit olarak paylaştı (her biri {valid} içinde {n}, {percent})."
+
+#: R/reportcat.b.R
+msgid ""
 "For {variable}, {categories} were equally the most frequent categories (n = "
 "{n} of {valid} valid cases each, {percent} each)."
 msgstr ""
 "{variable} için {categories} eşit sıklıkla en yaygın kategorilerdi (her biri "
 "için {valid} geçerli vakanın n = {n}'i, her biri {percent})."
-
-#: R/reportcat.b.R
-msgid ""
-"For {variable}, {categories} were equally the most frequent categories (n = "
-"{n} of {valid} weighted valid cases each, {percent} each)."
-msgstr ""
-"{variable} için en sık gözlenen kategoriler eşit sıklıkta {categories} idi "
-"(her biri için n = {n}, toplam {valid} ağırlıklı geçerli olgu, her biri için "
-"{percent})."
 
 #: R/reportcat.b.R
 msgid ""
@@ -10046,22 +10214,21 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
+"For {variable}, {k} categories tied for the largest share of valid weight "
+"({n} of {valid} each, {percent} each). The first five are {categories}."
+msgstr ""
+"{variable} için geçerli ağırlık toplamında en büyük payı {k} kategori eşit "
+"olarak paylaştı (her biri {valid} içinde {n}, {percent}). İlk beş kategori "
+"{categories}."
+
+#: R/reportcat.b.R
+msgid ""
 "For {variable}, {k} categories were equally the most frequent (n = {n} of "
 "{valid} valid cases each, {percent} each); the first 5 are {categories}."
 msgstr ""
 "{variable} için {k} kategori eşit sıklıkla en sık gözlenen kategorilerdi "
 "(her biri için n = {n}, toplam {valid} geçerli olgu, her biri {percent}); "
 "ilk 5 tanesi: {categories}."
-
-#: R/reportcat.b.R
-msgid ""
-"For {variable}, {k} categories were equally the most frequent (n = {n} of "
-"{valid} weighted valid cases each, {percent} each); the first 5 are "
-"{categories}."
-msgstr ""
-"{variable} için {k} kategori eşit sıklıkla en sık gözlenen kategorilerdi "
-"(her biri için n = {n}, toplam {valid} ağırlıklı geçerli olgu, her biri "
-"{percent}); ilk 5 tanesi: {categories}."
 
 #: R/summarydata.b.R
 msgid ""
@@ -10091,14 +10258,6 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
-"For {variable}, all observed cases fell in '{category}' (n = {n} of {valid} "
-"weighted valid cases, {percent})."
-msgstr ""
-"{variable} için gözlenen tüm olgular '{category}' kategorisindeydi ({valid} "
-"ağırlıklı geçerli olgu içinde n = {n}, {percent})."
-
-#: R/reportcat.b.R
-msgid ""
 "For {variable}, all observed cases fell in '{category}' (n = {n} of 1 valid "
 "case, {percent})."
 msgstr ""
@@ -10107,19 +10266,20 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
+"For {variable}, all recorded values among rows with positive weight fell in "
+"'{category}' ({n} of {valid} total valid weight, {percent})."
+msgstr ""
+"{variable} için ağırlığı pozitif olan satırlardaki tüm kayıtlı değerler "
+"'{category}' kategorisindeydi (toplam geçerli ağırlık {valid} içinde {n}, "
+"{percent})."
+
+#: R/reportcat.b.R
+msgid ""
 "For {variable}, the most common category was '{category}' (n = {n} of "
 "{valid} valid cases, {percent})."
 msgstr ""
 "{variable} için en yaygın kategori '{category}' idi ({valid} geçerli vakanın "
 "n = {n}'i, {percent})."
-
-#: R/reportcat.b.R
-msgid ""
-"For {variable}, the most common category was '{category}' (n = {n} of "
-"{valid} weighted valid cases, {percent})."
-msgstr ""
-"{variable} değişkeninde en sık görülen kategori '{category}' idi (n = {n}, "
-"ağırlıklı geçerli olgu toplamı {valid}, {percent})."
 
 #: R/reportcat.b.R
 msgid ""
@@ -10185,6 +10345,14 @@ msgstr ""
 "Ayrıntılı metodoloji ve kullanım kılavuzları için {url} adresindeki "
 "ClinicoPath modül belgelerine bakın"
 
+#: R/reportcat.b.R
+msgid ""
+"For each analyzed variable, missing values account for {rate} of total "
+"weight."
+msgstr ""
+"Analiz edilen her değişkende eksik değerlerin toplam ağırlıktaki payı {rate} "
+"düzeyindedir."
+
 #: R/dataquality.b.R
 msgid "For factors in regression:"
 msgstr "Regresyondaki faktörler için:"
@@ -10234,12 +10402,20 @@ msgid "Frequency"
 msgstr "Frekans"
 
 #: R/chisqposttest.b.R
+msgid "Frequency counts used once"
+msgstr "Frekanslar bir kez kullanıldı"
+
+#: R/chisqposttest.b.R
 msgid "Frequency counts:"
 msgstr "Frekans sayıları:"
 
 #: tableone/results/frequencyTable.title
 msgid "Frequency Tables"
 msgstr "Frekans Tabloları"
+
+#: R/tableone.b.R
+msgid "Frequency-weighted sample"
+msgstr "Frekans ağırlıklı örneklem"
 
 #: R/checkdata.b.R
 msgid "From {min} to {max}"
@@ -10672,6 +10848,18 @@ msgstr ""
 
 #: R/tableone.b.R
 msgid ""
+"High missing data rate after applying frequency weights. Before exclusions, "
+"{missing} weighted cases have at least one missing value. Results may not "
+"represent the full sample. Report missing-data patterns and review the "
+"missing-data strategy."
+msgstr ""
+"Frekans ağırlıkları uygulandıktan sonra eksik veri oranı yüksek. Dışlamalar "
+"öncesinde en az bir değeri eksik olan gözlemlerin ağırlıklı sayısı "
+"{missing}. Sonuçlar örneklemin tamamını temsil etmeyebilir. Eksik veri "
+"örüntülerini bildirin ve eksik verileri ele alma yönteminizi gözden geçirin."
+
+#: R/tableone.b.R
+msgid ""
 "High missing data rate in original dataset: {missing} cases have at least "
 "one missing value. More than half of cases are incomplete. Results may not "
 "represent the full sample. Report missing-data patterns and review the "
@@ -10889,10 +11077,6 @@ msgstr ""
 "Yüzdeyi %15, Geçerli Yüzdeyi %30 olarak raporlar. Eksiklik ayrıca raporlanır."
 
 #: R/dataquality.b.R
-msgid "If different patients:"
-msgstr "Hastalar farklıysa:"
-
-#: R/dataquality.b.R
 msgid ""
 "If multiple specimens, cores, or visits exist per patient, effective sample "
 "size is the number of independent patients"
@@ -10909,12 +11093,10 @@ msgstr ""
 "olguların tümünü kaldırabilir."
 
 #: R/dataquality.b.R
-msgid "If retaining, use imputation:"
-msgstr "Korunacaksa eksik değerleri atama ile tamamlayın:"
-
-#: R/dataquality.b.R
-msgid "If same patient:"
-msgstr "Aynı hastaya aitse:"
+msgid "If retaining, assess whether imputation is justified:"
+msgstr ""
+"Bu alanları tutacaksanız eksik değer atamasının uygun olup olmadığını "
+"değerlendirin."
 
 #: R/dataquality.b.R
 msgid "If sample size fixed:"
@@ -11494,6 +11676,15 @@ msgstr "Kalite sorunlarının kök nedenlerini araştırın"
 msgid "investigate why all complete observations hold a single constant value"
 msgstr "tüm tam gözlemlerin neden tek bir sabit değer taşıdığını araştırın"
 
+#: package/datasets/Multi-VariableVisualQuality.description
+msgid ""
+"Investigate why only 21 of 205 rows are complete across the selected "
+"variables. Inspect missingness patterns, duplicates and data types."
+msgstr ""
+"Seçilen değişkenlerde 205 satırın neden yalnızca 21’inin eksiksiz olduğunu "
+"araştırın. Eksik veri örüntülerini, yinelenen kayıtları ve veri türlerini "
+"inceleyin."
+
 #: R/dataquality.b.R
 msgid ""
 "Investigate why values are missing and assess the risk of selection bias "
@@ -11772,14 +11963,6 @@ msgstr ""
 "sapmanın olmaması, verilerin hiç hata içermediğinin kanıtı değildir - bu "
 "analiz yalnızca baştaki basamak frekanslarını inceler."
 
-#: package/datasets/BenfordAnalysis.description
-msgid ""
-"Leading-digit distributions of positive-valued measurements compared with "
-"Benford's Law."
-msgstr ""
-"Pozitif değerli ölçümlerin baştaki basamak dağılımlarının Benford Yasası ile "
-"karşılaştırılması."
-
 #: R/benford.b.R
 msgid ""
 "Leading-digit statistics are computed directly from base-10 decimal digits "
@@ -11939,22 +12122,6 @@ msgstr ""
 "Little'ın MCAR testi hesaplanamadı. Değişken türlerini ve eksik veri "
 "örüntülerini inceleyin. Neden: {reason}"
 
-#: R/checkdata.b.R
-msgid ""
-"Little's MCAR test is a multivariate test and cannot be computed for a "
-"single variable - it compares means across missingness patterns using the "
-"other variables in the dataset. The runs and dropout results below are "
-"heuristics about where the missing values sit, not a test of the missingness "
-"mechanism. To test MCAR formally, run naniar::mcar_test() on the full "
-"dataset."
-msgstr ""
-"Little'ın MCAR testi çok değişkenli bir testtir. Veri kümesindeki diğer "
-"değişkenleri kullanarak eksik veri örüntüleri arasında ortalamaları "
-"karşılaştırdığı için tek değişkenle hesaplanamaz. Aşağıdaki dizi ve izlem "
-"kaybı sonuçları eksik değerlerin nerede bulunduğuna ilişkin pratik "
-"göstergelerdir. Eksik veri mekanizmasını sınamazlar. MCAR'ı biçimsel olarak "
-"sınamak için veri kümesinin tamamında naniar::mcar_test() çalıştırın."
-
 #: R/dataquality.b.R
 msgid ""
 "Little's MCAR test is unavailable because the optional naniar package is not "
@@ -11992,6 +12159,16 @@ msgstr ""
 "Değişkenlik gösteren 53'ten fazla sayısal değişken seçildiği için Little "
 "MCAR testi çalıştırılmadı (naniar::mcar_test işlevinin bit maskesi "
 "hassasiyet sınırı aşıldı). En fazla 53 sayısal değişken seçin."
+
+#: R/dataquality.b.R
+msgid ""
+"Little's MCAR test was not run because the calculation cannot encode these "
+"missing-data patterns in a signed 32-bit integer. Select at most 30 "
+"incomplete numeric variables to avoid this limit."
+msgstr ""
+"Eksik veri örüntüleri işaretli 32 bitlik bir tam sayı ile kodlanamadığından "
+"Little'ın MCAR testi çalıştırılmadı. Bu sınıra takılmamak için eksik değer "
+"içeren en fazla 30 sayısal değişken seçin."
 
 #: R/dataquality.b.R
 msgid ""
@@ -12478,18 +12655,17 @@ msgstr "MCAR test edilebilirlik açıklaması:"
 #: R/checkdata.b.R
 msgid ""
 "MCAR: Little's MCAR test is multivariate and cannot be computed from a "
-"single variable - it compares means across missingness patterns using the "
-"other variables in the dataset. The runs and dropout results reported here "
-"are heuristics about where the missing values sit, not a test of the "
-"missingness mechanism. To test MCAR formally, run naniar::mcar_test() on the "
-"full dataset."
+"single variable. Runs and dropout checks describe the position of missing "
+"values in row order. To request the test, open Multi-Variable Visual "
+"Quality, select at least two varying numeric variables and enable Missing "
+"value analysis. The report explains when the test cannot be run."
 msgstr ""
-"MCAR: Little'ın MCAR testi çok değişkenlidir ve tek bir değişkenden "
-"hesaplanamaz - veri setindeki diğer değişkenleri kullanarak eksiklik "
-"örüntüleri boyunca ortalamaları karşılaştırır. Burada bildirilen koşu ve "
-"ayrılma sonuçları, eksiklik mekanizmasının bir testi değil, eksik değerlerin "
-"nerede bulunduğuna ilişkin sezgisel göstergelerdir. MCAR'ı resmi olarak test "
-"etmek için tam veri seti üzerinde naniar::mcar_test() çalıştırın."
+"MCAR. Little'ın MCAR testi çok değişkenlidir ve tek değişkenden "
+"hesaplanamaz. Diziler ve izlem kaybı kontrolleri eksik değerlerin satır "
+"sırasındaki konumunu gösterir. Testi istemek için Çok Değişkenli Görsel "
+"Kalite analizini açın, değişkenlik gösteren en az iki sayısal değişken seçin "
+"ve Eksik değer analizini etkinleştirin. Test yapılamadığında nedeni raporda "
+"açıklanır."
 
 #: R/outlierdetection.b.R
 msgid "MCD"
@@ -12505,6 +12681,7 @@ msgstr "Ortalama"
 msgid "mean"
 msgstr "ortalama"
 
+#: R/crosstable.b.R
 #: crosstable/options/cont/mean.title
 msgid "Mean (SD)"
 msgstr "Ortalama (SS)"
@@ -12561,17 +12738,13 @@ msgid "Mean and SD"
 msgstr "Ortalama ve SS"
 
 #: R/vartree.b.R
-msgid "Mean and SD Shown for Very Small Subgroups"
-msgstr "Çok Küçük Alt Gruplar İçin Ortalama ve SS Gösteriliyor"
+msgid "Mean Shown for Very Small Subgroups"
+msgstr "Çok küçük alt gruplar için ortalama gösterildi"
 
 #: R/crosstable.b.R
 #: crosstable/options/cont.title
 msgid "Mean vs median"
 msgstr "Ortalama ve medyan karşılaştırması"
-
-#: package/datasets/SummaryofContinuousVariables.description
-msgid "Mean, median and spread of symmetric and skewed laboratory measurements."
-msgstr "Simetrik ve çarpık laboratuvar ölçümlerinin ortalaması, medyanı ve yayılımı."
 
 #: R/vartree.b.R
 msgid "mean, SD"
@@ -12588,6 +12761,22 @@ msgid ""
 msgstr ""
 "Yalnızca oran ölçeğindeki bir ölçüm için anlamlıdır; bu değişkenin az sayıda "
 "farklı değeri vardır ve bir kod ya da derece olabilir"
+
+#: R/vartree.b.R
+msgid ""
+"Means for '{variable}' required one or more finite values per node. Standard "
+"deviations required at least two."
+msgstr ""
+"'{variable}' için ortalama hesaplanırken her düğümde en az bir sonlu değer "
+"gerekiyordu. Standart sapma için en az iki değer gerekiyordu."
+
+#: R/vartree.b.R
+msgid ""
+"Means use finite measurements. Standard deviations require at least two such "
+"measurements."
+msgstr ""
+"Ortalamalar sonlu ölçümlerden hesaplanır. Standart sapma için bu tür en az "
+"iki ölçüm gerekir."
 
 #: chisqposttest/results/exportTable.columns.title
 msgid "Measure"
@@ -12618,6 +12807,7 @@ msgstr ""
 "normal, &gt;3 = ağır kuyruklar, &lt;3 = hafif kuyruklar."
 
 #: R/checkdata.b.R
+#: R/crosstable.b.R
 #: R/summarydata.b.R
 #: summarydata/results/statistics.columns.title
 msgid "Median"
@@ -12716,6 +12906,30 @@ msgstr "medyan, IQR"
 msgid "Median:"
 msgstr "Medyan:"
 
+#: R/vartree.b.R
+msgid ""
+"Medians and quartiles (Q1, Q3, R type 7) use finite measurements within each "
+"subgroup."
+msgstr ""
+"Ortancalar ve çeyrekler (Q1, Q3, R tip 7) her alt gruptaki sonlu ölçümlerden "
+"hesaplanır."
+
+#: R/vartree.b.R
+msgid ""
+"Medians and quartiles for '{variable}' were available only at nodes with at "
+"least one finite value."
+msgstr ""
+"'{variable}' için ortancalar ve çeyrekler yalnızca en az bir sonlu değerin "
+"bulunduğu düğümlerde hesaplanabildi."
+
+#: R/vartree.b.R
+msgid ""
+"Medians and quartiles require at least one finite observation per node. With "
+"one value, both quartiles equal the median."
+msgstr ""
+"Ortanca ve çeyrekler için düğüm başına en az bir sonlu gözlem gerekir. Tek "
+"değer olduğunda her iki çeyrek de ortancaya eşittir."
+
 #: R/chisqposttest.b.R
 msgid "medium"
 msgstr "orta"
@@ -12759,10 +12973,6 @@ msgstr "Üyelik tablosu oluşturulamadı"
 #: R/venn.b.R
 msgid "Membership Table Is Incomplete"
 msgstr "Üyelik tablosu eksik"
-
-#: R/dataquality.b.R
-msgid "Merge records, keeping most complete/recent data"
-msgstr "Kayıtları birleştirin, en eksiksiz ve güncel verileri koruyun"
 
 #: checkdata/results/outlierMethodSummary.columns.title
 #: outlierdetection/results/method_comparison.columns.title
@@ -13092,6 +13302,7 @@ msgstr "Küçük kalite uyarıları verildi - yukarıdaki Temel Bulgular bölüm
 msgid "Missing"
 msgstr "Eksik"
 
+#: R/crosstable.b.R
 #: R/reportcat.b.R
 #: R/tableone.b.R
 msgid "Missing (NA)"
@@ -13177,10 +13388,6 @@ msgid "Missing data: {n} of {total} cases ({percent})."
 msgstr "Eksik veri: {total} olgunun {n} tanesinde ({percent})."
 
 #: R/reportcat.b.R
-msgid "Missing data: {n} of {total} weighted cases ({percent})."
-msgstr "Eksik veri: {total} ağırlıklı olgunun {n} tanesinde ({percent})."
-
-#: R/reportcat.b.R
 msgid "Missing data: {n} of 1 case ({percent})."
 msgstr "Eksik veri: 1 olgunun {n} tanesinde ({percent})."
 
@@ -13231,10 +13438,6 @@ msgstr "Eksik Veri: Ciddi"
 #: R/checkdata.b.R
 msgid "Missing Data: Substantial"
 msgstr "Eksik Veri: Önemli"
-
-#: R/outlierdetection.b.R
-msgid "Missing Package"
-msgstr "Eksik Paket"
 
 #: R/checkdata.b.R
 msgid "Missing Pattern:"
@@ -13290,8 +13493,8 @@ msgid "Missing Values"
 msgstr "Eksik değerler"
 
 #: R/reportcat.b.R
-msgid "Missing values account for {rate} of total weight."
-msgstr "Eksik değerlerin toplam ağırlıktaki payı {rate} düzeyindedir."
+msgid "Missing values accounted for {n} of {total} total weight ({percent})."
+msgstr "Eksik değerlerin toplam {total} ağırlık içindeki payı {n} idi ({percent})."
 
 #: R/dataquality.b.R
 msgid ""
@@ -13325,14 +13528,6 @@ msgstr "{total} olgunun {n} tanesinde eksik değer mevcuttu ({percent})."
 #: R/tableone.b.R
 msgid "Missing values were present in 1 of {total} cases ({percent})."
 msgstr "{total} olgunun 1 tanesinde eksik değer mevcuttu ({percent})."
-
-#: package/datasets/Multi-VariableVisualQuality.description
-msgid ""
-"Missing values, duplicates and variable types across several variables at "
-"once."
-msgstr ""
-"Birden çok değişkende eksik değerler, yinelenen kayıtlar ve değişken türleri "
-"bir arada."
 
 #: R/alluvial.b.R
 msgid ""
@@ -13568,6 +13763,17 @@ msgstr "Orta düzeyde sorun - Çoklu atamayı değerlendirin"
 
 #: R/tableone.b.R
 msgid ""
+"Moderate missing data after applying frequency weights. Before exclusions, "
+"{missing} weighted cases have at least one missing value. Report "
+"missing-data patterns and compare complete with incomplete cases."
+msgstr ""
+"Frekans ağırlıkları uygulandıktan sonra orta düzeyde eksik veri var. "
+"Dışlamalar öncesinde en az bir değeri eksik olan gözlemlerin ağırlıklı "
+"sayısı {missing}. Eksik veri örüntülerini bildirin ve eksiksiz gözlemlerle "
+"eksik gözlemleri karşılaştırın."
+
+#: R/tableone.b.R
+msgid ""
 "Moderate missing data in original dataset: {missing} cases have at least one "
 "missing value. Report missing-data patterns and compare complete with "
 "incomplete cases. This analysis does not impute values."
@@ -13615,16 +13821,6 @@ msgstr "Monte Carlo kesin p-değeri alt sınırı çoklu test gücünü kısıtl
 #: R/crosstable.b.R
 msgid "Monte Carlo Fisher's exact test used"
 msgstr "Fisher kesin testinin Monte Carlo sürümü kullanıldı"
-
-#: R/summarydata.b.R
-msgid ""
-"More than two thirds of the values are identical, so the 1.5{times}IQR rule "
-"was not applied: its fences lie close to the tied value and would flag a "
-"large share of the other observations."
-msgstr ""
-"Değerlerin üçte ikisinden fazlası aynı olduğundan 1.5{times}IQR kuralı "
-"uygulanmadı: sınırları bu eşit değere yakın düşer ve diğer gözlemlerin büyük "
-"bir bölümünü işaretlerdi."
 
 #: R/reportcat.b.R
 msgid "Most Common"
@@ -13717,10 +13913,6 @@ msgstr "Duyarlılık analiziyle birlikte çoklu atama"
 #: crosstable/results/qvalueExplanation.title
 msgid "Multiple Testing Adjustment Explanation"
 msgstr "Çoklu test düzeltmesinin açıklaması"
-
-#: crosstable/results/testInformation.title
-msgid "Multiple Testing Adjustment Guide"
-msgstr "Çoklu test düzeltmesi rehberi"
 
 #: R/chisqposttest.b.R
 msgid "Multiple Testing Correction"
@@ -13843,6 +14035,7 @@ msgstr ""
 "yalnızca değeri kaydedilmiş olguları sayar; bu nedenle eksik değeri olmayan "
 "bir değişkende Yüzde ile aynıdır."
 
+#: R/crosstable.b.R
 #: R/tableone.b.R
 msgid "N-Miss"
 msgstr "N-Miss"
@@ -14174,14 +14367,6 @@ msgstr ""
 "yalnızca baştaki basamak sıklıklarını inceler. MAD uyum sınıflandırmasını da "
 "kullanabilmek için {digits} basamaklı analizde {needed} gözlem gerekir."
 
-#: R/vartree.b.R
-msgid ""
-"No displayed nodes met the minimum-size threshold, so no continuous "
-"summaries are shown in the tree"
-msgstr ""
-"Görüntülenen hiçbir düğüm minimum boyut eşiğini karşılamadığı için ağaçta "
-"sürekli değişken özeti gösterilmiyor"
-
 #: R/checkdata.b.R
 msgid "No duplicate values found among complete observations."
 msgstr "Tam gözlemler arasında yinelenen değer bulunamadı."
@@ -14227,6 +14412,20 @@ msgstr ""
 msgid "no evidence of departure from normality"
 msgstr "normallikten sapma lehine kanıt yok"
 
+#: R/vartree.b.R
+msgid ""
+"No finite values are available for a continuous summary at the displayed "
+"nodes."
+msgstr "Gösterilen düğümlerde sürekli değişkeni özetlemek için sonlu değer yok."
+
+#: R/vartree.b.R
+msgid ""
+"No finite values of '{variable}' were available for summaries at the "
+"displayed nodes."
+msgstr ""
+"Gösterilen düğümlerde '{variable}' değişkenini özetlemek için sonlu değer "
+"yoktu."
+
 #: R/venn.b.R
 msgid "No intersections could be formed from the selected sets."
 msgstr "Seçilen kümelerden kesişim oluşturulamadı."
@@ -14253,14 +14452,6 @@ msgstr ""
 #: R/dataquality.b.R
 msgid "No issues were flagged by the checks that were run. However, always:"
 msgstr "Uygulanan kontrollerde sorun saptanmadı. Yine de her zaman:"
-
-#: R/vartree.b.R
-msgid ""
-"No leaf nodes met the minimum-size threshold, so no continuous summaries "
-"were displayed."
-msgstr ""
-"Hiçbir yaprak düğüm minimum boyut eşiğini karşılamadığı için sürekli "
-"değişken özeti görüntülenmedi."
 
 #: R/crosstable.b.R
 msgid "No level of it has any rows left."
@@ -14347,6 +14538,14 @@ msgstr ""
 #: R/alluvial.b.R
 msgid "No observations with non-missing weights remain."
 msgstr "Ağırlığı eksik olmayan gözlem kalmadı."
+
+#: R/checkdata.b.R
+msgid ""
+"No observed values are available. Check the source records, import settings "
+"and data collection procedures before using this variable."
+msgstr ""
+"Gözlenen değer yok. Bu değişkeni kullanmadan önce kaynak kayıtları, içe "
+"aktarma ayarlarını ve veri toplama yöntemlerini kontrol edin."
 
 #: R/dataquality.b.R
 msgid ""
@@ -14994,6 +15193,14 @@ msgid "Not assessed - the Outlier analysis option is switched off"
 msgstr "Değerlendirilmedi - Aykırı değer analizi seçeneği kapalı"
 
 #: R/checkdata.b.R
+msgid ""
+"Not assessed - the unit label is unsupported or ambiguous. Verify the "
+"recorded units before applying a plausibility rule."
+msgstr ""
+"Birim etiketi desteklenmediği veya belirsiz olduğu için değerlendirilmedi. "
+"Makullük kuralını uygulamadan önce kayıtlı birimleri doğrulayın."
+
+#: R/checkdata.b.R
 msgid "Not assessed - this is not a numeric variable"
 msgstr "Değerlendirilmedi - bu sayısal bir değişken değil"
 
@@ -15386,6 +15593,10 @@ msgstr "Sayısal"
 msgid "numeric"
 msgstr "sayısal"
 
+#: R/dataquality.b.R
+msgid "Numeric NA and NaN count as the same missing value when comparing rows."
+msgstr "Satırlar karşılaştırılırken sayısal NA ve NaN aynı eksik değer sayılır."
+
 #: R/alluvial.b.R
 msgid "Numeric variables plotted as categories"
 msgstr "Sayısal değişkenler kategori olarak çizildi"
@@ -15475,13 +15686,17 @@ msgstr "Gözlenen sayı: %s"
 msgid ""
 "Observed integer frequency counts for aggregated contingency table data. "
 "When specified, each row is treated as a category combination with its "
-"observed case count. Do not supply survey or sampling weights: standard "
-"Pearson chi-square tests require unweighted case frequencies."
+"observed case count. If the same frequency column is active as dataset "
+"weights, it is applied once. Clear either selection if they differ. Do not "
+"supply survey or sampling weights: standard Pearson chi-square tests require "
+"unweighted case frequencies."
 msgstr ""
-"Toplulaştırılmış çapraz tablo verileri için gözlenen tam sayı frekans "
-"sayıları. Belirtildiğinde her satır gözlenen olgu sayısıyla bir kategori "
-"birleşimi olarak işlenir. Anket veya örnekleme ağırlıkları girmeyin: "
-"standart Pearson ki-kare testleri ağırlıksız olgu frekansları gerektirir."
+"Toplulaştırılmış çapraz tablo verileri için gözlenen tam sayı frekansları. "
+"Seçildiğinde her satır, gözlenen olgu sayısıyla birlikte bir kategori "
+"birleşimini temsil eder. Aynı frekans sütunu veri kümesi ağırlığı olarak da "
+"etkinse yalnızca bir kez uygulanır. Sütunlar farklıysa seçimlerden birini "
+"temizleyin. Anket veya örnekleme ağırlıklarını kullanmayın. Standart Pearson "
+"ki-kare testleri ağırlıksız olgu frekansları gerektirir."
 
 #: R/reportcat.b.R
 msgid ""
@@ -15711,6 +15926,15 @@ msgstr "Yalnızca bir cinsiyet grubu var"
 msgid "Only one group - nothing to compare"
 msgstr "Yalnızca bir grup var - karşılaştırılacak bir şey yok"
 
+#: R/outlierdetection.b.R
+msgid ""
+"Only sampled rows were screened. Fitting the rules to all complete cases can "
+"change which rows are flagged and how many."
+msgstr ""
+"Yalnızca örnekleme alınan satırlar tarandı. Kurallar tüm eksiksiz "
+"gözlemlerle yeniden hesaplandığında işaretlenen satırlar ve sayıları "
+"değişebilir."
+
 #: venn/options/minSize.description.jamovi
 msgid ""
 "Only show intersections with at least this many members (ComplexUpset engine "
@@ -15773,6 +15997,18 @@ msgstr ""
 "Daha az değişken seçin, daha fazla gözlem sağlayın veya bunun yerine "
 "Mahalanobis mesafesi ya da MCD seçin."
 
+#: alluvial/options/weight.description.jamovi
+msgid ""
+"Optional GG Alluvial weight for flow thickness. When dataset weights are "
+"active, select the same frequency column to apply it once or turn off "
+"dataset weighting. With this weight selected, the condensation panel counts "
+"each analyzed source row once."
+msgstr ""
+"Akış kalınlığı için isteğe bağlı GG Alluvial ağırlığı. Veri kümesi "
+"ağırlıkları etkinse ağırlığın bir kez uygulanması için aynı frekans sütununu "
+"seçin veya veri kümesi ağırlıklarını kapatın. Bu ağırlık seçildiğinde "
+"yoğunlaştırma panelinde incelenen her kaynak satır bir kez sayılır."
+
 #: R/summarydata.b.R
 msgid "Optional normality testing and distribution diagnostics"
 msgstr "İsteğe bağlı normallik testi ve dağılım tanıları"
@@ -15784,14 +16020,6 @@ msgstr "İsteğe Bağlı Özetler:"
 #: R/venn.b.R
 msgid "Optional Variables: %d"
 msgstr "İsteğe bağlı değişkenler: %d"
-
-#: alluvial/options/weight.description.jamovi
-msgid ""
-"Optional weight variable for flow thickness. If not provided, counts are "
-"used."
-msgstr ""
-"Akış kalınlığı için isteğe bağlı ağırlık değişkeni. Verilmezse sayılar "
-"kullanılır."
 
 #: R/venn.b.R
 msgid "Optionally add Variables 3-7 for complex analysis"
@@ -16455,6 +16683,7 @@ msgid "p ≥ 0.05: The test does not reject MCAR; it does not prove MCAR"
 msgstr "p ≥ 0.05: Test MCAR varsayımını reddetmez. Bu sonuç MCAR'ı kanıtlamaz"
 
 #: R/chisqposttest.b.R
+#: R/crosstable.b.R
 #: chisqposttest/results/chisqTable.columns.title
 #: chisqposttest/results/posthocTable.columns.title
 msgid "p-value"
@@ -16626,23 +16855,19 @@ msgstr "Örüntü Modu"
 
 #: R/vartree.b.R
 msgid ""
-"Pattern mode displayed each unique ordered variable combination without "
+"Pattern mode displayed {shown} of {total} observed combinations without "
 "directional arrows."
 msgstr ""
-"Örüntü kipi her benzersiz sıralı değişken kombinasyonunu yön okları olmadan "
-"gösterdi."
+"Örüntü görünümünde gözlenen {total} birleşimden {shown} tanesi yön okları "
+"olmadan gösterildi."
 
 #: R/vartree.b.R
 msgid ""
-"Pattern mode: Displays each unique ordered combination of the selected "
-"variables as a single chain without directional arrows, ordered by "
-"frequency. Useful for cross-sectional covariate profiles. Enable Pattern "
-"table for a tabular listing."
+"Pattern mode orders visible combinations by frequency, without directional "
+"arrows. Enable Pattern table for a tabular listing."
 msgstr ""
-"Örüntü kipi: Seçilen değişkenlerin her benzersiz sıralı kombinasyonunu yön "
-"okları olmadan, sıklığa göre sıralı tek bir zincir halinde gösterir. "
-"Kesitsel eşdeğişken profilleri için yararlıdır. Tablo görünümü için Örüntü "
-"tablosunu etkinleştirin."
+"Örüntü görünümünde görünen birleşimler yön okları olmadan sıklığa göre "
+"sıralanır. Listeyi tablo olarak görmek için Örüntü tablosunu etkinleştirin."
 
 #: vartree/results/text2.title
 msgid "Pattern Table"
@@ -17073,11 +17298,11 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid ""
-"Plausibility check: Creatinine outside 30-1000 {mu}mol/L range (assumed SI "
-"units, threshold: 30-1000) - verify units"
+"Plausibility check: Creatinine outside 3-100 mg/L range. Verify the "
+"measurement units."
 msgstr ""
-"Akla yatkınlık kontrolü: Kreatinin 30-1000 {mu}mol/L aralığının dışında (SI "
-"birimleri varsayıldı, eşik: 30-1000). Birimleri doğrulayın"
+"Makullük kontrolü. Kreatinin 3–100 mg/L aralığı dışında. Ölçüm birimlerini "
+"doğrulayın."
 
 #: R/checkdata.b.R
 msgid ""
@@ -17453,6 +17678,10 @@ msgstr ""
 "arasında karşılaştırmak."
 
 #: R/crosstable.b.R
+msgid "q-value"
+msgstr "q-değeri"
+
+#: R/crosstable.b.R
 msgid ""
 "Q-value = 0.05: At a 0.05 threshold, the expected false-discovery proportion "
 "is at most 5% over repeated samples under the method's assumptions."
@@ -17513,6 +17742,10 @@ msgstr ""
 "Q1 ve Q3 aynı olduğundan (IQR = 0) 1.5{times}IQR kuralı uygulanmadı: "
 "sınırları tek bir değerde birleşir ve bu değerden farklı her gözlemi "
 "işaretlerdi."
+
+#: R/crosstable.b.R
+msgid "Q1, Q3"
+msgstr "Q1, Q3"
 
 #: R/checkdata.b.R
 msgid "Q1: {q1}, Q3: {q3} - robust spread metric"
@@ -17944,6 +18177,12 @@ msgstr "Başlamaya hazır mısınız? Sol panelden en az 2 kategorik değişken 
 msgid "Reason: {detail}"
 msgstr "Neden: {detail}"
 
+#: R/dataquality.b.R
+msgid "Reassess completeness after resolving the entirely unobserved fields."
+msgstr ""
+"Tamamen eksik alanların durumunu açıklığa kavuşturduktan sonra verilerin "
+"eksiksizliğini yeniden değerlendirin."
+
 #: checkdata/results/patterns.columns.title
 msgid "Recommendation"
 msgstr "Öneri"
@@ -17992,6 +18231,14 @@ msgstr "Önerilen standart:"
 #: R/checkdata.b.R
 msgid "Recommended Workflow"
 msgstr "Önerilen İş Akışı"
+
+#: R/dataquality.b.R
+msgid ""
+"Reconcile only confirmed duplicate entries for the same observation "
+"according to the study protocol. Document any changes."
+msgstr ""
+"Çalışma protokolüne göre yalnızca aynı gözlem için yinelendiği doğrulanmış "
+"kayıtları uzlaştırın. Yapılan değişiklikleri belgeleyin."
 
 #: R/tableone.b.R
 msgid "Recorded blank"
@@ -18073,10 +18320,6 @@ msgstr "Bölge etiketleri"
 msgid "Regression models may not converge or produce unreliable estimates"
 msgstr "Regresyon modelleri yakınsamayabilir veya güvenilmez tahminler üretebilir"
 
-#: R/dataquality.b.R
-msgid "Remove confirmed duplicates only:"
-msgstr "Yalnızca doğrulanmış yinelenen kayıtları kaldırın:"
-
 #: R/vartree.b.R
 msgid "Removing branches below certain conditions to simplify tree"
 msgstr "Ağacı sadeleştirmek için belirli koşulların altındaki dalları kaldırma"
@@ -18086,15 +18329,6 @@ msgid "Repeated category labels are expected. Review their frequencies and balan
 msgstr ""
 "Kategori etiketlerinin tekrarlanması beklenir. Frekanslarını ve dengeli "
 "dağılıp dağılmadıklarını inceleyin."
-
-#: R/dataquality.b.R
-msgid ""
-"Repeated identifiers likely indicate duplicate records - enable 'Compare "
-"whole rows' under duplicate detection to audit row signatures"
-msgstr ""
-"Tekrarlanan kimlikler büyük olasılıkla yinelenen kayıtlara işaret eder - "
-"satır imzalarını denetlemek için yinelenen tespiti altında 'Satırların "
-"tamamını karşılaştır' seçeneğini etkinleştirin"
 
 #: R/dataquality.b.R
 msgid ""
@@ -18260,6 +18494,14 @@ msgstr "Görüntülenecek Sonuçlar"
 msgid "Results:"
 msgstr "Sonuçlar:"
 
+#: R/dataquality.b.R
+msgid ""
+"Retain separate observations for the same patient. Matching selected values "
+"alone do not establish a duplicate."
+msgstr ""
+"Aynı hastaya ait farklı gözlemleri ayrı tutun. Yalnızca seçilen değerlerin "
+"eşleşmesi kaydın yinelendiğini göstermez."
+
 #: R/checkdata.b.R
 msgid "Review category definitions and data entry"
 msgstr "Kategori tanımlarını ve veri girişini gözden geçirin"
@@ -18285,10 +18527,6 @@ msgstr ""
 #: R/checkdata.b.R
 msgid "Review negative values for biological/clinical plausibility"
 msgstr "Negatif değerlerin biyolojik ve klinik açıdan akla yatkınlığını inceleyin"
-
-#: R/dataquality.b.R
-msgid "Review patient identifiers:"
-msgstr "Hasta kimlik bilgilerini gözden geçirin:"
 
 #: R/checkdata.b.R
 msgid "Review specific issues below and consider cleaning"
@@ -19159,23 +19397,20 @@ msgstr "Sıra Modu"
 
 #: R/vartree.b.R
 msgid ""
-"Sequence mode displayed each unique ordered variable combination with "
+"Sequence mode displayed {shown} of {total} observed combinations with "
 "directional arrows."
 msgstr ""
-"Sıra kipi her benzersiz sıralı değişken kombinasyonunu yön oklarıyla "
-"gösterdi."
+"Dizi görünümünde gözlenen {total} birleşimden {shown} tanesi yön oklarıyla "
+"gösterildi."
 
 #: R/vartree.b.R
 msgid ""
-"Sequence mode: Displays each unique ordered combination of the selected "
-"variables with directional arrows connecting consecutive steps, ordered by "
-"frequency. Useful for temporal clinical pathways (such as diagnosis to "
-"treatment to outcome)."
+"Sequence mode orders visible combinations by frequency. Arrows follow the "
+"selected variable order and do not establish a time sequence in the data."
 msgstr ""
-"Sıra kipi: Seçilen değişkenlerin her benzersiz sıralı kombinasyonunu ardışık "
-"adımları birbirine bağlayan yön oklarıyla, sıklığa göre sıralı olarak "
-"gösterir. Zamansal klinik yolaklar (tanıdan tedaviye ve sonuca gibi) için "
-"yararlıdır."
+"Dizi görünümünde görünen birleşimler sıklığa göre sıralanır. Oklar seçilen "
+"değişkenlerin sırasını izler ve verilerde zamansal bir sıra olduğunu "
+"göstermez."
 
 #: vartree/options/sequence.title
 msgid "Sequence tree"
@@ -19283,11 +19518,11 @@ msgstr "çok yüksek eksik veri oranı (>%50)"
 
 #: R/checkdata.b.R
 msgid ""
-"Severe missing data: %.1f%% missing values. Results may be unreliable; "
+"Severe missing data: %s%% missing values. Results may be unreliable; "
 "investigate missing data mechanisms (MCAR/MAR/MNAR) before analysis."
 msgstr ""
-"Ciddi eksik veri: %%%.1f eksik değer. Sonuçlar güvenilmez olabilir; "
-"analizden önce eksik veri mekanizmalarını (MCAR/MAR/MNAR) araştırın."
+"Eksik değer oranı ciddi düzeyde (%s%%). Sonuçlar güvenilir olmayabilir. "
+"Analizden önce eksik veri mekanizmalarını (MCAR/MAR/MNAR) araştırın."
 
 #: R/dataquality.b.R
 msgid "Severely underpowered for most analyses"
@@ -20092,11 +20327,15 @@ msgstr "Az değişkenle başlayın; örüntüleri anladıkça ekleyin"
 #: alluvial/options/condensationvar.description.jamovi
 msgid ""
 "Start with this variable. The chart shows distinct paths per 100 rows. Lower "
-"values mean more rows share paths."
+"values mean more rows share paths. Dataset frequencies expand rows unless "
+"you select an explicit GG Alluvial weight. In that case, each analyzed "
+"source row counts once."
 msgstr ""
 "Bu değişkenle başlayın. Grafik 100 satır başına farklı yol sayısını "
-"gösterir. Düşük değerler daha fazla satırın aynı yolları izlediği anlamına "
-"gelir."
+"gösterir. Düşük değerler daha fazla satırın aynı yolu izlediği anlamına "
+"gelir. GG Alluvial için ayrıca bir ağırlık seçmezseniz satırlar veri kümesi "
+"frekanslarına göre çoğaltılır. Ayrı bir ağırlık seçerseniz incelenen her "
+"kaynak satır bir kez sayılır."
 
 #: R/dataquality.b.R
 msgid "State as constant in descriptive statistics"
@@ -20174,14 +20413,6 @@ msgid "Statistical summaries ({stat}) are shown for the continuous variable"
 msgstr "Sürekli değişken için istatistiksel özetler ({stat}) gösterilir"
 
 #: R/vartree.b.R
-msgid ""
-"Statistical summaries ({stat}) are shown for the continuous variable, "
-"including in nodes with only one or two non-missing observations"
-msgstr ""
-"Sürekli değişken için istatistiksel özetler ({stat}), yalnızca bir veya iki "
-"eksik olmayan gözlem içeren düğümler dahil olmak üzere gösterilir"
-
-#: R/vartree.b.R
 msgid "Statistical summaries ({stat}) for '{variable}' were displayed at all nodes."
 msgstr "'{variable}' için istatistiksel özetler ({stat}) tüm düğümlerde gösterildi."
 
@@ -20224,22 +20455,6 @@ msgid ""
 msgstr ""
 "'{variable}' için istatistiksel özetler ({stat}) kök ve sıra düğümlerinde "
 "gösterildi."
-
-#: R/vartree.b.R
-msgid ""
-"Statistical summaries show mean and standard deviation for continuous "
-"measures"
-msgstr ""
-"İstatistiksel özetler, sürekli ölçümler için ortalama ve standart sapmayı "
-"gösterir"
-
-#: R/vartree.b.R
-msgid ""
-"Statistical summaries show median and interquartile interval (Q1, Q3; R type "
-"7 quartiles) for continuous measures"
-msgstr ""
-"İstatistiksel özetler sürekli ölçümler için medyan ve çeyrekler arası "
-"aralığı (Q1, Q3; R tip 7 çeyrekler) gösterir"
 
 #: R/benford.b.R
 msgid "Statistical Summary"
@@ -20332,11 +20547,11 @@ msgstr "yüksek eksik veri oranı (%15-30)"
 
 #: R/checkdata.b.R
 msgid ""
-"Substantial missing data: %.1f%% missing values. Consider sensitivity "
-"analysis with multiple imputation methods."
+"Substantial missing data: %s%% missing values. Consider sensitivity analysis "
+"with multiple imputation methods."
 msgstr ""
-"Belirgin eksik veri: %%%.1f eksik değer. Çoklu atama yöntemleriyle "
-"duyarlılık analizini düşünün."
+"Eksik değer oranı yüksek (%s%%). Birden fazla değer atama yöntemiyle "
+"duyarlılık analizi yapmayı düşünün."
 
 #: alluvial/options/plotSubtitle.description.jamovi
 msgid "Subtitle for the plot (shown below the title)."
@@ -20359,10 +20574,6 @@ msgstr ""
 "Sürekli değişkenleri ortalama (SS) yerine medyan (Q1, Q3) olarak özetle. "
 "Çarpık dağılımlı ölçümlerde kullanın. Yalnızca 'tableone' stili için "
 "geçerlidir."
-
-#: package/datasets/TreatmentResponse.description
-msgid "Summarize response values and check their distribution and possible outliers."
-msgstr "Yanıt değerlerini özetleyin, dağılımı ve olası aykırı değerleri inceleyin."
 
 #: agepyramid/options/showSummary.description.jamovi
 msgid ""
@@ -20536,6 +20747,25 @@ msgstr "Tablo Bir (Standart tıbbi format)"
 
 #: R/tableone.b.R
 msgid ""
+"Table One summarizes baseline characteristics for a complete-case "
+"frequency-weighted sample of {n}. {frequency} Variables included "
+"{variables}. {missing}"
+msgstr ""
+"Tablo Bir, eksiksiz gözlemlerden oluşan ve frekans ağırlıklı büyüklüğü {n} "
+"olan örneklemin başlangıç özelliklerini özetler. {frequency} İncelenen "
+"değişkenler {variables}. {missing}"
+
+#: R/tableone.b.R
+msgid ""
+"Table One summarizes baseline characteristics for a frequency-weighted "
+"sample of {n}. {frequency} Variables included {variables}. {missing}"
+msgstr ""
+"Tablo Bir, frekans ağırlıklı büyüklüğü {n} olan örneklemin başlangıç "
+"özelliklerini özetler. {frequency} İncelenen değişkenler {variables}. "
+"{missing}"
+
+#: R/tableone.b.R
+msgid ""
 "Table One summarizes baseline characteristics of {n} case. Variables "
 "included {variables}. {missing}"
 msgstr ""
@@ -20615,6 +20845,18 @@ msgstr ""
 "Tablo yüzdeleri analiz edilen tüm gözlemlerdeki payları temsil eder (Kadın "
 "ve Erkek sütunları birlikte %100'e toplanır)."
 
+#: R/agepyramid.b.R
+msgid "Table percentages use the total weight of all analyzed observations."
+msgstr "Tablodaki yüzdelerin paydası, incelenen tüm gözlemlerin toplam ağırlığıdır."
+
+#: R/agepyramid.b.R
+msgid ""
+"Table percentages use the total weight within each gender. A column with "
+"zero total weight displays zeros."
+msgstr ""
+"Tablodaki yüzdeler her cinsiyetin kendi toplam ağırlığına göre hesaplanır. "
+"Toplam ağırlığı sıfır olan sütunda sıfırlar gösterilir."
+
 #: crosstable/options/sty.title
 #: tableone/options/sty.title
 #: tableone/ui[1]/sty.label
@@ -20649,6 +20891,14 @@ msgstr "Test Yöntemi"
 #: R/chisqposttest.b.R
 msgid "Test method: %s"
 msgstr "Test yöntemi: %s"
+
+#: R/dataquality.b.R
+msgid ""
+"Test N = {n} of {total} rows with at least one observed value among eligible "
+"numeric variables."
+msgstr ""
+"Testte {total} satırın uygun sayısal değişkenlerde en az bir gözlemi bulunan "
+"{n} tanesi kullanıldı."
 
 #: R/chisqposttest.b.R
 msgid "Test Results:"
@@ -20878,6 +21128,22 @@ msgstr ""
 
 #: R/agepyramid.b.R
 msgid ""
+"The age band with the greatest weight was {band} ({bandCount}, {bandPct}% of "
+"the total weight)."
+msgstr ""
+"En fazla ağırlığa sahip yaş grubu {band} idi ({bandCount}, toplam ağırlığın "
+"%{bandPct} kadarı)."
+
+#: R/agepyramid.b.R
+msgid ""
+"The age bands {band} were tied for the greatest weight ({bandCount} each, "
+"{bandPct}% of the total weight per band)."
+msgstr ""
+"{band} yaş grupları en yüksek ağırlığı paylaştı (her biri {bandCount}, grup "
+"başına toplam ağırlığın %{bandPct} kadarı)."
+
+#: R/agepyramid.b.R
+msgid ""
 "The age bands come from the break points you typed ({breaks}, then "
 "open-ended). 'Bin width' is ignored while 'Custom age breaks' is filled in; "
 "clear that box to go back to bands of a fixed width. Ages below the lowest "
@@ -20906,6 +21172,18 @@ msgstr ""
 "Analizde %d keşif amaçlı ikili karşılaştırmada %s kullanıldı ve p "
 "değerlerine %s düzeltmesi uygulandı."
 
+#: R/reportcat.b.R
+msgid ""
+"The analysis provides counts and valid-case percentages, a visual summary "
+"table, clinical interpretation, data quality guidance and report sentences. "
+"Calculate uncertainty intervals separately using a method appropriate for "
+"the sampling design and any weights."
+msgstr ""
+"Analiz sayımları, geçerli gözlem yüzdelerini, görsel özet tablosunu, klinik "
+"yorumu, veri kalitesine ilişkin önerileri ve rapor cümlelerini sunar. "
+"Belirsizlik aralıklarını örnekleme tasarımına ve kullanılan ağırlıklara "
+"uygun bir yöntemle ayrıca hesaplayın."
+
 #: R/agepyramid.b.R
 msgid ""
 "The analyzed cohort included {n} observations ({nInit} initial rows) "
@@ -20932,6 +21210,14 @@ msgid ""
 msgstr ""
 "Analiz edilen kohort {minAge} yaşında tek bir gözlem içeriyordu "
 "(başlangıçtaki satır sayısı: {nInit})."
+
+#: R/agepyramid.b.R
+msgid ""
+"The analyzed cohort included a single observation aged {minAge} years (total "
+"weight {wTotal}, {nInit} initial rows)."
+msgstr ""
+"İncelenen kohortta {minAge} yaşında tek gözlem vardı (toplam ağırlık "
+"{wTotal}, başlangıçta {nInit} satır)."
 
 #: R/venn.b.R
 msgid ""
@@ -21324,6 +21610,14 @@ msgstr ""
 "Kontenjans tablosu en az 2 satır ve 2 sütuna sahip olmalıdır. Lütfen her "
 "değişkenin en az 2 kategoriye sahip olduğunu kontrol edin."
 
+#: R/outlierdetection.b.R
+msgid ""
+"The count and rate apply only to the subsample. Screening all complete cases "
+"may flag more or fewer observations."
+msgstr ""
+"Sayı ve oran yalnızca alt örneklem için geçerlidir. Tüm eksiksiz gözlemler "
+"tarandığında daha çok veya daha az gözlem işaretlenebilir."
+
 #: R/dataquality.b.R
 msgid ""
 "The count is of rows: if multiple cores, slides, or visits exist per "
@@ -21331,6 +21625,14 @@ msgid ""
 msgstr ""
 "Sayım satırlara aittir: hasta başına birden fazla kor, lam veya vizit varsa "
 "etkin örneklem büyüklüğü bağımsız hasta sayısıdır."
+
+#: R/chisqposttest.b.R
+msgid ""
+"The Counts column matches the active dataset weights. Each frequency "
+"contributes once to the contingency table."
+msgstr ""
+"Sayımlar sütunu etkin veri kümesi ağırlıklarıyla eşleşiyor. Her frekans "
+"çapraz tabloya bir kez katkıda bulunur."
 
 #: R/chisqposttest.b.R
 msgid ""
@@ -21625,6 +21927,15 @@ msgstr ""
 "öncü basamak çıkarılamadı ve aşağıdakilerin hiçbiri hesaplanmadı. Bir satır "
 "filtresinin tüm vakaları dışlayıp dışlamadığını kontrol edin."
 
+#: R/alluvial.b.R
+msgid ""
+"The dataset weights and GG Alluvial weight variable differ. Turn off dataset "
+"weighting or select the same frequency column in both places."
+msgstr ""
+"Veri kümesi ağırlıkları ile GG Alluvial ağırlık değişkeni farklı. Veri "
+"kümesi ağırlıklarını kapatın veya her iki yerde de aynı frekans sütununu "
+"seçin."
+
 #: R/summarydata.b.R
 msgid ""
 "The decimal places option governs the text summary, the skewness and "
@@ -21742,6 +22053,14 @@ msgstr ""
 "biraz farklı olabilir. Kategorik değişkenler süreklilik düzeltmesi "
 "olmaksızın Pearson ki-kare testi ile sınanır."
 
+#: R/agepyramid.b.R
+msgid ""
+"The female group contributed {fCount} ({fPct}%) and the male group "
+"contributed {mCount} ({mPct}%) of the total weight."
+msgstr ""
+"Toplam ağırlığın {fCount} kadarı (%{fPct}) kadınlara, {mCount} kadarı "
+"(%{mPct}) erkeklere aitti."
+
 #: R/dataquality.b.R
 msgid ""
 "the first and third quartiles coincide and both fences equal that value, so "
@@ -21763,6 +22082,10 @@ msgstr ""
 #: R/agepyramid.b.R
 msgid "The ggcharts pyramid cannot be drawn"
 msgstr "ggcharts piramidi çizilemiyor"
+
+#: R/checkdata.b.R
+msgid "The grade does not rule out problems in the flagged observations."
+msgstr "Verilen derece işaretlenen gözlemlerde sorun olasılığını dışlamaz."
 
 #: R/checkdata.b.R
 msgid ""
@@ -21835,6 +22158,14 @@ msgstr ""
 #: R/checkdata.b.R
 msgid "The heuristic grade excludes these checks. Review before analysis."
 msgstr "Yaklaşık derecelendirme bu kontrolleri kapsamaz. Analizden önce inceleyin."
+
+#: R/checkdata.b.R
+msgid ""
+"The heuristic grade remains A despite a failed clinical plausibility check. "
+"Verify the flagged values and units before analysis."
+msgstr ""
+"Klinik makullük kontrolünde sorun saptanmasına rağmen sezgisel derece A "
+"olarak kaldı. Analizden önce işaretlenen değerleri ve birimleri doğrulayın."
 
 #: R/summarydata.b.R
 msgid ""
@@ -22307,6 +22638,16 @@ msgstr ""
 "Aşağıdaki ikili karşılaştırmalar ki-kare testi ile hesaplanmıştır ve aynı "
 "yaklaşıma dayanmaktadır."
 
+#: R/reportcat.b.R
+msgid ""
+"The percentage of total weight with missing values ranges from {min} to "
+"{max} across analyzed variables (mean {avg}). The highest percentage occurs "
+"in {var}."
+msgstr ""
+"Eksik değerlerin toplam ağırlıktaki payı analiz edilen değişkenlerde {min} "
+"ile {max} arasında değişmektedir (ortalama {avg}). En yüksek yüzde {var} "
+"değişkenindedir."
+
 #: R/outlierdetection.b.R
 msgid ""
 "The performance package, which this analysis depends on, is not available in "
@@ -22478,6 +22819,16 @@ msgstr ""
 "Satırlar sütunu, eksik değer içerenler dahil tüm satırları sayar; %Yinelenen "
 "ve %Aykırı değerler, eksik olmayan değerlerin yüzdeleridir."
 
+#: R/alluvial.b.R
+msgid ""
+"The same frequency column is selected for the dataset and GG Alluvial. Each "
+"row contributes its weight once. The row counts and condensation panel use "
+"the original rows."
+msgstr ""
+"Veri kümesi ve GG Alluvial için aynı frekans sütunu seçildi. Her satırın "
+"ağırlığı bir kez uygulanır. Satır sayıları ve yoğunlaştırma paneli kaynak "
+"satırları kullanır."
+
 #: R/venn.b.R
 msgid ""
 "The same variable is selected more than once ({}). Each set in a Venn "
@@ -22575,6 +22926,16 @@ msgstr ""
 
 #: R/vartree.b.R
 msgid ""
+"The smallest number of finite values used to calculate a mean for "
+"'{variable}' is {n}. A mean based on one or two observations is sensitive to "
+"individual values. SD is omitted when only one observation is available."
+msgstr ""
+"'{variable}' ortalamasının hesaplanmasında kullanılan en az sonlu değer "
+"sayısı {n}. Bir veya iki gözleme dayanan ortalama tek tek değerlerden "
+"kolayca etkilenir. Yalnızca bir gözlem olduğunda standart sapma gösterilmez."
+
+#: R/vartree.b.R
+msgid ""
 "The smallest subgroup with a percentage in this output has a case count of "
 "{n}. A percentage based on a count that small moves by a large amount with a "
 "single observation, and it is printed in the same form as a percentage from "
@@ -22588,6 +22949,14 @@ msgstr ""
 #: R/agepyramid.b.R
 msgid "The split-panel pyramid could not be drawn."
 msgstr "Bölünmüş panelli piramit çizilemedi."
+
+#: R/vartree.b.R
+msgid ""
+"The standard deviation is too large to display. Rescale the summary variable "
+"and try again."
+msgstr ""
+"Standart sapma gösterilemeyecek kadar büyük. Özet değişkenini yeniden "
+"ölçeklendirip tekrar deneyin."
 
 #: R/chisqposttest.b.R
 msgid ""
@@ -22648,6 +23017,15 @@ msgstr ""
 #: agepyramid/options/plot_title.description.jamovi
 msgid "The title displayed on the age pyramid plot."
 msgstr "Yaş piramidi grafiğinde görüntülenen başlık."
+
+#: R/agepyramid.b.R
+#: R/alluvial.b.R
+msgid ""
+"The total weight is too large. Rescale all weights by the same factor and "
+"try again."
+msgstr ""
+"Toplam ağırlık çok büyük. Tüm ağırlıkları aynı katsayıyla yeniden "
+"ölçeklendirip tekrar deneyin."
 
 #: R/reportcat.b.R
 msgid ""
@@ -23512,6 +23890,7 @@ msgid "Top to Bottom"
 msgstr "Yukarıdan Aşağıya"
 
 #: R/agepyramid.b.R
+#: R/crosstable.b.R
 #: R/tableone.b.R
 #: chisqposttest/results/pairwiseCells.columns.title
 #: crosstable/results/finalfitTable.columns.title
@@ -23686,6 +24065,10 @@ msgstr "yaklaşık normal dağılımlı büyük bir örneklem için tipik"
 #: R/vartree.b.R
 msgid "Typical Uses:"
 msgstr "Tipik Kullanımlar:"
+
+#: R/vartree.b.R
+msgid "Unavailable Continuous Summaries"
+msgstr "Hesaplanamayan sürekli değişken özetleri"
 
 #: R/chisqposttest.b.R
 msgid "uncorrected Pearson chi-square tests"
@@ -23956,10 +24339,6 @@ msgstr "Kullanım"
 #: R/venn.b.R
 msgid "Usage:"
 msgstr "Kullanım:"
-
-#: R/dataquality.b.R
-msgid "Use {code} after verifying patient identifiers"
-msgstr "Hasta kimliklerini doğruladıktan sonra {code} kullanın"
 
 #: R/benford.b.R
 msgid ""
@@ -24428,16 +24807,6 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
-"Variable '{var}' has only 1 observed category ({n} unweighted valid rows; "
-"weighted total {wt_n}). A constant (zero-variance) variable cannot stratify "
-"or serve as a predictor in downstream analyses."
-msgstr ""
-"'{var}' değişkeninde yalnızca 1 kategori gözlendi ({n} ağırlıklandırılmamış "
-"geçerli satır, ağırlıklı toplam {wt_n}). Sabit (varyansı sıfır olan) bir "
-"değişken sonraki analizlerde tabakalama veya yordama için kullanılamaz."
-
-#: R/reportcat.b.R
-msgid ""
 "Variable '{var}' has only 1 observed category ({n} valid cases). A constant "
 "(zero-variance) variable cannot stratify or serve as a predictor in "
 "downstream analyses."
@@ -24448,16 +24817,6 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
-"Variable '{var}' has only 1 observed category (1 unweighted valid row; "
-"weighted total {wt_n}). A constant (zero-variance) variable cannot stratify "
-"or serve as a predictor in downstream analyses."
-msgstr ""
-"'{var}' değişkeninde gözlenen yalnızca 1 kategori var (1 ağırlıksız geçerli "
-"satır, ağırlıklı toplam {wt_n}). Sabit bir değişken (sıfır varyans) sonraki "
-"analizlerde tabakalandırma için veya yordayıcı olarak kullanılamaz."
-
-#: R/reportcat.b.R
-msgid ""
 "Variable '{var}' has only 1 observed category (1 valid case). A constant "
 "(zero-variance) variable cannot stratify or serve as a predictor in "
 "downstream analyses."
@@ -24465,6 +24824,26 @@ msgstr ""
 "'{var}' değişkeninde gözlenen yalnızca 1 kategori var (1 geçerli olgu). "
 "Sabit bir değişken (sıfır varyans) sonraki analizlerde tabakalandırma için "
 "veya yordayıcı olarak kullanılamaz."
+
+#: R/reportcat.b.R
+msgid ""
+"Variable '{var}' has only 1 observed category among rows with positive "
+"weight ({n} unweighted valid rows; weighted total {wt_n}). It cannot "
+"distinguish groups within these rows."
+msgstr ""
+"'{var}' değişkeninde ağırlığı pozitif olan satırlarda yalnızca 1 kategori "
+"gözlendi (ağırlıksız geçerli satır sayısı {n}, ağırlıklı toplam {wt_n}). Bu "
+"değişken söz konusu satırlarda grupları ayırt edemez."
+
+#: R/reportcat.b.R
+msgid ""
+"Variable '{var}' has only 1 observed category among rows with positive "
+"weight (1 unweighted valid row; weighted total {wt_n}). It cannot "
+"distinguish groups within these rows."
+msgstr ""
+"'{var}' değişkeninde ağırlığı pozitif olan satırlarda yalnızca 1 kategori "
+"gözlendi (ağırlıksız 1 geçerli satır, ağırlıklı toplam {wt_n}). Bu değişken "
+"söz konusu satırlarda grupları ayırt edemez."
 
 #: R/categorize.b.R
 msgid ""
@@ -24902,18 +25281,6 @@ msgstr "Değişken türleri"
 msgid "Variable With Many Levels"
 msgstr "Çok Düzeyli Değişken"
 
-#: R/reportcat.b.R
-msgid ""
-"Variable-by-variable summaries with counts and valid-case percentages, "
-"visual summary table, clinical interpretation, data quality guidance, and "
-"copy-ready report sentences (for uncertainty intervals on proportions, "
-"compute Wilson or exact binomial CIs separately)."
-msgstr ""
-"Her değişken için sayı ve geçerli olgu yüzdelerini içeren özetler, görsel "
-"özet tablo, klinik yorum, veri kalitesi rehberi ve rapora aktarmaya hazır "
-"cümleler (oranlar için belirsizlik aralıkları gerekiyorsa Wilson veya kesin "
-"binom güven aralıklarını ayrıca hesaplayın)."
-
 #: R/categorize.b.R
 #: R/checkdata.b.R
 msgid "Variable:"
@@ -25179,6 +25546,18 @@ msgstr ""
 "doğrulayın"
 
 #: R/dataquality.b.R
+msgid "Verify the study key and unit of observation:"
+msgstr "Çalışmadaki kayıt anahtarını ve gözlem birimini doğrulayın."
+
+#: R/dataquality.b.R
+msgid ""
+"Verify the study key and unit of observation. Repeated identifiers can "
+"represent different visits, specimens or lesions."
+msgstr ""
+"Çalışmadaki kayıt anahtarını ve gözlem birimini doğrulayın. Aynı kimlik "
+"numarası farklı başvurulara, örneklere veya lezyonlara ait olabilir."
+
+#: R/dataquality.b.R
 msgid ""
 "Verify whether extreme values (e.g. 999, -99) represent uncoded missing data "
 "or unit-entry errors"
@@ -25426,13 +25805,19 @@ msgid ""
 "classic and advanced Venn diagrams and UpSet plots (UpSetR and "
 "ComplexUpset). Reports per-set positive counts, inclusive and exclusive "
 "intersection tables, case-level membership patterns, and optional saved "
-"membership group assignments."
+"membership group assignments. Use categorical variables or numeric category "
+"codes. Rows with missing values, including numeric NaN, in a selected set "
+"variable are omitted. A text category named \"NaN\" remains a valid level."
 msgstr ""
 "Klasik ve gelişmiş Venn diyagramları ile UpSet grafikleri (UpSetR ve "
 "ComplexUpset) kullanarak iki ila yedi kategorik değişken arasındaki küme "
-"örtüşmelerini görselleştirir. Küme başına pozitif sayımları, kapsayıcı ve "
-"dışlayıcı kesişim tablolarını, vaka düzeyinde üyelik örüntülerini ve isteğe "
-"bağlı kaydedilmiş üyelik grubu atamalarını raporlar."
+"örtüşmelerini görselleştirir. Her kümedeki pozitif gözlem sayılarını, "
+"kapsayıcı ve dışlayıcı kesişim tablolarını, gözlem düzeyinde üyelik "
+"örüntülerini ve isteğe bağlı olarak kaydedilen üyelik gruplarını bildirir. "
+"Kategorik değişkenleri veya sayısal kategori kodlarını kullanın. Seçilen "
+"küme değişkenlerinden herhangi birinde sayısal NaN dahil eksik değer bulunan "
+"satırlar dışlanır. \"NaN\" adlı metin kategorisi geçerli bir düzey olarak "
+"kalır."
 
 #: R/venn.b.R
 msgid "Waiting for a True Level"
@@ -25461,6 +25846,10 @@ msgid ""
 msgstr ""
 "Uyarı: Dönüşüm olmadan şiddetli çarpıklık ({skew}) Z-puanı yanlış "
 "pozitiflerine neden olabilir."
+
+#: R/alluvial.b.R
+msgid "Weight Applied Once"
+msgstr "Ağırlık bir kez uygulandı"
 
 #: alluvial/results/flowTable.columns.title
 #: reportcat/results/frequencies.columns.title
@@ -25515,6 +25904,24 @@ msgstr "Ağırlık Değişkeni Bulunamadı"
 #: R/alluvial.b.R
 msgid "Weight Variable Reused"
 msgstr "Ağırlık Değişkeni Yeniden Kullanıldı"
+
+#: R/tableone.b.R
+msgid "Weighted complete cases before exclusion"
+msgstr "Dışlama öncesi ağırlıklı eksiksiz gözlemler"
+
+#: R/tableone.b.R
+msgid "Weighted missing data before exclusion"
+msgstr "Dışlama öncesi ağırlıklı eksik veriler"
+
+#: R/reportcat.b.R
+msgid ""
+"Weighted percentages describe rows with positive weight. For uncertainty "
+"intervals, account for how the weights were defined and how observations "
+"were sampled."
+msgstr ""
+"Ağırlıklı yüzdeler ağırlığı pozitif olan satırları tanımlar. Belirsizlik "
+"aralıkları için ağırlıkların nasıl tanımlandığını ve gözlemlerin nasıl "
+"örneklendiğini dikkate alın."
 
 #: R/agepyramid.b.R
 msgid "Weighting:"

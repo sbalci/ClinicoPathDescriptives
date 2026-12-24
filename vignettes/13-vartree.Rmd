@@ -20,7 +20,30 @@ knitr::opts_chunk$set(
 
 `vartree()` creates hierarchical variable trees summarizing subgroup counts,
 percentages, optional continuous variable summaries (mean/SD or median/IQR), and
-ordered pattern or sequence tables across categorical variables.
+pattern or sequence diagrams across categorical variables. The order in
+`vars` determines the splits. Changing it changes the question asked at
+each branch. Sequence arrows represent the order you supplied. Only interpret
+them as transitions if the underlying measurements are longitudinal.
+
+### Try the jamovi workbook
+
+Open `histopathologyDescriptives.omv` and select **Variable Tree** under
+**Exploration > ClinicoPath Descriptive Plots**. Put `Race` before `Sex`,
+enable **Percentages**, and turn on **Missing-value exclusion (NA)**.
+Compare two ways of simplifying this display.
+
+- **Small-node pruning** with **Prune counts <** set to 5 hides a node with
+  four observations and retains one with five.
+- With small-node pruning off, set **Prune below** to `Race` and choose
+  `Bi-Racial` and `Hawaiian`. The named groups remain visible but are no
+  longer split by sex. **Follow below** instead continues only selected branches.
+  Try one rule at a time so a size threshold does not mask the second rule.
+
+These are labels in the teaching file. Sparse branches can make subgroup
+comparisons unstable. Turning off a branch changes what readers see and
+does not remove observations from the source data.
+
+### Calling from R
 
 Because `percvarLevel`, `pruneLevel1`, `pruneLevel2`, `followLevel1`, and
 `followLevel2` are jamovi `Level` options (which never have schema defaults),
@@ -52,15 +75,37 @@ res_basic <- vartree(
 res_basic$reportSentence
 ```
 
+```{r tree-figure, results='asis', echo=FALSE}
+if (knitr::is_html_output()) {
+  tree_html <- res_basic$text1$content
+  tree_html <- sub("(?s)<[?]xml.*?<svg", "<svg", tree_html, perl = TRUE)
+  cat(tree_html)
+}
+```
+
+At an ordinary split, `pct = TRUE` displays the share of the parent node.
+With `vp = TRUE`, that percentage excludes missing values for the splitting
+variable. With `vp = FALSE`, it uses the full parent count. Turn off dataset
+weights if you intend to count source rows. Automatic frequency weighting
+can expand rows before the tree is built.
+
+An empty text label appears as `(Blank)` and contributes a separate category.
+A suffix distinguishes it from an existing label. If a blank means no
+observation, mark it missing before you split the data.
+
 ## Continuous Variable Summaries Inside Nodes
 
 You can display mean/SD or median/IQR for a continuous variable at all nodes or
 at leaf nodes only.
 
 With missing-value exclusion on (`excl = TRUE`), a case must also have a
-recorded value of the summary variable; a warning counts the cases removed from
-the tree for that reason alone. A node with a single observation shows the mean
-without an SD.
+recorded value of the summary variable. With exclusion off, `mv` counts
+missing entries. A mean can be calculated from one observation, but the sample
+SD is undefined. A node with no usable values has no numerical summary.
+Check the node labels before copying the report sentence. Report the
+measurement units alongside the summary. Changing from grams to milligrams,
+for example, multiplies both the mean and the sample SD by 1,000. Small
+or large values can appear in scientific notation.
 
 ```{r summaryvar}
 res_sum <- vartree(
@@ -83,8 +128,21 @@ res_sum$reportSentence
 
 ## Pattern Table View
 
-Enable both `pattern = TRUE` and `ptable = TRUE` to inspect every unique
-ordered combination of the selected variables in a structured jamovi table.
+To check rounding, create two categorical columns named `Site` and `Finding`.
+Enter two rows with site A and finding Present, and one row with site B
+and finding Absent. Turn on **Pattern tree**, **Pattern table** and
+**Percentages (reference affects exclusions)**, then set **Percentage decimals** to 1. Leave pruning off.
+The two combinations account for 2/3 and 1/3 of the sample. Expect 66.7%
+and 33.3% with either decimal convention. The percentages remain numeric
+when you extract the table in R.
+
+Enable `pattern = TRUE` and `ptable = TRUE` for the Pattern Table. A row is one
+observed combination. The following example keeps missing values as categories
+and hides combinations with fewer than five records. In a multi-variable
+pattern tree the first split and the table use the full analyzed sample.
+Child percentages use their parent count. Check how many of the observed
+combinations remain visible after pruning. Lower the threshold if all
+branches are hidden.
 
 ```{r pattern}
 res_pat <- vartree(
@@ -92,19 +150,42 @@ res_pat <- vartree(
   vars = c("Sex", "LVI", "PNI"),
   pattern = TRUE,
   ptable = TRUE,
-  percvarLevel = NULL,
+  pct = TRUE,
+  pctdigits = 1,
+  percvar = "PreinvasiveComponent",
+  percvarLevel = "Present",
+  useprunesmaller = TRUE,
+  prunesmaller = 5,
   pruneLevel1 = NULL,
   pruneLevel2 = NULL,
   followLevel1 = NULL,
   followLevel2 = NULL
 )
 
-res_pat$text2
+pat <- res_pat$text2$asDF
+pat
+sum(pat$n)
 ```
+
+Of the 250 records, 21 have `Sex = Female`, `LVI = Present` and `PNI = Present`.
+This pattern accounts for 21/250 = 8.4% of all records. One of the 21 lacks
+a recorded `PreinvasiveComponent`. The reference percentage uses the 20 known
+values, so six positive records give 6/20 = 30.0%. The table shows `mv=1`.
+
+With `excl = TRUE` an active percentage reference also contributes to row
+exclusion. Setting `pct = FALSE` deactivates that reference and can change the
+sample. Keep the exclusion settings fixed when comparing two trees.
 
 ## Pruning Small Subgroups
 
-Set `useprunesmaller = TRUE` and `prunesmaller` to hide subgroups below a chosen
-count threshold. When `summaryvar` is set to leaf-only and pruning removes every
-leaf node, the report sentence and interpretation explicitly disclose that no
-continuous summaries were displayed.
+The visible rows above account for 247 records. Three one-record patterns
+were hidden by the threshold. Their observations still contribute to the
+denominator, so the percentages displayed sum to 98.8%. Set
+`useprunesmaller = FALSE` to see all patterns. Check how many remain in
+the table before reporting results, particularly when a threshold hides
+every branch.
+
+## Changelog
+
+The 1.2.0 guide adds a worked comparison of parent, pattern and reference
+percentages and a workbook exercise on pruning.

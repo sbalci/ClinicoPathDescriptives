@@ -1,20 +1,22 @@
 # Summary of Continuous Variables Documentation
 
-This note summarizes **Summary of Continuous Variables** (`summarydata`): what it does, its options with their jamovi labels and defaults, and the results it produces. Option and result names are the ones used when calling `summarydata()` from R.
+**Exploration > ClinicoPath Descriptives > Summary of Continuous Variables**
 
-**Menu:** Exploration > ClinicoPath Descriptives > Summary of Continuous Variables
+Each measurement uses its own available observations. Dataset weights are ignored. `statistics$asDF` contains unrounded numeric summaries, including sample SD and type 7 quartiles. `decimal_places` changes reporting precision.
 
-## Feature Summary
+Use **Valid N** and **Missing** to check each denominator. The analysis displays extra precision for missing percentages close to 0% and 100%. For example, one missing result among 2,501 observations gives 0.040%. If a distant measurement would require more than 200 histogram bars, read the numeric summary and check for inconsistent units or missing-value codes.
 
-Generate unweighted per-row descriptive statistics (mean, standard deviation, median, interquartile range, and observed minimum/maximum) and a visual summary table for continuous variables, with optional Type-1 distribution diagnostics (Shapiro-Wilk test, skewness, kurtosis), 1.5 x IQR outlier screening, and draft statistical summary sentences.
+`distr = TRUE` adds Shapiro–Wilk for 3 to 5,000 nonconstant observations, type 1 skewness from three observations and type 1 Pearson kurtosis from four (normal reference 3). Interpret these with plots and the measurement process. Strong rounding, many ties or large offsets relative to the spread warrant extra care. Retain the original units when centering measurements for precision.
 
-Dataset weights are not applied; each row counts once.
+`outliers = TRUE` flags observations strictly below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR. The screen is withheld below four recorded observations, when Q1 equals Q3 or when more than two thirds of values are identical. The tie notice counts the repeated observations. A skipped screen leaves the number of flags undetermined. Investigate flags before any exclusion. No values are removed by this screen.
+
+[Worked examples in jamovi and R](03-summarydata.Rmd)
 
 ## Options
 
 | Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
 | :--- | :--- | :--- | :--- | :--- |
-| `vars` | Variables | Variables | - | permitted: numeric |
+| `vars` | Variables | Variables | `NULL` | numeric |
 | `distr` | Distribution diagnostics | Bool | `FALSE` |  |
 | `decimal_places` | Decimal places | Integer | `2` | 0 to 5 |
 | `outliers` | Outlier detection | Bool | `FALSE` |  |
@@ -25,8 +27,8 @@ Dataset weights are not applied; each row counts once.
 
 | Result (`.r.yaml`) | Title | Type | Shown when |
 | :--- | :--- | :--- | :--- |
-| `todo` | Data Information | Html | Always |
-| `text` |  | Html | `(vars)` |
+| `todo` | Data Information | Html | No selection |
+| `text` | Measurement summaries (untitled) | Html | `(vars)` |
 | `statistics` | Descriptive Statistics | Table | `(vars)` |
 | `text1` | Continuous Data Plots | Html | `(vars)` |
 | `clinicalInterpretation` | Clinical Interpretation | Html | `(length(vars) > 0 && show_guidance)` |
@@ -35,6 +37,4 @@ Dataset weights are not applied; each row counts once.
 | `reportSentences` | Draft Statistical Summary | Html | `(length(vars) > 0 && report_sentences)` |
 | `glossary` | Statistical Glossary | Html | `(show_guidance)` |
 
-"Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
-
-Errors, warnings, and notes are shown as notices at the top of the results.
+The visibility rules refer to selected options. A visible table can have no rows when the data do not support the requested calculation. Read the notices and table notes before reporting results.

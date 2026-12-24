@@ -1,0 +1,34 @@
+"file","test","failed","skipped","error","warning","passed"
+"test-cpd-submission-plots.R","age summary distinguishes the weight denominator from observation counts",0,FALSE,FALSE,0,8
+"test-cpd-submission-plots.R","indistinguishable age break labels cannot combine distinct bins",0,FALSE,FALSE,0,2
+"test-cpd-submission-plots.R","alluvial validates the plotted total and isolates optional panel failures",0,FALSE,FALSE,0,4
+"test-cpd-submission-plots.R","alluvial condensation responds to the row basis and clears configured errors",0,FALSE,FALSE,0,12
+"test-cpd-submission-plots.R","variable trees preserve caller decimal conventions and numeric percentages",0,FALSE,FALSE,0,5
+"test-cpd-submission-plots.R","variable tree node and table SD tolerate large and small units",0,FALSE,FALSE,0,4
+"test-cpd-submission-plots.R","Venn clinical and report sentences preserve rare and nearly universal shares",0,FALSE,FALSE,0,6
+"test-cpd-submission-plots.R","Venn reuses membership output only while its input selections match",0,FALSE,FALSE,0,8
+"test-cpd-submission-plots.R","serialized condensation state is discarded after engine or weight changes",0,FALSE,FALSE,0,7
+"test-cpd-submission-quality.R","one-digit Benford assessment is stable at decimal decade boundaries",0,FALSE,FALSE,0,12
+"test-cpd-submission-quality.R","Benford locale, selection reset, fatal rejection and recovery agree",0,FALSE,FALSE,0,17
+"test-cpd-submission-quality.R","categorize R recipe uses recorded values for coded factors and numeric data",0,FALSE,FALSE,0,8
+"test-cpd-submission-quality.R","categorize preserves manual entry guidance and rejects invalid configured data",0,FALSE,FALSE,0,11
+"test-cpd-submission-quality.R","creatinine flags agree in four units at either side of both bounds",0,FALSE,FALSE,0,40
+"test-cpd-submission-quality.R","missingness near endpoints remains distinct from exact zero and 100 percent",0,FALSE,FALSE,0,8
+"test-cpd-submission-quality.R","Little's fit uses only rows informative for the eligible variables",0,FALSE,FALSE,0,10
+"test-cpd-submission-quality.R","quality summary row keys exactly match the current selection and order",0,FALSE,FALSE,0,5
+"test-cpd-submission-quality.R","row duplication uses a single missing key for numeric NA and NaN",0,FALSE,FALSE,0,6
+"test-cpd-submission-quality.R","configured fatal inputs fail through jamovi's noThrow handler",0,FALSE,FALSE,0,10
+"test-cpd-submission-quality.R","serialized cleared Benford results and changed quality rows restore without old data",0,FALSE,FALSE,0,7
+"test-cpd-submission-statistics.R","narrative p-values preserve the decision at nonstandard significance levels",0,FALSE,FALSE,0,26
+"test-cpd-submission-statistics.R","standard Z flags, scores and drivers survive changes in origin and units",0,FALSE,FALSE,0,16
+"test-cpd-submission-statistics.R","outlier screening rejects a configured analysis with zero rows",0,FALSE,FALSE,0,2
+"test-cpd-submission-tables.R","Cross Tables keeps a real Overall stratum separate in every tangram style",0,FALSE,FALSE,0,24
+"test-cpd-submission-tables.R","Aggregate and real group labels stay distinct across table styles",0,FALSE,FALSE,0,5
+"test-cpd-submission-tables.R","Unestimable ordinary ANOVA keeps descriptive rows and other tests",0,FALSE,FALSE,0,13
+"test-cpd-submission-tables.R","Missingness captions and denominators distinguish recorded observations",0,FALSE,FALSE,0,4
+"test-cpd-submission-tables.R","Configured failures reject while welcome and partial selections still guide",0,FALSE,FALSE,0,10
+"test-cpd-submission-tables.R","Categorical tables treat Unicode blanks as missing and reset truncation notes",0,FALSE,FALSE,0,9
+"test-cpd-submission-tables.R","Continuous tie guard states the observed fraction and does not predict flags",0,FALSE,FALSE,0,4
+"test-cpd-submission-tables.R","Missing percentages retain non-zero tails in all summary panels",0,FALSE,FALSE,0,10
+"test-cpd-submission-tables.R","Table One summary describes the correct style-specific missing measure",0,FALSE,FALSE,0,4
+"test-cpd-submission-tables.R","Table One rejects total frequency failure and keeps other completed columns",0,FALSE,FALSE,0,6
