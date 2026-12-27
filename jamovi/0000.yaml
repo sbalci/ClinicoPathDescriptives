@@ -1,12 +1,12 @@
 ---
 title: Descriptives Functions for Clinicopathological Research
 name: ClinicoPathDescriptives
-version: 1.2.0
+version: 1.2.1
 jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-12-23'
+date: '2026-12-27'
 type: R
 description: >-
   Descriptive analysis and data quality functions from the ClinicoPath jamovi
