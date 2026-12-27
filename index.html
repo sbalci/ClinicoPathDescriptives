@@ -10,8 +10,8 @@
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Descriptive Analysis for Clinicopathological Research">
-<meta name="description" content="A comprehensive toolkit for descriptive analysis in clinicopathological research. Provides interactive graphical user interface functions through the jamovi statistical platform. Features include generating descriptive summaries in natural language, creating cross tables with appropriate statistical tests, performing survival analyses with tables and plots, visualizing categorical data relationships through alluvial diagrams and Venn diagrams, and conducting data quality assessments using Benford's law. The package emphasizes reproducible research workflows and automated reporting capabilities for medical research. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathDescriptives/issues/&gt;.">
-<meta property="og:description" content="A comprehensive toolkit for descriptive analysis in clinicopathological research. Provides interactive graphical user interface functions through the jamovi statistical platform. Features include generating descriptive summaries in natural language, creating cross tables with appropriate statistical tests, performing survival analyses with tables and plots, visualizing categorical data relationships through alluvial diagrams and Venn diagrams, and conducting data quality assessments using Benford's law. The package emphasizes reproducible research workflows and automated reporting capabilities for medical research. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathDescriptives/issues/&gt;.">
+<meta name="description" content="A comprehensive toolkit for descriptive analysis and data quality assessment in clinicopathological research. Provides interactive graphical user interface functions through the jamovi statistical platform. Features include generating descriptive summaries in natural language, creating Table One summaries and cross tables with appropriate statistical tests, screening single and multiple variables for missingness, outliers, and Benford's law departures, categorizing continuous variables, and visualizing categorical relationships through age pyramids, alluvial diagrams, variable trees, and Venn/UpSet diagrams. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
+<meta property="og:description" content="A comprehensive toolkit for descriptive analysis and data quality assessment in clinicopathological research. Provides interactive graphical user interface functions through the jamovi statistical platform. Features include generating descriptive summaries in natural language, creating Table One summaries and cross tables with appropriate statistical tests, screening single and multiple variables for missingness, outliers, and Benford's law departures, categorizing continuous variables, and visualizing categorical relationships through age pyramids, alluvial diagrams, variable trees, and Venn/UpSet diagrams. For comments, suggestions, feature requests or reporting bugs, please open an issue at &lt;https://github.com/sbalci/ClinicoPathJamoviModule/issues/&gt;.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,69 +34,17 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/01-biomarkerresponse-comprehensive.html">Biomarker Response Association Analysis - Comprehensive Guide for Precision Medicine</a></li>
-    <li><a class="dropdown-item" href="articles/01-comprehensive-data-quality.html">Data Quality Assessment - Comprehensive Guide for Clinical Research</a></li>
+<li><a class="dropdown-item" href="articles/00-guided-examples.html">Nine guided examples in jamovi</a></li>
     <li><a class="dropdown-item" href="articles/01-getting-started.html">Getting Started with ClinicoPathDescriptives</a></li>
     <li><a class="dropdown-item" href="articles/01-introduction.html">ClinicoPath Descriptives 01: Introduction to Descriptive Statistics for Pathologists</a></li>
     <li><a class="dropdown-item" href="articles/02-data-quality.html">Data Quality Assessment and Exploration</a></li>
-    <li><a class="dropdown-item" href="articles/02-tableone.html">Vignette: Generating a 'Table 1' with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="articles/03-data-summary.html">Summarising Clinicopathological Data</a></li>
-    <li><a class="dropdown-item" href="articles/03-getting-started-alt.html">General 02: Getting Started with Statistical Analysis for Pathologists</a></li>
-    <li><a class="dropdown-item" href="articles/03-reportcat.html">Vignette: Generating Quick Summaries of Categorical Pathology Data</a></li>
-    <li><a class="dropdown-item" href="articles/03-summarydata.html">Vignette: Descriptive Analysis of Continuous Variables in Clinical Data</a></li>
-    <li><a class="dropdown-item" href="articles/04-benford-comprehensive.html">Benford's Law Analysis - Comprehensive Guide for Data Validation and Fraud Detection</a></li>
-    <li><a class="dropdown-item" href="articles/04-benford.html">Vignette: Checking Data Authenticity with Benford's Law</a></li>
+    <li><a class="dropdown-item" href="articles/03-data-summary.html">Summarizing Clinicopathological Data</a></li>
     <li><a class="dropdown-item" href="articles/04-data-quality-exploration.html">ClinicoPath Descriptives 04: Data Quality Assessment for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="articles/05-alluvial.html">Comprehensive Guide to Alluvial Diagrams in ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="articles/05-dataquality-comprehensive.html">Data Quality Assessment - Enhanced Visual Analysis with visdat Integration</a></li>
-    <li><a class="dropdown-item" href="articles/05-digital-pathology.html">Digital Pathology Validation: AI-Assisted Quantification and Method Comparison</a></li>
-    <li><a class="dropdown-item" href="articles/06-agepyramid.html">Vignette: Creating an Age Pyramid with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="articles/06-molecular-workflow.html">Modern Molecular Pathology Workflow: Integrated Morphologic and Molecular Diagnostics</a></li>
-    <li><a class="dropdown-item" href="articles/07-ihcstats-comprehensive-guide.html">Comprehensive IHC Analysis Guide</a></li>
-    <li><a class="dropdown-item" href="articles/08-autoeda.html">Automated Exploratory Data Analysis with AutoEDA</a></li>
-    <li><a class="dropdown-item" href="articles/08-function-agepyramid.html">Vignette: Creating an Age Pyramid with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="articles/09-crosstable.html">Vignette: Generating a Publication-Ready 'Table 1' with crosstable</a></li>
-    <li><a class="dropdown-item" href="articles/09-function-alluvial.html">Function Reference: alluvial() - Complete Parameter Guide</a></li>
-    <li><a class="dropdown-item" href="articles/10-function-benford.html">Vignette: Performing a Benford's Law Analysis</a></li>
-    <li><a class="dropdown-item" href="articles/10-riverplot-comprehensive.html">riverplot: Comprehensive River Plot and Flow Visualization</a></li>
     <li><a class="dropdown-item" href="articles/10-visualization-gallery.html">Visualization Gallery for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="articles/11-function-crosstable.html">Vignette: Generating a Publication-Ready 'Table 1' with crosstable</a></li>
-    <li><a class="dropdown-item" href="articles/12-chisqposttest.html">Chi-Square Post-Hoc Tests for Clinicopathological Research</a></li>
-    <li><a class="dropdown-item" href="articles/12-function-reportcat.html">Vignette: Generating Quick Summaries of Categorical Pathology Data</a></li>
-    <li><a class="dropdown-item" href="articles/13-cisingle.html">Confidence Intervals for Mean Values in Clinical Research</a></li>
-    <li><a class="dropdown-item" href="articles/13-enhancedcrosstable.html">Enhanced Cross Tables with danchaltiel/crosstable - Professional Clinical Research</a></li>
-    <li><a class="dropdown-item" href="articles/13-function-summarydata.html">Vignette: Descriptive Analysis of Continuous Variables in Clinical Data</a></li>
-    <li><a class="dropdown-item" href="articles/14-enhancedtables.html">Enhanced Tables with gt Package - Professional Clinical Research</a></li>
-    <li><a class="dropdown-item" href="articles/14-function-tableone.html">Vignette: Generating a 'Table 1' with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="articles/15-clinical-hemodynamic-monitoring.html">Clinical Hemodynamic Monitoring and Analysis</a></li>
-    <li><a class="dropdown-item" href="articles/15-eurostatmap.html">Creating European Statistical Maps with eurostatmap</a></li>
-    <li><a class="dropdown-item" href="articles/15-function-venn.html">Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots</a></li>
-    <li><a class="dropdown-item" href="articles/15-groupsummary-comprehensive.html">Group and Summarize: Data Aggregation and Analysis</a></li>
-    <li><a class="dropdown-item" href="articles/16-coefficient-plots.html">Coefficient Plots for Regression Models</a></li>
-    <li><a class="dropdown-item" href="articles/16-data-summary-legacy.html">Summarising Clinicopathological Data</a></li>
     <li><a class="dropdown-item" href="articles/16-use-clinicopath-in-r.html">Use ClinicoPathDescriptives in R</a></li>
-    <li><a class="dropdown-item" href="articles/17-desctools.html">Advanced Statistical Tests with DescTools</a></li>
-    <li><a class="dropdown-item" href="articles/17-introduction-legacy.html">ClinicoPathDescriptives: Introduction to Clinical and Pathological Descriptive Statistics</a></li>
-    <li><a class="dropdown-item" href="articles/18-consort-flowcharts.html">CONSORT Flow Charts for Clinical Trial Reporting</a></li>
-    <li><a class="dropdown-item" href="articles/18-digital-pathology-validation-legacy.html">Digital Pathology Validation: AI-Assisted Quantification and Method Comparison</a></li>
-    <li><a class="dropdown-item" href="articles/19-contingency-tables.html">Vignette: Contingency Tables and Association Tests with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="articles/19-flowchart-comprehensive.html">Creating Study Flowcharts with the jflowchart Function</a></li>
-    <li><a class="dropdown-item" href="articles/19-molecular-pathology-workflow-legacy.html">Modern Molecular Pathology Workflow: Integrated Morphologic and Molecular Diagnostics</a></li>
-    <li><a class="dropdown-item" href="articles/20-clinical-workflow-legacy.html">Clinical Research Workflow with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="articles/20-ggflowchart-comprehensive.html">Modern Flowcharts with ggFlowchart</a></li>
-    <li><a class="dropdown-item" href="articles/20-ihcstats-comprehensive-legacy.html">Comprehensive Guide to IHC Expression Analysis with ihcstats</a></li>
-    <li><a class="dropdown-item" href="articles/20-paired-contingency-tables.html">Vignette: Paired Samples Contingency Tables and McNemar's Test with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="articles/21-correlation-analysis.html">Vignette: Comprehensive Correlation Analysis with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="articles/21-ggprism-comprehensive.html">GraphPad Prism Style Plots with ggprism</a></li>
-    <li><a class="dropdown-item" href="articles/21-use-in-r-legacy.html">Use ClinicoPathDescriptives in R</a></li>
-    <li><a class="dropdown-item" href="articles/21-visualization-gallery-legacy.html">Visualization Gallery for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="articles/22-gtsummary-comprehensive.html">Publication-Ready Tables with gtsummary</a></li>
-    <li><a class="dropdown-item" href="articles/22-venn-legacy.html">Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots</a></li>
-    <li><a class="dropdown-item" href="articles/23-hullplot-comprehensive.html">Hull Plot Visualization for Group Analysis</a></li>
-    <li><a class="dropdown-item" href="articles/24-categorize.html">Vignette: Categorizing Continuous Variables for Clinicopathological Reporting</a></li>
-    <li><a class="dropdown-item" href="articles/37-missingdata-comprehensive.html">Missing Data Analysis and Multiple Imputation</a></li>
     <li><a class="dropdown-item" href="articles/clinical-workflow.html">Clinical Research Workflow with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="articles/clinicopath-descriptives-01-oncodatasets-examples.html">ClinicoPath Descriptives: Oncology Data Examples</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="articles/index.html">More articles...</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -116,18 +64,88 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="clinicopathdescriptives">ClinicoPathDescriptives<a class="anchor" aria-label="anchor" href="#clinicopathdescriptives"></a>
 </h1></div>
-<p><a href="https://github.com/sbalci/ClinicoPathDescriptives/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/sbalci/ClinicoPathDescriptives/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://CRAN.R-project.org/package=ClinicoPathDescriptives" class="external-link"><img src="https://www.r-pkg.org/badges/version/ClinicoPathDescriptives" alt="CRAN status"></a> <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html" class="external-link"><img src="https://img.shields.io/badge/License-GPL%20v2-blue.svg" alt="License: GPL v2"></a> <a href="https://www.jamovi.org" class="external-link"><img src="https://img.shields.io/badge/jamovi-module-blue" alt="jamovi"></a></p>
+<p><a href="https://github.com/sbalci/ClinicoPathDescriptives/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/sbalci/ClinicoPathDescriptives/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://www.serdarbalci.com/ClinicoPathDescriptives/"><img src="https://img.shields.io/badge/docs-pkgdown-blue.svg" alt="docs-pkgdown"></a> <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html" class="external-link"><img src="https://img.shields.io/badge/License-GPL%20(%3E%3D%202)-blue.svg" alt="License: GPL (&gt;= 2)"></a> <a href="https://www.jamovi.org" class="external-link"><img src="https://img.shields.io/badge/jamovi-module-blue" alt="jamovi"></a></p>
+<p>ClinicoPathDescriptives provides 14 analyses for describing a cohort, checking data quality and comparing groups in jamovi or R. In jamovi, find the analyses under <strong>Exploration</strong>.</p>
 <div class="section level2">
-<h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
+<h2 id="start-with-a-saved-example">Start with a saved example<a class="anchor" aria-label="anchor" href="#start-with-a-saved-example"></a>
 </h2>
-<p><strong>ClinicoPathDescriptives</strong> is a comprehensive R package and jamovi module designed specifically for descriptive analysis, data profiling, and population visualization in clinicopathological research. As the descriptive analytics engine of the <strong>ClinicoPath</strong> ecosystem, it bridges statistical methodology and clinical research workflows through both programmatic R functions and an intuitive graphical interface in jamovi (under the <strong>Exploration</strong> menu).</p>
-<p>The package emphasizes reproducible research workflows, publication-ready baseline tables, interactive data validation, and natural language interpretation of results—making advanced descriptive statistics accessible to clinicians, pathologists, and researchers.</p>
-<hr>
+<p>Open <strong>☰ → Open → Data Library → ClinicoPathDescriptives</strong>. Double-click a result to see its settings. Save a copy before experimenting, change one setting at a time and compare the new denominator with the one in the introductory note.</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>Data Library example</th>
+<th>What to try</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/histopathologyDescriptives.omv" class="external-link">Histopathology Data Including Analysis</a></td>
+<td>Compare the Table One and Cross Tables populations. Inspect both summaries, the alluvial diagram, age pyramid, variable tree and Venn diagram. In Chi-Square Post-Hoc Tests, switch Holm to Bonferroni.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/tableone_test.omv" class="external-link">Table One</a></td>
+<td>Compare four layouts. Turn off complete-case exclusion in the laboratory panel and check which denominators change.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/reportcat_test.omv" class="external-link">Summary of Categorical Variables</a></td>
+<td>For <code>biomarker_optional</code>, explain why 40 high results represent 33.3% of recorded results and 13.3% of all rows.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/summarydata_test.omv" class="external-link">Summary of Continuous Variables</a></td>
+<td>Compare symmetric and skewed measurements. Change the age binning method in Categorize Continuous Variables. Compare the three votes in Outlier Detection.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/agepyramid_test.omv" class="external-link">Age Pyramid</a></td>
+<td>Change five-year bands to ten-year bands. Compare the two plots and the counts.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/checkdata_test.omv" class="external-link">Single Variable Quality Check</a></td>
+<td>Compare site, age and ALT. Change the rare-category threshold for the site variable.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/dataquality_test.omv" class="external-link">Multi-Variable Visual Quality</a></td>
+<td>Remove the variable with the highest missing fraction and recalculate the complete-case count.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/benford_test.omv" class="external-link">Benford Analysis</a></td>
+<td>Compare one and two leading digits on the same variable. Check the usable sample size and precision warnings.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/treatmentResponse.omv" class="external-link">Treatment Response</a></td>
+<td>Compare IQR screening with consensus flags for 238 recorded values. Account for the other 12 rows.</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://www.serdarbalci.com/ClinicoPathDescriptives/articles/00-guided-examples.html">guided workbook article</a> gives worked answers and R checks for the nine files. The <a href="https://www.serdarbalci.com/ClinicoPathDescriptives/articles/index.html">vignette index</a> links to individual analyses.</p>
+<div class="section level3">
+<h3 id="before-interpreting-a-result">Before interpreting a result<a class="anchor" aria-label="anchor" href="#before-interpreting-a-result"></a>
+</h3>
+<ul>
+<li>Define the observation unit. Several specimens from one person may be dependent. A repeated value alone is insufficient reason to delete a record.</li>
+<li>Use one frequency source. If the same dataset weight is selected under <strong>Counts</strong> or <strong>Weight Variable</strong>, Chi-Square Post-Hoc Tests and GG Alluvial apply it once. Different sources trigger an error. Check the total against the source frequencies after exclusions.</li>
+<li>Declare missing values and verify units before screening. Review flags against source records. The heuristic quality score and clinical plausibility checks cannot establish whether a measurement is clinically valid.</li>
+<li>Compare like denominators. A recorded outcome proportion ignores follow-up time and censoring. A p-value alone cannot establish clinical importance or treatment benefit.</li>
+</ul>
+</div>
+<div class="section level3">
+<h3 id="three-checks-before-reporting-a-result">Three checks before reporting a result<a class="anchor" aria-label="anchor" href="#three-checks-before-reporting-a-result"></a>
+</h3>
+<ol style="list-style-type: decimal">
+<li>
+<strong>Which observations contributed?</strong> In Multi-Variable Visual Quality, compare all rows, complete cases and the sample used by Little’s test. A row with every eligible numeric field missing contributes to missingness summaries alone. A partially observed row can still inform the test.</li>
+<li>
+<strong>Is the group summary plausible?</strong> In Cross Tables, check a group against the source rows. A study arm called <em>Overall</em> keeps its own statistics. When the selected mean comparison has no within-group variation, report the descriptive results and why the F test was omitted.</li>
+<li>
+<strong>Does the unit match the column?</strong> Single Variable Quality Check applies the same creatinine screen in mg/dL, mg/L, µmol/L and mmol/L. A flagged result calls for verification of the units, specimen and source record. Clinical interpretation requires the appropriate laboratory reference information.</li>
+</ol>
+</div>
 </div>
 <div class="section level2">
-<h2 id="dart-key-features--analysis-suite-14-analyses">🎯 Key Features &amp; Analysis Suite (14 Analyses)<a class="anchor" aria-label="anchor" href="#dart-key-features--analysis-suite-14-analyses"></a>
+<h2 id="analysis-suite-14-analyses">Analysis Suite (14 Analyses)<a class="anchor" aria-label="anchor" href="#analysis-suite-14-analyses"></a>
 </h2>
-<p>ClinicoPathDescriptives provides <strong>14 distinct analyses</strong> organized into four functional groups:</p>
+<p>ClinicoPathDescriptives provides <strong>14 distinct analyses</strong> organized into five functional groups:</p>
 <table class="table">
 <colgroup>
 <col width="25%">
@@ -146,101 +164,101 @@
 <td align="left"><strong>Descriptive Tables</strong></td>
 <td align="left"><strong>Table One</strong></td>
 <td align="left"><code>tableone</code></td>
-<td align="left">Publication-ready baseline patient characteristics with automatic variable type detection, parametric/non-parametric tests, SMD (standardized mean differences), and missing value reporting.</td>
-</tr>
-<tr>
-<td align="left"><strong>Descriptive Tables</strong></td>
-<td align="left"><strong>Cross-tabulation</strong></td>
-<td align="left"><code>crosstable</code></td>
-<td align="left">Multi-way contingency tables with Pearson Chi-Square, Fisher’s exact test, Likelihood Ratio, Cramer’s V, and multiple comparison corrections.</td>
+<td align="left">Overall-cohort baseline characteristics, counts, continuous summaries, and missing values in four output styles (<code>t1</code>–<code>t4</code>).</td>
 </tr>
 <tr>
 <td align="left"><strong>Descriptive Tables</strong></td>
 <td align="left"><strong>Continuous Summaries</strong></td>
 <td align="left"><code>summarydata</code></td>
-<td align="left">Comprehensive summary statistics for continuous variables with distribution diagnostics and natural language clinical summaries.</td>
+<td align="left">Descriptive statistics for continuous variables with Type-1 distribution diagnostics, 1.5 × IQR outlier screening, and draft statistical summary sentences.</td>
 </tr>
 <tr>
 <td align="left"><strong>Descriptive Tables</strong></td>
 <td align="left"><strong>Categorical Summaries</strong></td>
 <td align="left"><code>reportcat</code></td>
-<td align="left">Frequency and percentage distributions for categorical variables with clinical context and formatted summary text.</td>
+<td align="left">Unweighted and weighted frequency and percentage distributions for categorical variables with clinical context and formatted summary text.</td>
+</tr>
+<tr>
+<td align="left"><strong>Comparisons</strong></td>
+<td align="left"><strong>Cross Tables</strong></td>
+<td align="left"><code>crosstable</code></td>
+<td align="left">Compare categorical and continuous variables across groups in six styles with hypothesis tests, optional multiple-testing correction, unweighted two-group SMDs, and data-quality warnings.</td>
+</tr>
+<tr>
+<td align="left"><strong>Comparisons</strong></td>
+<td align="left"><strong>Chi-Square Post-Hoc Tests</strong></td>
+<td align="left"><code>chisqposttest</code></td>
+<td align="left">Overall chi-square or Fisher’s exact test, adjusted standardized residuals, and omnibus-gated pairwise comparisons with Bonferroni, Holm, or FDR adjustments and bootstrap Cramér’s V intervals.</td>
 </tr>
 <tr>
 <td align="left"><strong>Visualizations</strong></td>
 <td align="left"><strong>Age Pyramid</strong></td>
 <td align="left"><code>agepyramid</code></td>
-<td align="left">Demographic and cohort population pyramid plots with flexible age binning, split by gender or disease subgroup.</td>
+<td align="left">Demographic and cohort population pyramid plots with flexible age binning or presets, unweighted or weighted counts/percentages, split by sex or subgroup.</td>
 </tr>
 <tr>
 <td align="left"><strong>Visualizations</strong></td>
 <td align="left"><strong>Alluvial Diagrams</strong></td>
 <td align="left"><code>alluvial</code></td>
-<td align="left">Categorical flow diagrams visualizing patient journeys, disease staging transitions, and multi-line therapy trajectories.</td>
-</tr>
-<tr>
-<td align="left"><strong>Visualizations</strong></td>
-<td align="left"><strong>Venn &amp; Set Overlaps</strong></td>
-<td align="left"><code>venn</code></td>
-<td align="left">High-resolution set intersection diagrams supporting 2 to 7 sets with statistical overlap counts and proportions via ggVennDiagram.</td>
+<td align="left">Show joint frequencies across selected categories. Interpret flows as transitions only when the axes represent successive observations of the same units.</td>
 </tr>
 <tr>
 <td align="left"><strong>Visualizations</strong></td>
 <td align="left"><strong>Variable Tree</strong></td>
 <td align="left"><code>vartree</code></td>
-<td align="left">Hierarchical data structure trees visualizing patient cohort stratification, inclusion/exclusion paths, and subgroup breakdowns.</td>
+<td align="left">Hierarchical data structure trees summarizing counts, percentages, optional continuous variable summaries, and ordered pattern/sequence tables with subgroup pruning.</td>
+</tr>
+<tr>
+<td align="left"><strong>Visualizations</strong></td>
+<td align="left"><strong>Venn Diagram</strong></td>
+<td align="left"><code>venn</code></td>
+<td align="left">Explore overlap between two to seven categorical sets with classic and advanced Venn diagrams, UpSetR and ComplexUpset plots, intersection tables, and saved membership columns.</td>
 </tr>
 <tr>
 <td align="left"><strong>Data Quality</strong></td>
-<td align="left"><strong>Data Quality Assessment</strong></td>
+<td align="left"><strong>Multi-Variable Visual Quality</strong></td>
 <td align="left"><code>dataquality</code></td>
-<td align="left">Multi-variable data health dashboard summarizing missingness patterns, variable types, distributions, and potential anomalies.</td>
+<td align="left">Multi-variable data health dashboard summarizing missingness patterns, Little’s MCAR test, duplicates, constant variables, outliers, and visual quality overviews.</td>
 </tr>
 <tr>
 <td align="left"><strong>Data Quality</strong></td>
-<td align="left"><strong>Single Variable Check</strong></td>
+<td align="left"><strong>Single Variable Quality Check</strong></td>
 <td align="left"><code>checkdata</code></td>
-<td align="left">Interactive data validation tool for screening individual variables for entry errors, boundary violations, and formatting issues.</td>
+<td align="left">Screens a single variable for completeness, missingness patterns, consensus outliers, distribution shape, duplicates, and optional clinical plausibility checks with a transparent heuristic grade.</td>
 </tr>
 <tr>
 <td align="left"><strong>Data Quality</strong></td>
 <td align="left"><strong>Outlier Detection</strong></td>
 <td align="left"><code>outlierdetection</code></td>
-<td align="left">Multi-method outlier detection leveraging IQR, Z-scores, Mahalanobis distance, MCD (robust covariance), and DBSCAN clustering.</td>
+<td align="left">Screen continuous variables with univariate (Z-score, robust Z-score/MAD, IQR, ETI, HDI), multivariate (classical and robust OGK Mahalanobis, MCD, ICS, OPTICS, LOF), and composite voting methods with row-aligned flags/scores.</td>
 </tr>
 <tr>
 <td align="left"><strong>Data Quality</strong></td>
-<td align="left"><strong>Benford’s Law Analysis</strong></td>
+<td align="left"><strong>Benford Analysis</strong></td>
 <td align="left"><code>benford</code></td>
-<td align="left">Digital data integrity, fraud, and anomaly screening using first- and second-digit Benford distribution conformance.</td>
-</tr>
-<tr>
-<td align="left"><strong>Comparisons</strong></td>
-<td align="left"><strong>Chi-Square Post-Hoc</strong></td>
-<td align="left"><code>chisqposttest</code></td>
-<td align="left">Pairwise post-hoc proportion comparisons following significant chi-square tests with Bonferroni, Holm, or FDR adjustments.</td>
+<td align="left">Compare the first one, two, or three digits of suitable positive values with Benford frequencies using chi-square, Mantissa Arc Test, and Nigrini’s MAD. Departures alone cannot establish fraud.</td>
 </tr>
 <tr>
 <td align="left"><strong>Data Preparation</strong></td>
-<td align="left"><strong>Categorize Variables</strong></td>
+<td align="left"><strong>Categorize Continuous Variables</strong></td>
 <td align="left"><code>categorize</code></td>
-<td align="left">Flexible binning and recoding of continuous variables into clinically meaningful ordinal categories, percentiles, or custom intervals.</td>
+<td align="left">Bin continuous variables into ordered categories using equal-width intervals, quantiles (type 7), manual breaks, mean ± SD bands, median split, or Fisher-Jenks natural breaks, with optional output column.</td>
 </tr>
 </tbody>
 </table>
 <hr>
 </div>
 <div class="section level2">
-<h2 id="rocket-installation">🚀 Installation<a class="anchor" aria-label="anchor" href="#rocket-installation"></a>
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
 <div class="section level3">
 <h3 id="in-jamovi-recommended">In jamovi (Recommended)<a class="anchor" aria-label="anchor" href="#in-jamovi-recommended"></a>
 </h3>
 <ol style="list-style-type: decimal">
-<li>Open <strong>jamovi</strong> (&gt;= 2.6).</li>
+<li>Open <strong>jamovi</strong> (&gt;= 2.7.27).</li>
 <li>Click the <strong>Modules</strong> button (<strong>+</strong>) in the top right corner.</li>
 <li>Select <strong>jamovi library</strong>.</li>
-<li>Search for <strong>ClinicoPathDescriptives</strong> (or browse under <strong>Exploration</strong>).</li>
+<li>Search for <strong>ClinicoPathDescriptives</strong> (analyses appear under <strong>Exploration</strong>).</li>
 <li>Click <strong>Install</strong>.</li>
 </ol>
 </div>
@@ -254,7 +272,7 @@
 </div>
 </div>
 <div class="section level2">
-<h2 id="bulb-quick-start-r-interface">💡 Quick Start (R Interface)<a class="anchor" aria-label="anchor" href="#bulb-quick-start-r-interface"></a>
+<h2 id="quick-start-r-interface">Quick Start (R Interface)<a class="anchor" aria-label="anchor" href="#quick-start-r-interface"></a>
 </h2>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">ClinicoPathDescriptives</a></span><span class="op">)</span></span>
@@ -262,37 +280,49 @@
 <span><span class="co"># Load included clinical histopathology dataset</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"ClinicoPathDescriptives"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># 1. Generate publication-ready Table One</span></span>
+<span><span class="co"># 1. Generate an overall-cohort Table One (t1 = Standard medical format)</span></span>
 <span><span class="va">tableone_result</span> <span class="op">&lt;-</span> <span class="fu">ClinicoPathDescriptives</span><span class="fu">::</span><span class="fu"><a href="reference/tableone.html">tableone</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
-<span>  vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Age</span>, <span class="va">Gender</span>, <span class="va">Grade</span>, <span class="va">Tumor_Size</span><span class="op">)</span>,</span>
+<span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Age"</span>, <span class="st">"Sex"</span>, <span class="st">"Grade_Level"</span><span class="op">)</span>,</span>
+<span>  sty <span class="op">=</span> <span class="st">"t1"</span>,</span>
 <span>  showSummary <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># 2. Cross-tabulation with statistical tests</span></span>
+<span><span class="co"># 2. Check grade by group using individual records and Holm adjustment</span></span>
+<span><span class="va">grade</span> <span class="op">&lt;-</span> <span class="fu">ClinicoPathDescriptives</span><span class="fu">::</span><span class="fu"><a href="reference/chisqposttest.html">chisqposttest</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">histopathology</span>, rows <span class="op">=</span> <span class="st">"Grade_Level"</span>, cols <span class="op">=</span> <span class="st">"Group"</span>,</span>
+<span>  posthoc <span class="op">=</span> <span class="st">"holm"</span>, exp <span class="op">=</span> <span class="cn">TRUE</span>, showResiduals <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">grade</span><span class="op">$</span><span class="va">chisqTable</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="va">grade</span><span class="op">$</span><span class="va">posthocTable</span><span class="op">$</span><span class="va">asDF</span></span>
+<span></span>
+<span><span class="co"># 3. Cross-tabulation of LVI by Sex</span></span>
 <span><span class="va">crosstable_result</span> <span class="op">&lt;-</span> <span class="fu">ClinicoPathDescriptives</span><span class="fu">::</span><span class="fu"><a href="reference/crosstable.html">crosstable</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
-<span>  vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Grade</span><span class="op">)</span>,</span>
+<span>  vars <span class="op">=</span> <span class="st">"LVI"</span>,</span>
 <span>  group <span class="op">=</span> <span class="st">"Sex"</span>,</span>
-<span>  pcat <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  pcat <span class="op">=</span> <span class="st">"chisq"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># 3. Treatment pathway alluvial diagram</span></span>
+<span><span class="co"># 4. Alluvial diagram of Sex and histological Grade_Level</span></span>
 <span><span class="va">alluvial_plot</span> <span class="op">&lt;-</span> <span class="fu">ClinicoPathDescriptives</span><span class="fu">::</span><span class="fu"><a href="reference/alluvial.html">alluvial</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
-<span>  vars <span class="op">=</span> <span class="fu">vars</span><span class="op">(</span><span class="va">Sex</span>, <span class="va">Grade</span>, <span class="va">Stage</span><span class="op">)</span></span>
+<span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>, <span class="st">"Grade_Level"</span><span class="op">)</span>,</span>
+<span>  showFlowTable <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># 4. Demographic age pyramid</span></span>
+<span><span class="co"># 5. Demographic age pyramid</span></span>
 <span><span class="va">pyramid_plot</span> <span class="op">&lt;-</span> <span class="fu">ClinicoPathDescriptives</span><span class="fu">::</span><span class="fu"><a href="reference/agepyramid.html">agepyramid</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
 <span>  age <span class="op">=</span> <span class="st">"Age"</span>,</span>
-<span>  gender <span class="op">=</span> <span class="st">"Sex"</span></span>
+<span>  gender <span class="op">=</span> <span class="st">"Sex"</span>,</span>
+<span>  female <span class="op">=</span> <span class="st">"Female"</span>,</span>
+<span>  male <span class="op">=</span> <span class="st">"Male"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
 <div class="section level2">
-<h2 id="open_book-documentation--resources">📖 Documentation &amp; Resources<a class="anchor" aria-label="anchor" href="#open_book-documentation--resources"></a>
+<h2 id="documentation--resources">Documentation &amp; Resources<a class="anchor" aria-label="anchor" href="#documentation--resources"></a>
 </h2>
 <ul>
 <li>
@@ -314,25 +344,25 @@
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
 </h2>
 <p>If you use ClinicoPathDescriptives in your research or publications, please cite:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="va">@manual</span>{<span class="ot">balci2026clinicopath</span>,</span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="dt">title</span>  = {ClinicoPath: jamovi Module for Clinicopathological Research},</span>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="va">@manual</span>{<span class="ot">balci2026clinicopathdescriptives</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="dt">title</span>  = {ClinicoPathDescriptives: Descriptive Analysis for Clinicopathological Research},</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="dt">author</span> = {Serdar Balci},</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="dt">url</span>    = {https://www.serdarbalci.com/ClinicoPathJamoviModule/},</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="dt">url</span>    = {https://www.serdarbalci.com/ClinicoPathDescriptives/},</span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="dt">doi</span>    = {10.5281/zenodo.3997188}</span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>}</span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
 </h2>
-<p>GPL (&gt;= 2) — see the <a href="LICENSE">LICENSE</a> file for details.</p>
+<p>GPL (&gt;= 2) — see the <a href="LICENSE.html">LICENSE.md</a> file for details.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
 <li><a href="https://github.com/sbalci/ClinicoPathDescriptives/" class="external-link">Browse source code</a></li>
-<li><a href="https://github.com/sbalci/ClinicoPathDescriptives/issues/" class="external-link">Report a bug</a></li>
+<li><a href="https://github.com/sbalci/ClinicoPathJamoviModule/issues/" class="external-link">Report a bug</a></li>
 </ul>
 </div>
 

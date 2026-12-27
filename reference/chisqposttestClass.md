@@ -31,6 +31,10 @@ This enhanced implementation provides three complementary approaches:
 
 ### Public methods
 
+- [`chisqposttestClass$init()`](#method-chisqposttestClass-init)
+
+- [`chisqposttestClass$run()`](#method-chisqposttestClass-run)
+
 - [`chisqposttestClass$asSource()`](#method-chisqposttestClass-asSource)
 
 - [`chisqposttestClass$clone()`](#method-chisqposttestClass-clone)
@@ -54,17 +58,47 @@ Inherited methods
 - [`jmvcore::Analysis$addAddon()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-addAddon)
 - [`jmvcore::Analysis$asProtoBuf()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asProtoBuf)
 - [`jmvcore::Analysis$check()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-check)
-- [`jmvcore::Analysis$init()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-init)
 - [`jmvcore::Analysis$optionsChangedHandler()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-optionsChangedHandler)
 - [`jmvcore::Analysis$postInit()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-postInit)
 - [`jmvcore::Analysis$print()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-print)
 - [`jmvcore::Analysis$readDataset()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-readDataset)
-- [`jmvcore::Analysis$run()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-run)
 - [`jmvcore::Analysis$serialize()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-serialize)
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
 - `chisqposttestBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `chisqposttestClass$init()`
+
+Initialize safely when the supplied data has no selected variables.
+
+#### Usage
+
+    chisqposttestClass$init(noThrow = FALSE)
+
+#### Arguments
+
+- `noThrow`:
+
+  Whether initialization errors are stored in the results.
+
+------------------------------------------------------------------------
+
+### `chisqposttestClass$run()`
+
+Retain the unexpanded input when reusing a weighted analysis.
+
+#### Usage
+
+    chisqposttestClass$run(noThrow = FALSE)
+
+#### Arguments
+
+- `noThrow`:
+
+  Whether run errors are stored in the results.
 
 ------------------------------------------------------------------------
 

@@ -2,12 +2,12 @@
 
 Compares the leading digits of a positive numeric variable against
 Benford's Law, using a chi-square goodness-of-fit test, the Mantissa Arc
-Test and Nigrini's MAD conformity classification. The MAD classification
-is reported only when the sample is large enough for its cut-offs to
-exceed sampling noise; otherwise the chi-square test carries the
-finding. Benford's Law applies to data spanning at least two orders of
-magnitude. The analysis reports whether a departure from the expected
-leading-digit frequencies was detected; it does not identify a cause.
+Test and Nigrini's MAD conformity classification. The assessment
+requires a span of at least two orders of magnitude, at least 100
+observations and an expected count of at least one in every digit bin.
+With sparse bins the approximate chi-square p-value is descriptive only.
+MAD labels inform the assessment only when their cut-offs exceed
+sampling noise. A departure does not identify a cause.
 
 ## Usage
 
@@ -29,25 +29,25 @@ benford(data, var = NULL, digits = 2)
 - digits:
 
   Number of first digits to analyze (default: 2). Limited to 1-3 digits;
-  the benford.analysis package does not provide a MAD conformity
-  classification beyond 3 digits.
+  Nigrini (2012, Table 7.1) defines MAD conformity cut-offs for 1, 2,
+  and 3 leading digits.
 
 ## Value
 
 A results object containing:
 
-|                          |     |     |     |     |                |
-|--------------------------|-----|-----|-----|-----|----------------|
-| `results$welcome`        |     |     |     |     | a html         |
-| `results$notices`        |     |     |     |     | a preformatted |
-| `results$explanation`    |     |     |     |     | a html         |
-| `results$dataWarning`    |     |     |     |     | a html         |
-| `results$summary`        |     |     |     |     | a table        |
-| `results$todo`           |     |     |     |     | a html         |
-| `results$text`           |     |     |     |     | a preformatted |
-| `results$text2`          |     |     |     |     | a preformatted |
-| `results$reportSentence` |     |     |     |     | a html         |
-| `results$plot`           |     |     |     |     | an image       |
+|                             |     |     |     |     |                |
+|-----------------------------|-----|-----|-----|-----|----------------|
+| `results$welcome`           |     |     |     |     | a html         |
+| `results$explanation`       |     |     |     |     | a html         |
+| `results$summary`           |     |     |     |     | a table        |
+| `results$todo`              |     |     |     |     | a html         |
+| `results$text`              |     |     |     |     | a preformatted |
+| `results$digitDistribution` |     |     |     |     | a table        |
+| `results$text2`             |     |     |     |     | a preformatted |
+| `results$binMembership`     |     |     |     |     | a table        |
+| `results$reportSentence`    |     |     |     |     | a html         |
+| `results$plot`              |     |     |     |     | an image       |
 
 Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
@@ -61,13 +61,9 @@ example:
 
 ``` r
 if (FALSE) { # \dontrun{
-# Leading-digit screen on cardiac troponin: 400 patients,
-# 0.005 to 8.96 ng/mL, spanning 3.3 orders of magnitude. At the
-# default 2-digit setting Nigrini's MAD cut-off is not usable
-# below n = 5204, so the chi-square goodness-of-fit test carries
-# the finding here (p = 0.70; no departure detected).
-# benford(
-#     data = timeroc_cardiovascular_risk,
-#     var = "troponin_level")
+# Example screen on 300 positive survival times in months.
+# Follow-up limits and rounding can influence the leading digits.
+data("sarcoma_ihc_data", package = "ClinicoPathDescriptives")
+benford(data = sarcoma_ihc_data, var = "Overall_Survival_Months")
 } # }
 ```

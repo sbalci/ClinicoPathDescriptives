@@ -2,8 +2,8 @@
 
 This function performs a Benford's Law analysis on a numeric variable to
 detect unusual digit patterns that may indicate data quality issues. It
-returns the Benford's Law distribution and a list of potential suspects
-with clinical interpretation.
+returns the Benford's Law distribution and observations in the two
+most-deviating digit bins.
 
 ## Value
 
@@ -26,6 +26,8 @@ actionable guidance.
 ## Methods
 
 ### Public methods
+
+- [`benfordClass$new()`](#method-benfordClass-initialize)
 
 - [`benfordClass$clone()`](#method-benfordClass-clone)
 
@@ -59,7 +61,30 @@ Inherited methods
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
-- `benfordBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `benfordClass$new()`
+
+Create a new `benfordClass` analysis instance.
+
+#### Usage
+
+    benfordClass$new(options, data = NULL, ...)
+
+#### Arguments
+
+- `options`:
+
+  A `benfordOptions` object specifying analysis options.
+
+- `data`:
+
+  Optional data frame containing the variable to analyze.
+
+- `...`:
+
+  Additional arguments passed to `super$initialize()`.
 
 ------------------------------------------------------------------------
 

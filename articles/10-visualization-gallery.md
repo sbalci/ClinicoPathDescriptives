@@ -1,93 +1,95 @@
 # Visualization Gallery for Clinical Research
 
-## Introduction
+### Introduction
 
-Effective data visualization is crucial for communicating clinical
-research findings. This vignette showcases the comprehensive
-visualization capabilities of ClinicoPathDescriptives, demonstrating how
-to create publication-ready figures for various types of clinical data
-analysis.
+Start with the question a reader will ask. The same record contributes
+differently to each display. Open `histopathologyDescriptives.omv` in
+the jamovi Data Library to try the first four analyses. The R examples
+use the packaged `histopathology` teaching data with dataset weights
+off.
 
-## Visualization Philosophy
+| Question | Display | Check first |
+|----|----|----|
+| Which ages are represented? | Age Pyramid | Missing ages, band widths and percentage base |
+| Which combinations occur most often? | Alluvial Diagrams | The flow table and its denominator |
+| Which findings occur together? | Venn Diagram or UpSet | Selected positive levels and complete records |
+| What fraction of a subgroup has a finding? | Variable Tree | Parent count or reference denominator |
+| Do leading digits warrant a closer look? | Benford Analysis | Whether the measurement process and range are suitable |
 
-### Design Principles
+### Design principles
 
-1.  **Clarity**: Clear, unambiguous representation of data
-2.  **Accuracy**: Truthful representation without distortion
-3.  **Efficiency**: Maximum information with minimum ink
-4.  **Aesthetics**: Professional appearance suitable for publication
-5.  **Context**: Appropriate for clinical research audience
+Give each figure its own analyzed sample size. The same 250 source rows
+can produce several different denominators. Compare complete and missing
+counts before interpreting a difference between panels.
 
 ``` r
 
 library(ClinicoPathDescriptives)
-library(dplyr)
-library(ggplot2)
-library(knitr)
+data("histopathology", package = "ClinicoPathDescriptives")
 
-# Load datasets
-data(histopathology)
-data(treatmentResponse)
-
-# Prepare enhanced dataset for visualization examples
-viz_data <- histopathology %>%
-  mutate(
-    Age_Group = case_when(
-      Age < 40 ~ "< 40 years",
-      Age >= 40 & Age < 60 ~ "40-59 years", 
-      Age >= 60 ~ ">= 60 years"
-    ),
-    Outcome_Status = case_when(
-      Outcome == 1 ~ "Event Occurred",
-      Outcome == 0 ~ "Event-Free",
-      TRUE ~ "Unknown"
-    ),
-    Risk_Profile = case_when(
-      Grade == "3" & LymphNodeMetastasis == "Present" ~ "High Risk",
-      Grade == "3" | LymphNodeMetastasis == "Present" ~ "Intermediate Risk",
-      TRUE ~ "Low Risk"
-    ),
-    Treatment_Response = case_when(
-      Group == "Treatment" & Outcome == 0 ~ "Treatment Success",
-      Group == "Treatment" & Outcome == 1 ~ "Treatment Failure", 
-      Group == "Control" & Outcome == 0 ~ "Control Success",
-      TRUE ~ "Control Failure"
-    )
-  )
-
-cat("Enhanced dataset prepared with", nrow(viz_data), "patients and", ncol(viz_data), "variables\n")
+viz_data <- histopathology
+viz_data$Age_Group <- cut(
+  viz_data$Age, breaks = c(0, 40, 60, Inf), right = FALSE,
+  labels = c("Under 40", "40-59", "60 or older")
+)
+viz_data$Grade <- factor(viz_data$Grade)
+viz_data$TStage <- factor(viz_data$TStage)
+colSums(is.na(viz_data[c("Age", "Sex", "LVI", "PNI", "TStage", "Mortality5yr")]))
+#>          Age          Sex          LVI          PNI       TStage Mortality5yr 
+#>            1            1            1            1            1            1
 ```
 
-## Section 1: Demographic Visualizations
+The derivation leaves missing ages unavailable. A blank measurement
+gives no basis for assigning the record to a low category. The age bands
+here illustrate how to group a variable for display.
 
-### Age Pyramid - Population Structure
+### Section 1. Demographic visualizations
+
+#### Age Pyramid - Population Structure
 
 `female` and `male` are `Level` options, so both are required arguments
 of the R wrapper and must name the levels of `gender` explicitly.
 
 ``` r
 
-# Classic age pyramid showing population structure
-agepyramid(
+age_plot <- agepyramid(
   data = viz_data,
   age = "Age",
   gender = "Sex",
   female = "Female",
   male = "Male"
 )
+age_plot$dataInfo$asDF
+#>                                                  metric count   pct details
+#> "initial"                          Initial observations   250    NA    <NA>
+#> "final"                              Final observations   248    NA    <NA>
+#> "excluded"                                     Excluded     2 0.008    <NA>
+#> "source_na"    Excluded: missing age/gender (source NA)     2    NA    <NA>
+#> "female_level"                             Female level    NA    NA  Female
+#> "male_level"                                 Male level    NA    NA    Male
+print(age_plot$plot)
 ```
 
-### Changing the Age Bands
+![](10-visualization-gallery_files/figure-html/age-pyramid-1.png)
+
+Two records lack age or sex, leaving 248 records for the unweighted
+pyramid. When using dataset weights, report both the analyzed row count
+and total weight. With `plot_values = "percent"`,
+`pct_base = "within_gender"` compares age distributions within the two
+columns and `pct_base = "total"` compares their contributions to the
+full analyzed sample.
+
+#### Changing the Age Bands
 
 `agepyramid` has no grouping option beyond `gender` - to compare
 subgroups, run the analysis once per subset. What you can vary is how
-ages are binned, via `age_groups` (`custom`, `pediatric`,
-`reproductive`, `geriatric`, `lifecourse`) and `bin_width`.
+ages are binned, via `age_groups` (`custom`, `who`, `who_infant`,
+`pediatric`, `reproductive`, `geriatric`, `lifecourse`), `bin_width`, or
+`custom_breaks`.
 
 ``` r
 
-# Ten-year bins instead of the default five
-agepyramid(
+ten_year <- agepyramid(
   data = viz_data,
   age = "Age",
   gender = "Sex",
@@ -96,14 +98,25 @@ agepyramid(
   age_groups = "custom",
   bin_width = 10
 )
+ten_year$pyramidTable$asDF
+#>     Pop Female Male Female_Pct  Male_Pct
+#> 1 70-79     10    7 0.08333333 0.0546875
+#> 2 60-69     34   21 0.28333333 0.1640625
+#> 3 50-59     23   28 0.19166667 0.2187500
+#> 4 40-49     23   29 0.19166667 0.2265625
+#> 5 30-39     22   28 0.18333333 0.2187500
+#> 6 20-29      8   15 0.06666667 0.1171875
+#> 7 Total    120  128 1.00000000 1.0000000
 ```
 
-### Clinically Meaningful Bands
+#### More detail at older ages
+
+The geriatric preset retains people under 65 in a single broad band. A
+larger bar in that band can reflect the number of years covered.
 
 ``` r
 
-# Geriatric-oriented age bands with a colourblind-safe palette
-agepyramid(
+older <- agepyramid(
   data = viz_data,
   age = "Age",
   gender = "Sex",
@@ -111,499 +124,338 @@ agepyramid(
   male = "Male",
   age_groups = "geriatric",
   color_palette = "colorblind",
-  plot_title = "Age Pyramid - Geriatric Bands"
+  plot_title = "Age distribution with finer bands from 65 years"
 )
+print(older$plot)
 ```
 
-## Section 2: Categorical Relationship Visualizations
+![](10-visualization-gallery_files/figure-html/older-ages-1.png)
 
-### Alluvial Diagrams - Treatment Pathway Analysis
+### Section 2. Categorical relationships
+
+#### Compare categories across records
+
+Choose group, grade and lymph node status as axes. The order groups
+similar records visually and does not establish disease progression or a
+treatment effect. Each row follows one path. Check whether the recorded
+group is the unit you intend to compare.
 
 ``` r
 
-# Basic treatment pathway flow
-alluvial(
+groups <- alluvial(
   data = viz_data,
   vars = c("Group", "Grade", "LymphNodeMetastasis"),
-  condensationvar = "Outcome_Status"
+  showFlowTable = TRUE
 )
+head(groups$flowTable$asDF)
+#>                     path  n   pct
+#> 1   Control → 3 → Absent 33 0.132
+#> 2 Treatment → 3 → Absent 29 0.116
+#> 3 Treatment → 2 → Absent 27 0.108
+#> 4   Control → 2 → Absent 21 0.084
+#> 5 Treatment → 1 → Absent 21 0.084
+#> 6   Control → 1 → Absent 20 0.080
+print(groups$plot)
 ```
 
-### Complex Pathological Progression
+![](10-visualization-gallery_files/figure-html/alluvial-groups-1.png)
+
+#### Compare complete paths
+
+For the workbook example, activate missing-value exclusion and compare
+the flow table with a direct count of complete rows. The optional
+condensation panel counts paths as axes are added. It can have a
+different sample when the additional condensation variable has missing
+values.
 
 ``` r
 
-# Detailed pathological progression analysis
-alluvial(
+paths <- alluvial(
   data = viz_data,
-  vars = c("Grade", "TStage", "LVI", "PNI"),
-  condensationvar = "LymphNodeMetastasis"
+  vars = c("TStage", "LVI", "PNI", "Mortality5yr"),
+  condensationvar = "LymphNodeMetastasis",
+  excl = TRUE,
+  showFlowTable = TRUE
 )
+sum(paths$flowTable$asDF$n)
+#> [1] 246
+sum(complete.cases(viz_data[c("TStage", "LVI", "PNI", "Mortality5yr")]))
+#> [1] 246
+print(paths$plot)
 ```
 
-### Treatment Response Flow
+![](10-visualization-gallery_files/figure-html/complete-paths-1.png)
+
+Both checks give 246. A path percentage uses all plotted records. To
+display frequency totals from aggregated data, use **GG Alluvial** with
+one explicit **Weight Variable** and turn off dataset weighting. If you
+select the same column in both places, GG Alluvial counts it once. It
+rejects conflicting weights.
+
+### Section 3. Set relationships
+
+#### Three findings
+
+Lymphovascular invasion (LVI), perineural invasion (PNI) and lymph node
+metastasis are recorded as Present or Absent. Select **Present** as the
+positive level for each. Only complete records across these sets
+contribute. The denominator includes records with all three findings
+absent. Venn uses unweighted records. In R, supply `NULL` for unused
+true levels.
 
 ``` r
 
-# Treatment response pathway
-alluvial(
+three <- venn(
   data = viz_data,
-  vars = c("Age_Group", "Risk_Profile", "Group"),
-  condensationvar = "Treatment_Response"
+  var1 = "LVI", var1true = "Present",
+  var2 = "PNI", var2true = "Present",
+  var3 = "LymphNodeMetastasis", var3true = "Present",
+  var4true = NULL, var5true = NULL, var6true = NULL, var7true = NULL,
+  showSetCalculations = TRUE, calculateOverlap = TRUE
 )
+three$summary$asDF
+#>                   variable trueCount falseCount totalCount truePercentage
+#> "var1"                 LVI       106        141        247      0.4291498
+#> "var2"                 PNI        83        164        247      0.3360324
+#> "var3" LymphNodeMetastasis        96        151        247      0.3886640
+print(three$plotGgvenn)
 ```
 
-## Section 3: Set Relationship Visualizations
+![](10-visualization-gallery_files/figure-html/three-findings-1.png)
 
-### Venn Diagrams - Biomarker Overlap
+#### Four findings
+
+Add grade 3 as a fourth set. Grades 1 and 2 are both outside this set. A
+missing grade excludes the row. Compare **Total Count** between runs
+before comparing overlap counts. Annotated UpSet bars count exact
+combinations, while an inclusive pair overlap also includes records
+meeting other criteria.
 
 ``` r
 
-# Prepare binary indicators for Venn analysis
-venn_data <- viz_data %>%
-  mutate(
-    LVI_Present = ifelse(LVI == "Present", 1, 0),
-    PNI_Present = ifelse(PNI == "Present", 1, 0),
-    LN_Positive = ifelse(LymphNodeMetastasis == "Present", 1, 0),
-    High_Grade = ifelse(Grade == "3", 1, 0)
-  )
-
-# Three-way Venn diagram of invasion markers
-# var1true .. var7true are Level options, so all seven are required arguments of
-# the R wrapper - pass NULL for the sets you are not using.
-venn(
-  data = venn_data,
-  var1 = "LVI_Present",
-  var1true = "1",
-  var2 = "PNI_Present",
-  var2true = "1",
-  var3 = "LN_Positive",
-  var3true = "1",
-  var4 = NULL,
-  var4true = NULL,
-  var5 = NULL,
-  var5true = NULL,
-  var6 = NULL,
-  var6true = NULL,
-  var7 = NULL,
-  var7true = NULL
-)
-```
-
-### Four-way Set Analysis
-
-``` r
-
-# Four-way analysis including grade
-venn(
-  data = venn_data,
-  var1 = "LVI_Present",
-  var1true = "1",
-  var2 = "PNI_Present",
-  var2true = "1",
-  var3 = "LN_Positive",
-  var3true = "1",
-  var4 = "High_Grade",
-  var4true = "1",
-  var5 = NULL,
-  var5true = NULL,
-  var6 = NULL,
-  var6true = NULL,
-  var7 = NULL,
-  var7true = NULL
-)
-```
-
-## Section 4: Hierarchical Data Visualization
-
-### Variable Tree - Data Structure Overview
-
-``` r
-
-# Comprehensive variable tree
-tryCatch({
-  vartree(
-    data = viz_data,
-    vars = c("Group", "Age_Group", "Sex"),
-    percvar = NULL,
-    percvarLevel = NULL,
-    summaryvar = NULL,
-    prunebelow = NULL,
-    pruneLevel1 = NULL,
-    pruneLevel2 = NULL,
-    follow = NULL,
-    followLevel1 = NULL,
-    followLevel2 = NULL,
-    excl = FALSE,
-    vp = TRUE,
-    horizontal = FALSE,
-    sline = TRUE,
-    varnames = FALSE,
-    nodelabel = TRUE,
-    pct = FALSE
-  )
-}, error = function(e) {
-  cat("Variable tree visualization temporarily unavailable due to rendering issues.\n")
-  cat("Error:", e$message, "\n")
-})
-```
-
-### Outcome-focused Tree
-
-``` r
-
-# Tree focused on outcome predictors
-tryCatch({
-  vartree(
-    data = viz_data,
-    vars = c("Treatment_Response", "Risk_Profile", "Age_Group"),
-    percvar = NULL,
-    percvarLevel = NULL,
-    summaryvar = NULL,
-    prunebelow = NULL,
-    pruneLevel1 = NULL,
-    pruneLevel2 = NULL,
-    follow = NULL,
-    followLevel1 = NULL,
-    followLevel2 = NULL,
-    excl = FALSE,
-    vp = TRUE,
-    horizontal = FALSE,
-    sline = TRUE,
-    varnames = FALSE,
-    nodelabel = TRUE,
-    pct = FALSE
-  )
-}, error = function(e) {
-  cat("Variable tree visualization temporarily unavailable due to rendering issues.\n")
-  cat("Error:", e$message, "\n")
-})
-```
-
-## Section 5: Treatment Response Visualizations
-
-> **Note:** `waterfall()` and `swimmerplot()` are **not** part of
-> ClinicoPathDescriptives. They are provided by the **OncoPath** module
-> (`Exploration > Patient Follow-Up Plots`). The `treatmentResponse`
-> dataset below *is* bundled here, so the data-preparation steps are
-> reproducible, but the plotting calls in Sections 5 and 6 are shown for
-> reference only and are not evaluated.
-
-### Waterfall Plot - Individual Response
-
-``` r
-
-# Prepare response data with enhanced categorization
-response_enhanced <- treatmentResponse %>%
-  mutate(
-    RECIST_Response = case_when(
-      is.na(ResponseValue) ~ "Not Evaluable",
-      ResponseValue <= -30 ~ "Partial Response",
-      ResponseValue > -30 & ResponseValue < 20 ~ "Stable Disease", 
-      ResponseValue >= 20 ~ "Progressive Disease"
-    ),
-    Response_Magnitude = case_when(
-      ResponseValue <= -50 ~ "Major Response",
-      ResponseValue <= -30 ~ "Partial Response",
-      ResponseValue > -30 & ResponseValue < 20 ~ "Stable Disease",
-      ResponseValue >= 20 & ResponseValue < 50 ~ "Progression",
-      ResponseValue >= 50 ~ "Rapid Progression",
-      TRUE ~ "Not Evaluable"
-    ),
-    # Add time variable for waterfall analysis (weeks from baseline)
-    Time = row_number() * 2
-  ) %>%
-  arrange(ResponseValue)
-
-# Standard waterfall plot
-waterfall(
-  data = response_enhanced,
-  patientID = "PatientID",
-  responseVar = "ResponseValue",
-  timeVar = "Time"
-)
-```
-
-### Waterfall with Response Categories
-
-``` r
-
-# Waterfall colored by response category (OncoPath module)
-waterfall(
-  data = response_enhanced,
-  patientID = "PatientID",
-  responseVar = "ResponseValue",
-  timeVar = "Time"
-)
-```
-
-## Section 6: Timeline Visualizations
-
-### Swimmer Plot - Patient Timelines
-
-`swimmerplot()` is provided by the **OncoPath** module, not by
-ClinicoPathDescriptives.
-
-``` r
-
-# Prepare swimmer plot data
-swimmer_data <- viz_data %>%
-  filter(ID <= 30) %>%  # Limit for clarity
-  mutate(
-    PatientID = paste0("PT", sprintf("%03d", ID)),
-    Treatment_Start = 0,  # All patients start at time 0
-    Treatment_Duration = pmax(1, OverallTime * runif(n(), 0.5, 1.0)),
-    Event_Time = ifelse(Outcome == 1, OverallTime, NA),
-    Response_Time = Treatment_Duration * runif(n(), 0.2, 0.6),
-    # Convert Outcome to factor for event plotting
-    Event_Status = factor(Outcome, levels = c(0, 1), labels = c("No Event", "Event"))
-  ) %>%
-  arrange(desc(OverallTime))
-
-# Basic swimmer plot
-swimmerplot(
-  data = swimmer_data,
-  patientID = "PatientID",
-  startTime = "Treatment_Start",
-  endTime = "OverallTime",
-  responseVar = "Event_Status",
-  sortVariable = "OverallTime",
-  milestone1Date = NULL,
-  milestone2Date = NULL,
-  milestone3Date = NULL,
-  milestone4Date = NULL,
-  milestone5Date = NULL
-)
-```
-
-### Swimmer Plot by Treatment Group
-
-``` r
-
-# Swimmer plot with grouping (OncoPath module)
-swimmerplot(
-  data = swimmer_data,
-  patientID = "PatientID",
-  startTime = "Treatment_Start",
-  endTime = "OverallTime",
-  responseVar = "Event_Status",
-  sortVariable = "Group",
-  milestone1Date = NULL,
-  milestone2Date = NULL,
-  milestone3Date = NULL,
-  milestone4Date = NULL,
-  milestone5Date = NULL
-)
-```
-
-## Section 7: Data Quality Visualizations
-
-### Benford’s Law Analysis
-
-``` r
-
-# Benford's law for measurement data
-benford(
+four <- venn(
   data = viz_data,
-  var = "MeasurementA",
+  var1 = "LVI", var1true = "Present",
+  var2 = "PNI", var2true = "Present",
+  var3 = "LymphNodeMetastasis", var3true = "Present",
+  var4 = "Grade", var4true = "3",
+  var5true = NULL, var6true = NULL, var7true = NULL,
+  show_ggvenn = FALSE, show_complexUpset = TRUE, showAnnotations = TRUE
+)
+four$summary$asDF
+#>                   variable trueCount falseCount totalCount truePercentage
+#> "var1"                 LVI       106        140        246      0.4308943
+#> "var2"                 PNI        83        163        246      0.3373984
+#> "var3" LymphNodeMetastasis        96        150        246      0.3902439
+#> "var4"               Grade        96        150        246      0.3902439
+print(four$plotComplexUpset)
+```
+
+![](10-visualization-gallery_files/figure-html/four-findings-1.png)
+
+### Section 4. Hierarchical data
+
+#### Start with a parent group
+
+The first split separates recorded groups. Each later percentage
+describes the branch above it. With **Valid percentages** on, the
+denominator excludes missing values for the current split. Turn off
+dataset weights to count original records.
+
+``` r
+
+branches <- vartree(
+  data = viz_data,
+  vars = c("Group", "Age_Group", "Sex"),
+  percvarLevel = NULL, pruneLevel1 = NULL, pruneLevel2 = NULL,
+  followLevel1 = NULL, followLevel2 = NULL,
+  excl = FALSE, vp = TRUE, pct = TRUE, horizontal = TRUE,
+  showInterpretation = TRUE
+)
+branches$reportSentence
+```
+
+## Copy-Ready Report Sentence
+
+```
+Variable tree analysis examined 3 categorical variables ('Group', 'Age_Group', and 'Sex') across N=250 observations, in which 15 distinct subgroup combinations occurred.
+```
+
+![](data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTkxcHQiIGhlaWdodD0iNjQ2cHQiIHZpZXdib3g9IjAuMDAgMC4wMCA1OTAuODQgNjQ2LjAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj48ZyBpZD0iZ3JhcGgwIiBjbGFzcz0iZ3JhcGgiIHRyYW5zZm9ybT0ic2NhbGUoMSAxKSByb3RhdGUoMCkgdHJhbnNsYXRlKDQgNjQyKSI+PHRpdGxlPgp2dHJlZQo8L3RpdGxlPgo8ZyBpZD0iYV9ncmFwaDAiPjxhIHhsaW5rOnRpdGxlPSIgIj4KPHBvbHlnb24gZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJ0cmFuc3BhcmVudCIgcG9pbnRzPSItNCw0IC00LC02NDIgNTg2Ljg0NDIsLTY0MiA1ODYuODQ0Miw0IC00LDQiPjwvcG9seWdvbj48L2E+IDwvZz48IS0tIE5vZGVfMSAtLT48ZyBpZD0ibm9kZTEiIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfMQo8L3RpdGxlPgo8ZyBpZD0iYV9ub2RlMSI+PGEgeGxpbms6dGl0bGU9IiAiPgo8cGF0aCBmaWxsPSIjZWZmM2ZmIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik00MiwtMTg3QzQyLC0xODcgMTIsLTE4NyAxMiwtMTg3IDYsLTE4NyAwLC0xODEgMCwtMTc1IDAsLTE3NSAwLC0xNjMgMCwtMTYzIDAsLTE1NyA2LC0xNTEgMTIsLTE1MSAxMiwtMTUxIDQyLC0xNTEgNDIsLTE1MSA0OCwtMTUxIDU0LC0xNTcgNTQsLTE2MyA1NCwtMTYzIDU0LC0xNzUgNTQsLTE3NSA1NCwtMTgxIDQ4LC0xODcgNDIsLTE4NyIgLz48dGV4dCB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjE1LjMyNjEiIHk9Ii0xNjQuOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjMDAwMDAwIj4yNTA8L3RleHQ+PC9hPiA8L2c+PC9nPjwhLS0gTm9kZV8yIC0tPjxnIGlkPSJub2RlMiIgY2xhc3M9Im5vZGUiPjx0aXRsZT4KTm9kZV8yCjwvdGl0bGU+CjxnIGlkPSJhX25vZGUyIj48YSB4bGluazp0aXRsZT0iICI+CjxwYXRoIGZpbGw9IiNmZWUwZDIiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTIxOS4wMzE2LC00NTVDMjE5LjAzMTYsLTQ1NSAxMTEuMTA0NCwtNDU1IDExMS4xMDQ0LC00NTUgMTA1LjEwNDQsLTQ1NSA5OS4xMDQ0LC00NDkgOTkuMTA0NCwtNDQzIDk5LjEwNDQsLTQ0MyA5OS4xMDQ0LC00MzEgOTkuMTA0NCwtNDMxIDk5LjEwNDQsLTQyNSAxMDUuMTA0NCwtNDE5IDExMS4xMDQ0LC00MTkgMTExLjEwNDQsLTQxOSAyMTkuMDMxNiwtNDE5IDIxOS4wMzE2LC00MTkgMjI1LjAzMTYsLTQxOSAyMzEuMDMxNiwtNDI1IDIzMS4wMzE2LC00MzEgMjMxLjAzMTYsLTQzMSAyMzEuMDMxNiwtNDQzIDIzMS4wMzE2LC00NDMgMjMxLjAzMTYsLTQ0OSAyMjUuMDMxNiwtNDU1IDIxOS4wMzE2LC00NTUiIC8+PHRleHQgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIxMDYuMzM2NiIgeT0iLTQzMi44IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMwMDAwMDAiPkNvbnRyb2wsCjEyMCAoNDglKTwvdGV4dD48L2E+IDwvZz48L2c+PCEtLSBOb2RlXzEmIzQ1OyZndDtOb2RlXzIgLS0+PGcgaWQ9ImVkZ2UxIiBjbGFzcz0iZWRnZSI+PHRpdGxlPgpOb2RlXzEtJmd0O05vZGVfMgo8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0zNi4yNzM0LC0xODcuMDAwNEM1OS45NDQsLTIzMi45NDY2IDEyMi43MTgsLTM1NC43OTU3IDE1MC45NTYyLC00MDkuNjA4IiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSIxNDcuOTYxOSwtNDExLjQzODMgMTU1LjY1MzEsLTQxOC43MjUxIDE1NC4xODQ3LC00MDguMjMyNSAxNDcuOTYxOSwtNDExLjQzODMiPjwvcG9seWdvbj48L2c+PCEtLSBOb2RlXzMgLS0+PGcgaWQ9Im5vZGUzIiBjbGFzcz0ibm9kZSI+PHRpdGxlPgpOb2RlXzMKPC90aXRsZT4KPGcgaWQ9ImFfbm9kZTMiPjxhIHhsaW5rOnRpdGxlPSIgIj4KPHBhdGggZmlsbD0iI2RlMmQyNiIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNMjI4LjIwNDEsLTE4N0MyMjguMjA0MSwtMTg3IDEwMS45MzE5LC0xODcgMTAxLjkzMTksLTE4NyA5NS45MzE5LC0xODcgODkuOTMxOSwtMTgxIDg5LjkzMTksLTE3NSA4OS45MzE5LC0xNzUgODkuOTMxOSwtMTYzIDg5LjkzMTksLTE2MyA4OS45MzE5LC0xNTcgOTUuOTMxOSwtMTUxIDEwMS45MzE5LC0xNTEgMTAxLjkzMTksLTE1MSAyMjguMjA0MSwtMTUxIDIyOC4yMDQxLC0xNTEgMjM0LjIwNDEsLTE1MSAyNDAuMjA0MSwtMTU3IDI0MC4yMDQxLC0xNjMgMjQwLjIwNDEsLTE2MyAyNDAuMjA0MSwtMTc1IDI0MC4yMDQxLC0xNzUgMjQwLjIwNDEsLTE4MSAyMzQuMjA0MSwtMTg3IDIyOC4yMDQxLC0xODciIC8+PHRleHQgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI5NyIgeT0iLTE2NC44IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiNmZmZmZmYiPlRyZWF0bWVudCwKMTI5ICg1MiUpPC90ZXh0PjwvYT4gPC9nPjwvZz48IS0tIE5vZGVfMSYjNDU7Jmd0O05vZGVfMyAtLT48ZyBpZD0iZWRnZTIiIGNsYXNzPSJlZGdlIj48dGl0bGU+Ck5vZGVfMS0mZ3Q7Tm9kZV8zCjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTU0LjI3NzgsLTE2OUM2MS44OTYsLTE2OSA3MC42MDA4LC0xNjkgNzkuNzA3OCwtMTY5IiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSI3OS43MTUzLC0xNzIuNTAwMSA4OS43MTUzLC0xNjkgNzkuNzE1MywtMTY1LjUwMDEgNzkuNzE1MywtMTcyLjUwMDEiPjwvcG9seWdvbj48L2c+PCEtLSBOb2RlXzQgLS0+PGcgaWQ9Im5vZGU0IiBjbGFzcz0ibm9kZSI+PHRpdGxlPgpOb2RlXzQKPC90aXRsZT4KPGcgaWQ9ImFfbm9kZTQiPjxhIHhsaW5rOnRpdGxlPSIgIj4KPHBhdGggZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNMTkxLjU3MDgsLTkxQzE5MS41NzA4LC05MSAxMzguNTY1MiwtOTEgMTM4LjU2NTIsLTkxIDEzMi41NjUyLC05MSAxMjYuNTY1MiwtODUgMTI2LjU2NTIsLTc5IDEyNi41NjUyLC03OSAxMjYuNTY1MiwtNjcgMTI2LjU2NTIsLTY3IDEyNi41NjUyLC02MSAxMzIuNTY1MiwtNTUgMTM4LjU2NTIsLTU1IDEzOC41NjUyLC01NSAxOTEuNTcwOCwtNTUgMTkxLjU3MDgsLTU1IDE5Ny41NzA4LC01NSAyMDMuNTcwOCwtNjEgMjAzLjU3MDgsLTY3IDIwMy41NzA4LC02NyAyMDMuNTcwOCwtNzkgMjAzLjU3MDgsLTc5IDIwMy41NzA4LC04NSAxOTcuNTcwOCwtOTEgMTkxLjU3MDgsLTkxIiAvPjx0ZXh0IHRleHQtYW5jaG9yPSJzdGFydCIgeD0iMTMzLjU2NjYiIHk9Ii02OC44IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMwMDAwMDAiPk1pc3NpbmcsCjE8L3RleHQ+PC9hPiA8L2c+PC9nPjwhLS0gTm9kZV8xJiM0NTsmZ3Q7Tm9kZV80IC0tPjxnIGlkPSJlZGdlMyIgY2xhc3M9ImVkZ2UiPjx0aXRsZT4KTm9kZV8xLSZndDtOb2RlXzQKPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNNTIuOTY5NSwtMTUwLjk0MzFDNzQuODE0OSwtMTM1Ljc1MzggMTA2LjIzOTUsLTExMy45MDQgMTMwLjI2MTYsLTk3LjIwMTIiIC8+PHBvbHlnb24gZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDAwMDAwIiBwb2ludHM9IjEzMi41MzMyLC05OS44ODQ3IDEzOC43NDU1LC05MS4zMDIzIDEyOC41MzcsLTk0LjEzNzQgMTMyLjUzMzIsLTk5Ljg4NDciPjwvcG9seWdvbj48L2c+PCEtLSBOb2RlXzUgLS0+PGcgaWQ9Im5vZGU1IiBjbGFzcz0ibm9kZSI+PHRpdGxlPgpOb2RlXzUKPC90aXRsZT4KPGcgaWQ9ImFfbm9kZTUiPjxhIHhsaW5rOnRpdGxlPSIgIj4KPHBhdGggZmlsbD0iI2RlZWJmNyIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNNDA1LjAxMTIsLTU5NUM0MDUuMDExMiwtNTk1IDI5Mi43MzM0LC01OTUgMjkyLjczMzQsLTU5NSAyODYuNzMzNCwtNTk1IDI4MC43MzM0LC01ODkgMjgwLjczMzQsLTU4MyAyODAuNzMzNCwtNTgzIDI4MC43MzM0LC01NzEgMjgwLjczMzQsLTU3MSAyODAuNzMzNCwtNTY1IDI4Ni43MzM0LC01NTkgMjkyLjczMzQsLTU1OSAyOTIuNzMzNCwtNTU5IDQwNS4wMTEyLC01NTkgNDA1LjAxMTIsLTU1OSA0MTEuMDExMiwtNTU5IDQxNy4wMTEyLC01NjUgNDE3LjAxMTIsLTU3MSA0MTcuMDExMiwtNTcxIDQxNy4wMTEyLC01ODMgNDE3LjAxMTIsLTU4MyA0MTcuMDExMiwtNTg5IDQxMS4wMTEyLC01OTUgNDA1LjAxMTIsLTU5NSIgLz48dGV4dCB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjI4Ny44MDI5IiB5PSItNTcyLjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iIzAwMDAwMCI+VW5kZXIKNDAsIDM1ICgyOSUpPC90ZXh0PjwvYT4gPC9nPjwvZz48IS0tIE5vZGVfMiYjNDU7Jmd0O05vZGVfNSAtLT48ZyBpZD0iZWRnZTQiIGNsYXNzPSJlZGdlIj48dGl0bGU+Ck5vZGVfMi0mZ3Q7Tm9kZV81CjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTE4OC43MjA5LC00NTUuMDE1OUMyMjEuMzA0NiwtNDc5LjgzNDIgMjgwLjExMDIsLTUyNC42MjUzIDMxNi42NzgsLTU1Mi40NzgzIiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSIzMTQuOTQzMSwtNTU1LjU1NjQgMzI1LjAxOSwtNTU4LjgzMTUgMzE5LjE4NDYsLTU0OS45ODc4IDMxNC45NDMxLC01NTUuNTU2NCI+PC9wb2x5Z29uPjwvZz48IS0tIE5vZGVfNiAtLT48ZyBpZD0ibm9kZTYiIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfNgo8L3RpdGxlPgo8ZyBpZD0iYV9ub2RlNiI+PGEgeGxpbms6dGl0bGU9IiAiPgo8cGF0aCBmaWxsPSIjOWVjYWUxIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0zOTQuMjMxOSwtNDg4QzM5NC4yMzE5LC00ODggMzAzLjUxMjcsLTQ4OCAzMDMuNTEyNywtNDg4IDI5Ny41MTI3LC00ODggMjkxLjUxMjcsLTQ4MiAyOTEuNTEyNywtNDc2IDI5MS41MTI3LC00NzYgMjkxLjUxMjcsLTQ2NCAyOTEuNTEyNywtNDY0IDI5MS41MTI3LC00NTggMjk3LjUxMjcsLTQ1MiAzMDMuNTEyNywtNDUyIDMwMy41MTI3LC00NTIgMzk0LjIzMTksLTQ1MiAzOTQuMjMxOSwtNDUyIDQwMC4yMzE5LC00NTIgNDA2LjIzMTksLTQ1OCA0MDYuMjMxOSwtNDY0IDQwNi4yMzE5LC00NjQgNDA2LjIzMTksLTQ3NiA0MDYuMjMxOSwtNDc2IDQwNi4yMzE5LC00ODIgNDAwLjIzMTksLTQ4OCAzOTQuMjMxOSwtNDg4IiAvPjx0ZXh0IHRleHQtYW5jaG9yPSJzdGFydCIgeD0iMjk4LjY5MjgiIHk9Ii00NjUuOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjMDAwMDAwIj40MC01OSwKNDYgKDM4JSk8L3RleHQ+PC9hPiA8L2c+PC9nPjwhLS0gTm9kZV8yJiM0NTsmZ3Q7Tm9kZV82IC0tPjxnIGlkPSJlZGdlNSIgY2xhc3M9ImVkZ2UiPjx0aXRsZT4KTm9kZV8yLSZndDtOb2RlXzYKPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNMjMwLjkwNjQsLTQ0OC44MjA1QzI0Ny4yODQ5LC00NTEuNzYxMSAyNjQuODY3MywtNDU0LjkxNzggMjgxLjMyNjQsLTQ1Ny44NzI5IiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSIyODAuOTQ3NSwtNDYxLjM2MDcgMjkxLjQwODYsLTQ1OS42ODMgMjgyLjE4NDUsLTQ1NC40NzA5IDI4MC45NDc1LC00NjEuMzYwNyI+PC9wb2x5Z29uPjwvZz48IS0tIE5vZGVfNyAtLT48ZyBpZD0ibm9kZTciIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfNwo8L3RpdGxlPgo8ZyBpZD0iYV9ub2RlNyI+PGEgeGxpbms6dGl0bGU9IiAiPgo8cGF0aCBmaWxsPSIjMzE4MmJkIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik00MDkuODQ1NywtNDIzQzQwOS44NDU3LC00MjMgMjg3Ljg5ODksLTQyMyAyODcuODk4OSwtNDIzIDI4MS44OTg5LC00MjMgMjc1Ljg5ODksLTQxNyAyNzUuODk4OSwtNDExIDI3NS44OTg5LC00MTEgMjc1Ljg5ODksLTM5OSAyNzUuODk4OSwtMzk5IDI3NS44OTg5LC0zOTMgMjgxLjg5ODksLTM4NyAyODcuODk4OSwtMzg3IDI4Ny44OTg5LC0zODcgNDA5Ljg0NTcsLTM4NyA0MDkuODQ1NywtMzg3IDQxNS44NDU3LC0zODcgNDIxLjg0NTcsLTM5MyA0MjEuODQ1NywtMzk5IDQyMS44NDU3LC0zOTkgNDIxLjg0NTcsLTQxMSA0MjEuODQ1NywtNDExIDQyMS44NDU3LC00MTcgNDE1Ljg0NTcsLTQyMyA0MDkuODQ1NywtNDIzIiAvPjx0ZXh0IHRleHQtYW5jaG9yPSJzdGFydCIgeD0iMjgzLjEzNiIgeT0iLTQwMC44IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiNmZmZmZmYiPjYwCm9yIG9sZGVyLCAzOSAoMzIlKTwvdGV4dD48L2E+IDwvZz48L2c+PCEtLSBOb2RlXzImIzQ1OyZndDtOb2RlXzcgLS0+PGcgaWQ9ImVkZ2U2IiBjbGFzcz0iZWRnZSI+PHRpdGxlPgpOb2RlXzItJmd0O05vZGVfNwo8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0yMzAuOTA2NCwtNDI1LjUzNzdDMjQyLjMzNCwtNDIzLjU0ODEgMjU0LjM0NzcsLTQyMS40NTY2IDI2Ni4xNTcsLTQxOS40MDA2IiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSIyNjYuNzYsLTQyMi44NDgzIDI3Ni4wMTE0LC00MTcuNjg0OSAyNjUuNTU5MywtNDE1Ljk1MjEgMjY2Ljc2LC00MjIuODQ4MyI+PC9wb2x5Z29uPjwvZz48IS0tIE5vZGVfMTUgLS0+PGcgaWQ9Im5vZGUxNSIgY2xhc3M9Im5vZGUiPjx0aXRsZT4KTm9kZV8xNQo8L3RpdGxlPgo8ZyBpZD0iYV9ub2RlMTUiPjxhIHhsaW5rOnRpdGxlPSIgIj4KPHBhdGggZmlsbD0iI2RlZWJmNyIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNNDA1LjAxMTIsLTI5NEM0MDUuMDExMiwtMjk0IDI5Mi43MzM0LC0yOTQgMjkyLjczMzQsLTI5NCAyODYuNzMzNCwtMjk0IDI4MC43MzM0LC0yODggMjgwLjczMzQsLTI4MiAyODAuNzMzNCwtMjgyIDI4MC43MzM0LC0yNzAgMjgwLjczMzQsLTI3MCAyODAuNzMzNCwtMjY0IDI4Ni43MzM0LC0yNTggMjkyLjczMzQsLTI1OCAyOTIuNzMzNCwtMjU4IDQwNS4wMTEyLC0yNTggNDA1LjAxMTIsLTI1OCA0MTEuMDExMiwtMjU4IDQxNy4wMTEyLC0yNjQgNDE3LjAxMTIsLTI3MCA0MTcuMDExMiwtMjcwIDQxNy4wMTEyLC0yODIgNDE3LjAxMTIsLTI4MiA0MTcuMDExMiwtMjg4IDQxMS4wMTEyLC0yOTQgNDA1LjAxMTIsLTI5NCIgLz48dGV4dCB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjI4Ny44MDI5IiB5PSItMjcxLjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iIzAwMDAwMCI+VW5kZXIKNDAsIDM4ICgzMCUpPC90ZXh0PjwvYT4gPC9nPjwvZz48IS0tIE5vZGVfMyYjNDU7Jmd0O05vZGVfMTUgLS0+PGcgaWQ9ImVkZ2UxNCIgY2xhc3M9ImVkZ2UiPjx0aXRsZT4KTm9kZV8zLSZndDtOb2RlXzE1CjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTE5Ni4yNDc5LC0xODcuMTUxMUMyMjcuMzY4NiwtMjA1LjI2NzggMjc1LjMwNDIsLTIzMy4xNzMgMzA5LjEzNjcsLTI1Mi44NjgzIiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSIzMDcuNDQzNiwtMjU1LjkzMjUgMzE3Ljg0NjcsLTI1Ny45Mzg3IDMxMC45NjUzLC0yNDkuODgyOSAzMDcuNDQzNiwtMjU1LjkzMjUiPjwvcG9seWdvbj48L2c+PCEtLSBOb2RlXzE2IC0tPjxnIGlkPSJub2RlMTYiIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfMTYKPC90aXRsZT4KPGcgaWQ9ImFfbm9kZTE2Ij48YSB4bGluazp0aXRsZT0iICI+CjxwYXRoIGZpbGw9IiM5ZWNhZTEiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTM5NC4yMzE5LC0yMDhDMzk0LjIzMTksLTIwOCAzMDMuNTEyNywtMjA4IDMwMy41MTI3LC0yMDggMjk3LjUxMjcsLTIwOCAyOTEuNTEyNywtMjAyIDI5MS41MTI3LC0xOTYgMjkxLjUxMjcsLTE5NiAyOTEuNTEyNywtMTg0IDI5MS41MTI3LC0xODQgMjkxLjUxMjcsLTE3OCAyOTcuNTEyNywtMTcyIDMwMy41MTI3LC0xNzIgMzAzLjUxMjcsLTE3MiAzOTQuMjMxOSwtMTcyIDM5NC4yMzE5LC0xNzIgNDAwLjIzMTksLTE3MiA0MDYuMjMxOSwtMTc4IDQwNi4yMzE5LC0xODQgNDA2LjIzMTksLTE4NCA0MDYuMjMxOSwtMTk2IDQwNi4yMzE5LC0xOTYgNDA2LjIzMTksLTIwMiA0MDAuMjMxOSwtMjA4IDM5NC4yMzE5LC0yMDgiIC8+PHRleHQgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIyOTguNjkyOCIgeT0iLTE4NS44IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMwMDAwMDAiPjQwLTU5LAo1OCAoNDUlKTwvdGV4dD48L2E+IDwvZz48L2c+PCEtLSBOb2RlXzMmIzQ1OyZndDtOb2RlXzE2IC0tPjxnIGlkPSJlZGdlMTUiIGNsYXNzPSJlZGdlIj48dGl0bGU+Ck5vZGVfMy0mZ3Q7Tm9kZV8xNgo8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0yNDAuMzU4NiwtMTc3LjYwMjFDMjUzLjk0NzEsLTE3OS4xNTQ2IDI2OC4wMzY3LC0xODAuNzY0NCAyODEuMzg1NCwtMTgyLjI4OTUiIC8+PHBvbHlnb24gZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDAwMDAwIiBwb2ludHM9IjI4MS4wOTU2LC0xODUuNzc5MSAyOTEuNDI4MywtMTgzLjQzNjkgMjgxLjg5MDIsLTE3OC44MjQzIDI4MS4wOTU2LC0xODUuNzc5MSI+PC9wb2x5Z29uPjwvZz48IS0tIE5vZGVfMTcgLS0+PGcgaWQ9Im5vZGUxNyIgY2xhc3M9Im5vZGUiPjx0aXRsZT4KTm9kZV8xNwo8L3RpdGxlPgo8ZyBpZD0iYV9ub2RlMTciPjxhIHhsaW5rOnRpdGxlPSIgIj4KPHBhdGggZmlsbD0iIzMxODJiZCIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNNDA5Ljg0NTcsLTE2NUM0MDkuODQ1NywtMTY1IDI4Ny44OTg5LC0xNjUgMjg3Ljg5ODksLTE2NSAyODEuODk4OSwtMTY1IDI3NS44OTg5LC0xNTkgMjc1Ljg5ODksLTE1MyAyNzUuODk4OSwtMTUzIDI3NS44OTg5LC0xNDEgMjc1Ljg5ODksLTE0MSAyNzUuODk4OSwtMTM1IDI4MS44OTg5LC0xMjkgMjg3Ljg5ODksLTEyOSAyODcuODk4OSwtMTI5IDQwOS44NDU3LC0xMjkgNDA5Ljg0NTcsLTEyOSA0MTUuODQ1NywtMTI5IDQyMS44NDU3LC0xMzUgNDIxLjg0NTcsLTE0MSA0MjEuODQ1NywtMTQxIDQyMS44NDU3LC0xNTMgNDIxLjg0NTcsLTE1MyA0MjEuODQ1NywtMTU5IDQxNS44NDU3LC0xNjUgNDA5Ljg0NTcsLTE2NSIgLz48dGV4dCB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjI4My4xMzYiIHk9Ii0xNDIuOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjZmZmZmZmIj42MApvciBvbGRlciwgMzIgKDI1JSk8L3RleHQ+PC9hPiA8L2c+PC9nPjwhLS0gTm9kZV8zJiM0NTsmZ3Q7Tm9kZV8xNyAtLT48ZyBpZD0iZWRnZTE2IiBjbGFzcz0iZWRnZSI+PHRpdGxlPgpOb2RlXzMtJmd0O05vZGVfMTcKPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNMjQwLjM1ODYsLTE1OS45ODgzQzI0OC44MzgyLC0xNTguOTczMyAyNTcuNTEzLC0xNTcuOTM1IDI2Ni4wODExLC0xNTYuOTA5NSIgLz48cG9seWdvbiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiMwMDAwMDAiIHBvaW50cz0iMjY2LjU1OTEsLTE2MC4zNzczIDI3Ni4wNzIzLC0xNTUuNzEzNiAyNjUuNzI3MiwtMTUzLjQyNyAyNjYuNTU5MSwtMTYwLjM3NzMiPjwvcG9seWdvbj48L2c+PCEtLSBOb2RlXzE4IC0tPjxnIGlkPSJub2RlMTgiIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfMTgKPC90aXRsZT4KPGcgaWQ9ImFfbm9kZTE4Ij48YSB4bGluazp0aXRsZT0iICI+CjxwYXRoIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTM3NS4zNzUxLC0xMDFDMzc1LjM3NTEsLTEwMSAzMjIuMzY5NSwtMTAxIDMyMi4zNjk1LC0xMDEgMzE2LjM2OTUsLTEwMSAzMTAuMzY5NSwtOTUgMzEwLjM2OTUsLTg5IDMxMC4zNjk1LC04OSAzMTAuMzY5NSwtNzcgMzEwLjM2OTUsLTc3IDMxMC4zNjk1LC03MSAzMTYuMzY5NSwtNjUgMzIyLjM2OTUsLTY1IDMyMi4zNjk1LC02NSAzNzUuMzc1MSwtNjUgMzc1LjM3NTEsLTY1IDM4MS4zNzUxLC02NSAzODcuMzc1MSwtNzEgMzg3LjM3NTEsLTc3IDM4Ny4zNzUxLC03NyAzODcuMzc1MSwtODkgMzg3LjM3NTEsLTg5IDM4Ny4zNzUxLC05NSAzODEuMzc1MSwtMTAxIDM3NS4zNzUxLC0xMDEiIC8+PHRleHQgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSIzMTcuMzcwOSIgeT0iLTc4LjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iIzAwMDAwMCI+TWlzc2luZywKMTwvdGV4dD48L2E+IDwvZz48L2c+PCEtLSBOb2RlXzMmIzQ1OyZndDtOb2RlXzE4IC0tPjxnIGlkPSJlZGdlMTciIGNsYXNzPSJlZGdlIj48dGl0bGU+Ck5vZGVfMy0mZ3Q7Tm9kZV8xOAo8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0yMDMuNTk5NCwtMTUwLjk3MTZDMjMyLjAyODQsLTEzNy42NyAyNzAuODg0NiwtMTE5LjQ4OTYgMzAxLjI1ODUsLTEwNS4yNzgiIC8+PHBvbHlnb24gZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDAwMDAwIiBwb2ludHM9IjMwMi44MTczLC0xMDguNDEyOCAzMTAuMzkxNiwtMTAxLjAwNDcgMjk5Ljg1MDcsLTEwMi4wNzI1IDMwMi44MTczLC0xMDguNDEyOCI+PC9wb2x5Z29uPjwvZz48IS0tIE5vZGVfMjYgLS0+PGcgaWQ9Im5vZGUyNiIgY2xhc3M9Im5vZGUiPjx0aXRsZT4KTm9kZV8yNgo8L3RpdGxlPgo8ZyBpZD0iYV9ub2RlMjYiPjxhIHhsaW5rOnRpdGxlPSIgIj4KPHBhdGggZmlsbD0iIzMxODJiZCIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNNDA5Ljg0NTcsLTQ3QzQwOS44NDU3LC00NyAyODcuODk4OSwtNDcgMjg3Ljg5ODksLTQ3IDI4MS44OTg5LC00NyAyNzUuODk4OSwtNDEgMjc1Ljg5ODksLTM1IDI3NS44OTg5LC0zNSAyNzUuODk4OSwtMjMgMjc1Ljg5ODksLTIzIDI3NS44OTg5LC0xNyAyODEuODk4OSwtMTEgMjg3Ljg5ODksLTExIDI4Ny44OTg5LC0xMSA0MDkuODQ1NywtMTEgNDA5Ljg0NTcsLTExIDQxNS44NDU3LC0xMSA0MjEuODQ1NywtMTcgNDIxLjg0NTcsLTIzIDQyMS44NDU3LC0yMyA0MjEuODQ1NywtMzUgNDIxLjg0NTcsLTM1IDQyMS44NDU3LC00MSA0MTUuODQ1NywtNDcgNDA5Ljg0NTcsLTQ3IiAvPjx0ZXh0IHRleHQtYW5jaG9yPSJzdGFydCIgeD0iMjgzLjEzNiIgeT0iLTI0LjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iI2ZmZmZmZiI+NjAKb3Igb2xkZXIsIDEgKDEwMCUpPC90ZXh0PjwvYT4gPC9nPjwvZz48IS0tIE5vZGVfNCYjNDU7Jmd0O05vZGVfMjYgLS0+PGcgaWQ9ImVkZ2UyNSIgY2xhc3M9ImVkZ2UiPjx0aXRsZT4KTm9kZV80LSZndDtOb2RlXzI2CjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTIwMy41OTk0LC02My43NzYyQzIyMS43NjU2LC01OS40Mjc0IDI0NC4xODk0LC01NC4wNTk1IDI2NS45MzcxLC00OC44NTM1IiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSIyNjYuOTUzNSwtNTIuMjA5MSAyNzUuODYzOSwtNDYuNDc3MSAyNjUuMzIzOCwtNDUuNDAxNCAyNjYuOTUzNSwtNTIuMjA5MSI+PC9wb2x5Z29uPjwvZz48IS0tIE5vZGVfOCAtLT48ZyBpZD0ibm9kZTgiIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfOAo8L3RpdGxlPgo8ZyBpZD0iYV9ub2RlOCI+PGEgeGxpbms6dGl0bGU9IiAiPgo8cGF0aCBmaWxsPSIjZTVmNWUwIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik01NzAuOTYyMiwtNjM4QzU3MC45NjIyLC02MzggNDY5LjQ5MDYsLTYzOCA0NjkuNDkwNiwtNjM4IDQ2My40OTA2LC02MzggNDU3LjQ5MDYsLTYzMiA0NTcuNDkwNiwtNjI2IDQ1Ny40OTA2LC02MjYgNDU3LjQ5MDYsLTYxNCA0NTcuNDkwNiwtNjE0IDQ1Ny40OTA2LC02MDggNDYzLjQ5MDYsLTYwMiA0NjkuNDkwNiwtNjAyIDQ2OS40OTA2LC02MDIgNTcwLjk2MjIsLTYwMiA1NzAuOTYyMiwtNjAyIDU3Ni45NjIyLC02MDIgNTgyLjk2MjIsLTYwOCA1ODIuOTYyMiwtNjE0IDU4Mi45NjIyLC02MTQgNTgyLjk2MjIsLTYyNiA1ODIuOTYyMiwtNjI2IDU4Mi45NjIyLC02MzIgNTc2Ljk2MjIsLTYzOCA1NzAuOTYyMiwtNjM4IiAvPjx0ZXh0IHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNDY0LjYwODYiIHk9Ii02MTUuOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjMDAwMDAwIj5GZW1hbGUsCjE0ICg0MCUpPC90ZXh0PjwvYT4gPC9nPjwvZz48IS0tIE5vZGVfNSYjNDU7Jmd0O05vZGVfOCAtLT48ZyBpZD0iZWRnZTciIGNsYXNzPSJlZGdlIj48dGl0bGU+Ck5vZGVfNS0mZ3Q7Tm9kZV84CjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTQxNy4wODgzLC01OTQuMTE4M0M0MjcuMDk4LC01OTYuNjMwMSA0MzcuNDM5OCwtNTk5LjIyNTMgNDQ3LjUzNTIsLTYwMS43NTg3IiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSI0NDYuOTc2LC02MDUuMjI2OCA0NTcuNTI3MiwtNjA0LjI2NjEgNDQ4LjY3OTksLTU5OC40MzczIDQ0Ni45NzYsLTYwNS4yMjY4Ij48L3BvbHlnb24+PC9nPjwhLS0gTm9kZV85IC0tPjxnIGlkPSJub2RlOSIgY2xhc3M9Im5vZGUiPjx0aXRsZT4KTm9kZV85CjwvdGl0bGU+CjxnIGlkPSJhX25vZGU5Ij48YSB4bGluazp0aXRsZT0iICI+CjxwYXRoIGZpbGw9IiMzMWEzNTQiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTU2Mi42MjY4LC01OTVDNTYyLjYyNjgsLTU5NSA0NzcuODI2LC01OTUgNDc3LjgyNiwtNTk1IDQ3MS44MjYsLTU5NSA0NjUuODI2LC01ODkgNDY1LjgyNiwtNTgzIDQ2NS44MjYsLTU4MyA0NjUuODI2LC01NzEgNDY1LjgyNiwtNTcxIDQ2NS44MjYsLTU2NSA0NzEuODI2LC01NTkgNDc3LjgyNiwtNTU5IDQ3Ny44MjYsLTU1OSA1NjIuNjI2OCwtNTU5IDU2Mi42MjY4LC01NTkgNTY4LjYyNjgsLTU1OSA1NzQuNjI2OCwtNTY1IDU3NC42MjY4LC01NzEgNTc0LjYyNjgsLTU3MSA1NzQuNjI2OCwtNTgzIDU3NC42MjY4LC01ODMgNTc0LjYyNjgsLTU4OSA1NjguNjI2OCwtNTk1IDU2Mi42MjY4LC01OTUiIC8+PHRleHQgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI0NzIuNzc2MiIgeT0iLTU3Mi44IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiNmZmZmZmYiPk1hbGUsCjIxICg2MCUpPC90ZXh0PjwvYT4gPC9nPjwvZz48IS0tIE5vZGVfNSYjNDU7Jmd0O05vZGVfOSAtLT48ZyBpZD0iZWRnZTgiIGNsYXNzPSJlZGdlIj48dGl0bGU+Ck5vZGVfNS0mZ3Q7Tm9kZV85CjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTQxNy4wODgzLC01NzdDNDI5LjcwMjUsLTU3NyA0NDIuODQ0MSwtNTc3IDQ1NS4zNTU1LC01NzciIC8+PHBvbHlnb24gZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDAwMDAwIiBwb2ludHM9IjQ1NS42OTE2LC01ODAuNTAwMSA0NjUuNjkxNSwtNTc3IDQ1NS42OTE1LC01NzMuNTAwMSA0NTUuNjkxNiwtNTgwLjUwMDEiPjwvcG9seWdvbj48L2c+PCEtLSBOb2RlXzEwIC0tPjxnIGlkPSJub2RlMTAiIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfMTAKPC90aXRsZT4KPGcgaWQ9ImFfbm9kZTEwIj48YSB4bGluazp0aXRsZT0iICI+CjxwYXRoIGZpbGw9IiNlNWY1ZTAiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTU3MC45NjIyLC01NTJDNTcwLjk2MjIsLTU1MiA0NjkuNDkwNiwtNTUyIDQ2OS40OTA2LC01NTIgNDYzLjQ5MDYsLTU1MiA0NTcuNDkwNiwtNTQ2IDQ1Ny40OTA2LC01NDAgNDU3LjQ5MDYsLTU0MCA0NTcuNDkwNiwtNTI4IDQ1Ny40OTA2LC01MjggNDU3LjQ5MDYsLTUyMiA0NjMuNDkwNiwtNTE2IDQ2OS40OTA2LC01MTYgNDY5LjQ5MDYsLTUxNiA1NzAuOTYyMiwtNTE2IDU3MC45NjIyLC01MTYgNTc2Ljk2MjIsLTUxNiA1ODIuOTYyMiwtNTIyIDU4Mi45NjIyLC01MjggNTgyLjk2MjIsLTUyOCA1ODIuOTYyMiwtNTQwIDU4Mi45NjIyLC01NDAgNTgyLjk2MjIsLTU0NiA1NzYuOTYyMiwtNTUyIDU3MC45NjIyLC01NTIiIC8+PHRleHQgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI0NjQuNjA4NiIgeT0iLTUyOS44IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMwMDAwMDAiPkZlbWFsZSwKMjIgKDQ5JSk8L3RleHQ+PC9hPiA8L2c+PC9nPjwhLS0gTm9kZV82JiM0NTsmZ3Q7Tm9kZV8xMCAtLT48ZyBpZD0iZWRnZTkiIGNsYXNzPSJlZGdlIj48dGl0bGU+Ck5vZGVfNi0mZ3Q7Tm9kZV8xMAo8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0zOTQuNzg0MywtNDg4LjA5MzJDNDE0LjEyNzEsLTQ5NS42MjI0IDQzNi45MTIxLC01MDQuMzY5MiA0NTcuNjA4NiwtNTEyIDQ1OC4wNTQ2LC01MTIuMTY0NCA0NTguNTAyNCwtNTEyLjMyOTMgNDU4Ljk1MiwtNTEyLjQ5NDUiIC8+PHBvbHlnb24gZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDAwMDAwIiBwb2ludHM9IjQ1Ny45ODkzLC01MTUuODY4NiA0NjguNTgzNCwtNTE1Ljk5NjggNDYwLjM4MTYsLTUwOS4yOSA0NTcuOTg5MywtNTE1Ljg2ODYiPjwvcG9seWdvbj48L2c+PCEtLSBOb2RlXzExIC0tPjxnIGlkPSJub2RlMTEiIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfMTEKPC90aXRsZT4KPGcgaWQ9ImFfbm9kZTExIj48YSB4bGluazp0aXRsZT0iICI+CjxwYXRoIGZpbGw9IiMzMWEzNTQiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTU2Mi42MjY4LC01MDlDNTYyLjYyNjgsLTUwOSA0NzcuODI2LC01MDkgNDc3LjgyNiwtNTA5IDQ3MS44MjYsLTUwOSA0NjUuODI2LC01MDMgNDY1LjgyNiwtNDk3IDQ2NS44MjYsLTQ5NyA0NjUuODI2LC00ODUgNDY1LjgyNiwtNDg1IDQ2NS44MjYsLTQ3OSA0NzEuODI2LC00NzMgNDc3LjgyNiwtNDczIDQ3Ny44MjYsLTQ3MyA1NjIuNjI2OCwtNDczIDU2Mi42MjY4LC00NzMgNTY4LjYyNjgsLTQ3MyA1NzQuNjI2OCwtNDc5IDU3NC42MjY4LC00ODUgNTc0LjYyNjgsLTQ4NSA1NzQuNjI2OCwtNDk3IDU3NC42MjY4LC00OTcgNTc0LjYyNjgsLTUwMyA1NjguNjI2OCwtNTA5IDU2Mi42MjY4LC01MDkiIC8+PHRleHQgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI0NzIuNzc2MiIgeT0iLTQ4Ni44IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiNmZmZmZmYiPk1hbGUsCjIzICg1MSUpPC90ZXh0PjwvYT4gPC9nPjwvZz48IS0tIE5vZGVfNiYjNDU7Jmd0O05vZGVfMTEgLS0+PGcgaWQ9ImVkZ2UxMCIgY2xhc3M9ImVkZ2UiPjx0aXRsZT4KTm9kZV82LSZndDtOb2RlXzExCjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTQwNi40MDc0LC00NzcuMDUxMUM0MjIuMjY5MSwtNDc4Ljk5NSA0MzkuNTc4NCwtNDgxLjExNjMgNDU1LjgwMjQsLTQ4My4xMDQ2IiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSI0NTUuMzg5NywtNDg2LjU4MDIgNDY1Ljc0MTIsLTQ4NC4zMjI3IDQ1Ni4yNDEzLC00NzkuNjMyMSA0NTUuMzg5NywtNDg2LjU4MDIiPjwvcG9seWdvbj48L2c+PCEtLSBOb2RlXzEyIC0tPjxnIGlkPSJub2RlMTIiIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfMTIKPC90aXRsZT4KPGcgaWQ9ImFfbm9kZTEyIj48YSB4bGluazp0aXRsZT0iICI+CjxwYXRoIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTU0Ni43MjkyLC00NjZDNTQ2LjcyOTIsLTQ2NiA0OTMuNzIzNiwtNDY2IDQ5My43MjM2LC00NjYgNDg3LjcyMzYsLTQ2NiA0ODEuNzIzNiwtNDYwIDQ4MS43MjM2LC00NTQgNDgxLjcyMzYsLTQ1NCA0ODEuNzIzNiwtNDQyIDQ4MS43MjM2LC00NDIgNDgxLjcyMzYsLTQzNiA0ODcuNzIzNiwtNDMwIDQ5My43MjM2LC00MzAgNDkzLjcyMzYsLTQzMCA1NDYuNzI5MiwtNDMwIDU0Ni43MjkyLC00MzAgNTUyLjcyOTIsLTQzMCA1NTguNzI5MiwtNDM2IDU1OC43MjkyLC00NDIgNTU4LjcyOTIsLTQ0MiA1NTguNzI5MiwtNDU0IDU1OC43MjkyLC00NTQgNTU4LjcyOTIsLTQ2MCA1NTIuNzI5MiwtNDY2IDU0Ni43MjkyLC00NjYiIC8+PHRleHQgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI0ODguNzI1IiB5PSItNDQzLjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iIzAwMDAwMCI+TWlzc2luZywKMTwvdGV4dD48L2E+IDwvZz48L2c+PCEtLSBOb2RlXzYmIzQ1OyZndDtOb2RlXzEyIC0tPjxnIGlkPSJlZGdlMTEiIGNsYXNzPSJlZGdlIj48dGl0bGU+Ck5vZGVfNi0mZ3Q7Tm9kZV8xMgo8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik00MDYuNDA3NCwtNDYyLjYxMzFDNDI3LjYxNjksLTQ1OS44OSA0NTEuNDE0OCwtNDU2LjgzNDcgNDcxLjc0NTMsLTQ1NC4yMjQ0IiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSI0NzIuMjUwOCwtNDU3LjY4ODQgNDgxLjcyMzcsLTQ1Mi45NDMzIDQ3MS4zNTkzLC00NTAuNzQ1NCA0NzIuMjUwOCwtNDU3LjY4ODQiPjwvcG9seWdvbj48L2c+PCEtLSBOb2RlXzEzIC0tPjxnIGlkPSJub2RlMTMiIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfMTMKPC90aXRsZT4KPGcgaWQ9ImFfbm9kZTEzIj48YSB4bGluazp0aXRsZT0iICI+CjxwYXRoIGZpbGw9IiNlNWY1ZTAiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTU3MC45NjIyLC00MjNDNTcwLjk2MjIsLTQyMyA0NjkuNDkwNiwtNDIzIDQ2OS40OTA2LC00MjMgNDYzLjQ5MDYsLTQyMyA0NTcuNDkwNiwtNDE3IDQ1Ny40OTA2LC00MTEgNDU3LjQ5MDYsLTQxMSA0NTcuNDkwNiwtMzk5IDQ1Ny40OTA2LC0zOTkgNDU3LjQ5MDYsLTM5MyA0NjMuNDkwNiwtMzg3IDQ2OS40OTA2LC0zODcgNDY5LjQ5MDYsLTM4NyA1NzAuOTYyMiwtMzg3IDU3MC45NjIyLC0zODcgNTc2Ljk2MjIsLTM4NyA1ODIuOTYyMiwtMzkzIDU4Mi45NjIyLC0zOTkgNTgyLjk2MjIsLTM5OSA1ODIuOTYyMiwtNDExIDU4Mi45NjIyLC00MTEgNTgyLjk2MjIsLTQxNyA1NzYuOTYyMiwtNDIzIDU3MC45NjIyLC00MjMiIC8+PHRleHQgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI0NjQuNjA4NiIgeT0iLTQwMC44IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMwMDAwMDAiPkZlbWFsZSwKMjIgKDU2JSk8L3RleHQ+PC9hPiA8L2c+PC9nPjwhLS0gTm9kZV83JiM0NTsmZ3Q7Tm9kZV8xMyAtLT48ZyBpZD0iZWRnZTEyIiBjbGFzcz0iZWRnZSI+PHRpdGxlPgpOb2RlXzctJmd0O05vZGVfMTMKPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNNDIyLjAzODksLTQwNUM0MzAuNDQ2LC00MDUgNDM5LjAxNzMsLTQwNSA0NDcuNDE5NiwtNDA1IiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSI0NDcuNTYyMywtNDA4LjUwMDEgNDU3LjU2MjMsLTQwNSA0NDcuNTYyMywtNDAxLjUwMDEgNDQ3LjU2MjMsLTQwOC41MDAxIj48L3BvbHlnb24+PC9nPjwhLS0gTm9kZV8xNCAtLT48ZyBpZD0ibm9kZTE0IiBjbGFzcz0ibm9kZSI+PHRpdGxlPgpOb2RlXzE0CjwvdGl0bGU+CjxnIGlkPSJhX25vZGUxNCI+PGEgeGxpbms6dGl0bGU9IiAiPgo8cGF0aCBmaWxsPSIjMzFhMzU0IiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik01NjIuNjI2OCwtMzgwQzU2Mi42MjY4LC0zODAgNDc3LjgyNiwtMzgwIDQ3Ny44MjYsLTM4MCA0NzEuODI2LC0zODAgNDY1LjgyNiwtMzc0IDQ2NS44MjYsLTM2OCA0NjUuODI2LC0zNjggNDY1LjgyNiwtMzU2IDQ2NS44MjYsLTM1NiA0NjUuODI2LC0zNTAgNDcxLjgyNiwtMzQ0IDQ3Ny44MjYsLTM0NCA0NzcuODI2LC0zNDQgNTYyLjYyNjgsLTM0NCA1NjIuNjI2OCwtMzQ0IDU2OC42MjY4LC0zNDQgNTc0LjYyNjgsLTM1MCA1NzQuNjI2OCwtMzU2IDU3NC42MjY4LC0zNTYgNTc0LjYyNjgsLTM2OCA1NzQuNjI2OCwtMzY4IDU3NC42MjY4LC0zNzQgNTY4LjYyNjgsLTM4MCA1NjIuNjI2OCwtMzgwIiAvPjx0ZXh0IHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNDcyLjc3NjIiIHk9Ii0zNTcuOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjZmZmZmZmIj5NYWxlLAoxNyAoNDQlKTwvdGV4dD48L2E+IDwvZz48L2c+PCEtLSBOb2RlXzcmIzQ1OyZndDtOb2RlXzE0IC0tPjxnIGlkPSJlZGdlMTMiIGNsYXNzPSJlZGdlIj48dGl0bGU+Ck5vZGVfNy0mZ3Q7Tm9kZV8xNAo8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik00MjEuMDQ1MiwtMzg2Ljg4ODhDNDMyLjU3NjIsLTM4My45OTUxIDQ0NC40NDE5LC0zODEuMDE3NSA0NTUuNzc4NSwtMzc4LjE3MjciIC8+PHBvbHlnb24gZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDAwMDAwIiBwb2ludHM9IjQ1Ni43MzU1LC0zODEuNTQxMSA0NjUuNTgyOSwtMzc1LjcxMjQgNDU1LjAzMTcsLTM3NC43NTE3IDQ1Ni43MzU1LC0zODEuNTQxMSI+PC9wb2x5Z29uPjwvZz48IS0tIE5vZGVfMTkgLS0+PGcgaWQ9Im5vZGUxOSIgY2xhc3M9Im5vZGUiPjx0aXRsZT4KTm9kZV8xOQo8L3RpdGxlPgo8ZyBpZD0iYV9ub2RlMTkiPjxhIHhsaW5rOnRpdGxlPSIgIj4KPHBhdGggZmlsbD0iI2U1ZjVlMCIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNNTcwLjk2MjIsLTMzN0M1NzAuOTYyMiwtMzM3IDQ2OS40OTA2LC0zMzcgNDY5LjQ5MDYsLTMzNyA0NjMuNDkwNiwtMzM3IDQ1Ny40OTA2LC0zMzEgNDU3LjQ5MDYsLTMyNSA0NTcuNDkwNiwtMzI1IDQ1Ny40OTA2LC0zMTMgNDU3LjQ5MDYsLTMxMyA0NTcuNDkwNiwtMzA3IDQ2My40OTA2LC0zMDEgNDY5LjQ5MDYsLTMwMSA0NjkuNDkwNiwtMzAxIDU3MC45NjIyLC0zMDEgNTcwLjk2MjIsLTMwMSA1NzYuOTYyMiwtMzAxIDU4Mi45NjIyLC0zMDcgNTgyLjk2MjIsLTMxMyA1ODIuOTYyMiwtMzEzIDU4Mi45NjIyLC0zMjUgNTgyLjk2MjIsLTMyNSA1ODIuOTYyMiwtMzMxIDU3Ni45NjIyLC0zMzcgNTcwLjk2MjIsLTMzNyIgLz48dGV4dCB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjQ2NC42MDg2IiB5PSItMzE0LjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iIzAwMDAwMCI+RmVtYWxlLAoxNiAoNDIlKTwvdGV4dD48L2E+IDwvZz48L2c+PCEtLSBOb2RlXzE1JiM0NTsmZ3Q7Tm9kZV8xOSAtLT48ZyBpZD0iZWRnZTE4IiBjbGFzcz0iZWRnZSI+PHRpdGxlPgpOb2RlXzE1LSZndDtOb2RlXzE5CjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTQxNy4wODgzLC0yOTMuMTE4M0M0MjcuMDk4LC0yOTUuNjMwMSA0MzcuNDM5OCwtMjk4LjIyNTMgNDQ3LjUzNTIsLTMwMC43NTg3IiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSI0NDYuOTc2LC0zMDQuMjI2OCA0NTcuNTI3MiwtMzAzLjI2NjEgNDQ4LjY3OTksLTI5Ny40MzczIDQ0Ni45NzYsLTMwNC4yMjY4Ij48L3BvbHlnb24+PC9nPjwhLS0gTm9kZV8yMCAtLT48ZyBpZD0ibm9kZTIwIiBjbGFzcz0ibm9kZSI+PHRpdGxlPgpOb2RlXzIwCjwvdGl0bGU+CjxnIGlkPSJhX25vZGUyMCI+PGEgeGxpbms6dGl0bGU9IiAiPgo8cGF0aCBmaWxsPSIjMzFhMzU0IiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik01NjIuNjI2OCwtMjk0QzU2Mi42MjY4LC0yOTQgNDc3LjgyNiwtMjk0IDQ3Ny44MjYsLTI5NCA0NzEuODI2LC0yOTQgNDY1LjgyNiwtMjg4IDQ2NS44MjYsLTI4MiA0NjUuODI2LC0yODIgNDY1LjgyNiwtMjcwIDQ2NS44MjYsLTI3MCA0NjUuODI2LC0yNjQgNDcxLjgyNiwtMjU4IDQ3Ny44MjYsLTI1OCA0NzcuODI2LC0yNTggNTYyLjYyNjgsLTI1OCA1NjIuNjI2OCwtMjU4IDU2OC42MjY4LC0yNTggNTc0LjYyNjgsLTI2NCA1NzQuNjI2OCwtMjcwIDU3NC42MjY4LC0yNzAgNTc0LjYyNjgsLTI4MiA1NzQuNjI2OCwtMjgyIDU3NC42MjY4LC0yODggNTY4LjYyNjgsLTI5NCA1NjIuNjI2OCwtMjk0IiAvPjx0ZXh0IHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNDcyLjc3NjIiIHk9Ii0yNzEuOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjZmZmZmZmIj5NYWxlLAoyMiAoNTglKTwvdGV4dD48L2E+IDwvZz48L2c+PCEtLSBOb2RlXzE1JiM0NTsmZ3Q7Tm9kZV8yMCAtLT48ZyBpZD0iZWRnZTE5IiBjbGFzcz0iZWRnZSI+PHRpdGxlPgpOb2RlXzE1LSZndDtOb2RlXzIwCjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTQxNy4wODgzLC0yNzZDNDI5LjcwMjUsLTI3NiA0NDIuODQ0MSwtMjc2IDQ1NS4zNTU1LC0yNzYiIC8+PHBvbHlnb24gZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDAwMDAwIiBwb2ludHM9IjQ1NS42OTE2LC0yNzkuNTAwMSA0NjUuNjkxNSwtMjc2IDQ1NS42OTE1LC0yNzIuNTAwMSA0NTUuNjkxNiwtMjc5LjUwMDEiPjwvcG9seWdvbj48L2c+PCEtLSBOb2RlXzIxIC0tPjxnIGlkPSJub2RlMjEiIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfMjEKPC90aXRsZT4KPGcgaWQ9ImFfbm9kZTIxIj48YSB4bGluazp0aXRsZT0iICI+CjxwYXRoIGZpbGw9IiNlNWY1ZTAiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTU3MC45NjIyLC0yNTFDNTcwLjk2MjIsLTI1MSA0NjkuNDkwNiwtMjUxIDQ2OS40OTA2LC0yNTEgNDYzLjQ5MDYsLTI1MSA0NTcuNDkwNiwtMjQ1IDQ1Ny40OTA2LC0yMzkgNDU3LjQ5MDYsLTIzOSA0NTcuNDkwNiwtMjI3IDQ1Ny40OTA2LC0yMjcgNDU3LjQ5MDYsLTIyMSA0NjMuNDkwNiwtMjE1IDQ2OS40OTA2LC0yMTUgNDY5LjQ5MDYsLTIxNSA1NzAuOTYyMiwtMjE1IDU3MC45NjIyLC0yMTUgNTc2Ljk2MjIsLTIxNSA1ODIuOTYyMiwtMjIxIDU4Mi45NjIyLC0yMjcgNTgyLjk2MjIsLTIyNyA1ODIuOTYyMiwtMjM5IDU4Mi45NjIyLC0yMzkgNTgyLjk2MjIsLTI0NSA1NzYuOTYyMiwtMjUxIDU3MC45NjIyLC0yNTEiIC8+PHRleHQgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI0NjQuNjA4NiIgeT0iLTIyOC44IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMwMDAwMDAiPkZlbWFsZSwKMjQgKDQxJSk8L3RleHQ+PC9hPiA8L2c+PC9nPjwhLS0gTm9kZV8xNiYjNDU7Jmd0O05vZGVfMjEgLS0+PGcgaWQ9ImVkZ2UyMCIgY2xhc3M9ImVkZ2UiPjx0aXRsZT4KTm9kZV8xNi0mZ3Q7Tm9kZV8yMQo8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik00MDYuNDA3NCwtMjA0LjQzOEM0MTkuNjI5NSwtMjA3Ljc1NiA0MzMuODU3NSwtMjExLjMyNjQgNDQ3LjYyNDMsLTIxNC43ODExIiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSI0NDYuOTk1LC0yMTguMjMxNiA0NTcuNTQ2MiwtMjE3LjI3MDkgNDQ4LjY5ODgsLTIxMS40NDIxIDQ0Ni45OTUsLTIxOC4yMzE2Ij48L3BvbHlnb24+PC9nPjwhLS0gTm9kZV8yMiAtLT48ZyBpZD0ibm9kZTIyIiBjbGFzcz0ibm9kZSI+PHRpdGxlPgpOb2RlXzIyCjwvdGl0bGU+CjxnIGlkPSJhX25vZGUyMiI+PGEgeGxpbms6dGl0bGU9IiAiPgo8cGF0aCBmaWxsPSIjMzFhMzU0IiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik01NjIuNjI2OCwtMjA4QzU2Mi42MjY4LC0yMDggNDc3LjgyNiwtMjA4IDQ3Ny44MjYsLTIwOCA0NzEuODI2LC0yMDggNDY1LjgyNiwtMjAyIDQ2NS44MjYsLTE5NiA0NjUuODI2LC0xOTYgNDY1LjgyNiwtMTg0IDQ2NS44MjYsLTE4NCA0NjUuODI2LC0xNzggNDcxLjgyNiwtMTcyIDQ3Ny44MjYsLTE3MiA0NzcuODI2LC0xNzIgNTYyLjYyNjgsLTE3MiA1NjIuNjI2OCwtMTcyIDU2OC42MjY4LC0xNzIgNTc0LjYyNjgsLTE3OCA1NzQuNjI2OCwtMTg0IDU3NC42MjY4LC0xODQgNTc0LjYyNjgsLTE5NiA1NzQuNjI2OCwtMTk2IDU3NC42MjY4LC0yMDIgNTY4LjYyNjgsLTIwOCA1NjIuNjI2OCwtMjA4IiAvPjx0ZXh0IHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNDcyLjc3NjIiIHk9Ii0xODUuOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjZmZmZmZmIj5NYWxlLAozNCAoNTklKTwvdGV4dD48L2E+IDwvZz48L2c+PCEtLSBOb2RlXzE2JiM0NTsmZ3Q7Tm9kZV8yMiAtLT48ZyBpZD0iZWRnZTIxIiBjbGFzcz0iZWRnZSI+PHRpdGxlPgpOb2RlXzE2LSZndDtOb2RlXzIyCjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTQwNi40MDc0LC0xOTBDNDIyLjExOTQsLTE5MCA0MzkuMjUxOSwtMTkwIDQ1NS4zNDI5LC0xOTAiIC8+PHBvbHlnb24gZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDAwMDAwIiBwb2ludHM9IjQ1NS43NDEzLC0xOTMuNTAwMSA0NjUuNzQxMiwtMTkwIDQ1NS43NDEyLC0xODYuNTAwMSA0NTUuNzQxMywtMTkzLjUwMDEiPjwvcG9seWdvbj48L2c+PCEtLSBOb2RlXzIzIC0tPjxnIGlkPSJub2RlMjMiIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfMjMKPC90aXRsZT4KPGcgaWQ9ImFfbm9kZTIzIj48YSB4bGluazp0aXRsZT0iICI+CjxwYXRoIGZpbGw9IiNlNWY1ZTAiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTU3MC45NjIyLC0xNjVDNTcwLjk2MjIsLTE2NSA0NjkuNDkwNiwtMTY1IDQ2OS40OTA2LC0xNjUgNDYzLjQ5MDYsLTE2NSA0NTcuNDkwNiwtMTU5IDQ1Ny40OTA2LC0xNTMgNDU3LjQ5MDYsLTE1MyA0NTcuNDkwNiwtMTQxIDQ1Ny40OTA2LC0xNDEgNDU3LjQ5MDYsLTEzNSA0NjMuNDkwNiwtMTI5IDQ2OS40OTA2LC0xMjkgNDY5LjQ5MDYsLTEyOSA1NzAuOTYyMiwtMTI5IDU3MC45NjIyLC0xMjkgNTc2Ljk2MjIsLTEyOSA1ODIuOTYyMiwtMTM1IDU4Mi45NjIyLC0xNDEgNTgyLjk2MjIsLTE0MSA1ODIuOTYyMiwtMTUzIDU4Mi45NjIyLC0xNTMgNTgyLjk2MjIsLTE1OSA1NzYuOTYyMiwtMTY1IDU3MC45NjIyLC0xNjUiIC8+PHRleHQgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI0NjQuNjA4NiIgeT0iLTE0Mi44IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMwMDAwMDAiPkZlbWFsZSwKMjIgKDY5JSk8L3RleHQ+PC9hPiA8L2c+PC9nPjwhLS0gTm9kZV8xNyYjNDU7Jmd0O05vZGVfMjMgLS0+PGcgaWQ9ImVkZ2UyMiIgY2xhc3M9ImVkZ2UiPjx0aXRsZT4KTm9kZV8xNy0mZ3Q7Tm9kZV8yMwo8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik00MjIuMDM4OSwtMTQ3QzQzMC40NDYsLTE0NyA0MzkuMDE3MywtMTQ3IDQ0Ny40MTk2LC0xNDciIC8+PHBvbHlnb24gZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDAwMDAwIiBwb2ludHM9IjQ0Ny41NjIzLC0xNTAuNTAwMSA0NTcuNTYyMywtMTQ3IDQ0Ny41NjIzLC0xNDMuNTAwMSA0NDcuNTYyMywtMTUwLjUwMDEiPjwvcG9seWdvbj48L2c+PCEtLSBOb2RlXzI0IC0tPjxnIGlkPSJub2RlMjQiIGNsYXNzPSJub2RlIj48dGl0bGU+Ck5vZGVfMjQKPC90aXRsZT4KPGcgaWQ9ImFfbm9kZTI0Ij48YSB4bGluazp0aXRsZT0iICI+CjxwYXRoIGZpbGw9IiMzMWEzNTQiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTU2Mi42MjY4LC0xMjJDNTYyLjYyNjgsLTEyMiA0NzcuODI2LC0xMjIgNDc3LjgyNiwtMTIyIDQ3MS44MjYsLTEyMiA0NjUuODI2LC0xMTYgNDY1LjgyNiwtMTEwIDQ2NS44MjYsLTExMCA0NjUuODI2LC05OCA0NjUuODI2LC05OCA0NjUuODI2LC05MiA0NzEuODI2LC04NiA0NzcuODI2LC04NiA0NzcuODI2LC04NiA1NjIuNjI2OCwtODYgNTYyLjYyNjgsLTg2IDU2OC42MjY4LC04NiA1NzQuNjI2OCwtOTIgNTc0LjYyNjgsLTk4IDU3NC42MjY4LC05OCA1NzQuNjI2OCwtMTEwIDU3NC42MjY4LC0xMTAgNTc0LjYyNjgsLTExNiA1NjguNjI2OCwtMTIyIDU2Mi42MjY4LC0xMjIiIC8+PHRleHQgdGV4dC1hbmNob3I9InN0YXJ0IiB4PSI0NzIuNzc2MiIgeT0iLTk5LjgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNC4wMCIgZmlsbD0iI2ZmZmZmZiI+TWFsZSwKMTAgKDMxJSk8L3RleHQ+PC9hPiA8L2c+PC9nPjwhLS0gTm9kZV8xNyYjNDU7Jmd0O05vZGVfMjQgLS0+PGcgaWQ9ImVkZ2UyMyIgY2xhc3M9ImVkZ2UiPjx0aXRsZT4KTm9kZV8xNy0mZ3Q7Tm9kZV8yNAo8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik00MjEuMDQ1MiwtMTI4Ljg4ODhDNDMyLjU3NjIsLTEyNS45OTUxIDQ0NC40NDE5LC0xMjMuMDE3NSA0NTUuNzc4NSwtMTIwLjE3MjciIC8+PHBvbHlnb24gZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjMDAwMDAwIiBwb2ludHM9IjQ1Ni43MzU1LC0xMjMuNTQxMSA0NjUuNTgyOSwtMTE3LjcxMjQgNDU1LjAzMTcsLTExNi43NTE3IDQ1Ni43MzU1LC0xMjMuNTQxMSI+PC9wb2x5Z29uPjwvZz48IS0tIE5vZGVfMjUgLS0+PGcgaWQ9Im5vZGUyNSIgY2xhc3M9Im5vZGUiPjx0aXRsZT4KTm9kZV8yNQo8L3RpdGxlPgo8ZyBpZD0iYV9ub2RlMjUiPjxhIHhsaW5rOnRpdGxlPSIgIj4KPHBhdGggZmlsbD0iI2U1ZjVlMCIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNNTcwLjk2MjIsLTc5QzU3MC45NjIyLC03OSA0NjkuNDkwNiwtNzkgNDY5LjQ5MDYsLTc5IDQ2My40OTA2LC03OSA0NTcuNDkwNiwtNzMgNDU3LjQ5MDYsLTY3IDQ1Ny40OTA2LC02NyA0NTcuNDkwNiwtNTUgNDU3LjQ5MDYsLTU1IDQ1Ny40OTA2LC00OSA0NjMuNDkwNiwtNDMgNDY5LjQ5MDYsLTQzIDQ2OS40OTA2LC00MyA1NzAuOTYyMiwtNDMgNTcwLjk2MjIsLTQzIDU3Ni45NjIyLC00MyA1ODIuOTYyMiwtNDkgNTgyLjk2MjIsLTU1IDU4Mi45NjIyLC01NSA1ODIuOTYyMiwtNjcgNTgyLjk2MjIsLTY3IDU4Mi45NjIyLC03MyA1NzYuOTYyMiwtNzkgNTcwLjk2MjIsLTc5IiAvPjx0ZXh0IHRleHQtYW5jaG9yPSJzdGFydCIgeD0iNDY0LjYwODYiIHk9Ii01Ni44IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTQuMDAiIGZpbGw9IiMwMDAwMDAiPkZlbWFsZSwKMSAoMTAwJSk8L3RleHQ+PC9hPiA8L2c+PC9nPjwhLS0gTm9kZV8xOCYjNDU7Jmd0O05vZGVfMjUgLS0+PGcgaWQ9ImVkZ2UyNCIgY2xhc3M9ImVkZ2UiPjx0aXRsZT4KTm9kZV8xOC0mZ3Q7Tm9kZV8yNQo8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIGQ9Ik0zODcuNzU1MiwtNzguMDA3OUM0MDUuNDA1NiwtNzUuNzQxNyA0MjYuODc4MSwtNzIuOTg0OSA0NDcuMzUyNSwtNzAuMzU2MiIgLz48cG9seWdvbiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiMwMDAwMDAiIHBvaW50cz0iNDQ3LjgyOTUsLTczLjgyMzggNDU3LjMwMjQsLTY5LjA3ODggNDQ2LjkzOCwtNjYuODgwOCA0NDcuODI5NSwtNzMuODIzOCI+PC9wb2x5Z29uPjwvZz48IS0tIE5vZGVfMjcgLS0+PGcgaWQ9Im5vZGUyNyIgY2xhc3M9Im5vZGUiPjx0aXRsZT4KTm9kZV8yNwo8L3RpdGxlPgo8ZyBpZD0iYV9ub2RlMjciPjxhIHhsaW5rOnRpdGxlPSIgIj4KPHBhdGggZmlsbD0iIzMxYTM1NCIgc3Ryb2tlPSIjMDAwMDAwIiBkPSJNNTYyLjYyNjgsLTM2QzU2Mi42MjY4LC0zNiA0NzcuODI2LC0zNiA0NzcuODI2LC0zNiA0NzEuODI2LC0zNiA0NjUuODI2LC0zMCA0NjUuODI2LC0yNCA0NjUuODI2LC0yNCA0NjUuODI2LC0xMiA0NjUuODI2LC0xMiA0NjUuODI2LC02IDQ3MS44MjYsMCA0NzcuODI2LDAgNDc3LjgyNiwwIDU2Mi42MjY4LDAgNTYyLjYyNjgsMCA1NjguNjI2OCwwIDU3NC42MjY4LC02IDU3NC42MjY4LC0xMiA1NzQuNjI2OCwtMTIgNTc0LjYyNjgsLTI0IDU3NC42MjY4LC0yNCA1NzQuNjI2OCwtMzAgNTY4LjYyNjgsLTM2IDU2Mi42MjY4LC0zNiIgLz48dGV4dCB0ZXh0LWFuY2hvcj0ic3RhcnQiIHg9IjQ3Mi43NzYyIiB5PSItMTMuOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0LjAwIiBmaWxsPSIjZmZmZmZmIj5NYWxlLAoxICgxMDAlKTwvdGV4dD48L2E+IDwvZz48L2c+PCEtLSBOb2RlXzI2JiM0NTsmZ3Q7Tm9kZV8yNyAtLT48ZyBpZD0iZWRnZTI2IiBjbGFzcz0iZWRnZSI+PHRpdGxlPgpOb2RlXzI2LSZndDtOb2RlXzI3CjwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMDAwMCIgZD0iTTQyMi4wMzg5LC0yNC4zMDMxQzQzMy4xMzcyLC0yMy41OTA3IDQ0NC41MjE3LC0yMi44NTk4IDQ1NS40MjU5LC0yMi4xNTk4IiAvPjxwb2x5Z29uIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iIzAwMDAwMCIgcG9pbnRzPSI0NTUuOTUyOSwtMjUuNjMzMyA0NjUuNzA4MSwtMjEuNDk5OCA0NTUuNTA0NCwtMTguNjQ3NyA0NTUuOTUyOSwtMjUuNjMzMyI+PC9wb2x5Z29uPjwvZz48L2c+PC9zdmc+)
+
+#### Change to a pattern table
+
+For multiple variables, a pattern table reports the share of the
+analyzed sample with each observed combination. Adding a continuous
+summary describes the recorded values in each pattern. Check the number
+of usable measurements before comparing medians.
+
+``` r
+
+patterns <- vartree(
+  data = viz_data,
+  vars = c("LVI", "PNI"),
+  summaryvar = "Age", summarystat = "medianiqr",
+  percvarLevel = NULL, pruneLevel1 = NULL, pruneLevel2 = NULL,
+  followLevel1 = NULL, followLevel2 = NULL,
+  pattern = TRUE, ptable = TRUE, pct = TRUE, pctdigits = 1
+)
+patterns$text2$asDF
+#>      n  pct     LVI     PNI                                   Age
+#> "1" 96 38.4  Absent  Absent median=50.0 mv=1, IQR=39.0, 62.0 mv=1
+#> "2" 69 27.6 Present  Absent           median=45.0, IQR=36.0, 57.0
+#> "3" 46 18.4  Absent Present           median=48.0, IQR=36.2, 61.0
+#> "4" 37 14.8 Present Present           median=54.0, IQR=39.0, 63.0
+#> "5"  1  0.4  Absent Missing           median=58.0, IQR=58.0, 58.0
+#> "6"  1  0.4 Missing  Absent           median=26.0, IQR=26.0, 26.0
+```
+
+### Section 5. Data quality
+
+#### Benford’s Law Analysis
+
+Use `benford_test.omv` to explore the leading digits of positive values.
+First assess whether Benford’s law is a reasonable reference for the
+data collection process. Assigned codes, fixed limits or a narrow
+measurement range can make a comparison uninformative. The module
+requires at least 100 usable observations, a span of at least two orders
+of magnitude and an expected count of at least one in every digit bin
+for an assessment. A departure alone cannot identify the cause.
+
+``` r
+
+data("benford_test", package = "ClinicoPathDescriptives")
+
+pairs_result <- benford(
+  data = benford_test,
+  var = "transaction_amount",
   digits = 2
 )
+head(pairs_result$digitDistribution$asDF)
+#>    leadingDigits    expected observed    deviation
+#> 3             12 0.034762106    0.058  0.023237894
+#> 18            27 0.015794267    0.026  0.010205733
+#> 29            38 0.011281010    0.002 -0.009281010
+#> 51            60 0.007178585    0.016  0.008821415
+#> 17            26 0.016390416    0.008 -0.008390416
+#> 47            56 0.007686829    0.016  0.008313171
+print(pairs_result$plot)
 ```
 
-### First-digit Benford Analysis
+![](10-visualization-gallery_files/figure-html/leading-pairs-1.png)
+
+#### First-digit Benford Analysis
 
 `benford` takes a single variable at a time. `digits` selects how many
-leading digits are analysed and accepts 1, 2 or 3 only.
+leading digits are analyzed and accepts 1, 2 or 3 only.
 
 ``` r
 
-# Benford's law for follow-up time, first digit only
-benford(
-  data = viz_data,
-  var = "OverallTime",
+single_digit <- benford(
+  data = benford_test,
+  var = "hospital_charges",
   digits = 1
 )
+single_digit$digitDistribution$asDF
+#>   leadingDigits   expected   observed     deviation
+#> 1             1 0.30103000 0.31958763  0.0185576332
+#> 2             2 0.17609126 0.18350515  0.0074138956
+#> 3             3 0.12493874 0.12577320  0.0008344593
+#> 4             4 0.09691001 0.10103093  0.0041209148
+#> 5             5 0.07918125 0.06597938 -0.0132018646
+#> 6             6 0.06694679 0.08247423  0.0155274372
+#> 7             7 0.05799195 0.05567010 -0.0023218439
+#> 8             8 0.05115252 0.03092784 -0.0202246874
+#> 9             9 0.04575749 0.03505155 -0.0107059442
+print(single_digit$plot)
 ```
 
-## Section 8: Advanced Composite Visualizations
+![](10-visualization-gallery_files/figure-html/leading-digit-1.png)
 
-### Multi-dimensional Analysis
+### Section 6. Composite categories
+
+#### Compare two measurements
+
+The next illustration uses sample medians to label measurements A and B.
+A value equal to the median belongs to the lower group. If either
+measurement is missing, the pair remains missing. These are
+sample-dependent display categories with no established clinical
+threshold. Keep the numerical measurements for quantitative analysis.
 
 ``` r
 
-# Complex alluvial showing multiple relationships
-alluvial(
-  data = viz_data %>% sample_n(200),
-  vars = c("Age_Group", "Sex", "Risk_Profile", "Group", "Outcome_Status"),
-  condensationvar = "Outcome_Status"
+above_a <- viz_data$MeasurementA > median(viz_data$MeasurementA, na.rm = TRUE)
+above_b <- viz_data$MeasurementB > median(viz_data$MeasurementB, na.rm = TRUE)
+viz_data$Pair <- interaction(
+  factor(above_a, levels = c(FALSE, TRUE), labels = c("A lower", "A higher")),
+  factor(above_b, levels = c(FALSE, TRUE), labels = c("B lower", "B higher")),
+  sep = " / "
 )
-```
-
-### Biomarker Integration Visualization
-
-``` r
-
-# Create biomarker categories for visualization
-biomarker_viz <- viz_data %>%
-  mutate(
-    Measurement_Profile = case_when(
-      MeasurementA > median(MeasurementA, na.rm = TRUE) & 
-      MeasurementB > median(MeasurementB, na.rm = TRUE) ~ "High-High",
-      MeasurementA > median(MeasurementA, na.rm = TRUE) & 
-      MeasurementB <= median(MeasurementB, na.rm = TRUE) ~ "High-Low",
-      MeasurementA <= median(MeasurementA, na.rm = TRUE) & 
-      MeasurementB > median(MeasurementB, na.rm = TRUE) ~ "Low-High",
-      TRUE ~ "Low-Low"
-    )
-  )
-
-# Biomarker-outcome relationship
-alluvial(
-  data = biomarker_viz,
-  vars = c("Measurement_Profile", "Risk_Profile", "Treatment_Response"),
-  condensationvar = "Treatment_Response"
+table(viz_data$Pair, useNA = "ifany")
+#> 
+#>   A lower / B lower  A higher / B lower  A lower / B higher A higher / B higher 
+#>                  62                  63                  63                  62
+composite <- alluvial(
+  data = viz_data,
+  vars = c("Age_Group", "Pair", "Group"),
+  showFlowTable = TRUE
 )
+head(composite$flowTable$asDF)
+#>                                         path  n   pct
+#> 1        40-59 → A lower / B lower → Control 18 0.072
+#> 2    40-59 → A higher / B higher → Treatment 15 0.060
+#> 3      40-59 → A lower / B lower → Treatment 15 0.060
+#> 4 Under 40 → A higher / B higher → Treatment 15 0.060
+#> 5     40-59 → A higher / B lower → Treatment 14 0.056
+#> 6     40-59 → A lower / B higher → Treatment 14 0.056
 ```
 
-## Section 9: Publication-Ready Customization
+### Section 7. Figure design
 
-### Color Scheme Guidelines
+Choose a palette that remains distinguishable in grayscale, combine
+color with counts or labels, and check the exported figure at
+publication size. Give each panel a separate denominator. A caption for
+the complete-path example could read as follows.
+
+> **Distribution of stage, invasion and recorded five-year status.**
+> Ribbons count records sharing the same combination of tumor stage,
+> lymphovascular invasion, perineural invasion and recorded five-year
+> status. Four of 250 records lacked at least one selected value. The
+> diagram describes the 246 complete records. It does not estimate
+> survival probabilities.
+
+### Section 8. Compare panels with the same sample
+
+If panels must describe exactly the same records, select their shared
+complete cases once and report which columns defined eligibility.
+Examine the discarded rows before using this more restrictive sample.
 
 ``` r
 
-# Demonstrate color considerations for publications
-cat("Recommended color schemes for clinical research:\n\n")
-cat("• Treatment groups: Blue (#2E86AB) vs Orange (#F24236)\n")
-cat("• Risk levels: Green (#00CC66) → Yellow (#FFCC00) → Red (#FF3300)\n") 
-cat("• Outcomes: Success (#4CAF50) vs Failure (#F44336)\n")
-cat("• Demographics: Standard accessible palette\n")
-cat("• Pathology: Sequential color scales for severity\n\n")
-cat("All visualizations should be colorblind-friendly and print well in grayscale.\n")
-```
-
-### Figure Legend Best Practices
-
-``` r
-
-# Example of comprehensive figure annotation
-example_figure_legend <- "
-Figure 1. Treatment Response Analysis in Cancer Patients (N=250)
-
-Panel A: Waterfall plot showing individual patient responses to treatment, 
-measured as percentage change in tumor size from baseline. Each bar represents 
-one patient, ordered by response magnitude. Horizontal lines indicate RECIST 
-criteria thresholds: -30% (partial response) and +20% (progressive disease).
-
-Panel B: Alluvial diagram depicting patient flow from baseline characteristics 
-through treatment assignment to clinical outcomes. Line thickness represents 
-number of patients; connections show relationship patterns between variables.
-
-Abbreviations: PR, partial response; SD, stable disease; PD, progressive disease; 
-RECIST, Response Evaluation Criteria in Solid Tumors.
-"
-
-cat(example_figure_legend)
-```
-
-## Section 10: Workflow Integration
-
-### Complete Analysis Pipeline Visualization
-
-``` r
-
-# Demonstrate integrated workflow visualization
-workflow_demo <- viz_data %>%
-  filter(!is.na(Risk_Profile) & !is.na(Treatment_Response))
-
-# Patient journey from enrollment to outcome  
-alluvial(
-  data = workflow_demo,
-  vars = c("Sex", "Age_Group", "Risk_Profile", "Group", "Treatment_Response"),
-  condensationvar = "Treatment_Response"
+eligible <- complete.cases(viz_data[c("Age", "Sex", "TStage", "LVI", "PNI", "Mortality5yr")])
+shared <- viz_data[eligible, ]
+c(included = nrow(shared), excluded = sum(!eligible))
+#> included excluded 
+#>      244        6
+shared_paths <- alluvial(
+  data = shared,
+  vars = c("Sex", "Age_Group", "TStage", "LVI", "PNI"),
+  showFlowTable = TRUE
 )
+sum(shared_paths$flowTable$asDF$n)
+#> [1] 244
 ```
 
-### Multi-panel Figure Concept
+### Implementation in jamovi
 
-``` r
+Under **Exploration \> ClinicoPath Descriptive Plots**, choose **Age
+Pyramid**, **Alluvial Diagrams**, **Venn Diagram** or **Variable Tree**.
+For the digit comparison, choose **Exploration \> ClinicoPath Data
+Quality \> Benford Analysis**. `Age_Group` and `Pair` are derived in the
+R examples and must be created before you can select them in jamovi.
 
-cat("Multi-panel figure recommendations for manuscripts:\n\n")
-cat("Panel A: Demographics (Age pyramid by treatment group)\n")
-cat("Panel B: Baseline characteristics (Alluvial: risk → treatment assignment)\n") 
-cat("Panel C: Treatment response (Waterfall plot with RECIST categories)\n")
-cat("Panel D: Outcome relationships (Venn diagram of risk factors)\n")
-cat("Panel E: Timeline analysis (Swimmer plot by response group)\n\n")
-cat("This approach provides comprehensive visual narrative of study results.\n")
-```
+### Changelog
 
-## Implementation in jamovi
-
-All visualizations are available through jamovi’s interface, though not
-all of them from this module:
-
-### Navigation Path
-
-Provided by ClinicoPathDescriptives:
-
-- **Demographics**:
-  `Exploration > ClinicoPath Descriptive Plots > Age Pyramid`
-- **Relationships**:
-  `Exploration > ClinicoPath Descriptive Plots > Alluvial Diagrams`
-- **Set Analysis**:
-  `Exploration > ClinicoPath Descriptive Plots > Venn Diagram`
-- **Data Structure**:
-  `Exploration > ClinicoPath Descriptive Plots > Variable Tree`
-- **Quality Assessment**:
-  `Exploration > ClinicoPath Data Quality > Benford Analysis`
-
-Provided by the separate **OncoPath** module:
-
-- **Treatment Response**:
-  `Exploration > Patient Follow-Up Plots > Treatment Response Analysis`
-- **Timelines**: `Exploration > Patient Follow-Up Plots > Swimmer Plot`
-
-### jamovi Advantages for Visualization
-
-1.  **Interactive Parameter Adjustment**: Real-time preview of
-    visualization changes
-2.  **Export Options**: Multiple formats for manuscripts and
-    presentations
-3.  **No Programming Required**: Point-and-click creation of complex
-    visualizations
-4.  **Consistent Styling**: Automatic application of publication-ready
-    themes
-5.  **Reproducible Output**: Saved analyses for consistent figure
-    generation
-
-## Best Practices Summary
-
-### Design Guidelines
-
-1.  **Choose appropriate visualization types** for your data structure
-2.  **Maintain consistent color schemes** across related figures
-3.  **Include comprehensive legends** and annotations
-4.  **Optimize for your target audience** (clinical vs. research)
-5.  **Test readability** in grayscale and for colorblind viewers
-
-### Technical Considerations
-
-1.  **Resolution**: Use vector formats (SVG, PDF) for scalable figures
-2.  **Size**: Plan for journal column widths and presentation screens
-3.  **Accessibility**: Ensure compliance with accessibility standards
-4.  **File Formats**: Match journal requirements for submission
-
-### Clinical Research Specific
-
-1.  **Patient Privacy**: Never include identifiable information in
-    visualizations
-2.  **Statistical Accuracy**: Ensure visualizations accurately represent
-    data
-3.  **Regulatory Compliance**: Follow guidelines for clinical trial
-    reporting
-4.  **Peer Review**: Design with peer review process in mind
-
-This visualization gallery demonstrates the full range of clinical
-research visualization capabilities available in
-ClinicoPathDescriptives, providing templates and examples for creating
-impactful, publication-ready figures that effectively communicate
-research findings.
+The 1.2.0 gallery uses recorded categories and explicit missing values.
+It adds a shared-sample example and distinguishes descriptive
+frequencies from risk estimates and treatment effects.

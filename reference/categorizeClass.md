@@ -29,6 +29,8 @@ Categorized variable with frequency tables and distribution plots
 
 ### Public methods
 
+- [`categorizeClass$new()`](#method-categorizeClass-initialize)
+
 - [`categorizeClass$clone()`](#method-categorizeClass-clone)
 
 Inherited methods
@@ -61,7 +63,30 @@ Inherited methods
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
-- `categorizeBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `categorizeClass$new()`
+
+Create a new `categorizeClass` analysis instance.
+
+#### Usage
+
+    categorizeClass$new(options, data = NULL, ...)
+
+#### Arguments
+
+- `options`:
+
+  A `categorizeOptions` object specifying analysis options.
+
+- `data`:
+
+  Optional data frame containing the variable to categorize.
+
+- `...`:
+
+  Additional arguments passed to `super$initialize()`.
 
 ------------------------------------------------------------------------
 

@@ -1,13 +1,11 @@
 # Outlier Detection with easystats
 
 Advanced outlier detection using multiple statistical methods from the
-easystats performance package. This function provides comprehensive
-outlier detection through univariate methods (Z-scores, IQR, confidence
-intervals), multivariate methods (Mahalanobis distance, MCD, OPTICS,
-LOF), and composite scoring across multiple algorithms. Complements
-existing data quality assessment modules with state-of-the-art outlier
-detection capabilities. Perfect for clinical research data quality
-control and preprocessing.
+easystats performance package. This function screens data using
+univariate methods (Z-scores, IQR, empirical intervals), multivariate
+methods (Mahalanobis distance, MCD, ICS, OPTICS, LOF), and composite
+scoring across multiple algorithms. Use flags to guide review of source
+records and the study context before any exclusion.
 
 ## Value
 
@@ -29,20 +27,23 @@ The outlier detection module supports four main categories of methods:
 - **Interquartile Range (IQR):** Tukey's method using quartiles and IQR
   multiplier
 
-- **Equal-Tailed Interval (ETI):** Symmetric confidence interval
-  approach
+- **Equal-Tailed Interval (ETI):** Empirical quantiles with equal tail
+  probabilities
 
-- **Highest Density Interval (HDI):** Bayesian credible interval method
+- **Highest Density Interval (HDI):** Short interval covering the
+  requested share of the data
 
 **Multivariate Methods:**
 
 - **Mahalanobis Distance:** Classical multivariate distance accounting
   for covariance
 
-- **Robust Mahalanobis Distance:** Robust version using minimum
-  covariance determinant
+- **Robust Mahalanobis Distance:** Orthogonalized
+  Gnanadesikan-Kettenring (OGK) robust distance (Maronna & Zamar, 2002)
 
 - **Minimum Covariance Determinant (MCD):** Robust covariance estimation
+  via MASS::cov.mcd (75 percent central subset; resists up to ~25
+  percent contamination)
 
 - **OPTICS Clustering:** Density-based clustering approach
 
@@ -66,13 +67,15 @@ with adjustable thresholds
 
 - **All:** For comprehensive analysis and method comparison
 
-## Threshold Recommendations
+## Default screening settings
 
-- **Z-Score:** 3.29 (99.9 percent confidence, ~0.1 percent outliers)
+- **Z-Score:** 3.29 (about 0.1 percent in both tails combined for a
+  standard normal variable)
 
 - **IQR Multiplier:** 1.7 (more conservative than Tukey's 1.5)
 
-- **Confidence Level:** 0.999 (99.9 percent for interval methods)
+- **Interval Level:** 0.999 (target coverage of 99.9 percent for
+  interval methods)
 
 - **Composite Threshold:** 0.5 (outliers detected by 50 percent or more
   of methods)
@@ -105,18 +108,18 @@ with adjustable thresholds
 
 ## Statistical Considerations
 
-- **Sample Size:** Minimum 30 observations recommended for robust
-  results
+- **Sample Size:** Small samples can limit or prevent detection.
 
-- **Distribution:** Robust methods handle non-normal distributions
-  better
+- **Distribution:** Skewness and ties can change the rate of flags even
+  for robust methods.
 
 - **Missing Data:** Complete cases analysis performed automatically
 
 - **Correlations:** Multivariate methods account for variable
   relationships
 
-- **False Positives:** Conservative thresholds reduce over-detection
+- **Sampling:** Fitting the rules on all complete cases may flag more or
+  fewer rows than a subsample.
 
 ## References
 
@@ -133,6 +136,14 @@ with adjustable thresholds
   identifying density-based local outliers. ACM sigmod record, 29(2),
   93-104.
 
+- Maronna, R. A., & Zamar, R. H. (2002). Robust estimates of location
+  and dispersion for high-dimensional datasets. Technometrics, 44(4),
+  307-317.
+
+- Rousseeuw, P. J., & Van Zomeren, B. C. (1990). Unmasking multivariate
+  outliers and leverage points. Journal of the American Statistical
+  Association, 85(411), 633-639.
+
 ## See also
 
 [`check_outliers`](https://easystats.github.io/performance/reference/check_outliers.html)
@@ -146,6 +157,8 @@ for the underlying outlier detection functions
 ## Methods
 
 ### Public methods
+
+- [`outlierdetectionClass$init()`](#method-outlierdetectionClass-init)
 
 - [`outlierdetectionClass$clone()`](#method-outlierdetectionClass-clone)
 
@@ -169,7 +182,6 @@ Inherited methods
 - [`jmvcore::Analysis$asProtoBuf()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asProtoBuf)
 - [`jmvcore::Analysis$asSource()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asSource)
 - [`jmvcore::Analysis$check()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-check)
-- [`jmvcore::Analysis$init()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-init)
 - [`jmvcore::Analysis$optionsChangedHandler()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-optionsChangedHandler)
 - [`jmvcore::Analysis$postInit()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-postInit)
 - [`jmvcore::Analysis$print()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-print)
@@ -180,6 +192,22 @@ Inherited methods
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
 - `outlierdetectionBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `outlierdetectionClass$init()`
+
+Validate the R selection before loading columns.
+
+#### Usage
+
+    outlierdetectionClass$init(noThrow = FALSE)
+
+#### Arguments
+
+- `noThrow`:
+
+  Whether initialization errors are stored in the results.
 
 ------------------------------------------------------------------------
 
@@ -215,11 +243,9 @@ outlierdetection(
 )
 
 # Example 2: multivariate detection across correlated measurements.
-# NOTE: multivariate_methods = "mahalanobis_robust" is routed through the
-# bigutilsr package by performance; where bigutilsr is not available the
-# analysis reports that and produces no result. "mcd" is routed through
-# MASS::cov.mcd, which is a recommended package, so it is the portable
-# robust alternative.
+# NOTE: multivariate_methods = "mahalanobis_robust" computes Orthogonalized
+# Gnanadesikan-Kettenring (OGK) robust distances (Maronna & Zamar, 2002) in
+# base R. "mcd" is routed through MASS::cov.mcd (a recommended package).
 outlierdetection(
   data = histopathology,
   vars = c("MeasurementA", "MeasurementB", "OverallTime"),

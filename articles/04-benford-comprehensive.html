@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Benford's Law Analysis - Comprehensive Guide for Data Validation and Fraud Detection • ClinicoPathDescriptives</title>
+<title>Benford's Law Analysis - Comprehensive Guide for Data Quality Screening • ClinicoPathDescriptives</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Benford's Law Analysis - Comprehensive Guide for Data Validation and Fraud Detection">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Benford's Law Analysis - Comprehensive Guide for Data Quality Screening">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,69 +32,17 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/01-biomarkerresponse-comprehensive.html">Biomarker Response Association Analysis - Comprehensive Guide for Precision Medicine</a></li>
-    <li><a class="dropdown-item" href="../articles/01-comprehensive-data-quality.html">Data Quality Assessment - Comprehensive Guide for Clinical Research</a></li>
+<li><a class="dropdown-item" href="../articles/00-guided-examples.html">Nine guided examples in jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-getting-started.html">Getting Started with ClinicoPathDescriptives</a></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">ClinicoPath Descriptives 01: Introduction to Descriptive Statistics for Pathologists</a></li>
     <li><a class="dropdown-item" href="../articles/02-data-quality.html">Data Quality Assessment and Exploration</a></li>
-    <li><a class="dropdown-item" href="../articles/02-tableone.html">Vignette: Generating a 'Table 1' with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/03-data-summary.html">Summarising Clinicopathological Data</a></li>
-    <li><a class="dropdown-item" href="../articles/03-getting-started-alt.html">General 02: Getting Started with Statistical Analysis for Pathologists</a></li>
-    <li><a class="dropdown-item" href="../articles/03-reportcat.html">Vignette: Generating Quick Summaries of Categorical Pathology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/03-summarydata.html">Vignette: Descriptive Analysis of Continuous Variables in Clinical Data</a></li>
-    <li><a class="dropdown-item" href="../articles/04-benford-comprehensive.html">Benford's Law Analysis - Comprehensive Guide for Data Validation and Fraud Detection</a></li>
-    <li><a class="dropdown-item" href="../articles/04-benford.html">Vignette: Checking Data Authenticity with Benford's Law</a></li>
+    <li><a class="dropdown-item" href="../articles/03-data-summary.html">Summarizing Clinicopathological Data</a></li>
     <li><a class="dropdown-item" href="../articles/04-data-quality-exploration.html">ClinicoPath Descriptives 04: Data Quality Assessment for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/05-alluvial.html">Comprehensive Guide to Alluvial Diagrams in ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/05-dataquality-comprehensive.html">Data Quality Assessment - Enhanced Visual Analysis with visdat Integration</a></li>
-    <li><a class="dropdown-item" href="../articles/05-digital-pathology.html">Digital Pathology Validation: AI-Assisted Quantification and Method Comparison</a></li>
-    <li><a class="dropdown-item" href="../articles/06-agepyramid.html">Vignette: Creating an Age Pyramid with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/06-molecular-workflow.html">Modern Molecular Pathology Workflow: Integrated Morphologic and Molecular Diagnostics</a></li>
-    <li><a class="dropdown-item" href="../articles/07-ihcstats-comprehensive-guide.html">Comprehensive IHC Analysis Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/08-autoeda.html">Automated Exploratory Data Analysis with AutoEDA</a></li>
-    <li><a class="dropdown-item" href="../articles/08-function-agepyramid.html">Vignette: Creating an Age Pyramid with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/09-crosstable.html">Vignette: Generating a Publication-Ready 'Table 1' with crosstable</a></li>
-    <li><a class="dropdown-item" href="../articles/09-function-alluvial.html">Function Reference: alluvial() - Complete Parameter Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/10-function-benford.html">Vignette: Performing a Benford's Law Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/10-riverplot-comprehensive.html">riverplot: Comprehensive River Plot and Flow Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/10-visualization-gallery.html">Visualization Gallery for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/11-function-crosstable.html">Vignette: Generating a Publication-Ready 'Table 1' with crosstable</a></li>
-    <li><a class="dropdown-item" href="../articles/12-chisqposttest.html">Chi-Square Post-Hoc Tests for Clinicopathological Research</a></li>
-    <li><a class="dropdown-item" href="../articles/12-function-reportcat.html">Vignette: Generating Quick Summaries of Categorical Pathology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/13-cisingle.html">Confidence Intervals for Mean Values in Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/13-enhancedcrosstable.html">Enhanced Cross Tables with danchaltiel/crosstable - Professional Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/13-function-summarydata.html">Vignette: Descriptive Analysis of Continuous Variables in Clinical Data</a></li>
-    <li><a class="dropdown-item" href="../articles/14-enhancedtables.html">Enhanced Tables with gt Package - Professional Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/14-function-tableone.html">Vignette: Generating a 'Table 1' with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/15-clinical-hemodynamic-monitoring.html">Clinical Hemodynamic Monitoring and Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/15-eurostatmap.html">Creating European Statistical Maps with eurostatmap</a></li>
-    <li><a class="dropdown-item" href="../articles/15-function-venn.html">Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/15-groupsummary-comprehensive.html">Group and Summarize: Data Aggregation and Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/16-coefficient-plots.html">Coefficient Plots for Regression Models</a></li>
-    <li><a class="dropdown-item" href="../articles/16-data-summary-legacy.html">Summarising Clinicopathological Data</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-clinicopath-in-r.html">Use ClinicoPathDescriptives in R</a></li>
-    <li><a class="dropdown-item" href="../articles/17-desctools.html">Advanced Statistical Tests with DescTools</a></li>
-    <li><a class="dropdown-item" href="../articles/17-introduction-legacy.html">ClinicoPathDescriptives: Introduction to Clinical and Pathological Descriptive Statistics</a></li>
-    <li><a class="dropdown-item" href="../articles/18-consort-flowcharts.html">CONSORT Flow Charts for Clinical Trial Reporting</a></li>
-    <li><a class="dropdown-item" href="../articles/18-digital-pathology-validation-legacy.html">Digital Pathology Validation: AI-Assisted Quantification and Method Comparison</a></li>
-    <li><a class="dropdown-item" href="../articles/19-contingency-tables.html">Vignette: Contingency Tables and Association Tests with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/19-flowchart-comprehensive.html">Creating Study Flowcharts with the jflowchart Function</a></li>
-    <li><a class="dropdown-item" href="../articles/19-molecular-pathology-workflow-legacy.html">Modern Molecular Pathology Workflow: Integrated Morphologic and Molecular Diagnostics</a></li>
-    <li><a class="dropdown-item" href="../articles/20-clinical-workflow-legacy.html">Clinical Research Workflow with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/20-ggflowchart-comprehensive.html">Modern Flowcharts with ggFlowchart</a></li>
-    <li><a class="dropdown-item" href="../articles/20-ihcstats-comprehensive-legacy.html">Comprehensive Guide to IHC Expression Analysis with ihcstats</a></li>
-    <li><a class="dropdown-item" href="../articles/20-paired-contingency-tables.html">Vignette: Paired Samples Contingency Tables and McNemar's Test with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/21-correlation-analysis.html">Vignette: Comprehensive Correlation Analysis with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/21-ggprism-comprehensive.html">GraphPad Prism Style Plots with ggprism</a></li>
-    <li><a class="dropdown-item" href="../articles/21-use-in-r-legacy.html">Use ClinicoPathDescriptives in R</a></li>
-    <li><a class="dropdown-item" href="../articles/21-visualization-gallery-legacy.html">Visualization Gallery for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/22-gtsummary-comprehensive.html">Publication-Ready Tables with gtsummary</a></li>
-    <li><a class="dropdown-item" href="../articles/22-venn-legacy.html">Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/23-hullplot-comprehensive.html">Hull Plot Visualization for Group Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/24-categorize.html">Vignette: Categorizing Continuous Variables for Clinicopathological Reporting</a></li>
-    <li><a class="dropdown-item" href="../articles/37-missingdata-comprehensive.html">Missing Data Analysis and Multiple Imputation</a></li>
     <li><a class="dropdown-item" href="../articles/clinical-workflow.html">Clinical Research Workflow with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/clinicopath-descriptives-01-oncodatasets-examples.html">ClinicoPath Descriptives: Oncology Data Examples</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -117,15 +65,15 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Benford's Law Analysis - Comprehensive Guide for Data Validation and Fraud Detection</h1>
+      <h1>Benford's Law Analysis - Comprehensive Guide for Data Quality Screening</h1>
             <h3 data-toc-skip class="subtitle">Understanding and
-applying Benford’s Law for forensic data analysis and research
-validation</h3>
+applying Benford’s Law as a leading-digit screen in clinical and
+research data</h3>
                         <h4 data-toc-skip class="author">ClinicoPath</h4>
             
-            <h4 data-toc-skip class="date">2026-12-09</h4>
+            <h4 data-toc-skip class="date">2026-12-27</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/master/vignettes/04-benford-comprehensive.Rmd" class="external-link"><code>vignettes/04-benford-comprehensive.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/vignettes/04-benford-comprehensive.Rmd" class="external-link"><code>vignettes/04-benford-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>04-benford-comprehensive.Rmd</code></div>
     </div>
 
@@ -135,10 +83,12 @@ validation</h3>
 <h2 id="introduction-to-benfords-law">Introduction to Benford’s Law<a class="anchor" aria-label="anchor" href="#introduction-to-benfords-law"></a>
 </h2>
 <p>Benford’s Law, also known as the Newcomb-Benford Law or the
-First-Digit Law, is a fascinating mathematical phenomenon that describes
-the frequency distribution of leading digits in many naturally occurring
-datasets. This law has become an invaluable tool for fraud detection,
-data validation, and quality assurance across diverse fields.</p>
+First-Digit Law, describes the frequency distribution of leading digits
+in many naturally occurring datasets. It is used as a
+<strong>screening</strong> tool in auditing, data validation, and
+quality assurance: a departure from the expected digit pattern is a
+reason to look at how a variable was recorded. It is never, on its own,
+evidence of fraud or fabrication.</p>
 <div class="section level3">
 <h3 id="what-is-benfords-law">What is Benford’s Law?<a class="anchor" aria-label="anchor" href="#what-is-benfords-law"></a>
 </h3>
@@ -150,9 +100,21 @@ data validation, and quality assurance across diverse fields.</p>
 numbers, the leading digit d (where d ∈ {1, 2, 3, 4, 5, 6, 7, 8, 9})
 occurs with probability:</p>
 <p><strong>P(d) = log₁₀(1 + 1/d)</strong></p>
-<p>This gives us the following expected frequencies: - Digit 1: 30.1% -
-Digit 2: 17.6% - Digit 3: 12.5% - Digit 4: 9.7% - Digit 5: 7.9% - Digit
-6: 6.7% - Digit 7: 5.8% - Digit 8: 5.1% - Digit 9: 4.6%</p>
+<p>This gives the following expected frequencies:</p>
+<ul>
+<li>Digit 1: 30.1%</li>
+<li>Digit 2: 17.6%</li>
+<li>Digit 3: 12.5%</li>
+<li>Digit 4: 9.7%</li>
+<li>Digit 5: 7.9%</li>
+<li>Digit 6: 6.7%</li>
+<li>Digit 7: 5.8%</li>
+<li>Digit 8: 5.1%</li>
+<li>Digit 9: 4.6%</li>
+</ul>
+<p>The same formula extends to the first two digits (10-99, 90
+combinations) and the first three digits (100-999, 900
+combinations).</p>
 </div>
 <div class="section level4">
 <h4 id="historical-background">
@@ -166,11 +128,11 @@ pattern</li>
 <strong>1938</strong>: Physicist Frank Benford rediscovered and
 systematically studied it</li>
 <li>
-<strong>1995</strong>: Theodore Hill provided the mathematical
-proof</li>
+<strong>1995</strong>: Theodore Hill published a statistical
+derivation of the law</li>
 <li>
-<strong>Today</strong>: Widely used in forensic accounting, fraud
-detection, and data validation</li>
+<strong>Today</strong>: Used in forensic accounting and in
+data-quality screening</li>
 </ul>
 </div>
 </div>
@@ -178,66 +140,118 @@ detection, and data validation</li>
 <h3 id="when-does-benfords-law-apply">When Does Benford’s Law Apply?<a class="anchor" aria-label="anchor" href="#when-does-benfords-law-apply"></a>
 </h3>
 <div class="section level4">
-<h4 id="ideal-conditions">
-<strong>Ideal Conditions</strong><a class="anchor" aria-label="anchor" href="#ideal-conditions"></a>
+<h4 id="conditions">
+<strong>Conditions</strong><a class="anchor" aria-label="anchor" href="#conditions"></a>
 </h4>
-<p>Benford’s Law works best with datasets that:</p>
+<p>Benford’s Law describes data that:</p>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Span multiple orders of magnitude</strong> (e.g., from
-hundreds to millions)</li>
+<strong>Span several orders of magnitude</strong> (e.g., from tens
+to hundreds of thousands)</li>
 <li>
 <strong>Result from natural processes</strong> (not artificially
 constrained)</li>
 <li>
-<strong>Are not assigned or fabricated</strong> numbers</li>
+<strong>Are not assigned</strong> numbers (IDs, codes)</li>
 <li>
-<strong>Have sufficient sample size</strong> (typically 100+
-observations)</li>
+<strong>Are positive</strong> (a leading digit is undefined for zero
+and awkward for change scores)</li>
 <li>
-<strong>Are positive real numbers</strong> (no zeros, negatives, or
-assigned IDs)</li>
+<strong>Are numerous enough</strong> for the digit frequencies to be
+estimated</li>
 </ol>
+<p>The module turns these into explicit requirements before it reports a
+finding:</p>
+<table class="table">
+<colgroup>
+<col width="28%">
+<col width="71%">
+</colgroup>
+<thead><tr class="header">
+<th>Requirement</th>
+<th>What happens when it is not met</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>No zero or negative values</td>
+<td>The analysis stops with an error naming how many zeros and negatives
+were found</td>
+</tr>
+<tr class="even">
+<td>At least 30 valid observations</td>
+<td>The analysis stops with an error</td>
+</tr>
+<tr class="odd">
+<td>A span of at least two orders of magnitude</td>
+<td>Statistics are shown, but the Assessment is <strong>Not
+assessable</strong>
+</td>
+</tr>
+<tr class="even">
+<td>Values recorded with at least as many significant digits as the
+analysis reads (2- and 3-digit analysis)</td>
+<td>Statistics are shown, but the Assessment is <strong>Not assessable
+at this digit count</strong>, and a warning recommends 1-digit
+analysis</td>
+</tr>
+<tr class="odd">
+<td>At least 100 observations and an expected count of at least 1 in
+every digit bin</td>
+<td>Statistics are shown, but the Assessment is <strong>Limited
+evidence</strong>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Missing values are dropped. Infinite and <code>NaN</code> values are
+excluded with a warning.</p>
 </div>
 <div class="section level4">
-<h4 id="examples-of-benford-compliant-data">
-<strong>Examples of Benford-Compliant Data</strong><a class="anchor" aria-label="anchor" href="#examples-of-benford-compliant-data"></a>
+<h4 id="variables-that-often-suit-the-method">
+<strong>Variables That Often Suit the Method</strong><a class="anchor" aria-label="anchor" href="#variables-that-often-suit-the-method"></a>
 </h4>
 <ul>
 <li>
-<strong>Financial</strong>: Transaction amounts, revenues, stock
-prices</li>
+<strong>Financial</strong>: Transaction amounts, charges,
+payments</li>
 <li>
-<strong>Geographic</strong>: Population sizes, river lengths,
-mountain heights</li>
+<strong>Geographic</strong>: Population sizes, river lengths</li>
 <li>
-<strong>Scientific</strong>: Physical constants, measurement data,
-citation counts</li>
-<li>
-<strong>Economic</strong>: GDP figures, market capitalizations,
-trade volumes</li>
-<li>
-<strong>Natural</strong>: Earthquake magnitudes, species
-populations, physical measurements</li>
+<strong>Counts and markers over a wide range</strong>: Sequencing
+read counts, viral loads, tumor markers, population counts</li>
 </ul>
 </div>
 <div class="section level4">
-<h4 id="examples-of-non-benford-data">
-<strong>Examples of Non-Benford Data</strong><a class="anchor" aria-label="anchor" href="#examples-of-non-benford-data"></a>
+<h4 id="variables-that-do-not">
+<strong>Variables That Do Not</strong><a class="anchor" aria-label="anchor" href="#variables-that-do-not"></a>
 </h4>
 <ul>
 <li>
-<strong>Assigned numbers</strong>: Social security numbers, phone
-numbers, zip codes</li>
+<strong>Assigned numbers</strong>: Record numbers, phone numbers,
+postal codes</li>
 <li>
-<strong>Constrained ranges</strong>: Age (limited to ~0-120), test
-scores (0-100)</li>
+<strong>Constrained ranges</strong>: Age, percentages, scores, most
+routine laboratory values (hemoglobin, sodium, platelet counts span far
+less than two orders of magnitude)</li>
 <li>
-<strong>Artificial data</strong>: Lottery numbers, dice rolls</li>
-<li>
-<strong>Manipulated data</strong>: Fabricated financial records,
-expense fraud</li>
+<strong>Values clustered by design</strong>: Fixed prices, doses,
+protocol-defined time points</li>
 </ul>
+<p>The module checks numerical eligibility, but it cannot tell how a
+variable was generated. An assigned identifier may pass all its
+numerical checks. Consider how the values arose, including rounding,
+limits of detection, and repeated measurements. Range, duplicate and
+missingness checks often suit clinical measurements better.</p>
+<p>The range check can set isolated extremes aside. An exact 100-fold
+span meets the range requirement, including decimal endpoints such as
+0.07 and 7. Multiplying the whole series by 100 changes the endpoints to
+7 and 700 and preserves the assessment. A span from 0.07 to 6.99 falls
+short. Check other eligibility conditions separately. Avoid adding
+extreme observations to reach the threshold.</p>
+<p>Clearing the selected variable clears the tables, narrative and plot.
+If a configured analysis stops, correct the input and rerun it before
+copying results. When the decimal separator is a comma, spaces separate
+thousands in the detailed range.</p>
 </div>
 </div>
 </div>
@@ -247,17 +261,20 @@ expense fraud</li>
 <div class="section level3">
 <h3 id="the-benford-analysis-in-one-line">The <code>benford</code> analysis in one line<a class="anchor" aria-label="anchor" href="#the-benford-analysis-in-one-line"></a>
 </h3>
-<p>The module’s Benford analysis exposes exactly <strong>two</strong>
-options:</p>
-<table style="width:100%;" class="table">
+<p>In jamovi the analysis is under <strong>Exploration &gt; ClinicoPath
+Data Quality &gt; Benford Analysis</strong>. It has exactly
+<strong>two</strong> options:</p>
+<table class="table">
 <colgroup>
-<col width="26%">
-<col width="26%">
-<col width="23%">
-<col width="23%">
+<col width="17%">
+<col width="32%">
+<col width="17%">
+<col width="16%">
+<col width="16%">
 </colgroup>
 <thead><tr class="header">
 <th>Option</th>
+<th>UI label</th>
 <th>Type</th>
 <th>Default</th>
 <th>Meaning</th>
@@ -266,11 +283,13 @@ options:</p>
 <tr class="odd">
 <td><code>var</code></td>
 <td>Variable</td>
+<td>Variable</td>
 <td>-</td>
-<td>The numeric variable to analyse</td>
+<td>The numeric variable to analyze</td>
 </tr>
 <tr class="even">
 <td><code>digits</code></td>
+<td>Number of digits</td>
 <td>Integer</td>
 <td><code>2</code></td>
 <td>Number of leading digits tested, min <code>1</code>, max
@@ -279,67 +298,165 @@ digits, <code>3</code> = first-three digits)</td>
 </tr>
 </tbody>
 </table>
-<p>It returns <code>text</code> and <code>text2</code> (both
-<code>Preformatted</code>) and <code>plot</code> (an
-<code>Image</code>). There are no other options and no other result
-items - anything else you see referenced in older notes does not
-exist.</p>
+<p>It returns these result items:</p>
+<table class="table">
+<colgroup>
+<col width="24%">
+<col width="48%">
+<col width="16%">
+<col width="10%">
+</colgroup>
+<thead><tr class="header">
+<th>Result item</th>
+<th>Title in jamovi</th>
+<th>Type</th>
+<th>Content</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>explanation</code></td>
+<td>About Benford’s Law in Clinical Data</td>
+<td>Html</td>
+<td>What the analysis does and how to read the finding</td>
+</tr>
+<tr class="even">
+<td><code>summary</code></td>
+<td>Analysis Summary</td>
+<td>Table</td>
+<td>Sample size, MAD, chi-square test, Mantissa Arc Test, observations
+in the most-deviating bins, Assessment</td>
+</tr>
+<tr class="odd">
+<td><code>todo</code></td>
+<td>Guidelines</td>
+<td>Html</td>
+<td>Analysis guidelines</td>
+</tr>
+<tr class="even">
+<td><code>text</code></td>
+<td>Detailed Analysis Results</td>
+<td>Preformatted</td>
+<td>Data range and the test statistics</td>
+</tr>
+<tr class="odd">
+<td><code>digitDistribution</code></td>
+<td>Leading-Digit Distribution</td>
+<td>Table</td>
+<td>Expected and observed share per leading-digit bin</td>
+</tr>
+<tr class="even">
+<td><code>text2</code></td>
+<td>Leading-Digit Bin Membership</td>
+<td>Preformatted</td>
+<td>Which two bins deviate most and how many observations fall in
+them</td>
+</tr>
+<tr class="odd">
+<td><code>binMembership</code></td>
+<td>Observations in the Two Selected Bins</td>
+<td>Table</td>
+<td>Up to 100 observations in those two bins</td>
+</tr>
+<tr class="even">
+<td><code>reportSentence</code></td>
+<td>Clinical Report</td>
+<td>Html</td>
+<td>A copy-ready summary sentence</td>
+</tr>
+<tr class="odd">
+<td><code>plot</code></td>
+<td>Digit Distribution Analysis</td>
+<td>Image</td>
+<td>Diagnostic panels comparing observed and expected digit
+frequencies</td>
+</tr>
+</tbody>
+</table>
+<p>Errors and warnings appear as notices at the top of the results.</p>
 </div>
 <div class="section level3">
 <h3 id="load-required-libraries-and-data">Load Required Libraries and Data<a class="anchor" aria-label="anchor" href="#load-required-libraries-and-data"></a>
 </h3>
-<blockquote>
-<p><strong>Note:</strong> the five datasets loaded below
-(<code>financial_data</code>, <code>fraudulent_data</code>,
-<code>natural_phenomena_data</code>, <code>scientific_data</code>,
-<code>economic_data</code>) are <strong>not shipped with
-ClinicoPathDescriptives</strong>. They are illustrative only, so every
-chunk in this guide is set to <code>eval = FALSE</code>. To follow
-along, substitute any numeric column of your own - for example the
-bundled <code>histopathology</code> dataset - or generate synthetic
-amounts with <code><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">rlnorm()</a></code> as shown in the shorter “Checking
-Data Authenticity with Benford’s Law” vignette.</p>
-</blockquote>
+<p>The package ships an example dataset for this analysis,
+<code>benford_test</code> (500 rows, 21 columns). Its columns are
+positive amounts and counts with wide ranges
+(<code>transaction_amount</code>, <code>population_size</code>,
+<code>city_population</code>, <code>hospital_charges</code>,
+<code>medicare_payment</code>, <code>prescription_cost</code>,
+<code>genomic_counts</code>, <code>gene_expression</code>), narrow-range
+variables (<code>wbc_count</code>, <code>platelet_count</code>,
+<code>narrow_range</code>, <code>truncated_data</code>,
+<code>length_of_stay</code>), patterned variables
+(<code>rounded_values</code>, <code>repeated_pattern</code>,
+<code>uniform_random</code>), and two columns that cannot be analyzed as
+they are (<code>with_zeros</code>, <code>with_negatives</code>).</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">ClinicoPathDescriptives</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Load the comprehensive Benford analysis datasets</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"financial_data"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"fraudulent_data"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"natural_phenomena_data"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"scientific_data"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"economic_data"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"benford_test"</span>, package <span class="op">=</span> <span class="st">"ClinicoPathDescriptives"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Display overview of available datasets</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"📊 Benford Analysis Datasets Loaded:\n"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"   - financial_data: Business transactions and revenues ("</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">financial_data</span><span class="op">)</span>, <span class="st">" obs)\n"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"   - fraudulent_data: Manipulated and suspicious data ("</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">fraudulent_data</span><span class="op">)</span>, <span class="st">" obs)\n"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"   - natural_phenomena_data: Geographic and natural measurements ("</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">natural_phenomena_data</span><span class="op">)</span>, <span class="st">" obs)\n"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"   - scientific_data: Research and experimental data ("</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">scientific_data</span><span class="op">)</span>, <span class="st">" obs)\n"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"   - economic_data: Economic indicators and market data ("</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">economic_data</span><span class="op">)</span>, <span class="st">" obs)\n"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/dim.html" class="external-link">dim</a></span><span class="op">(</span><span class="va">benford_test</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">benford_test</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="try-the-saved-analyses-in-jamovi">Try the saved analyses in jamovi<a class="anchor" aria-label="anchor" href="#try-the-saved-analyses-in-jamovi"></a>
+</h3>
+<p>Open <code>benford_test.omv</code> from the Data Library. Select each
+analysis in the results pane to inspect <strong>Variable</strong> and
+<strong>Number of digits</strong>.</p>
+<table class="table">
+<colgroup>
+<col width="21%">
+<col width="28%">
+<col width="28%">
+<col width="21%">
+</colgroup>
+<thead><tr class="header">
+<th>Variable</th>
+<th align="right">Digits</th>
+<th align="right">Observed values</th>
+<th>What to look for</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>population_size</code></td>
+<td align="right">1</td>
+<td align="right">500</td>
+<td>Nine first-digit bins. The assessment reports “No departure
+detected”.</td>
+</tr>
+<tr class="even">
+<td><code>psa_level</code></td>
+<td align="right">2</td>
+<td align="right">460</td>
+<td>Ninety possible prefixes. The assessment reports “Departure
+detected”. 60 of 90 expected counts are below five, so treat the
+approximate p-value cautiously.</td>
+</tr>
+</tbody>
+</table>
+<p>Switch <code>psa_level</code> to one digit to compare digit counts on
+the same observations. These are synthetic data. The exercise
+illustrates the effect of the settings and provides no evidence about a
+patient’s result or the integrity of any study.</p>
 </div>
 <div class="section level3">
 <h3 id="basic-benford-analysis-workflow">Basic Benford Analysis Workflow<a class="anchor" aria-label="anchor" href="#basic-benford-analysis-workflow"></a>
 </h3>
-<p>The Benford analysis workflow in jamovi follows these steps:</p>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Data Selection</strong>: Choose appropriate numeric
-variables</li>
+<strong>Data selection</strong>: Choose a positive numeric variable
+that spans at least two orders of magnitude</li>
 <li>
-<strong>Benford Analysis</strong>: Apply statistical tests and
-visualization</li>
+<strong>Benford analysis</strong>: Run the analysis with 1, 2, or 3
+leading digits</li>
 <li>
-<strong>Interpretation</strong>: Assess compliance and identify
-anomalies</li>
+<strong>Interpretation</strong>: Read the Assessment row and the
+notices</li>
 <li>
-<strong>Investigation</strong>: Follow up on suspicious
-patterns</li>
-<li>
-<strong>Validation</strong>: Confirm findings through additional
-analysis</li>
+<strong>Follow-up</strong>: If a departure is detected, look at how
+the variable was collected and recorded</li>
 </ol>
 </div>
 </div>
@@ -347,330 +464,388 @@ analysis</li>
 <h2 id="core-examples-and-applications">Core Examples and Applications<a class="anchor" aria-label="anchor" href="#core-examples-and-applications"></a>
 </h2>
 <div class="section level3">
-<h3 id="example-1-financial-data-analysis-benford-compliant">Example 1: Financial Data Analysis (Benford-Compliant)<a class="anchor" aria-label="anchor" href="#example-1-financial-data-analysis-benford-compliant"></a>
+<h3 id="example-1-a-wide-range-variable">Example 1: A Wide-Range Variable<a class="anchor" aria-label="anchor" href="#example-1-a-wide-range-variable"></a>
 </h3>
-<p>Financial transaction data naturally follows Benford’s Law due to the
-wide range of amounts and natural business processes.</p>
+<p><code>transaction_amount</code> runs from about 10 to about 99,000,
+almost four orders of magnitude.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Analyze transaction amounts - should follow Benford's Law</span></span>
-<span><span class="va">benford_result_financial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">financial_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"transaction_amounts"</span>,</span>
+<code class="sourceCode R"><span><span class="va">benford_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">benford_test</span>,</span>
+<span>  var <span class="op">=</span> <span class="st">"transaction_amount"</span>,</span>
 <span>  digits <span class="op">=</span> <span class="fl">2</span>                    <span class="co"># 2 is the default; use 1 for first-digit only</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># View the results:</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">benford_result_financial</span><span class="op">$</span><span class="va">text</span><span class="op">)</span> <span class="co"># Statistical analysis</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">benford_result_financial</span><span class="op">$</span><span class="va">text2</span><span class="op">)</span> <span class="co"># Suspect identification</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">benford_result_financial</span><span class="op">$</span><span class="va">plot</span><span class="op">)</span> <span class="co"># Visualization</span></span></code></pre></div>
-<p><strong>Key Benford Characteristics in Financial Data:</strong> -
-<strong>Natural distribution</strong>: Transaction amounts arise from
-diverse business activities - <strong>Multiple magnitudes</strong>: From
-small purchases to large investments - <strong>Economic
-processes</strong>: Market forces create natural distributions -
-<strong>Compliance expected</strong>: Well-managed businesses show
-Benford compliance</p>
+<span><span class="co"># The Analysis Summary table as a data frame</span></span>
+<span><span class="va">benford_result</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">asDF</span></span>
+<span></span>
+<span><span class="co"># Other result items</span></span>
+<span><span class="va">benford_result</span><span class="op">$</span><span class="va">text</span>               <span class="co"># data range and test statistics</span></span>
+<span><span class="va">benford_result</span><span class="op">$</span><span class="va">digitDistribution</span>  <span class="co"># expected vs observed share per bin</span></span>
+<span><span class="va">benford_result</span><span class="op">$</span><span class="va">plot</span>               <span class="co"># diagnostic plot</span></span></code></pre></div>
+<p>The Assessment row reads “No departure detected” (chi-square = 77.83,
+df = 89, p = 0.80). With 500 observations and two digits, the MAD row
+also says that its conformity label is not reliable at this sample size;
+see <a href="#mean-absolute-deviation-mad">Mean Absolute Deviation</a>
+below.</p>
+<p>“No departure detected” means the leading-digit frequencies are
+consistent with Benford’s Law. It does not establish that the data are
+free of errors, because the test looks only at leading digits.</p>
 </div>
 <div class="section level3">
-<h3 id="example-2-fraud-detection-benford-violating">Example 2: Fraud Detection (Benford-Violating)<a class="anchor" aria-label="anchor" href="#example-2-fraud-detection-benford-violating"></a>
+<h3 id="example-2-a-variable-that-departs">Example 2: A Variable That Departs<a class="anchor" aria-label="anchor" href="#example-2-a-variable-that-departs"></a>
 </h3>
-<p>Manipulated financial data often violates Benford’s Law through
-systematic patterns introduced by fraudsters.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Analyze suspicious expense claims - likely to violate Benford's Law</span></span>
-<span><span class="va">benford_result_fraud</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">fraudulent_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"suspicious_expenses"</span></span>
+<code class="sourceCode R"><span><span class="va">benford_gene</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">benford_test</span>,</span>
+<span>  var <span class="op">=</span> <span class="st">"gene_expression"</span>,</span>
+<span>  digits <span class="op">=</span> <span class="fl">1</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Compare with procurement fraud patterns</span></span>
-<span><span class="va">benford_result_procurement</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">fraudulent_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"procurement_amounts"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># View fraud indicators</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">benford_result_fraud</span><span class="op">$</span><span class="va">text</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">benford_result_fraud</span><span class="op">$</span><span class="va">text2</span><span class="op">)</span></span></code></pre></div>
-<p><strong>Common Fraud Patterns Detected:</strong> - <strong>Excessive
-rounding</strong>: Too many round numbers (100, 200, 500) -
-<strong>Threshold avoidance</strong>: Amounts just below authorization
-limits - <strong>Digit avoidance</strong>: Systematic avoidance of
-certain first digits - <strong>Clustering</strong>: Psychological
-barriers and repeated amounts - <strong>Copy-paste errors</strong>:
-Identical amounts across multiple entries</p>
+<span><span class="va">benford_gene</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
+<p>Here the Assessment is “Departure detected”. The first-digit counts
+differ enough from the expected distribution to trigger the screening
+rule. Systematic rounding, preferred or repeated values, truncation at a
+detection limit, and a subset of records entered differently all produce
+this, as does a variable that simply does not follow Benford’s Law. The
+test does not distinguish among these causes.</p>
+<p><code>gene_expression</code> holds whole-number counts, and 118 of
+its 485 values have a single significant digit (for example 1 to 9). A
+two-digit analysis reads each missing digit as a zero, so those values
+pile up in the bins ending in zero. With <code>digits = 2</code> the
+module therefore gives no verdict: the Assessment is “Not assessable at
+this digit count” and a warning recommends 1-digit analysis.</p>
 </div>
 <div class="section level3">
-<h3 id="example-3-natural-phenomena-classic-benford">Example 3: Natural Phenomena (Classic Benford)<a class="anchor" aria-label="anchor" href="#example-3-natural-phenomena-classic-benford"></a>
+<h3 id="example-3-a-narrow-range-variable">Example 3: A Narrow-Range Variable<a class="anchor" aria-label="anchor" href="#example-3-a-narrow-range-variable"></a>
 </h3>
-<p>Geographic and natural data provides textbook examples of Benford’s
-Law in action.</p>
+<p>White blood cell counts in <code>benford_test</code> run from 1,000
+to 50,000, a span of 1.7 orders of magnitude.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Analyze city populations - classic Benford example</span></span>
-<span><span class="va">benford_result_populations</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">natural_phenomena_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"city_populations"</span></span>
+<code class="sourceCode R"><span><span class="va">benford_wbc</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">benford_test</span>,</span>
+<span>  var <span class="op">=</span> <span class="st">"wbc_count"</span>,</span>
+<span>  digits <span class="op">=</span> <span class="fl">1</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Analyze river lengths - natural geographic data</span></span>
-<span><span class="va">benford_result_rivers</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">natural_phenomena_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"river_lengths"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Analyze earthquake magnitudes (scaled)</span></span>
-<span><span class="va">benford_result_earthquakes</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">natural_phenomena_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"earthquake_magnitudes_scaled"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p><strong>Why Natural Data Follows Benford’s Law:</strong> -
-<strong>Scale invariance</strong>: Natural processes are independent of
-human measurement units - <strong>Multiplicative processes</strong>:
-Growth and decay processes create log-normal distributions -
-<strong>Power laws</strong>: Many natural phenomena follow power-law
-distributions - <strong>No artificial constraints</strong>: Nature
-doesn’t “round” to convenient numbers</p>
+<span><span class="va">benford_wbc</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
+<p>The statistics are computed and shown, a warning notice explains that
+the data span less than two orders of magnitude, and the Assessment is
+“Not assessable”. Below two orders of magnitude the leading-digit
+frequencies are determined by where the range starts and stops, so a
+small p-value there says nothing about recording quality.</p>
 </div>
 <div class="section level3">
-<h3 id="example-4-scientific-research-validation">Example 4: Scientific Research Validation<a class="anchor" aria-label="anchor" href="#example-4-scientific-research-validation"></a>
+<h3 id="example-4-zeros-and-negative-values">Example 4: Zeros and Negative Values<a class="anchor" aria-label="anchor" href="#example-4-zeros-and-negative-values"></a>
 </h3>
-<p>Research data quality can be assessed using Benford analysis to
-detect potential data fabrication or systematic errors.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Analyze experimental measurements</span></span>
-<span><span class="va">benford_result_experiments</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">scientific_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"experimental_values"</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="co"># The zero values stop this call. Run the second example separately.</span></span>
+<span><span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">benford_test</span>, var <span class="op">=</span> <span class="st">"with_zeros"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Analyze sample sizes - should follow power law</span></span>
-<span><span class="va">benford_result_samples</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">scientific_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"sample_sizes"</span></span>
-<span><span class="op">)</span></span>
+<span><span class="co"># Keep the strictly positive values, then run again</span></span>
+<span><span class="va">positive_only</span> <span class="op">&lt;-</span> <span class="va">benford_test</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">with_zeros</span><span class="op">)</span>, <span class="va">with_zeros</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Analyze funding amounts</span></span>
-<span><span class="va">benford_result_funding</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">scientific_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"funding_amounts"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
-<p><strong>Research Data Quality Indicators:</strong> -
-<strong>Fabricated data</strong>: Often shows too uniform digit
-distribution - <strong>Measurement bias</strong>: Systematic rounding or
-preferred numbers - <strong>Data entry errors</strong>: Clustering
-around convenient values - <strong>Copy-paste errors</strong>: Repeated
-values across studies</p>
+<span><span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">positive_only</span>, var <span class="op">=</span> <span class="st">"with_zeros"</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<p>The second call runs. The remaining values span less than two orders
+of magnitude, so the assessment is “Not assessable”.</p>
+<p>Filtering changes the population under study. Keep meaningful zeros
+and signed changes in the original data. Only screen a positive subset
+when the research question independently justifies it, and document the
+exclusions.</p>
 </div>
 <div class="section level3">
-<h3 id="example-5-economic-analysis">Example 5: Economic Analysis<a class="anchor" aria-label="anchor" href="#example-5-economic-analysis"></a>
+<h3 id="example-5-small-samples">Example 5: Small Samples<a class="anchor" aria-label="anchor" href="#example-5-small-samples"></a>
 </h3>
-<p>Economic indicators and market data demonstrate Benford’s Law in
-macroeconomic contexts.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Analyze GDP figures - economic scale data</span></span>
-<span><span class="va">benford_result_gdp</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">economic_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"gdp_millions"</span></span>
-<span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="co"># 60 observations: computed, but the Assessment is "Limited evidence"</span></span>
+<span><span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">benford_test</span>, <span class="fl">60</span><span class="op">)</span>, var <span class="op">=</span> <span class="st">"transaction_amount"</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Analyze market capitalizations</span></span>
-<span><span class="va">benford_result_market</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">economic_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"market_cap_thousands"</span></span>
-<span><span class="op">)</span></span>
+<span><span class="co"># 20 observations: the analysis stops (fewer than 30 valid values)</span></span>
+<span><span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">benford_test</span>, <span class="fl">20</span><span class="op">)</span>, var <span class="op">=</span> <span class="st">"transaction_amount"</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+<p>The number of digits matters here. With 500 observations,
+<code>digits = 3</code> gives “Limited evidence” for
+<code>transaction_amount</code>, because 900 bins cannot each have an
+expected count of one.</p>
+</div>
+<div class="section level3">
+<h3 id="example-6-simulated-data">Example 6: Simulated Data<a class="anchor" aria-label="anchor" href="#example-6-simulated-data"></a>
+</h3>
+<p>Simulated data make it clear what the analysis reacts to. The first
+column is log-normal over several orders of magnitude. In the second, a
+quarter of the values are replaced by a preferred value (5, 50, 500,
+…).</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">2000</span></span>
+<span><span class="va">conforming</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">rlnorm</a></span><span class="op">(</span><span class="va">n</span>, meanlog <span class="op">=</span> <span class="fl">6</span>, sdlog <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">heaped</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="op">&lt;</span> <span class="fl">0.25</span>, <span class="fl">5</span> <span class="op">*</span> <span class="fl">10</span><span class="op">^</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">floor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">conforming</span><span class="op">)</span><span class="op">)</span>, <span class="va">conforming</span><span class="op">)</span></span>
+<span><span class="va">sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span><span class="va">conforming</span>, <span class="va">heaped</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Analyze trade volumes</span></span>
-<span><span class="va">benford_result_trade</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">economic_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"trade_volumes"</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">sim</span>, var <span class="op">=</span> <span class="st">"conforming"</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">sim</span>, var <span class="op">=</span> <span class="st">"heaped"</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
+<p>The first is reported as “No departure detected” and the second as
+“Departure detected”. The analysis reports the second departure without
+knowing that preferred values caused it.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="advanced-benford-analysis-techniques">Advanced Benford Analysis Techniques<a class="anchor" aria-label="anchor" href="#advanced-benford-analysis-techniques"></a>
+<h2 id="reading-the-results-in-r">Reading the Results in R<a class="anchor" aria-label="anchor" href="#reading-the-results-in-r"></a>
+</h2>
+<p><code><a href="../reference/benford.html">benford()</a></code> returns a jamovi results object. Tables
+convert to data frames with <code>$asDF</code>; the
+<code>Preformatted</code> items print as text.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">benford_test</span>, var <span class="op">=</span> <span class="st">"transaction_amount"</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">res</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">asDF</span>            <span class="co"># statistic, value, interpretation</span></span>
+<span><span class="va">res</span><span class="op">$</span><span class="va">digitDistribution</span><span class="op">$</span><span class="va">asDF</span>  <span class="co"># leadingDigits, expected, observed, deviation</span></span>
+<span><span class="va">res</span><span class="op">$</span><span class="va">binMembership</span><span class="op">$</span><span class="va">asDF</span>      <span class="co"># row, value, leadingDigits</span></span>
+<span><span class="va">res</span><span class="op">$</span><span class="va">text</span>                    <span class="co"># Preformatted</span></span>
+<span><span class="va">res</span><span class="op">$</span><span class="va">text2</span>                   <span class="co"># Preformatted</span></span></code></pre></div>
+<p>With one digit, <code>digitDistribution</code> shows all nine first
+digits. With two or three digits it shows the ten bins with the largest
+absolute difference between observed and expected share.</p>
+<p>The chi-square statistic and the MAD for the first digit can be
+reproduced in base R:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">benford_test</span><span class="op">$</span><span class="va">transaction_amount</span></span>
+<span><span class="va">first_digit</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/substr.html" class="external-link">substr</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.14e"</span>, <span class="va">x</span><span class="op">)</span>, <span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">observed</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tabulate.html" class="external-link">tabulate</a></span><span class="op">(</span><span class="va">first_digit</span>, nbins <span class="op">=</span> <span class="fl">9</span><span class="op">)</span></span>
+<span><span class="va">expected</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">+</span> <span class="fl">1</span> <span class="op">/</span> <span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">9</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/chisq.test.html" class="external-link">chisq.test</a></span><span class="op">(</span><span class="va">observed</span>, p <span class="op">=</span> <span class="va">expected</span><span class="op">)</span>               <span class="co"># X-squared = 3.25, df = 8</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">observed</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">observed</span><span class="op">)</span> <span class="op">-</span> <span class="va">expected</span><span class="op">)</span><span class="op">)</span>   <span class="co"># MAD = 0.0078</span></span></code></pre></div>
+<p>To screen several variables, loop over their names. The functions in
+this package capture their variable arguments unevaluated, so a variable
+that holds a column name must be injected with <code>!!</code> (or
+passed through <code><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call()</a></code>); writing <code>var = v</code>
+would look for a column called <code>v</code>.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw">for</span> <span class="op">(</span><span class="va">v</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"population_size"</span>, <span class="st">"hospital_charges"</span>, <span class="st">"wbc_count"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">benford_test</span>, var <span class="op">=</span> <span class="op">!</span><span class="op">!</span><span class="va">v</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span>  <span class="va">s</span> <span class="op">&lt;-</span> <span class="va">res</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">asDF</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">v</span>, <span class="st">":"</span>, <span class="va">s</span><span class="op">$</span><span class="va">value</span><span class="op">[</span><span class="va">s</span><span class="op">$</span><span class="va">statistic</span> <span class="op">==</span> <span class="st">"Assessment"</span><span class="op">]</span>, <span class="st">"\n"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="understanding-the-statistical-tests">Understanding the Statistical Tests<a class="anchor" aria-label="anchor" href="#understanding-the-statistical-tests"></a>
 </h2>
 <div class="section level3">
-<h3 id="understanding-statistical-tests">Understanding Statistical Tests<a class="anchor" aria-label="anchor" href="#understanding-statistical-tests"></a>
+<h3 id="chi-square-goodness-of-fit-test">Chi-Square Goodness-of-Fit Test<a class="anchor" aria-label="anchor" href="#chi-square-goodness-of-fit-test"></a>
 </h3>
-<div class="section level4">
-<h4 id="chi-square-goodness-of-fit-test">
-<strong>Chi-Square Goodness of Fit Test</strong><a class="anchor" aria-label="anchor" href="#chi-square-goodness-of-fit-test"></a>
-</h4>
-<p>The primary statistical test for Benford compliance:</p>
+<p>The Assessment uses this test alongside the MAD rules described
+below.</p>
 <ul>
 <li>
-<strong>Null hypothesis</strong>: Data follows Benford’s Law</li>
+<strong>Null hypothesis</strong>: Leading digits follow Benford’s
+Law</li>
 <li>
 <strong>Test statistic</strong>: χ² = Σ[(Observed - Expected)² /
 Expected]</li>
 <li>
-<strong>Degrees of freedom</strong>: depends on the
-<code>digits</code> option - 8 with <code>digits = 1</code> (9 first
-digits - 1), and 89 with the default <code>digits = 2</code> (90
-first-two-digit combinations 10-99, minus 1)</li>
-<li>
-<strong>Significance level</strong>: Typically α = 0.05 or 0.01</li>
+<strong>Degrees of freedom</strong>: number of digit bins minus one
+- 8 with <code>digits = 1</code>, 89 with the default
+<code>digits = 2</code>, and 899 with <code>digits = 3</code>
+</li>
 </ul>
-<p><strong>Interpretation:</strong> - <strong>p &gt; 0.05</strong>: Data
-consistent with Benford’s Law - <strong>p &lt; 0.05</strong>:
-Significant deviation from Benford’s Law - <strong>p &lt; 0.01</strong>:
-Strong evidence against Benford compliance</p>
-</div>
-<div class="section level4">
-<h4 id="mean-absolute-deviation-mad">
-<strong>Mean Absolute Deviation (MAD)</strong><a class="anchor" aria-label="anchor" href="#mean-absolute-deviation-mad"></a>
-</h4>
-<p>Alternative measure of Benford compliance:</p>
-<ul>
-<li>
-<strong>MAD = (1/k) × Σ|Observed% - Expected%|</strong>, where
-<em>k</em> is the number of digit categories</li>
-</ul>
-<p>The cut-offs below are Nigrini’s <strong>first-digit</strong>
-thresholds and therefore apply when you set <code>digits = 1</code>:</p>
-<ul>
-<li>
-<strong>Excellent compliance</strong>: MAD &lt; 0.006</li>
-<li>
-<strong>Acceptable compliance</strong>: 0.006 &lt;= MAD &lt;
-0.012</li>
-<li>
-<strong>Marginal compliance</strong>: 0.012 &lt;= MAD &lt;
-0.015</li>
-<li>
-<strong>Non-compliance</strong>: MAD &gt;= 0.015</li>
-</ul>
-<p>With the module default <code>digits = 2</code> (first-two digits, 90
-categories) the corresponding first-two-digit thresholds are much
-smaller - roughly 0.0012 / 0.0018 / 0.0022 - so read the MAD reported in
-<code>results$text</code> against the threshold set matching the
-<code>digits</code> you actually chose.</p>
-</div>
+<p>The chi-square p-value is a large-sample approximation. When the
+smallest expected bin count is below one, the module reports “Limited
+evidence” and treats the p-value as descriptive only. The smallest
+expected share is 4.6% with one digit, 0.44% with two, and 0.043% with
+three, so an expected count of one in every bin needs about 22, 230, and
+2,300 observations respectively.</p>
+<p>Because the test gains power with sample size, a very large sample
+can show a statistically detectable departure that is small in
+magnitude. The module says so when the chi-square test and the MAD
+disagree.</p>
 </div>
 <div class="section level3">
-<h3 id="digit-analysis-beyond-first-digit">Digit Analysis Beyond First Digit<a class="anchor" aria-label="anchor" href="#digit-analysis-beyond-first-digit"></a>
+<h3 id="mean-absolute-deviation-mad">Mean Absolute Deviation (MAD)<a class="anchor" aria-label="anchor" href="#mean-absolute-deviation-mad"></a>
 </h3>
-<p>The <code>digits</code> option selects how many leading digits are
-tested: <code>1</code>, <code>2</code> (the default) or <code>3</code>.
-A standalone <em>second</em>-digit-only test is not offered by this
-module; the material below is background on what the different digit
-positions reveal.</p>
-<div class="section level4">
-<h4 id="second-digit-analysis">
-<strong>Second Digit Analysis</strong><a class="anchor" aria-label="anchor" href="#second-digit-analysis"></a>
-</h4>
-<p>Second digits (0-9) follow a different pattern: - More uniform
-distribution than first digits - P(d) = Σ log₁₀(1 + 1/(10k + d)) for k =
-1 to 9 - Useful for detecting sophisticated manipulation</p>
-</div>
-<div class="section level4">
-<h4 id="first-two-digits-analysis">
-<strong>First-Two Digits Analysis</strong><a class="anchor" aria-label="anchor" href="#first-two-digits-analysis"></a>
-</h4>
-<p>Combinations 10-99 provide more granular detection: - 90 possible
-combinations - Higher statistical power for large datasets - Better
-detection of subtle manipulations</p>
-</div>
+<ul>
+<li>
+<strong>MAD = (1/k) × Σ|Observed share - Expected share|</strong>,
+where <em>k</em> is the number of digit bins</li>
+</ul>
+<p>The module classifies the MAD with Nigrini’s (2012, Table 7.1)
+cut-offs, which depend on the number of digits:</p>
+<table class="table">
+<colgroup>
+<col width="38%">
+<col width="18%">
+<col width="20%">
+<col width="22%">
+</colgroup>
+<thead><tr class="header">
+<th>Conformity label</th>
+<th>1 digit</th>
+<th>2 digits</th>
+<th>3 digits</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Close conformity</td>
+<td>≤ 0.006</td>
+<td>≤ 0.0012</td>
+<td>≤ 0.00036</td>
+</tr>
+<tr class="even">
+<td>Acceptable conformity</td>
+<td>≤ 0.012</td>
+<td>≤ 0.0018</td>
+<td>≤ 0.00044</td>
+</tr>
+<tr class="odd">
+<td>Marginally acceptable conformity</td>
+<td>≤ 0.015</td>
+<td>≤ 0.0022</td>
+<td>≤ 0.00050</td>
+</tr>
+<tr class="even">
+<td>Nonconformity</td>
+<td>&gt; 0.015</td>
+<td>&gt; 0.0022</td>
+<td>&gt; 0.00050</td>
+</tr>
+</tbody>
+</table>
+<p>These cut-offs were derived for large accounting populations. In
+smaller samples, sampling noise alone produces a MAD above them: with
+two digits and 500 observations, data that follow Benford’s Law exactly
+have an expected MAD of about 0.0036, already past the “Nonconformity”
+cut-off of 0.0022. The module therefore uses the MAD label for the
+Assessment only when the nonconformity cut-off exceeds twice the
+expected sampling noise:</p>
+<table class="table">
+<thead><tr class="header">
+<th>Digits</th>
+<th>Observations needed before the MAD label is used</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>981</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>5,204</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>10,203</td>
+</tr>
+</tbody>
+</table>
+<p>Below these sizes the MAD value is still shown, the row states that
+the label is not reliable, and the Assessment rests on the chi-square
+test.</p>
+<p>When the label is used, a MAD in the “Marginally acceptable
+conformity” band is reported as a departure, and the explanation says
+whether the chi-square test also detects one; if it does not, the
+evidence for that departure is described as weak.</p>
 </div>
 <div class="section level3">
-<h3 id="fraud-detection-methodology">Fraud Detection Methodology<a class="anchor" aria-label="anchor" href="#fraud-detection-methodology"></a>
+<h3 id="mantissa-arc-test">Mantissa Arc Test<a class="anchor" aria-label="anchor" href="#mantissa-arc-test"></a>
 </h3>
-<div class="section level4">
-<h4 id="red-flag-indicators">
-<strong>Red Flag Indicators</strong><a class="anchor" aria-label="anchor" href="#red-flag-indicators"></a>
-</h4>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Statistical Red Flags</strong>
-<ul>
-<li>Significant χ² test (p &lt; 0.05)</li>
-<li>High MAD values (&gt; 0.015)</li>
-<li>Unusual digit distribution patterns</li>
-</ul>
-</li>
-<li>
-<strong>Pattern Red Flags</strong>
-<ul>
-<li>Excessive round numbers</li>
-<li>Clustering around thresholds</li>
-<li>Avoidance of specific digits</li>
-<li>Too uniform distributions</li>
-</ul>
-</li>
-<li>
-<strong>Contextual Red Flags</strong>
-<ul>
-<li>Data type inappropriate for Benford</li>
-<li>Recent data manipulation allegations</li>
-<li>Internal control weaknesses</li>
-</ul>
-</li>
-</ol>
+<p>The Mantissa Arc Test (Alexander, 2009) examines whether the
+mantissas of log₁₀(value) are uniformly spread. It is reported as a
+supplementary result; the Assessment row is not based on it.</p>
 </div>
-<div class="section level4">
-<h4 id="investigation-workflow">
-<strong>Investigation Workflow</strong><a class="anchor" aria-label="anchor" href="#investigation-workflow"></a>
-</h4>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Step 1: Initial Benford analysis</span></span>
-<span><span class="va">initial_analysis</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">suspicious_dataset</span>, var <span class="op">=</span> <span class="st">"amounts"</span>, digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Step 2: Examine suspects.</span></span>
-<span><span class="co"># `text` and `text2` are Preformatted result items - they render the console output of</span></span>
-<span><span class="co"># benford.analysis, they are NOT data frames, so they cannot be subset or filtered.</span></span>
-<span><span class="co"># Read them, then go back to the raw data for programmatic follow-up:</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">initial_analysis</span><span class="op">$</span><span class="va">text</span><span class="op">)</span>   <span class="co"># test statistics and MAD conformity</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">initial_analysis</span><span class="op">$</span><span class="va">text2</span><span class="op">)</span>  <span class="co"># suspect records</span></span>
-<span></span>
-<span><span class="co"># Step 3: Follow-up analysis</span></span>
-<span><span class="co"># - Analyze by time period</span></span>
-<span><span class="co"># - Analyze by employee/department</span></span>
-<span><span class="co"># - Analyze by amount ranges</span></span>
-<span><span class="co"># - Second digit analysis</span></span>
-<span><span class="co"># - Cross-reference with other data</span></span>
-<span></span>
-<span><span class="co"># Step 4: Document findings</span></span>
-<span><span class="co"># - Statistical evidence</span></span>
-<span><span class="co"># - Pattern descriptions</span></span>
-<span><span class="co"># - Risk assessment</span></span>
-<span><span class="co"># - Recommendations</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="observations-in-most-deviating-bins">Observations in Most-Deviating Bins<a class="anchor" aria-label="anchor" href="#observations-in-most-deviating-bins"></a>
+</h3>
+<p>The “Observations in Most-Deviating Bins” row counts all observations
+in the two bins whose shares deviate most from Benford’s Law.
+<code>text2</code> reports the expected share for those two bins. With
+<code>population_size</code> and one digit, 170 rows fall in the
+selected bins and the table lists the first 100. Membership alone says
+nothing about the quality of an individual record. After a jamovi
+filter, the row numbers refer to positions in the filtered data.</p>
 </div>
+<div class="section level3">
+<h3 id="choosing-the-number-of-digits">Choosing the Number of Digits<a class="anchor" aria-label="anchor" href="#choosing-the-number-of-digits"></a>
+</h3>
+<ul>
+<li>
+<strong>1 digit</strong> (9 bins): works with the smallest samples;
+the MAD label is usable from about 1,000 observations</li>
+<li>
+<strong>2 digits</strong> (90 bins, the default): more sensitive to
+patterns such as heaping on particular two-digit values, but needs more
+data (an expected count of one per bin from about 230 observations; the
+MAD label from about 5,200)</li>
+<li>
+<strong>3 digits</strong> (900 bins): for large datasets only</li>
+</ul>
+<p>Two and three digits also need values recorded to that many
+significant digits. For example, 7 and 0.4 each have just one
+significant digit. If too many observations lack precision, the
+Assessment is “Not assessable at this digit count” and 1-digit analysis
+is the one to use.</p>
+<p>A standalone <em>second</em>-digit-only test is not offered by this
+module.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="interpretation-guidelines">Interpretation Guidelines<a class="anchor" aria-label="anchor" href="#interpretation-guidelines"></a>
 </h2>
 <div class="section level3">
-<h3 id="understanding-results">Understanding Results<a class="anchor" aria-label="anchor" href="#understanding-results"></a>
+<h3 id="the-assessment-row">The Assessment Row<a class="anchor" aria-label="anchor" href="#the-assessment-row"></a>
 </h3>
-<div class="section level4">
-<h4 id="benford-compliance-interpretation">
-<strong>Benford Compliance Interpretation</strong><a class="anchor" aria-label="anchor" href="#benford-compliance-interpretation"></a>
-</h4>
-<p><strong>Strong Compliance (p &gt; 0.10, MAD &lt; 0.006):</strong> -
-Data likely natural and unmanipulated - Low fraud risk - High data
-quality confidence</p>
-<p><strong>Moderate Compliance (0.05 &lt; p &lt; 0.10, 0.006 &lt; MAD
-&lt; 0.012):</strong> - Generally acceptable compliance - Minor
-deviations may be explainable - Monitor for patterns</p>
-<p><strong>Weak Compliance (0.01 &lt; p &lt; 0.05, 0.012 &lt; MAD &lt;
-0.015):</strong> - Significant deviation from Benford - Investigate
-underlying causes - Potential data quality issues</p>
-<p><strong>Non-Compliance (p &lt; 0.01, MAD &gt; 0.015):</strong> -
-Strong evidence against Benford - High priority for investigation -
-Possible fraud or manipulation</p>
+<table class="table">
+<colgroup>
+<col width="71%">
+<col width="28%">
+</colgroup>
+<thead><tr class="header">
+<th>Assessment</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>No departure detected</td>
+<td>Leading-digit frequencies are consistent with Benford’s Law. Not
+evidence that the data contain no errors.</td>
+</tr>
+<tr class="even">
+<td>Departure detected</td>
+<td>The chi-square test or an eligible MAD label triggered the screen.
+Check which criterion was met before interpreting it.</td>
+</tr>
+<tr class="odd">
+<td>Not assessable</td>
+<td>The data span less than two orders of magnitude, where the method
+does not apply.</td>
+</tr>
+<tr class="even">
+<td>Not assessable at this digit count</td>
+<td>Too many values are recorded with fewer significant digits than the
+2- or 3-digit analysis reads. Use 1-digit analysis.</td>
+</tr>
+<tr class="odd">
+<td>Limited evidence</td>
+<td>Fewer than 100 observations, or an expected count below one in at
+least one digit bin.</td>
+</tr>
+</tbody>
+</table>
+<p>The Assessment reports what the tests found, not how concerned to be.
+That judgment depends on how the variable was collected.</p>
 </div>
-<div class="section level4">
-<h4 id="common-causes-of-non-compliance">
-<strong>Common Causes of Non-Compliance</strong><a class="anchor" aria-label="anchor" href="#common-causes-of-non-compliance"></a>
-</h4>
-<p><strong>Legitimate Reasons:</strong> - Data doesn’t meet Benford
-conditions - Small sample size - Constrained number ranges -
-Industry-specific patterns</p>
-<p><strong>Concerning Reasons:</strong> - Data manipulation or fraud -
-Systematic fabrication - Copy-paste errors - Inadequate internal
-controls</p>
-</div>
+<div class="section level3">
+<h3 id="common-causes-of-a-departure">Common Causes of a Departure<a class="anchor" aria-label="anchor" href="#common-causes-of-a-departure"></a>
+</h3>
+<p><strong>Properties of the variable:</strong> - The variable does not
+follow Benford’s Law (bounded, assigned, or clustered by design) - A
+mixture of populations measured on different scales - Truncation at a
+detection limit or a reporting threshold</p>
+<p><strong>Recording patterns:</strong> - Systematic rounding -
+Preferred or repeated values - A subset of records entered or converted
+differently - Copy-paste duplication</p>
+<p><strong>Fabrication or manipulation</strong> can also produce a
+departure, but it cannot be inferred from a departure. Establishing it
+requires source-data verification and an audit trail.</p>
 </div>
 <div class="section level3">
 <h3 id="limitations-and-considerations">Limitations and Considerations<a class="anchor" aria-label="anchor" href="#limitations-and-considerations"></a>
@@ -681,53 +856,54 @@ controls</p>
 </h4>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Inappropriate Data Types</strong>
+<strong>Inappropriate data types</strong>
 <ul>
 <li>Assigned numbers (IDs, codes)</li>
-<li>Constrained ranges (percentages, ratings)</li>
-<li>Small sample sizes (&lt; 100)</li>
+<li>Constrained ranges (percentages, ratings, most routine laboratory
+values)</li>
+<li>Small samples (fewer than 100 observations)</li>
 </ul>
 </li>
 <li>
-<strong>Technical Limitations</strong>
+<strong>Limits of the method</strong>
 <ul>
-<li>Cannot prove fraud existence</li>
-<li>False positives possible</li>
-<li>Requires domain expertise</li>
-<li>Not admissible evidence alone</li>
+<li>Cannot establish fraud or fabrication</li>
+<li>False positives and false negatives both occur</li>
+<li>Requires knowledge of how the variable was generated</li>
+<li>Repeated measurements within a patient can invalidate the usual
+reference distribution. Define an independent unit of analysis before
+screening</li>
 </ul>
 </li>
 </ol>
 </div>
 <div class="section level4">
-<h4 id="best-practices">
-<strong>Best Practices</strong><a class="anchor" aria-label="anchor" href="#best-practices"></a>
+<h4 id="good-practice">
+<strong>Good Practice</strong><a class="anchor" aria-label="anchor" href="#good-practice"></a>
 </h4>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Data Preparation</strong>
+<strong>Data preparation</strong>
 <ul>
-<li>Remove zeros and negative values</li>
-<li>Ensure sufficient sample size</li>
-<li>Check data appropriateness</li>
+<li>Check why zeros or negatives occur. Prefer a naturally positive
+variable</li>
+<li>Check the range and the sample size before interpreting
+anything</li>
 </ul>
 </li>
 <li>
-<strong>Analysis Approach</strong>
+<strong>Analysis</strong>
 <ul>
-<li>Use multiple statistical tests</li>
-<li>Analyze different digit positions</li>
-<li>Consider temporal patterns</li>
-<li>Cross-reference findings</li>
+<li>Decide the number of digits before looking at the result</li>
+<li>Read the notices; they state which requirement, if any, was not
+met</li>
 </ul>
 </li>
 <li>
-<strong>Investigation Follow-up</strong>
+<strong>Follow-up</strong>
 <ul>
-<li>Don’t rely solely on Benford analysis</li>
-<li>Gather corroborating evidence</li>
-<li>Consider business context</li>
-<li>Document methodology</li>
+<li>Treat a departure as a prompt to review data collection</li>
+<li>Document the method, the number of digits, and the sample size</li>
 </ul>
 </li>
 </ol>
@@ -738,424 +914,192 @@ controls</p>
 <h2 id="practical-applications">Practical Applications<a class="anchor" aria-label="anchor" href="#practical-applications"></a>
 </h2>
 <div class="section level3">
-<h3 id="forensic-accounting">Forensic Accounting<a class="anchor" aria-label="anchor" href="#forensic-accounting"></a>
+<h3 id="clinical-and-research-data">Clinical and Research Data<a class="anchor" aria-label="anchor" href="#clinical-and-research-data"></a>
 </h3>
-<div class="section level4">
-<h4 id="expense-auditing">
-<strong>Expense Auditing</strong><a class="anchor" aria-label="anchor" href="#expense-auditing"></a>
-</h4>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Analyze expense claims by category</span></span>
-<span><span class="va">expense_categories</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">expense_data</span><span class="op">$</span><span class="va">category</span><span class="op">)</span></span>
+<p>Benford screening is most useful for variables such as charges and
+payments, counts with a long right tail, and some biomarkers that range
+over several orders of magnitude (for example viral load or read
+counts). For those, a workflow is:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># 1. Check the range first</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="va">benford_test</span><span class="op">$</span><span class="va">hospital_charges</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">benford_test</span><span class="op">$</span><span class="va">hospital_charges</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">/</span></span>
+<span>      <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">benford_test</span><span class="op">$</span><span class="va">hospital_charges</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>   <span class="co"># orders of magnitude</span></span>
 <span></span>
-<span><span class="kw">for</span> <span class="op">(</span><span class="va">category</span> <span class="kw">in</span> <span class="va">expense_categories</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">category_data</span> <span class="op">&lt;-</span> <span class="va">expense_data</span><span class="op">[</span><span class="va">expense_data</span><span class="op">$</span><span class="va">category</span> <span class="op">==</span> <span class="va">category</span>, <span class="op">]</span></span>
+<span><span class="co"># 2. Run the screen</span></span>
+<span><span class="va">charges</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">benford_test</span>, var <span class="op">=</span> <span class="st">"hospital_charges"</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
-<span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">category_data</span><span class="op">)</span> <span class="op">&gt;=</span> <span class="fl">100</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">category_data</span>, var <span class="op">=</span> <span class="st">"amount"</span><span class="op">)</span></span>
+<span><span class="co"># 3. Read the Assessment and its explanation</span></span>
+<span><span class="va">charges</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">asDF</span></span>
 <span></span>
-<span>    <span class="co"># Document findings</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Category:"</span>, <span class="va">category</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"Sample size:"</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">category_data</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">result</span><span class="op">$</span><span class="va">text</span><span class="op">)</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">result</span><span class="op">$</span><span class="va">text2</span><span class="op">)</span>   <span class="co"># suspects, as Preformatted output</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"\n"</span><span class="op">)</span></span>
-<span>  <span class="op">}</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-</div>
-<div class="section level4">
-<h4 id="vendor-payment-analysis">
-<strong>Vendor Payment Analysis</strong><a class="anchor" aria-label="anchor" href="#vendor-payment-analysis"></a>
-</h4>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Analyze payments by vendor</span></span>
-<span><span class="va">vendor_analysis</span> <span class="op">&lt;-</span> <span class="va">payment_data</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/group_by.html" class="external-link">group_by</a></span><span class="op">(</span><span class="va">vendor_id</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarise</a></span><span class="op">(</span></span>
-<span>    payment_count <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>    total_amount <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">amount</span><span class="op">)</span>,</span>
-<span>    .groups <span class="op">=</span> <span class="st">"drop"</span></span>
-<span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">payment_count</span> <span class="op">&gt;=</span> <span class="fl">50</span><span class="op">)</span> <span class="co"># Sufficient sample size</span></span>
-<span></span>
-<span><span class="co"># Analyze each major vendor</span></span>
-<span><span class="kw">for</span> <span class="op">(</span><span class="va">vendor</span> <span class="kw">in</span> <span class="va">vendor_analysis</span><span class="op">$</span><span class="va">vendor_id</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">vendor_payments</span> <span class="op">&lt;-</span> <span class="va">payment_data</span><span class="op">[</span><span class="va">payment_data</span><span class="op">$</span><span class="va">vendor_id</span> <span class="op">==</span> <span class="va">vendor</span>, <span class="op">]</span></span>
-<span></span>
-<span>  <span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">vendor_payments</span>, var <span class="op">=</span> <span class="st">"amount"</span><span class="op">)</span></span>
-<span>  <span class="co"># Store results for comparison</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-</div>
+<span><span class="co"># 4. If a departure is detected, see which bins drive it</span></span>
+<span><span class="va">charges</span><span class="op">$</span><span class="va">digitDistribution</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="va">charges</span><span class="op">$</span><span class="va">binMembership</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
+<p><code>hospital_charges</code> has 15 missing values; they are dropped
+and the analysis reports 485 observations.</p>
 </div>
 <div class="section level3">
-<h3 id="research-data-validation">Research Data Validation<a class="anchor" aria-label="anchor" href="#research-data-validation"></a>
+<h3 id="large-datasets">Large Datasets<a class="anchor" aria-label="anchor" href="#large-datasets"></a>
 </h3>
-<div class="section level4">
-<h4 id="clinical-trial-data">
-<strong>Clinical Trial Data</strong><a class="anchor" aria-label="anchor" href="#clinical-trial-data"></a>
-</h4>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Validate measurement data in clinical trials</span></span>
-<span><span class="va">measurement_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">clinical_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"measurement_values"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Check for data fabrication indicators.</span></span>
-<span><span class="co"># NOTE: benford() returns only `text`, `text2` and `plot`; there is no `$p_value`</span></span>
-<span><span class="co"># element to branch on. Read the chi-square result and MAD conformity out of `text`:</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">measurement_result</span><span class="op">$</span><span class="va">text</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># For a programmatic p-value, run benford.analysis directly on the same column:</span></span>
-<span><span class="va">bfd</span> <span class="op">&lt;-</span> <span class="fu">benford.analysis</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/benford.analysis/man/benford.html" class="external-link">benford</a></span><span class="op">(</span><span class="va">clinical_data</span><span class="op">$</span><span class="va">measurement_values</span>, number.of.digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu">benford.analysis</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/benford.analysis/man/chisq.html" class="external-link">chisq</a></span><span class="op">(</span><span class="va">bfd</span><span class="op">)</span><span class="op">$</span><span class="va">p.value</span> <span class="op">&lt;</span> <span class="fl">0.05</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="kw"><a href="https://rdrr.io/r/base/warning.html" class="external-link">warning</a></span><span class="op">(</span><span class="st">"Clinical data shows deviation from Benford's Law"</span><span class="op">)</span></span>
-<span>  <span class="co"># Flag for additional validation</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-</div>
-<div class="section level4">
-<h4 id="survey-data-quality">
-<strong>Survey Data Quality</strong><a class="anchor" aria-label="anchor" href="#survey-data-quality"></a>
-</h4>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Analyze survey response patterns</span></span>
-<span><span class="va">survey_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
-<span>  data <span class="op">=</span> <span class="va">survey_data</span>,</span>
-<span>  var <span class="op">=</span> <span class="st">"response_values"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Detect systematic response patterns.</span></span>
-<span><span class="co"># There is no `$digit_analysis` element - the digit-by-digit table is printed inside</span></span>
-<span><span class="co"># `text` and drawn in `plot`:</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">survey_result</span><span class="op">$</span><span class="va">text</span><span class="op">)</span></span>
-<span><span class="va">survey_result</span><span class="op">$</span><span class="va">plot</span></span></code></pre></div>
-</div>
+<p>No subsampling is needed. The analysis counts leading digits, which
+is fast, and larger samples are what make the two- and three-digit
+analyses and the MAD label usable.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="quality-assurance-checklist">Quality Assurance Checklist<a class="anchor" aria-label="anchor" href="#quality-assurance-checklist"></a>
 </h2>
 <div class="section level3">
-<h3 id="pre-analysis-validation">Pre-Analysis Validation<a class="anchor" aria-label="anchor" href="#pre-analysis-validation"></a>
+<h3 id="before-the-analysis">Before the Analysis<a class="anchor" aria-label="anchor" href="#before-the-analysis"></a>
 </h3>
-<div class="section level4">
-<h4 id="data-appropriateness">
-<strong>Data Appropriateness</strong> ✓<a class="anchor" aria-label="anchor" href="#data-appropriateness"></a>
-</h4>
 <ul class="task-list">
-<li><label><input type="checkbox">Data spans multiple orders of
-magnitude</label></li>
-<li><label><input type="checkbox">Numbers result from natural
-processes</label></li>
-<li><label><input type="checkbox">Sample size &gt;= 100
+<li><label><input type="checkbox">The variable is positive (zeros and
+negatives removed deliberately)</label></li>
+<li><label><input type="checkbox">The values span at least two orders
+of magnitude</label></li>
+<li><label><input type="checkbox">There are at least 100 independent
 observations</label></li>
-<li><label><input type="checkbox">No artificial constraints or
-assignments</label></li>
-<li><label><input type="checkbox">Positive real numbers
-only</label></li>
+<li><label><input type="checkbox">The variable is not assigned,
+bounded, or fixed by design</label></li>
+<li><label><input type="checkbox">The number of digits suits the
+sample size</label></li>
 </ul>
-</div>
-<div class="section level4">
-<h4 id="technical-requirements">
-<strong>Technical Requirements</strong> ✓<a class="anchor" aria-label="anchor" href="#technical-requirements"></a>
-</h4>
-<ul class="task-list">
-<li><label><input type="checkbox">Data cleaned (no zeros, negatives,
-NAs)</label></li>
-<li><label><input type="checkbox">Appropriate variable
-selection</label></li>
-<li><label><input type="checkbox">Sufficient statistical
-power</label></li>
-<li><label><input type="checkbox">Proper software
-configuration</label></li>
-</ul>
-</div>
 </div>
 <div class="section level3">
-<h3 id="analysis-validation">Analysis Validation<a class="anchor" aria-label="anchor" href="#analysis-validation"></a>
+<h3 id="after-the-analysis">After the Analysis<a class="anchor" aria-label="anchor" href="#after-the-analysis"></a>
 </h3>
-<div class="section level4">
-<h4 id="statistical-checks">
-<strong>Statistical Checks</strong> ✓<a class="anchor" aria-label="anchor" href="#statistical-checks"></a>
-</h4>
 <ul class="task-list">
-<li><label><input type="checkbox">Chi-square test results
-documented</label></li>
-<li><label><input type="checkbox">Mean Absolute Deviation
-calculated</label></li>
-<li><label><input type="checkbox">Confidence intervals
-considered</label></li>
-<li><label><input type="checkbox">Effect size assessment</label></li>
+<li><label><input type="checkbox">Notices read and
+addressed</label></li>
+<li><label><input type="checkbox">Assessment row recorded together
+with the chi-square statistic, degrees of freedom, and
+p-value</label></li>
+<li><label><input type="checkbox">MAD reported with the statement of
+whether its label is reliable at this sample size</label></li>
+<li><label><input type="checkbox">A departure described as a
+departure, with candidate causes, not as evidence of
+misconduct</label></li>
 </ul>
-</div>
-<div class="section level4">
-<h4 id="pattern-recognition">
-<strong>Pattern Recognition</strong> ✓<a class="anchor" aria-label="anchor" href="#pattern-recognition"></a>
-</h4>
-<ul class="task-list">
-<li><label><input type="checkbox">Digit frequency distributions
-reviewed</label></li>
-<li><label><input type="checkbox">Anomalous patterns
-identified</label></li>
-<li><label><input type="checkbox">Contextual factors
-considered</label></li>
-<li><label><input type="checkbox">Historical comparisons
-made</label></li>
-</ul>
-</div>
 </div>
 <div class="section level3">
-<h3 id="reporting-standards">Reporting Standards<a class="anchor" aria-label="anchor" href="#reporting-standards"></a>
+<h3 id="reporting">Reporting<a class="anchor" aria-label="anchor" href="#reporting"></a>
 </h3>
-<div class="section level4">
-<h4 id="documentation-requirements">
-<strong>Documentation Requirements</strong> ✓<a class="anchor" aria-label="anchor" href="#documentation-requirements"></a>
-</h4>
 <ul class="task-list">
-<li><label><input type="checkbox">Methodology clearly
-described</label></li>
-<li><label><input type="checkbox">Assumptions explicitly
+<li><label><input type="checkbox">Number of digits and sample size
 stated</label></li>
+<li><label><input type="checkbox">Exclusions (zeros, negatives,
+missing values) stated</label></li>
 <li><label><input type="checkbox">Limitations
 acknowledged</label></li>
-<li><label><input type="checkbox">Results interpretation
-provided</label></li>
-<li><label><input type="checkbox">Recommendations
-included</label></li>
 </ul>
-</div>
-<div class="section level4">
-<h4 id="professional-standards">
-<strong>Professional Standards</strong> ✓<a class="anchor" aria-label="anchor" href="#professional-standards"></a>
-</h4>
-<ul class="task-list">
-<li><label><input type="checkbox">Peer review conducted</label></li>
-<li><label><input type="checkbox">Quality assurance
-verified</label></li>
-<li><label><input type="checkbox">Ethical guidelines
-followed</label></li>
-<li><label><input type="checkbox">Confidentiality
-maintained</label></li>
-</ul>
-</div>
 </div>
 </div>
 <div class="section level2">
 <h2 id="troubleshooting-common-issues">Troubleshooting Common Issues<a class="anchor" aria-label="anchor" href="#troubleshooting-common-issues"></a>
 </h2>
-<div class="section level3">
-<h3 id="technical-problems">Technical Problems<a class="anchor" aria-label="anchor" href="#technical-problems"></a>
-</h3>
 <div class="section level4">
-<h4 id="insufficient-data-errors">
-<strong>“Insufficient Data” Errors</strong><a class="anchor" aria-label="anchor" href="#insufficient-data-errors"></a>
+<h4 id="analysis-stopped-non-positive-values-present">
+<strong>“Analysis stopped: non-positive values
+present”</strong><a class="anchor" aria-label="anchor" href="#analysis-stopped-non-positive-values-present"></a>
 </h4>
-<p><strong>Problem</strong>: Dataset too small for reliable analysis
-<strong>Solution</strong>: - Combine related datasets - Use longer time
-periods - Consider alternative analysis methods - Document sample size
-limitations</p>
+<p>The variable contains zeros or negative values. Choose a naturally
+positive measurement or justify a restricted population as in Example
+4.</p>
 </div>
 <div class="section level4">
-<h4 id="no-benford-compliance-results">
-<strong>“No Benford Compliance” Results</strong><a class="anchor" aria-label="anchor" href="#no-benford-compliance-results"></a>
+<h4 id="analysis-stopped-too-few-valid-observations">
+<strong>“Analysis stopped: too few valid observations”</strong><a class="anchor" aria-label="anchor" href="#analysis-stopped-too-few-valid-observations"></a>
 </h4>
-<p><strong>Problem</strong>: Data doesn’t follow expected patterns
-<strong>Solution</strong>: - Verify data appropriateness - Check for
-data constraints - Investigate business processes - Consider legitimate
-explanations</p>
-</div>
-</div>
-<div class="section level3">
-<h3 id="interpretation-challenges">Interpretation Challenges<a class="anchor" aria-label="anchor" href="#interpretation-challenges"></a>
-</h3>
-<div class="section level4">
-<h4 id="mixed-results">
-<strong>Mixed Results</strong><a class="anchor" aria-label="anchor" href="#mixed-results"></a>
-</h4>
-<p><strong>Problem</strong>: Some tests show compliance, others don’t
-<strong>Solution</strong>: - Analyze different digit positions - Segment
-data by categories - Consider temporal variations - Use multiple
-validation methods</p>
+<p>Fewer than 30 valid values. Select a variable with more recorded
+values, or pool comparable measurements.</p>
 </div>
 <div class="section level4">
-<h4 id="false-positives">
-<strong>False Positives</strong><a class="anchor" aria-label="anchor" href="#false-positives"></a>
+<h4 id="data-span-less-than-two-orders-of-magnitude">
+<strong>“Data span less than two orders of magnitude”</strong><a class="anchor" aria-label="anchor" href="#data-span-less-than-two-orders-of-magnitude"></a>
 </h4>
-<p><strong>Problem</strong>: Benford violations in clean data
-<strong>Solution</strong>: - Check data generation process - Consider
-industry specifics - Validate with domain experts - Use additional audit
-procedures</p>
-</div>
-</div>
-</div>
-<div class="section level2">
-<h2 id="advanced-topics">Advanced Topics<a class="anchor" aria-label="anchor" href="#advanced-topics"></a>
-</h2>
-<div class="section level3">
-<h3 id="computational-considerations">Computational Considerations<a class="anchor" aria-label="anchor" href="#computational-considerations"></a>
-</h3>
-<div class="section level4">
-<h4 id="large-dataset-handling">
-<strong>Large Dataset Handling</strong><a class="anchor" aria-label="anchor" href="#large-dataset-handling"></a>
-</h4>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># For very large datasets, use sampling</span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">large_dataset</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">10000</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="co"># Stratified sampling to maintain distribution</span></span>
-<span>  <span class="va">sample_data</span> <span class="op">&lt;-</span> <span class="va">large_dataset</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/sample_n.html" class="external-link">sample_n</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="fl">5000</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">large_dataset</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span>  <span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">sample_data</span>, var <span class="op">=</span> <span class="st">"amount"</span><span class="op">)</span></span>
-<span><span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
-<span>  <span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">large_dataset</span>, var <span class="op">=</span> <span class="st">"amount"</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div>
+<p>The Assessment will be “Not assessable”. This is a property of the
+variable, not a problem with the data. Use range, duplicate, and
+missingness checks instead.</p>
 </div>
 <div class="section level4">
-<h4 id="automation-and-monitoring">
-<strong>Automation and Monitoring</strong><a class="anchor" aria-label="anchor" href="#automation-and-monitoring"></a>
+<h4 id="recorded-precision-too-low-for-this-digit-count">
+<strong>“Recorded precision too low for this digit
+count”</strong><a class="anchor" aria-label="anchor" href="#recorded-precision-too-low-for-this-digit-count"></a>
 </h4>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Automated Benford monitoring system.</span></span>
-<span><span class="co"># benford() returns rendered output items, not numbers, so an automated monitor should</span></span>
-<span><span class="co"># compute the p-value with benford.analysis and use benford() for the human-readable</span></span>
-<span><span class="co"># report alongside it.</span></span>
-<span><span class="va">benford_monitor</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">dataset</span>, <span class="va">var_name</span>, <span class="va">threshold</span> <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">report</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">dataset</span>, var <span class="op">=</span> <span class="va">var_name</span>, digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span>  <span class="co"># for the write-up</span></span>
-<span>  <span class="va">bfd</span>    <span class="op">&lt;-</span> <span class="fu">benford.analysis</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/benford.analysis/man/benford.html" class="external-link">benford</a></span><span class="op">(</span><span class="va">dataset</span><span class="op">[[</span><span class="va">var_name</span><span class="op">]</span><span class="op">]</span>, number.of.digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span>  <span class="va">p</span>      <span class="op">&lt;-</span> <span class="fu">benford.analysis</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/benford.analysis/man/chisq.html" class="external-link">chisq</a></span><span class="op">(</span><span class="va">bfd</span><span class="op">)</span><span class="op">$</span><span class="va">p.value</span></span>
-<span></span>
-<span>  <span class="co"># Alert system</span></span>
-<span>  <span class="kw">if</span> <span class="op">(</span><span class="va">p</span> <span class="op">&lt;</span> <span class="va">threshold</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="va">alert</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      timestamp <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.time</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>      dataset <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/deparse.html" class="external-link">deparse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/substitute.html" class="external-link">substitute</a></span><span class="op">(</span><span class="va">dataset</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>      variable <span class="op">=</span> <span class="va">var_name</span>,</span>
-<span>      p_value <span class="op">=</span> <span class="va">p</span>,</span>
-<span>      risk_level <span class="op">=</span> <span class="kw">if</span> <span class="op">(</span><span class="va">p</span> <span class="op">&lt;</span> <span class="fl">0.01</span><span class="op">)</span> <span class="st">"HIGH"</span> <span class="kw">else</span> <span class="st">"MEDIUM"</span></span>
-<span>    <span class="op">)</span></span>
-<span></span>
-<span>    <span class="co"># Log alert and notify stakeholders</span></span>
-<span>    <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="va">alert</span><span class="op">)</span></span>
-<span>  <span class="op">}</span></span>
-<span></span>
-<span>  <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="cn">NULL</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-</div>
-</div>
-<div class="section level3">
-<h3 id="integration-with-other-techniques">Integration with Other Techniques<a class="anchor" aria-label="anchor" href="#integration-with-other-techniques"></a>
-</h3>
-<div class="section level4">
-<h4 id="combined-analytical-approaches">
-<strong>Combined Analytical Approaches</strong><a class="anchor" aria-label="anchor" href="#combined-analytical-approaches"></a>
-</h4>
-<ul>
-<li>
-<strong>Data mining</strong>: Pattern recognition algorithms</li>
-<li>
-<strong>Network analysis</strong>: Transaction flow analysis</li>
-<li>
-<strong>Time series</strong>: Temporal pattern detection</li>
-<li>
-<strong>Machine learning</strong>: Anomaly detection models</li>
-</ul>
+<p>The Assessment will be “Not assessable at this digit count”. The
+values have fewer significant digits than the analysis reads. Set the
+number of digits to 1.</p>
 </div>
 <div class="section level4">
-<h4 id="risk-assessment-integration">
-<strong>Risk Assessment Integration</strong><a class="anchor" aria-label="anchor" href="#risk-assessment-integration"></a>
+<h4 id="assessment-is-limited-evidence">
+<strong>Assessment is “Limited evidence”</strong><a class="anchor" aria-label="anchor" href="#assessment-is-limited-evidence"></a>
 </h4>
-<ul>
-<li>
-<strong>Internal controls</strong>: Control environment
-assessment</li>
-<li>
-<strong>Risk factors</strong>: Fraud triangle analysis</li>
-<li>
-<strong>Historical patterns</strong>: Trend analysis</li>
-<li>
-<strong>Benchmarking</strong>: Industry comparisons</li>
-</ul>
+<p>Either there are fewer than 100 observations, or a digit bin has an
+expected count below one. Use fewer digits or more data.</p>
 </div>
+<div class="section level4">
+<h4 id="the-mad-row-says-nonconformity-but-the-assessment-says-no-departure-detected">
+<strong>The MAD row says “Nonconformity” but the Assessment says “No
+departure detected”</strong><a class="anchor" aria-label="anchor" href="#the-mad-row-says-nonconformity-but-the-assessment-says-no-departure-detected"></a>
+</h4>
+<p>The MAD label is not reliable at that sample size and was not used.
+The row says so and gives the sample size at which the label becomes
+usable.</p>
+</div>
+<div class="section level4">
+<h4 id="the-mantissa-arc-test-is-significant-but-the-chi-square-test-is-not">
+<strong>The Mantissa Arc Test is significant but the chi-square test
+is not</strong><a class="anchor" aria-label="anchor" href="#the-mantissa-arc-test-is-significant-but-the-chi-square-test-is-not"></a>
+</h4>
+<p>The Mantissa Arc Test is supplementary. The Assessment uses the
+chi-square test and, at sufficient sample sizes, MAD. Treat multiple
+comparisons as exploratory.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
 </h2>
-<p>Benford’s Law analysis provides a powerful tool for data validation
-and fraud detection across diverse domains. When properly applied with
-appropriate datasets and careful interpretation, it can:</p>
+<p>Benford’s Law analysis is an inexpensive screen for one specific
+property of a variable: whether its leading digits are distributed as
+expected for data spanning several orders of magnitude.</p>
 <div class="section level3">
-<h3 id="key-benefits">Key Benefits<a class="anchor" aria-label="anchor" href="#key-benefits"></a>
+<h3 id="key-points">Key Points<a class="anchor" aria-label="anchor" href="#key-points"></a>
 </h3>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Early Warning System</strong>: Detect potential fraud before
-extensive damage</li>
+<strong>Check applicability first</strong>: positive values, at
+least two orders of magnitude, at least 100 observations</li>
 <li>
-<strong>Data Quality Assurance</strong>: Validate research and
-business data</li>
+<strong>Read the Assessment row</strong>: it already accounts for
+range, sample size, and sparse bins</li>
 <li>
-<strong>Cost-Effective Screening</strong>: Efficient initial fraud
-screening tool</li>
+<strong>A departure is a signal, not a diagnosis</strong>: it does
+not identify a cause and is never evidence of fraud on its own</li>
 <li>
-<strong>Objective Analysis</strong>: Mathematical foundation reduces
-subjective bias</li>
+<strong>No departure is not a clean bill of health</strong>: the
+test examines leading digits only</li>
 <li>
-<strong>Broad Applicability</strong>: Useful across many industries
-and data types</li>
+<strong>Combine with direct checks</strong>: <code>checkdata</code>,
+<code>dataquality</code>, and <code>outlierdetection</code> examine
+missingness, duplicates, ranges, and outliers</li>
 </ol>
 </div>
 <div class="section level3">
-<h3 id="success-factors">Success Factors<a class="anchor" aria-label="anchor" href="#success-factors"></a>
-</h3>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Proper Data Selection</strong>: Use appropriate datasets
-that meet Benford conditions</li>
-<li>
-<strong>Statistical Rigor</strong>: Apply proper statistical methods
-and interpretation</li>
-<li>
-<strong>Domain Expertise</strong>: Combine with business knowledge
-and context</li>
-<li>
-<strong>Follow-up Investigation</strong>: Use as starting point, not
-final conclusion</li>
-<li>
-<strong>Continuous Monitoring</strong>: Implement ongoing
-surveillance systems</li>
-</ol>
-</div>
-<div class="section level3">
-<h3 id="final-recommendations">Final Recommendations<a class="anchor" aria-label="anchor" href="#final-recommendations"></a>
+<h3 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h3>
 <ul>
-<li>
-<strong>Start with education</strong>: Ensure team understands
-Benford’s Law principles</li>
-<li>
-<strong>Pilot with known data</strong>: Test with clean datasets to
-establish baselines</li>
-<li>
-<strong>Develop procedures</strong>: Create standardized analysis
-and follow-up protocols</li>
-<li>
-<strong>Document everything</strong>: Maintain detailed records of
-methodology and findings</li>
-<li>
-<strong>Stay current</strong>: Keep up with latest research and best
-practices</li>
+<li>Nigrini MJ. <em>Benford’s Law: Applications for Forensic Accounting,
+Auditing, and Fraud Detection</em>. Wiley; 2012. <a href="https://doi.org/10.1002/9781119203094" class="external-link uri">https://doi.org/10.1002/9781119203094</a>
+</li>
+<li>Alexander JC. Remarks on the use of Benford’s Law. Working paper,
+Case Western Reserve University; 2009. <a href="https://doi.org/10.2139/ssrn.1505147" class="external-link uri">https://doi.org/10.2139/ssrn.1505147</a>
+</li>
+<li>Hill TP. A statistical derivation of the significant-digit law.
+<em>Statistical Science</em>. 1995;10(4):354-363.</li>
+<li>Durtschi C, Hillison W, Pacini C. The effective use of Benford’s Law
+to assist in detecting fraud in accounting data. <em>Journal of Forensic
+Accounting</em>. 2004;5:17-34.</li>
 </ul>
-<p>The ClinicoPath Benford analysis module provides a solid foundation
-for implementing these techniques in your research or auditing work.
-Combined with proper training and procedures, it can significantly
-enhance your data validation and fraud detection capabilities.</p>
-<hr>
-<p><em>This comprehensive guide demonstrates the full capabilities of
-Benford’s Law analysis in the ClinicoPath module, providing users with
-the theoretical foundation, practical skills, and professional standards
-needed for effective forensic data analysis and research
-validation.</em></p>
 </div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

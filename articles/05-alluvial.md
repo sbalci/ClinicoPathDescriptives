@@ -1,17 +1,18 @@
-# Comprehensive Guide to Alluvial Diagrams in ClinicoPath
+# Comprehensive Guide to Alluvial Diagrams in ClinicoPathDescriptives
 
 ## Introduction
 
-Alluvial diagrams are powerful visualization tools for displaying
-categorical data flows and relationships between multiple categorical
-variables. The ClinicoPath package provides comprehensive alluvial
-diagram functionality through the
-[`alluvial()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/alluvial.md)
-function, which offers extensive customization options for clinical and
-pathological research.
+An alluvial diagram connects the categories recorded on each row. A
+ribbon joining stage, invasion and outcome can show a common
+combination. Only an explicitly longitudinal design justifies
+interpreting the axis order as time.
 
-This vignette demonstrates all available features and parameters of the
-alluvial function using real clinical datasets.
+Choose **Exploration \> ClinicoPath Descriptive Plots \> Alluvial
+Diagrams**. **Easy Alluvial** uses an automatic layout and counts rows.
+**GG Alluvial** adds control over curves, node labels and an optional
+weight. The notice above the diagram lists ignored settings. The worked
+examples run the analysis in R. The remaining snippets show options to
+try in jamovi.
 
 ## Loading Required Libraries and Data
 
@@ -20,18 +21,65 @@ alluvial function using real clinical datasets.
 library(ClinicoPathDescriptives)
 
 # Load the histopathology dataset
-data("histopathology")
+data("histopathology", package = "ClinicoPathDescriptives")
 
 # Preview the data structure
-str(histopathology[, c("Sex", "Race", "Group", "Grade_Level", "LVI", "PNI", "PreinvasiveComponent")])
+head(histopathology[c("TStage", "LVI", "PNI", "Mortality5yr")])
+#> # A tibble: 6 × 4
+#>   TStage LVI     PNI     Mortality5yr
+#>    <dbl> <chr>   <chr>   <chr>       
+#> 1      4 Present Absent  Alive       
+#> 2      4 Absent  Absent  Dead        
+#> 3      4 Absent  Absent  Dead        
+#> 4      4 Present Absent  Alive       
+#> 5      1 Absent  Absent  Alive       
+#> 6      4 Present Present Alive
 ```
 
 ## Basic Alluvial Diagrams
 
+### Check the flow table in the workbook
+
+Open `histopathologyDescriptives.omv`. Select `TStage`, `LVI`, `PNI` and
+`Mortality5yr` in that order. Turn on **Missing-value exclusion (NA)**
+and **Flow table**. Leave dataset weights off. The corresponding R
+example lets you verify how many records contribute to the ribbons.
+
+``` r
+
+flow <- alluvial(
+  data = histopathology,
+  vars = c("TStage", "LVI", "PNI", "Mortality5yr"),
+  excl = TRUE,
+  showFlowTable = TRUE
+)
+paths <- flow$flowTable$asDF
+head(paths)
+#>                          path  n        pct
+#> 1  4 → Absent → Absent → Dead 23 0.09349593
+#> 2  3 → Absent → Absent → Dead 20 0.08130081
+#> 3 4 → Present → Absent → Dead 19 0.07723577
+#> 4 4 → Absent → Absent → Alive 15 0.06097561
+#> 5 4 → Absent → Present → Dead 15 0.06097561
+#> 6 3 → Present → Absent → Dead 14 0.05691057
+sum(paths$n)
+#> [1] 246
+print(flow$plot)
+```
+
+![](05-alluvial_files/figure-html/workbook-flow-1.png)
+
+The four columns are complete in 246 of 250 records. The most frequent
+path has stage 4, absent lymphovascular invasion (LVI), absent
+perineural invasion (PNI) and `Mortality5yr = Dead`. Its 23 records
+account for 23/246 = 9.35% of the plotted sample. This percentage
+describes the complete path. To describe the outcome within stage 4, you
+would need a stage-specific denominator. This plot makes no adjustment
+for incomplete follow-up.
+
 ### Simple Three-Variable Flow
 
-The most basic alluvial diagram shows the flow between three categorical
-variables:
+Select at least two variables. This example uses sex, grade and LVI.
 
 ``` r
 
@@ -44,7 +92,7 @@ alluvial(
 
 ### Four-Variable Analysis
 
-Extend the analysis to show more complex relationships:
+Add a fourth variable and check how many paths remain easy to follow.
 
 ``` r
 
@@ -57,7 +105,8 @@ alluvial(
 
 ## Fill Color Options
 
-The `fill` parameter controls how flows are colored in the diagram:
+Use `fill` to color paths in Easy Alluvial. GG Alluvial uses
+`fillGgalluvial`.
 
 ### Fill by First Variable (Default)
 
@@ -107,74 +156,10 @@ alluvial(
 )
 ```
 
-## Bin Labeling Options
-
-For continuous variables that are automatically binned, you can control
-the bin labels:
-
-### Default Binning
-
-``` r
-
-# Default bin labels: LL, ML, M, MH, HH
-alluvial(
-    data = histopathology,
-    vars = c("Sex", "Grade_Level", "Group"),
-    bin = "default"
-)
-```
-
-### Mean-Based Binning
-
-``` r
-
-# Bin labels based on mean values
-alluvial(
-    data = histopathology,
-    vars = c("Sex", "Race", "Grade_Level"),
-    bin = "mean"
-)
-```
-
-### Median-Based Binning
-
-``` r
-
-# Bin labels based on median values
-alluvial(
-    data = histopathology,
-    vars = c("Group", "Grade_Level", "LVI"),
-    bin = "median"
-)
-```
-
-### Min-Max Binning
-
-``` r
-
-# Bin labels showing min-max ranges
-alluvial(
-    data = histopathology,
-    vars = c("Sex", "Group", "Grade_Level"),
-    bin = "min_max"
-)
-```
-
-### Cut-Based Binning
-
-``` r
-
-# Bin labels based on cut points
-alluvial(
-    data = histopathology,
-    vars = c("Race", "Grade_Level", "LVI"),
-    bin = "cuts"
-)
-```
-
 ## Plot Orientation
 
-Control whether the diagram flows vertically or horizontally:
+Set `orient` while `flowDirection` is at its default (`"left_right"`).
+Other `flowDirection` settings take precedence over `orient`.
 
 ### Vertical Orientation (Default)
 
@@ -202,8 +187,9 @@ alluvial(
 
 ## Marginal Plots
 
-Add marginal histograms to show the distribution of each variable (only
-available with vertical orientation):
+Easy Alluvial can add a histogram of each variable. When marginal plots
+are on, the diagram and histograms occupy a fixed grid. The notice above
+the plot lists which style and orientation settings the grid ignores.
 
 ``` r
 
@@ -211,14 +197,13 @@ available with vertical orientation):
 alluvial(
     data = histopathology,
     vars = c("Sex", "Grade_Level", "LVI"),
-    marg = TRUE,
-    orient = "vert"  # Required for marginal plots
+    marg = TRUE
 )
 ```
 
 ## Custom Titles
 
-Add custom titles to your diagrams (cannot be used with marginal plots):
+Turn off marginal plots before adding a custom title.
 
 ``` r
 
@@ -228,13 +213,17 @@ alluvial(
     vars = c("Sex", "Race", "Group", "Grade_Level"),
     usetitle = TRUE,
     mytitle = "Patient Demographics and Clinical Characteristics Flow",
-    marg = FALSE  # Custom titles cannot be used with marginal plots
+    marg = FALSE  # A custom title is not applied while marginal plots are on
 )
 ```
 
 ## Missing Value Handling
 
-Control how missing values are handled in the analysis:
+With `excl = FALSE` a separate missing category preserves the row. Treat
+that category as a recording gap. With `excl = TRUE` the main diagram
+requires complete observations on the displayed axes and any active GG
+Alluvial fill variable. An extra fill variable can therefore change the
+sample even though it adds no axis.
 
 ### Include Missing Values (Default)
 
@@ -262,8 +251,12 @@ alluvial(
 
 ## Condensation Plots
 
-Create condensation plots to show how a specific variable relates to the
-overall flow:
+Starting from `condensationvar`, the second plot adds whichever
+remaining axis creates the fewest distinct paths at each step. The order
+can differ from the main diagram. The two panels report the number of
+distinct paths and 100 times that number divided by the row count. A
+value of 100 means every record has a different path. A value of 50
+means two records per path on average.
 
 ``` r
 
@@ -276,10 +269,82 @@ alluvial(
 )
 ```
 
-The condensation plot shows how the selected variable (`Sex` in this
-example) relates to the patterns in the main alluvial diagram.
+Here the condensation plot starts from `Sex`. With exclusion enabled,
+the panel checks the condensation variable and the axes. The main
+diagram can use a different subset if a separate fill variable or weight
+is missing. Review the sample notice even when row counts match. If a
+continuous condensation variable prevents the second plot from
+appearing, choose a categorical variable. You can still interpret the
+main plot. An invalid axis or a conflicting weight prevents the main
+analysis from running.
 
 ## Advanced Examples
+
+### Distinguish records from weights
+
+With dataset weights off, choose GG Alluvial and select one numeric
+**Weight variable**. If you enable the same column as a dataset weight,
+the diagram uses it once. If the sources disagree, the analysis stops.
+For paths with weights 1, 2 and 3, check that the largest path accounts
+for 3 of 6 units (50%).
+
+``` r
+
+counts <- data.frame(
+  Stage = factor(c("I", "II", "II")),
+  Finding = factor(c("Absent", "Absent", "Present")),
+  Frequency = c(1, 2, 3)
+)
+weighted_flow <- alluvial(
+  data = counts,
+  vars = c("Stage", "Finding"),
+  engine = "ggalluvial",
+  weight = "Frequency",
+  condensationvar = "Stage",
+  labelNodes = TRUE,
+  showCounts = TRUE,
+  showFlowTable = TRUE
+)
+weighted_flow$flowTable$asDF
+#>           path n       pct w      wpct
+#> 1 II → Present 1 0.3333333 3 0.5000000
+#> 2  II → Absent 1 0.3333333 2 0.3333333
+#> 3   I → Absent 1 0.3333333 1 0.1666667
+print(weighted_flow$plot)
+```
+
+![](05-alluvial_files/figure-html/weighted-flow-1.png)
+
+``` r
+
+print(weighted_flow$plot2)
+```
+
+![](05-alluvial_files/figure-html/weighted-flow-2.png)
+
+The path from stage II to Present occupies one of three source records
+(33.3%) and three of six frequency units (50%). Ribbon widths show the
+weighted shares. The node labels sum the weights across all paths
+through each category. Rows with zero or missing explicit weight do not
+contribute to the ribbons.
+
+### Compare the condensation denominators
+
+Enter the three rows above in jamovi and use `Stage` as the
+**Condensation variable**. Set the dataset weight to `Frequency`.
+Compare the last point of the condensation plot under these settings.
+
+| Plot engine | Weight variable | Rows counted | Distinct paths per 100 rows |
+|----|----|---:|---:|
+| GG Alluvial | Empty | 6 expanded records | 50 |
+| GG Alluvial | Frequency | 3 source rows | 100 |
+| Easy Alluvial | Inactive | 6 expanded records | 50 |
+
+There are three paths throughout. With the explicit GG Alluvial weight,
+each analyzed source row counts once for condensation and its frequency
+determines ribbon width. Otherwise jamovi expands the dataset
+frequencies before counting paths. Leaving both weight settings empty
+counts the three source rows for both displays.
 
 ### Comprehensive Clinical Analysis
 
@@ -292,7 +357,6 @@ alluvial(
     condensationvar = "PNI",
     excl = TRUE,
     fill = "all_flows",
-    bin = "median",
     orient = "vert",
     usetitle = TRUE,
     mytitle = "Comprehensive Histopathological Characteristics Analysis"
@@ -300,6 +364,10 @@ alluvial(
 ```
 
 ### Treatment Response Analysis
+
+These simulated columns are sampled independently. Any apparent
+difference in response illustrates the layout and does not estimate
+treatment benefit.
 
 ``` r
 
@@ -311,43 +379,37 @@ treatment_data <- data.frame(
   Response = sample(c("Complete", "Partial", "Stable", "Progressive"), 100, replace = TRUE)
 )
 
-# Use ggalluvial directly since jamovi functions don't work well in R Markdown
-library(ggalluvial)
-library(ggplot2)
-
-ggplot(treatment_data, aes(axis1 = PreTreatment, axis2 = Treatment, axis3 = Response)) +
-  geom_alluvium(aes(fill = PreTreatment), width = 1/12) +
-  geom_stratum(width = 1/12, fill = "black", color = "grey") +
-  geom_label(stat = "stratum", aes(label = after_stat(stratum))) +
-  scale_x_discrete(limits = c("PreTreatment", "Treatment", "Response"), expand = c(.05, .05)) +
-  scale_fill_brewer(type = "qual", palette = "Set1") +
-  ggtitle("Treatment Response Pathways") +
-  theme_minimal()
+# GG Alluvial engine: color by a chosen variable, label the nodes,
+# and list every path in a table
+alluvial(
+    data = treatment_data,
+    vars = c("PreTreatment", "Treatment", "Response"),
+    engine = "ggalluvial",
+    fillGgalluvial = "PreTreatment",
+    labelNodes = TRUE,
+    usetitle = TRUE,
+    mytitle = "Treatment Response Pathways",
+    showFlowTable = TRUE
+)
 ```
 
-### Survival Analysis Flow
+### Grade, Marker Expression and Risk Category
 
-> **Note:** the `colon` dataset is *not* shipped by
-> ClinicoPathDescriptives - it comes from the **survival** package,
-> which is not a dependency of this module. Run
-> `install.packages("survival")` and use
-> [`survival::colon`](https://rdrr.io/pkg/survival/man/colon.html) if
-> you want to reproduce this example. The chunk is therefore not
-> evaluated.
+`Risk_Category` is a label already supplied in this teaching dataset.
+The diagram does not estimate risk or validate a classification rule.
 
 ``` r
 
-# Using the colon cancer dataset from the survival package
-data("colon", package = "survival")
+# Colorectal carcinoma immunohistochemistry example data shipped with the package
+data("colorectal_ihc_data", package = "ClinicoPathDescriptives")
 
-# Analyze factors leading to outcomes
 alluvial(
-    data = colon,
-    vars = c("sex", "differ", "extent", "node4"),
+    data = colorectal_ihc_data,
+    vars = c("Gender", "Tumor_Grade", "p53", "Risk_Category"),
     fill = "last_variable",
     excl = TRUE,
     usetitle = TRUE,
-    mytitle = "Colon Cancer Prognostic Factors Flow"
+    mytitle = "Colorectal Carcinoma: Grade, p53 and Risk Category"
 )
 ```
 
@@ -355,23 +417,32 @@ alluvial(
 
 ### Important Constraints
 
-1.  **Marginal plots** (`marg = TRUE`) can only be used with:
-    - Vertical orientation (`orient = "vert"`)
-    - No custom titles (`usetitle = FALSE`)
-2.  **Custom titles** (`usetitle = TRUE`) cannot be used with:
-    - Marginal plots (`marg = FALSE`)
-3.  **Condensation variables** generate a second plot automatically
+1.  **Marginal plots** (`marg = TRUE`) require Easy Alluvial and disable
+    palette, theme, shading, orientation, flow direction, subtitle and
+    custom title settings.
+
+2.  **Easy Alluvial** uses `fill` and `marg`. **GG Alluvial** uses
+    `fillGgalluvial`, `weight`, `labelNodes`, `showCounts`,
+    `sankeyStyle` and `curveType`.
+
+3.  **Orientation** (`orient`) is applied only while
+    `flowDirection = "left_right"`.
+
+4.  **Condensation variable** adds a second plot when the selected data
+    are usable.
+
+Settings that the chosen engine ignores are listed in the notice above
+the plot.
 
 ### Valid Parameter Combinations
 
 ``` r
 
-# Valid: Marginal plots with vertical orientation
+# Valid: Marginal plots with the default (Easy Alluvial) engine
 alluvial(
     data = histopathology,
     vars = c("Sex", "Grade_Level", "LVI"),
     marg = TRUE,
-    orient = "vert",
     usetitle = FALSE
 )
 
@@ -385,84 +456,144 @@ alluvial(
     mytitle = "Horizontal Flow Diagram"
 )
 
-# Valid: All flow coloring with median binning
+# Valid: All flow coloring
 alluvial(
     data = histopathology,
     vars = c("Grade_Level", "LVI", "PNI", "PreinvasiveComponent"),
     fill = "all_flows",
-    bin = "median",
     excl = TRUE
 )
 ```
 
 ## Complete Parameter Reference
 
-The
-[`alluvial()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/alluvial.md)
-function supports the following parameters:
-
 | Parameter | Type | Options | Default | Description |
 |----|----|----|----|----|
-| `vars` | Variables | \- | Required | Variables for the alluvial diagram |
+| `vars` | Variables | \- | `NULL` | Variables for the alluvial diagram (at least two) |
 | `condensationvar` | Variable | \- | `NULL` | Variable for condensation plot |
 | `excl` | Boolean | `TRUE`/`FALSE` | `FALSE` | Exclude missing values |
-| `marg` | Boolean | `TRUE`/`FALSE` | `FALSE` | Include marginal histograms |
-| `fill` | List | `first_variable`, `last_variable`, `all_flows`, `values` | `first_variable` | Color fill strategy |
-| `bin` | List | `default`, `mean`, `median`, `min_max`, `cuts` | `default` | Bin labeling method |
-| `orient` | List | `vert`, `horr` | `vert` | Plot orientation |
+| `marg` | Boolean | `TRUE`/`FALSE` | `FALSE` | Include marginal histograms, `easyalluvial` engine only |
+| `fill` | List | `first_variable`, `last_variable`, `all_flows`, `values` | `first_variable` | Color fill strategy, `easyalluvial` engine only |
+| `orient` | List | `vert`, `horr` | `vert` | Plot orientation (applied while `flowDirection` is `left_right`) |
 | `usetitle` | Boolean | `TRUE`/`FALSE` | `FALSE` | Use custom title |
 | `mytitle` | String | \- | `"Alluvial Plot"` | Custom title text |
 | `fillGgalluvial` | Variable | \- | `NULL` | Fill variable, `ggalluvial` engine only |
-| `maxvars` | Integer | \- | `8` | Maximum number of variables allowed |
-| `custombinlabels` | String | \- | `""` | Comma-separated custom bin labels |
-| `colorPalette` | List | `default`, `viridis`, `plasma`, `set3`, `pastel1`, `dark2` | `default` | Colour palette |
-| `showCounts` | Boolean | `TRUE`/`FALSE` | `FALSE` | Show counts on nodes |
-| `themeStyle` | List | `default`, `minimal`, `classic`, `grey`, `bw` | `default` | ggplot2 theme |
-| `enhancedGradients` | Boolean | `TRUE`/`FALSE` | `FALSE` | Enhanced edge gradients |
+| `maxvars` | Integer | 2 to 20 | `8` | Draw the first selected axes up to this limit |
+| `showFlowTable` | Boolean | `TRUE`/`FALSE` | `FALSE` | Table of every path with its number of cases and percentage |
+| `colorPalette` | List | `default`, `jamovi`, `viridis`, `plasma`, `set3`, `pastel1`, `dark2` | `default` | Color palette (`jamovi` follows jamovi’s global palette) |
+| `showCounts` | Boolean | `TRUE`/`FALSE` | `FALSE` | Show counts on nodes, `ggalluvial` engine only |
+| `themeStyle` | List | `jamovi`, `default`, `minimal`, `classic`, `grey`, `bw` | `jamovi` | Plot theme (`jamovi` follows jamovi’s global plot theme) |
+| `enhancedGradients` | Boolean | `TRUE`/`FALSE` | `FALSE` | Translucent flow shading (when `colorPalette` is `default`) |
 | `plotSubtitle` | String | \- | `""` | Plot subtitle |
-| `weight` | Variable | \- | `NULL` | Weight (frequency) variable |
-| `sankeyStyle` | Boolean | `TRUE`/`FALSE` | `FALSE` | Sankey-style rendering |
-| `curveType` | List | `cubic`, `linear`, `quintic`, `sine`, `arctangent`, `sigmoid` | `cubic` | Flow curve shape |
+| `weight` | Variable | \- | `NULL` | Weight variable for ribbon width, `ggalluvial` engine only |
+| `sankeyStyle` | Boolean | `TRUE`/`FALSE` | `FALSE` | Sankey styling (narrow nodes, sigmoid curves), `ggalluvial` engine only |
+| `curveType` | List | `cubic`, `linear`, `quintic`, `sine`, `arctangent`, `sigmoid` | `cubic` | Flow curve shape, `ggalluvial` engine only |
 | `flowDirection` | List | `left_right`, `top_bottom`, `right_left`, `bottom_top` | `left_right` | Flow direction |
 | `engine` | List | `easyalluvial`, `ggalluvial` | `easyalluvial` | Plotting engine |
-| `labelNodes` | Boolean | `TRUE`/`FALSE` | `FALSE` | Label the nodes |
+| `labelNodes` | Boolean | `TRUE`/`FALSE` | `FALSE` | Label the nodes, `ggalluvial` engine only |
 
 ## Best Practices
 
-1.  **Variable Selection**: Choose 3-6 categorical variables that have
-    logical relationships
-2.  **Data Preparation**: Ensure categorical variables are properly
-    formatted
-3.  **Missing Values**: Decide whether to include or exclude missing
-    values based on your analysis goals
-4.  **Color Strategy**: Choose fill options that highlight the most
-    important relationships
-5.  **Orientation**: Use vertical for detailed analysis, horizontal for
-    presentation
-6.  **Sample Size**: Alluvial diagrams work best with moderate sample
-    sizes (50-500 cases)
+- Use a separate record for each intended observational unit. Repeated
+  specimens from one person contribute multiple rows unless aggregated
+  beforehand.
+- Check axis order, missing categories and path counts before choosing
+  colors. Numeric axes with more than 20 distinct values need meaningful
+  grouping.
+- Start with two or three axes. Readability depends on the number of
+  paths and how evenly the records are distributed across them. Inspect
+  the flow table if ribbons overlap.
 
 ## Interpretation Guidelines
 
-- **Flow Width**: Represents the number of cases following that path
-- **Color Consistency**: Same colors represent the same categories
-  across variables
-- **Branching Patterns**: Show how categories split or merge between
-  variables
-- **Condensation Plots**: Reveal how a specific variable influences
-  overall patterns
+Width reflects the row count or, for explicitly weighted GG Alluvial
+diagrams, the weight total. Fill color can split the same path into
+multiple ribbons. The flow table groups by the displayed axes. Reversing
+an axis or changing the palette cannot establish a causal direction or
+test an association.
 
-## Conclusion
+## Changelog
 
-The ClinicoPath alluvial function provides comprehensive functionality
-for visualizing categorical data flows in clinical research. With 24
-customizable parameters and dual plot capabilities, it supports both
-exploratory analysis and publication-ready visualizations for
-understanding complex relationships in clinical and pathological data.
+The 1.2.0 guide adds a four-axis workbook exercise and separate checks
+for record counts, weight totals and the sample used by the condensation
+panel.
 
 ## Session Information
 
 ``` r
 
 sessionInfo()
+#> R version 4.6.2 (2026-10-29)
+#> Platform: x86_64-pc-linux-gnu
+#> Running under: Ubuntu 26.04.1 LTS
+#> 
+#> Matrix products: default
+#> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
+#> 
+#> locale:
+#>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+#>  [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+#>  [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+#> [10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+#> 
+#> time zone: UTC
+#> tzcode source: system (glibc)
+#> 
+#> attached base packages:
+#> [1] stats     graphics  grDevices utils     datasets  methods   base     
+#> 
+#> other attached packages:
+#> [1] ClinicoPathDescriptives_1.2.0
+#> 
+#> loaded via a namespace (and not attached):
+#>   [1] naniar_1.1.0           RColorBrewer_1.1-3     gtExtras_0.6.2        
+#>   [4] rstudioapi_0.19.0      jsonlite_2.1.0         magrittr_2.0.5        
+#>   [7] pwr_1.3-0              farver_2.1.2           rmarkdown_2.33        
+#>  [10] fs_2.1.0               ragg_1.6.0             vctrs_0.7.4           
+#>  [13] paletteer_1.7.1        base64enc_0.1-6        janitor_2.2.1         
+#>  [16] htmltools_0.5.9        ICS_1.4-2              forcats_1.0.1         
+#>  [19] ggcharts_0.2.1         curl_8.3.0             ComplexUpset_1.3.3    
+#>  [22] haven_2.6.1            survey_4.5             broom_1.0.13          
+#>  [25] finalfit_1.1.0         sass_0.5.0             parallelly_1.50.0     
+#>  [28] KernSmooth_2.23-27     bslib_0.12.0           DiagrammeRsvg_0.1     
+#>  [31] htmlwidgets_1.6.4      desc_1.4.3             fontawesome_0.5.3     
+#>  [34] plyr_1.8.9             lubridate_1.9.5        cachem_1.1.0          
+#>  [37] gt_1.4.0               mime_0.13              lifecycle_1.0.5       
+#>  [40] pkgconfig_2.0.3        Matrix_1.7-6           R6_2.6.1              
+#>  [43] fastmap_1.2.0          shiny_1.16.1           vtree_5.7.0           
+#>  [46] benford.analysis_0.1.5 future_1.83.0          snakecase_0.11.1      
+#>  [49] digest_0.6.39          tangram_0.8.3          colorspace_2.1-4      
+#>  [52] rematch2_2.1.2         patchwork_1.3.2        textshaping_1.1.0     
+#>  [55] labeling_0.4.3         gtsummary_2.7.0        progressr_1.2.0       
+#>  [58] timechange_0.4.0       compiler_4.6.2         proxy_0.4-29          
+#>  [61] withr_3.0.3            S7_1.0.1               backports_1.5.1       
+#>  [64] viridis_0.6.5          DBI_1.4.0              UpSetR_1.4.1          
+#>  [67] performance_0.20.0     MASS_7.3-66            lava_1.12             
+#>  [70] classInt_0.4-11        tools_4.6.2            otel_0.3.0            
+#>  [73] httpuv_1.6.17          ICSOutlier_0.4-1       visdat_0.6.1          
+#>  [76] future.apply_1.21.0    nnet_7.3-21            glue_1.8.1            
+#>  [79] dbscan_1.3.1           promises_1.5.0         grid_4.6.2            
+#>  [82] ggvenn_0.1.19          generics_0.1.4         recipes_1.4.0         
+#>  [85] gtable_0.3.6           labelled_2.16.1        class_7.3-24          
+#>  [88] tidyr_1.3.2            data.table_1.18.6.1    hms_1.1.4             
+#>  [91] ggVennDiagram_1.5.7    utf8_1.2.6             xml2_1.6.0            
+#>  [94] pillar_1.11.1          stringr_1.6.0          later_1.4.8           
+#>  [97] mitools_2.7            splines_4.6.2          dplyr_1.2.1           
+#> [100] moments_0.14.1         lattice_0.23-1         survival_3.8-12       
+#> [103] tidyselect_1.2.1       easyalluvial_0.4.1     knitr_1.53            
+#> [106] gridExtra_2.3.1        V8_8.3.0               svglite_2.3.0         
+#> [109] xfun_0.64              hardhat_1.4.4          jmvcore_28.3          
+#> [112] timeDate_4052.112      stringi_1.8.9          yaml_2.3.12           
+#> [115] boot_1.3-32            kableExtra_1.4.1       evaluate_1.0.5        
+#> [118] codetools_0.2-20       tibble_3.3.1           cli_3.6.6             
+#> [121] rpart_4.1.27           xtable_1.8-8           systemfonts_1.3.6     
+#> [124] jquerylib_0.1.4        Rcpp_1.1.2             globals_0.21.0        
+#> [127] tableone_0.13.2        parallel_4.6.2         pkgdown_2.2.1         
+#> [130] gower_1.0.2            ggplot2_4.0.5          arsenal_3.7.4         
+#> [133] ggalluvial_0.12.6      listenv_1.2.0          viridisLite_0.4.3     
+#> [136] mvtnorm_1.5-0          ipred_0.9-16           scales_1.4.0          
+#> [139] prodlim_2026.03.11     e1071_1.7-17           ggridges_0.5.7        
+#> [142] insight_1.8.0          purrr_1.3.0            rlang_1.3.0           
+#> [145] mice_3.20.0
 ```

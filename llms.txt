@@ -1,61 +1,107 @@
 # ClinicoPathDescriptives
 
 [![R-CMD-check](https://github.com/sbalci/ClinicoPathDescriptives/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/sbalci/ClinicoPathDescriptives/actions/workflows/R-CMD-check.yaml)
-[![CRAN
-status](https://www.r-pkg.org/badges/version/ClinicoPathDescriptives)](https://CRAN.R-project.org/package=ClinicoPathDescriptives)
-[![License: GPL
-v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
+[![docs-pkgdown](https://img.shields.io/badge/docs-pkgdown-blue.svg)](https://www.serdarbalci.com/ClinicoPathDescriptives/)
+[![License: GPL (\>=
+2)](https://img.shields.io/badge/License-GPL%20(%3E%3D%202)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 [![jamovi](https://img.shields.io/badge/jamovi-module-blue)](https://www.jamovi.org)
 
-## Overview
+ClinicoPathDescriptives provides 14 analyses for describing a cohort,
+checking data quality and comparing groups in jamovi or R. In jamovi,
+find the analyses under **Exploration**.
 
-**ClinicoPathDescriptives** is a comprehensive R package and jamovi
-module designed specifically for descriptive analysis, data profiling,
-and population visualization in clinicopathological research. As the
-descriptive analytics engine of the **ClinicoPath** ecosystem, it
-bridges statistical methodology and clinical research workflows through
-both programmatic R functions and an intuitive graphical interface in
-jamovi (under the **Exploration** menu).
+## Start with a saved example
 
-The package emphasizes reproducible research workflows,
-publication-ready baseline tables, interactive data validation, and
-natural language interpretation of results—making advanced descriptive
-statistics accessible to clinicians, pathologists, and researchers.
+Open **☰ → Open → Data Library → ClinicoPathDescriptives**. Double-click
+a result to see its settings. Save a copy before experimenting, change
+one setting at a time and compare the new denominator with the one in
+the introductory note.
 
-------------------------------------------------------------------------
+| Data Library example | What to try |
+|----|----|
+| [Histopathology Data Including Analysis](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/histopathologyDescriptives.omv) | Compare the Table One and Cross Tables populations. Inspect both summaries, the alluvial diagram, age pyramid, variable tree and Venn diagram. In Chi-Square Post-Hoc Tests, switch Holm to Bonferroni. |
+| [Table One](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/tableone_test.omv) | Compare four layouts. Turn off complete-case exclusion in the laboratory panel and check which denominators change. |
+| [Summary of Categorical Variables](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/reportcat_test.omv) | For `biomarker_optional`, explain why 40 high results represent 33.3% of recorded results and 13.3% of all rows. |
+| [Summary of Continuous Variables](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/summarydata_test.omv) | Compare symmetric and skewed measurements. Change the age binning method in Categorize Continuous Variables. Compare the three votes in Outlier Detection. |
+| [Age Pyramid](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/agepyramid_test.omv) | Change five-year bands to ten-year bands. Compare the two plots and the counts. |
+| [Single Variable Quality Check](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/checkdata_test.omv) | Compare site, age and ALT. Change the rare-category threshold for the site variable. |
+| [Multi-Variable Visual Quality](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/dataquality_test.omv) | Remove the variable with the highest missing fraction and recalculate the complete-case count. |
+| [Benford Analysis](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/benford_test.omv) | Compare one and two leading digits on the same variable. Check the usable sample size and precision warnings. |
+| [Treatment Response](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/data/treatmentResponse.omv) | Compare IQR screening with consensus flags for 238 recorded values. Account for the other 12 rows. |
 
-## 🎯 Key Features & Analysis Suite (14 Analyses)
+The [guided workbook
+article](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/00-guided-examples.html)
+gives worked answers and R checks for the nine files. The [vignette
+index](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/index.html)
+links to individual analyses.
+
+### Before interpreting a result
+
+- Define the observation unit. Several specimens from one person may be
+  dependent. A repeated value alone is insufficient reason to delete a
+  record.
+- Use one frequency source. If the same dataset weight is selected under
+  **Counts** or **Weight Variable**, Chi-Square Post-Hoc Tests and GG
+  Alluvial apply it once. Different sources trigger an error. Check the
+  total against the source frequencies after exclusions.
+- Declare missing values and verify units before screening. Review flags
+  against source records. The heuristic quality score and clinical
+  plausibility checks cannot establish whether a measurement is
+  clinically valid.
+- Compare like denominators. A recorded outcome proportion ignores
+  follow-up time and censoring. A p-value alone cannot establish
+  clinical importance or treatment benefit.
+
+### Three checks before reporting a result
+
+1.  **Which observations contributed?** In Multi-Variable Visual
+    Quality, compare all rows, complete cases and the sample used by
+    Little’s test. A row with every eligible numeric field missing
+    contributes to missingness summaries alone. A partially observed row
+    can still inform the test.
+2.  **Is the group summary plausible?** In Cross Tables, check a group
+    against the source rows. A study arm called *Overall* keeps its own
+    statistics. When the selected mean comparison has no within-group
+    variation, report the descriptive results and why the F test was
+    omitted.
+3.  **Does the unit match the column?** Single Variable Quality Check
+    applies the same creatinine screen in mg/dL, mg/L, µmol/L and
+    mmol/L. A flagged result calls for verification of the units,
+    specimen and source record. Clinical interpretation requires the
+    appropriate laboratory reference information.
+
+## Analysis Suite (14 Analyses)
 
 ClinicoPathDescriptives provides **14 distinct analyses** organized into
-four functional groups:
+five functional groups:
 
 | Category | Analysis | Function | Key Clinical Features |
 |:---|:---|:---|:---|
-| **Descriptive Tables** | **Table One** | `tableone` | Publication-ready baseline patient characteristics with automatic variable type detection, parametric/non-parametric tests, SMD (standardized mean differences), and missing value reporting. |
-| **Descriptive Tables** | **Cross-tabulation** | `crosstable` | Multi-way contingency tables with Pearson Chi-Square, Fisher’s exact test, Likelihood Ratio, Cramer’s V, and multiple comparison corrections. |
-| **Descriptive Tables** | **Continuous Summaries** | `summarydata` | Comprehensive summary statistics for continuous variables with distribution diagnostics and natural language clinical summaries. |
-| **Descriptive Tables** | **Categorical Summaries** | `reportcat` | Frequency and percentage distributions for categorical variables with clinical context and formatted summary text. |
-| **Visualizations** | **Age Pyramid** | `agepyramid` | Demographic and cohort population pyramid plots with flexible age binning, split by gender or disease subgroup. |
-| **Visualizations** | **Alluvial Diagrams** | `alluvial` | Categorical flow diagrams visualizing patient journeys, disease staging transitions, and multi-line therapy trajectories. |
-| **Visualizations** | **Venn & Set Overlaps** | `venn` | High-resolution set intersection diagrams supporting 2 to 7 sets with statistical overlap counts and proportions via ggVennDiagram. |
-| **Visualizations** | **Variable Tree** | `vartree` | Hierarchical data structure trees visualizing patient cohort stratification, inclusion/exclusion paths, and subgroup breakdowns. |
-| **Data Quality** | **Data Quality Assessment** | `dataquality` | Multi-variable data health dashboard summarizing missingness patterns, variable types, distributions, and potential anomalies. |
-| **Data Quality** | **Single Variable Check** | `checkdata` | Interactive data validation tool for screening individual variables for entry errors, boundary violations, and formatting issues. |
-| **Data Quality** | **Outlier Detection** | `outlierdetection` | Multi-method outlier detection leveraging IQR, Z-scores, Mahalanobis distance, MCD (robust covariance), and DBSCAN clustering. |
-| **Data Quality** | **Benford’s Law Analysis** | `benford` | Digital data integrity, fraud, and anomaly screening using first- and second-digit Benford distribution conformance. |
-| **Comparisons** | **Chi-Square Post-Hoc** | `chisqposttest` | Pairwise post-hoc proportion comparisons following significant chi-square tests with Bonferroni, Holm, or FDR adjustments. |
-| **Data Preparation** | **Categorize Variables** | `categorize` | Flexible binning and recoding of continuous variables into clinically meaningful ordinal categories, percentiles, or custom intervals. |
+| **Descriptive Tables** | **Table One** | `tableone` | Overall-cohort baseline characteristics, counts, continuous summaries, and missing values in four output styles (`t1`–`t4`). |
+| **Descriptive Tables** | **Continuous Summaries** | `summarydata` | Descriptive statistics for continuous variables with Type-1 distribution diagnostics, 1.5 × IQR outlier screening, and draft statistical summary sentences. |
+| **Descriptive Tables** | **Categorical Summaries** | `reportcat` | Unweighted and weighted frequency and percentage distributions for categorical variables with clinical context and formatted summary text. |
+| **Comparisons** | **Cross Tables** | `crosstable` | Compare categorical and continuous variables across groups in six styles with hypothesis tests, optional multiple-testing correction, unweighted two-group SMDs, and data-quality warnings. |
+| **Comparisons** | **Chi-Square Post-Hoc Tests** | `chisqposttest` | Overall chi-square or Fisher’s exact test, adjusted standardized residuals, and omnibus-gated pairwise comparisons with Bonferroni, Holm, or FDR adjustments and bootstrap Cramér’s V intervals. |
+| **Visualizations** | **Age Pyramid** | `agepyramid` | Demographic and cohort population pyramid plots with flexible age binning or presets, unweighted or weighted counts/percentages, split by sex or subgroup. |
+| **Visualizations** | **Alluvial Diagrams** | `alluvial` | Show joint frequencies across selected categories. Interpret flows as transitions only when the axes represent successive observations of the same units. |
+| **Visualizations** | **Variable Tree** | `vartree` | Hierarchical data structure trees summarizing counts, percentages, optional continuous variable summaries, and ordered pattern/sequence tables with subgroup pruning. |
+| **Visualizations** | **Venn Diagram** | `venn` | Explore overlap between two to seven categorical sets with classic and advanced Venn diagrams, UpSetR and ComplexUpset plots, intersection tables, and saved membership columns. |
+| **Data Quality** | **Multi-Variable Visual Quality** | `dataquality` | Multi-variable data health dashboard summarizing missingness patterns, Little’s MCAR test, duplicates, constant variables, outliers, and visual quality overviews. |
+| **Data Quality** | **Single Variable Quality Check** | `checkdata` | Screens a single variable for completeness, missingness patterns, consensus outliers, distribution shape, duplicates, and optional clinical plausibility checks with a transparent heuristic grade. |
+| **Data Quality** | **Outlier Detection** | `outlierdetection` | Screen continuous variables with univariate (Z-score, robust Z-score/MAD, IQR, ETI, HDI), multivariate (classical and robust OGK Mahalanobis, MCD, ICS, OPTICS, LOF), and composite voting methods with row-aligned flags/scores. |
+| **Data Quality** | **Benford Analysis** | `benford` | Compare the first one, two, or three digits of suitable positive values with Benford frequencies using chi-square, Mantissa Arc Test, and Nigrini’s MAD. Departures alone cannot establish fraud. |
+| **Data Preparation** | **Categorize Continuous Variables** | `categorize` | Bin continuous variables into ordered categories using equal-width intervals, quantiles (type 7), manual breaks, mean ± SD bands, median split, or Fisher-Jenks natural breaks, with optional output column. |
 
 ------------------------------------------------------------------------
 
-## 🚀 Installation
+## Installation
 
 ### In jamovi (Recommended)
 
-1.  Open **jamovi** (\>= 2.6).
+1.  Open **jamovi** (\>= 2.7.27).
 2.  Click the **Modules** button (**+**) in the top right corner.
 3.  Select **jamovi library**.
-4.  Search for **ClinicoPathDescriptives** (or browse under
+4.  Search for **ClinicoPathDescriptives** (analyses appear under
     **Exploration**).
 5.  Click **Install**.
 
@@ -69,7 +115,7 @@ remotes::install_github("sbalci/ClinicoPathDescriptives")
 
 ------------------------------------------------------------------------
 
-## 💡 Quick Start (R Interface)
+## Quick Start (R Interface)
 
 ``` r
 
@@ -78,38 +124,50 @@ library(ClinicoPathDescriptives)
 # Load included clinical histopathology dataset
 data("histopathology", package = "ClinicoPathDescriptives")
 
-# 1. Generate publication-ready Table One
+# 1. Generate an overall-cohort Table One (t1 = Standard medical format)
 tableone_result <- ClinicoPathDescriptives::tableone(
   data = histopathology,
-  vars = vars(Age, Gender, Grade, Tumor_Size),
+  vars = c("Age", "Sex", "Grade_Level"),
+  sty = "t1",
   showSummary = TRUE
 )
 
-# 2. Cross-tabulation with statistical tests
+# 2. Check grade by group using individual records and Holm adjustment
+grade <- ClinicoPathDescriptives::chisqposttest(
+  data = histopathology, rows = "Grade_Level", cols = "Group",
+  posthoc = "holm", exp = TRUE, showResiduals = TRUE
+)
+grade$chisqTable$asDF
+grade$posthocTable$asDF
+
+# 3. Cross-tabulation of LVI by Sex
 crosstable_result <- ClinicoPathDescriptives::crosstable(
   data = histopathology,
-  vars = vars(Grade),
+  vars = "LVI",
   group = "Sex",
-  pcat = TRUE
+  pcat = "chisq"
 )
 
-# 3. Treatment pathway alluvial diagram
+# 4. Alluvial diagram of Sex and histological Grade_Level
 alluvial_plot <- ClinicoPathDescriptives::alluvial(
   data = histopathology,
-  vars = vars(Sex, Grade, Stage)
+  vars = c("Sex", "Grade_Level"),
+  showFlowTable = TRUE
 )
 
-# 4. Demographic age pyramid
+# 5. Demographic age pyramid
 pyramid_plot <- ClinicoPathDescriptives::agepyramid(
   data = histopathology,
   age = "Age",
-  gender = "Sex"
+  gender = "Sex",
+  female = "Female",
+  male = "Male"
 )
 ```
 
 ------------------------------------------------------------------------
 
-## 📖 Documentation & Resources
+## Documentation & Resources
 
 - **Module Website & Vignettes**:
   <https://www.serdarbalci.com/ClinicoPathDescriptives/>
@@ -128,11 +186,11 @@ If you use ClinicoPathDescriptives in your research or publications,
 please cite:
 
 ``` bibtex
-@manual{balci2026clinicopath,
-  title  = {ClinicoPath: jamovi Module for Clinicopathological Research},
+@manual{balci2026clinicopathdescriptives,
+  title  = {ClinicoPathDescriptives: Descriptive Analysis for Clinicopathological Research},
   author = {Serdar Balci},
   year   = {2026},
-  url    = {https://www.serdarbalci.com/ClinicoPathJamoviModule/},
+  url    = {https://www.serdarbalci.com/ClinicoPathDescriptives/},
   doi    = {10.5281/zenodo.3997188}
 }
 ```
@@ -140,264 +198,144 @@ please cite:
 ## License
 
 GPL (\>= 2) — see the
-[LICENSE](https://www.serdarbalci.com/ClinicoPathDescriptives/LICENSE)
+[LICENSE.md](https://www.serdarbalci.com/ClinicoPathDescriptives/LICENSE.md)
 file for details.
 
 # Package index
 
-## All functions
+## Package overview
 
 - [`ClinicoPathDescriptives-package`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/ClinicoPathDescriptives-package.md)
   [`ClinicoPathDescriptives`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/ClinicoPathDescriptives-package.md)
-  : ClinicoPathDescriptives: Analysis for Clinicopathological Research
+  : ClinicoPathDescriptives: Descriptive Analysis for
+  Clinicopathological Research
+
+## Descriptive Tables
+
+- [`tableone()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/tableone.md)
+  : Table One
+- [`summarydata()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/summarydata.md)
+  : Summary of Continuous Variables
+- [`reportcat()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/reportcat.md)
+  : Summary of Categorical Variables
+
+## Comparisons
+
+- [`crosstable()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/crosstable.md)
+  : Cross Tables
+- [`chisqposttest()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/chisqposttest.md)
+  : Chi-Square Post-Hoc Tests
+
+## Visualizations
+
 - [`agepyramid()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/agepyramid.md)
-  : Age Pyramid
-- [`agepyramidClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/agepyramidClass.md)
   : Age Pyramid
 - [`alluvial()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/alluvial.md)
   : Alluvial Diagrams
-- [`alluvialClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/alluvialClass.md)
-  : Alluvial Plot
-- [`benford()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/benford.md)
-  : Benford Analysis
-- [`categorize()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/categorize.md)
-  : Categorize Continuous Variables
-- [`categorizeClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/categorizeClass.md)
-  : Categorize Continuous Variables
-- [`checkdata()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/checkdata.md)
-  : Single Variable Quality Check
-- [`chisqposttest()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/chisqposttest.md)
-  : Chi-Square Post-Hoc Tests
-- [`chisqposttestClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/chisqposttestClass.md)
-  : Chi-Square Post-Hoc Tests - Enhanced Implementation
-- [`crosstable()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/crosstable.md)
-  : Cross Tables
-- [`crosstableClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/crosstableClass.md)
-  : Cross Tables Analysis Class
-- [`dataquality()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/dataquality.md)
-  : Multi-Variable Visual Quality
-- [`dataqualityClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/dataqualityClass.md)
-  : Multi-Variable Visual Quality
-- [`outlierdetection()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/outlierdetection.md)
-  : Outlier Detection
-- [`outlierdetectionClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/outlierdetectionClass.md)
-  : Outlier Detection with easystats
-- [`reportcat()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/reportcat.md)
-  : Summary of Categorical Variables
-- [`reportcatClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/reportcatClass.md)
-  : Summary of Categorical Variables
-- [`summarydata()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/summarydata.md)
-  : Summary of Continuous Variables
-- [`tableone()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/tableone.md)
-  : Table One
-- [`tableoneClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/tableoneClass.md)
-  : Table One
 - [`vartree()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/vartree.md)
-  : Variable Tree
-- [`vartreeClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/vartreeClass.md)
   : Variable Tree
 - [`venn()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/venn.md)
   : Venn Diagram
 
+## Data Quality
+
+- [`dataquality()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/dataquality.md)
+  : Multi-Variable Visual Quality
+- [`checkdata()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/checkdata.md)
+  : Single Variable Quality Check
+- [`outlierdetection()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/outlierdetection.md)
+  : Outlier Detection
+- [`benford()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/benford.md)
+  : Benford Analysis
+
+## Data Preparation
+
+- [`categorize()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/categorize.md)
+  : Categorize Continuous Variables
+
+## Analysis classes
+
+Internal R6 interfaces used by jamovi. For scripted analysis use the
+functions above.
+
+- [`agepyramidClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/agepyramidClass.md)
+  : Age Pyramid
+- [`alluvialClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/alluvialClass.md)
+  : Alluvial Plot
+- [`categorizeClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/categorizeClass.md)
+  : Categorize Continuous Variables
+- [`chisqposttestClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/chisqposttestClass.md)
+  : Chi-Square Post-Hoc Tests - Enhanced Implementation
+- [`crosstableClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/crosstableClass.md)
+  : Cross Tables Analysis Class
+- [`dataqualityClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/dataqualityClass.md)
+  : Multi-Variable Visual Quality
+- [`outlierdetectionClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/outlierdetectionClass.md)
+  : Outlier Detection with easystats
+- [`reportcatClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/reportcatClass.md)
+  : Summary of Categorical Variables
+- [`tableoneClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/tableoneClass.md)
+  : Table One
+- [`vartreeClass`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/vartreeClass.md)
+  : Variable Tree
+
 # Articles
 
-### All vignettes
+### Getting Started & Workflows
 
-- [Biomarker Response Association Analysis - Comprehensive Guide for
-  Precision
-  Medicine](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/01-biomarkerresponse-comprehensive.md):
-
-- [Data Quality Assessment - Comprehensive Guide for Clinical
-  Research](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/01-comprehensive-data-quality.md):
-
+- [Nine guided examples in
+  jamovi](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/00-guided-examples.md):
 - [Getting Started with
   ClinicoPathDescriptives](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/01-getting-started.md):
-
 - [ClinicoPath Descriptives 01: Introduction to Descriptive Statistics
   for
   Pathologists](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/01-introduction.md):
-
 - [Data Quality Assessment and
   Exploration](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/02-data-quality.md):
-
-- [Vignette: Generating a 'Table 1' with
-  ClinicoPathDescriptives](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/02-tableone.md):
-
-- [Summarising Clinicopathological
+- [Summarizing Clinicopathological
   Data](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/03-data-summary.md):
-
-- [General 02: Getting Started with Statistical Analysis for
-  Pathologists](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/03-getting-started-alt.md):
-
-- [Vignette: Generating Quick Summaries of Categorical Pathology
-  Data](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/03-reportcat.md):
-
-- [Vignette: Descriptive Analysis of Continuous Variables in Clinical
-  Data](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/03-summarydata.md):
-
-- [Benford's Law Analysis - Comprehensive Guide for Data Validation and
-  Fraud
-  Detection](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/04-benford-comprehensive.md):
-
-- [Vignette: Checking Data Authenticity with Benford's
-  Law](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/04-benford.md):
-
 - [ClinicoPath Descriptives 04: Data Quality Assessment for Clinical
   Research](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/04-data-quality-exploration.md):
-
-- [Comprehensive Guide to Alluvial Diagrams in
-  ClinicoPath](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/05-alluvial.md):
-
-- [Data Quality Assessment - Enhanced Visual Analysis with visdat
-  Integration](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/05-dataquality-comprehensive.md):
-
-- [Digital Pathology Validation: AI-Assisted Quantification and Method
-  Comparison](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/05-digital-pathology.md):
-
-- [Vignette: Creating an Age Pyramid with
-  ClinicoPathDescriptives](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/06-agepyramid.md):
-
-- [Modern Molecular Pathology Workflow: Integrated Morphologic and
-  Molecular
-  Diagnostics](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/06-molecular-workflow.md):
-
-- [Comprehensive IHC Analysis
-  Guide](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/07-ihcstats-comprehensive-guide.md):
-
-- [Automated Exploratory Data Analysis with
-  AutoEDA](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/08-autoeda.md):
-
-- [Vignette: Creating an Age Pyramid with
-  ClinicoPathDescriptives](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/08-function-agepyramid.md):
-
-- [Vignette: Generating a Publication-Ready 'Table 1' with
-  crosstable](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/09-crosstable.md):
-
-- [Function Reference: alluvial() - Complete Parameter
-  Guide](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/09-function-alluvial.md):
-
-- [Vignette: Performing a Benford's Law
-  Analysis](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/10-function-benford.md):
-
-- [riverplot: Comprehensive River Plot and Flow
-  Visualization](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/10-riverplot-comprehensive.md):
-
 - [Visualization Gallery for Clinical
   Research](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/10-visualization-gallery.md):
-
-- [Vignette: Generating a Publication-Ready 'Table 1' with
-  crosstable](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/11-function-crosstable.md):
-
-- [Chi-Square Post-Hoc Tests for Clinicopathological
-  Research](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/12-chisqposttest.md):
-
-- [Vignette: Generating Quick Summaries of Categorical Pathology
-  Data](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/12-function-reportcat.md):
-
-- [Confidence Intervals for Mean Values in Clinical
-  Research](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/13-cisingle.md):
-
-- [Enhanced Cross Tables with danchaltiel/crosstable - Professional
-  Clinical
-  Research](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/13-enhancedcrosstable.md):
-
-- [Vignette: Descriptive Analysis of Continuous Variables in Clinical
-  Data](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/13-function-summarydata.md):
-
-- [Enhanced Tables with gt Package - Professional Clinical
-  Research](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/14-enhancedtables.md):
-
-- [Vignette: Generating a 'Table 1' with
-  ClinicoPathDescriptives](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/14-function-tableone.md):
-
-- [Clinical Hemodynamic Monitoring and
-  Analysis](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/15-clinical-hemodynamic-monitoring.md):
-
-- [Creating European Statistical Maps with
-  eurostatmap](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/15-eurostatmap.md):
-
-- [Vignette: Visualizing Co-occurrence with Venn & Upset
-  Plots](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/15-function-venn.md):
-
-- [Group and Summarize: Data Aggregation and
-  Analysis](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/15-groupsummary-comprehensive.md):
-
-- [Coefficient Plots for Regression
-  Models](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/16-coefficient-plots.md):
-
-- [Summarising Clinicopathological
-  Data](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/16-data-summary-legacy.md):
-
 - [Use ClinicoPathDescriptives in
   R](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/16-use-clinicopath-in-r.md):
-
-- [Advanced Statistical Tests with
-  DescTools](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/17-desctools.md):
-
-  Comprehensive guide to advanced statistical tests using the DescTools
-  package in ClinicoPath jamovi module
-
-- [ClinicoPathDescriptives: Introduction to Clinical and Pathological
-  Descriptive
-  Statistics](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/17-introduction-legacy.md):
-
-- [CONSORT Flow Charts for Clinical Trial
-  Reporting](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/18-consort-flowcharts.md):
-
-- [Digital Pathology Validation: AI-Assisted Quantification and Method
-  Comparison](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/18-digital-pathology-validation-legacy.md):
-
-- [Vignette: Contingency Tables and Association Tests with
-  ClinicoPath](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/19-contingency-tables.md):
-
-- [Creating Study Flowcharts with the jflowchart
-  Function](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/19-flowchart-comprehensive.md):
-
-- [Modern Molecular Pathology Workflow: Integrated Morphologic and
-  Molecular
-  Diagnostics](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/19-molecular-pathology-workflow-legacy.md):
-
-- [Clinical Research Workflow with
-  ClinicoPathDescriptives](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/20-clinical-workflow-legacy.md):
-
-- [Modern Flowcharts with
-  ggFlowchart](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/20-ggflowchart-comprehensive.md):
-
-- [Comprehensive Guide to IHC Expression Analysis with
-  ihcstats](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/20-ihcstats-comprehensive-legacy.md):
-
-- [Vignette: Paired Samples Contingency Tables and McNemar's Test with
-  ClinicoPath](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/20-paired-contingency-tables.md):
-
-- [Vignette: Comprehensive Correlation Analysis with
-  ClinicoPath](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/21-correlation-analysis.md):
-
-- [GraphPad Prism Style Plots with
-  ggprism](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/21-ggprism-comprehensive.md):
-
-- [Use ClinicoPathDescriptives in
-  R](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/21-use-in-r-legacy.md):
-
-- [Visualization Gallery for Clinical
-  Research](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/21-visualization-gallery-legacy.md):
-
-- [Publication-Ready Tables with
-  gtsummary](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/22-gtsummary-comprehensive.md):
-
-- [Vignette: Visualizing Co-occurrence with Venn & Upset
-  Plots](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/22-venn-legacy.md):
-
-- [Hull Plot Visualization for Group
-  Analysis](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/23-hullplot-comprehensive.md):
-
-- [Vignette: Categorizing Continuous Variables for Clinicopathological
-  Reporting](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/24-categorize.md):
-
-- [Missing Data Analysis and Multiple
-  Imputation](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/37-missingdata-comprehensive.md):
-
 - [Clinical Research Workflow with
   ClinicoPathDescriptives](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/clinical-workflow.md):
 
-- [ClinicoPath Descriptives: Oncology Data
-  Examples](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/clinicopath-descriptives-01-oncodatasets-examples.md):
+### Descriptive Tables & Comparisons
+
+- [Table One for a Clinical
+  Cohort](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/02-tableone.md):
+- [Summary of Categorical Variables and Missing
+  Results](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/03-reportcat.md):
+- [Summary of Continuous Variables in Clinical
+  Data](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/03-summarydata.md):
+- [Cross Tables for Group
+  Comparisons](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/09-crosstable.md):
+- [Chi-Square Post-Hoc Tests for Clinicopathological
+  Research](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/12-chisqposttest.md):
+
+### Visualizations
+
+- [Comprehensive Guide to Alluvial Diagrams in
+  ClinicoPathDescriptives](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/05-alluvial.md):
+- [Creating an Age Pyramid with
+  ClinicoPathDescriptives](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/06-agepyramid.md):
+- [Hierarchical Variable
+  Trees](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/13-vartree.md):
+- [Visualizing Set Overlaps with Venn Diagrams and UpSet
+  Plots](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/15-function-venn.md):
+
+### Data Quality & Preparation
+
+- [Data Quality Assessment - Comprehensive Guide for Clinical
+  Research](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/01-comprehensive-data-quality.md):
+- [Benford's Law Analysis - Comprehensive Guide for Data Quality
+  Screening](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/04-benford-comprehensive.md):
+- [Data Quality Assessment - Enhanced Visual Analysis with visdat
+  Integration](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/05-dataquality-comprehensive.md):
+- [Outlier Detection in Clinicopathological
+  Research](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/11-outlierdetection.md):
+- [Vignette: Categorizing Continuous Variables for Clinicopathological
+  Reporting](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/24-categorize.md):

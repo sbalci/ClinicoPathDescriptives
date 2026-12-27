@@ -1,6 +1,13 @@
 # Venn Diagram
 
-Venn Diagram
+Visualizes set overlaps across two to seven categorical variables using
+classic and advanced Venn diagrams and UpSet plots (UpSetR and
+ComplexUpset). Reports per-set positive counts, inclusive and exclusive
+intersection tables, case-level membership patterns, and optional saved
+membership group assignments. Use categorical variables or numeric
+category codes. Rows with missing values, including numeric NaN, in a
+selected set variable are omitted. A text category named "NaN" remains a
+valid level.
 
 ## Usage
 
@@ -106,8 +113,9 @@ venn(
 
 - var5:
 
-  Fifth variable for 5-set Venn diagrams (automatically switches to
-  advanced engine).
+  Fifth variable for 5-set overlap analysis (enable
+  `show_ggVennDiagram`, `show_upsetR`, or `show_complexUpset`; `ggvenn`
+  supports up to 4 sets).
 
 - var5true:
 
@@ -117,8 +125,9 @@ venn(
 
 - var6:
 
-  Sixth variable for 6-set Venn diagrams (uses advanced engine
-  automatically).
+  Sixth variable for 6-set overlap analysis (enable
+  `show_ggVennDiagram`, `show_upsetR`, or `show_complexUpset`; `ggvenn`
+  supports up to 4 sets).
 
 - var6true:
 
@@ -128,8 +137,9 @@ venn(
 
 - var7:
 
-  Seventh variable for 7-set Venn diagrams (uses advanced engine
-  automatically).
+  Seventh variable for 7-set overlap analysis (enable
+  `show_ggVennDiagram`, `show_upsetR`, or `show_complexUpset`; `ggvenn`
+  supports up to 4 sets).
 
 - var7true:
 
@@ -139,25 +149,28 @@ venn(
 
 - show_upsetR:
 
-  Show the UpSetR matrix-style intersection plot. Suited to 4 or more
-  sets, where a Venn diagram becomes unreadable.
+  Show the classic UpSet matrix-style intersection plot (powered by
+  UpSetR). Suited to 4 or more sets, where a Venn diagram becomes
+  unreadable.
 
 - show_complexUpset:
 
-  Show the ComplexUpset intersection plot: the same matrix layout as
-  UpSetR, plus optional percentage labels, a minimum intersection size
-  filter and degree sorting.
+  Show the annotated UpSet intersection plot (powered by ComplexUpset):
+  the same matrix layout as the classic UpSet plot, plus optional
+  percentage labels, a minimum intersection size filter and degree
+  sorting.
 
 - show_ggvenn:
 
-  Show the classic ggvenn Venn diagram. Handles up to 4 sets; with 5 or
-  more it displays a message pointing to ggVennDiagram instead.
+  Show the classic Venn diagram (powered by ggvenn). Handles up to 4
+  sets; with 5 or more it displays a message pointing to the advanced
+  Venn diagram instead.
 
 - show_ggVennDiagram:
 
-  Show the ggVennDiagram Venn diagram, which supports 2 to 7 sets and
-  the shape, label, edge and palette options in the ggVennDiagram
-  Styling panel.
+  Show the advanced Venn diagram (powered by ggVennDiagram), which
+  supports 2 to 7 sets and the shape, label, edge and palette options in
+  the Advanced Venn Styling panel.
 
 - sortBy:
 
@@ -174,8 +187,8 @@ venn(
 
 - showAnnotations:
 
-  Add percentage labels to intersection sizes in ComplexUpset plots or
-  enhanced text scaling in UpSetR plots.
+  Show intersection counts with larger text on the classic UpSet plot
+  and add percentages to counts on the annotated UpSet plot.
 
 - explanatory:
 
@@ -263,8 +276,8 @@ venn(
 
 - colorPalette:
 
-  Color palette for Venn diagram regions (available for advanced
-  diagrams).
+  Sequential or perceptually uniform color palette for mapping
+  intersection counts onto ggVennDiagram region fills.
 
 - showSetCalculations:
 
@@ -296,26 +309,22 @@ venn(
 
 A results object containing:
 
-|                              |     |     |     |     |                |
-|------------------------------|-----|-----|-----|-----|----------------|
-| `results$notices`            |     |     |     |     | a preformatted |
-| `results$welcome`            |     |     |     |     | a html         |
-| `results$summary`            |     |     |     |     | a table        |
-| `results$validationErrors`   |     |     |     |     | a html         |
-| `results$validationWarnings` |     |     |     |     | a html         |
-| `results$plotGgvenn`         |     |     |     |     | an image       |
-| `results$plotGgVennDiagram`  |     |     |     |     | an image       |
-| `results$plotUpsetR`         |     |     |     |     | an image       |
-| `results$plotComplexUpset`   |     |     |     |     | an image       |
-| `results$aboutAnalysis`      |     |     |     |     | a html         |
-| `results$clinicalSummary`    |     |     |     |     | a html         |
-| `results$reportSentences`    |     |     |     |     | a html         |
-| `results$assumptions`        |     |     |     |     | a html         |
-| `results$setCalculations`    |     |     |     |     | a html         |
-| `results$membershipTable`    |     |     |     |     | a table        |
-| `results$membershipGroups`   |     |     |     |     | an output      |
-| `results$glossary`           |     |     |     |     | a html         |
-| `results$analysisInfo`       |     |     |     |     | a html         |
+|                             |     |     |     |     |           |
+|-----------------------------|-----|-----|-----|-----|-----------|
+| `results$welcome`           |     |     |     |     | a html    |
+| `results$summary`           |     |     |     |     | a table   |
+| `results$plotGgvenn`        |     |     |     |     | an image  |
+| `results$plotGgVennDiagram` |     |     |     |     | an image  |
+| `results$plotUpsetR`        |     |     |     |     | an image  |
+| `results$plotComplexUpset`  |     |     |     |     | an image  |
+| `results$aboutAnalysis`     |     |     |     |     | a html    |
+| `results$clinicalSummary`   |     |     |     |     | a html    |
+| `results$reportSentences`   |     |     |     |     | a html    |
+| `results$assumptions`       |     |     |     |     | a html    |
+| `results$setCalculations`   |     |     |     |     | a html    |
+| `results$membershipTable`   |     |     |     |     | a table   |
+| `results$membershipGroups`  |     |     |     |     | an output |
+| `results$glossary`          |     |     |     |     | a html    |
 
 Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
@@ -324,3 +333,23 @@ example:
 `results$summary$asDF`
 
 `as.data.frame(results$summary)`
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+data("histopathology", package = "ClinicoPathDescriptives")
+venn(
+    data = histopathology,
+    var1 = "LVI",
+    var1true = "Present",
+    var2 = "PNI",
+    var2true = "Present",
+    var3 = NULL, var3true = NULL,
+    var4 = NULL, var4true = NULL,
+    var5 = NULL, var5true = NULL,
+    var6 = NULL, var6true = NULL,
+    var7 = NULL, var7true = NULL
+)
+} # }
+```

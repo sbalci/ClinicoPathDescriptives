@@ -1,13 +1,12 @@
 # Outlier Detection
 
-Outlier detection using multiple statistical methods from the easystats
-performance package. This module provides comprehensive outlier
-detection through univariate methods (Z-scores, IQR, confidence
-intervals), multivariate methods (Mahalanobis distance, MCD, OPTICS,
-LOF), and composite scoring across multiple algorithms. Complements
-existing data quality assessment modules with state-of-the-art outlier
-detection capabilities. Perfect for clinical research data quality
-control and preprocessing.
+Screen continuous variables for univariate, multivariate, and composite
+outliers using standard and robust Z-scores (MAD), IQR fences, interval
+cut-offs (ETI and HDI), classical and robust Mahalanobis distance (OGK),
+minimum covariance determinant (MCD), invariant coordinate selection
+(ICS), OPTICS, and local outlier factor (LOF). Combines methods through
+composite voting and reports flagged observations, diagnostic plots, and
+row-aligned exclusion flags or scores.
 
 ## Usage
 
@@ -47,13 +46,11 @@ outlierdetection(
 
 - method_category:
 
-  Category of outlier detection methods to use. CLINICAL GUIDANCE:
-  Univariate methods analyze each variable separately (ideal for lab
-  values, vital signs). Multivariate methods consider relationships
-  between variables (useful for correlated biomarkers). Composite
-  combines multiple approaches for robust detection (recommended for
-  most clinical data). Examples: Use univariate for hemoglobin levels,
-  multivariate for complete blood count panels.
+  Univariate methods screen each variable separately. Multivariate
+  methods screen combinations of measurements. Composite and all-methods
+  screening use the proportion of available methods that flag each row.
+  Review flagged values against source records and the study protocol
+  before exclusion.
 
 - univariate_methods:
 
@@ -63,11 +60,12 @@ outlierdetection(
 - multivariate_methods:
 
   Specific multivariate method for outlier detection when multivariate
-  category is selected. NOTE: "mahalanobis_robust" is computed through
-  the bigutilsr package; where bigutilsr is not available the analysis
-  says so and that choice produces no result. "mcd" gives a robust
-  multivariate distance through MASS, a recommended package that ships
-  with R.
+  category is selected. NOTE: "mahalanobis_robust" computes
+  Orthogonalized Gnanadesikan-Kettenring (OGK) distances (Maronna &
+  Zamar, 2002) on standardized singular vectors in base R (not MCD).
+  "mcd" gives a robust multivariate distance through MASS::cov.mcd (a
+  recommended package that ships with R) using a 75 percent central
+  subset, resisting masking up to roughly a quarter of the sample.
 
 - composite_threshold:
 
@@ -78,37 +76,37 @@ outlierdetection(
 
 - zscore_threshold:
 
-  Threshold for Z-score based methods. CLINICAL EXAMPLES: 3.0 = 99.7
-  percent confidence (standard screening for most lab values), 3.29 =
-  99.9 percent confidence (stringent, for critical values like cardiac
-  enzymes), 2.5 = 98.8 percent confidence (sensitive detection for
-  research). Recommended: 3.29 for clinical quality control. Applies to
-  the univariate Z-score methods and to the Z-score component of the
-  composite and all-methods categories.
+  Absolute Z-score screening threshold. For a standard normal variable,
+  about 0.1 percent of values lie beyond 3.29 in either direction
+  combined. Observed flag rates depend on sample size, distribution and
+  number of variables. The default has no diagnostic or clinical
+  decision meaning. Applies to the univariate Z-score methods and to the
+  Z-score component of the composite and all-methods categories.
 
 - iqr_multiplier:
 
-  Multiplier for IQR-based outlier detection. CLINICAL EXAMPLES: 1.5 =
-  Tukey's standard (sensitive, may flag ~0.7 percent of normal data),
-  1.7 = conservative (recommended for clinical screening), 2.0 = very
-  conservative (for critical biomarkers). Useful for non-normal
-  distributions common in clinical data. Applies to the univariate IQR
-  method and to the IQR component of the composite and all-methods
-  categories.
+  Extends the lower and upper quartiles by this multiple of the IQR. The
+  default 1.7 gives wider fences than Tukey's 1.5. Skewed distributions
+  may place many valid observations beyond either fence. Applies to the
+  univariate IQR method and to the IQR component of the composite and
+  all-methods categories.
 
 - confidence_level:
 
-  Confidence level for interval-based methods (ETI, HDI). Default 99.9
-  percent identifies the most extreme observations. The highest density
-  interval needs at least 1 / (1 - level) observations to be estimable,
-  so the 0.999 default requires at least 1000 complete cases; below
-  that, lower the level or use the equal-tailed interval. Does not apply
-  to the composite category, which uses no interval method.
+  Target share of observed values covered by the interval (ETI, HDI).
+  This controls screening of individual observations. It does not define
+  a confidence interval for the mean. The highest density interval needs
+  at least 2 / (1 - level) observations to place any observation outside
+  its bounds (below that, the interval covers the entire observed range
+  and can flag zero observations regardless of extreme values), so the
+  0.999 default requires at least 2000 complete cases; below that, lower
+  the level or use the equal-tailed interval. Does not apply to the
+  composite category, which uses no interval method.
 
 - show_outlier_table:
 
-  Display a comprehensive table of outlier detection results including
-  outlier scores, distances, and classification for each observation.
+  Display up to 100 flagged observations, strongest first, with
+  available scores, distances and method flags.
 
 - show_method_comparison:
 
@@ -117,8 +115,8 @@ outlierdetection(
 
 - show_exclusion_summary:
 
-  Provide summary of observations recommended for exclusion and impact
-  analysis.
+  Summarize flags and remaining observations. Verify each flagged value
+  before deciding whether to exclude a row.
 
 - show_visualization:
 
@@ -132,16 +130,15 @@ outlierdetection(
 
 - sampleThreshold:
 
-  Row count above which a random subsample is analyzed instead of the
-  full dataset. Datasets at or below this size are always analyzed in
-  full. Raise it to analyze a large dataset completely at the cost of
-  speed.
+  Number of complete cases above which random subsampling may start. All
+  complete cases are analyzed when this threshold or the requested
+  sample size covers them.
 
 - sampleSize:
 
-  Number of rows retained when subsampling. Outliers among the rows that
-  are not sampled cannot be detected, so the reported count is a lower
-  bound; larger values recover more of them at the cost of speed.
+  Number of complete cases retained when subsampling. Counts and rates
+  apply only to sampled rows. Fitting the rules on all complete cases
+  can change the limits and flag more or fewer observations.
 
 - seed:
 
@@ -156,17 +153,18 @@ outlierdetection(
 
 A results object containing:
 
-|                                     |     |     |     |     |          |
-|-------------------------------------|-----|-----|-----|-----|----------|
-| `results$todo`                      |     |     |     |     | a html   |
-| `results$warnings`                  |     |     |     |     | a html   |
-| `results$plot`                      |     |     |     |     | an image |
-| `results$outlier_summary`           |     |     |     |     | a html   |
-| `results$outlier_table`             |     |     |     |     | a table  |
-| `results$method_comparison`         |     |     |     |     | a table  |
-| `results$exclusion_summary`         |     |     |     |     | a table  |
-| `results$exclusion_recommendations` |     |     |     |     | a html   |
-| `results$interpretation`            |     |     |     |     | a html   |
+|                                     |     |     |     |     |           |
+|-------------------------------------|-----|-----|-----|-----|-----------|
+| `results$todo`                      |     |     |     |     | a html    |
+| `results$plot`                      |     |     |     |     | an image  |
+| `results$outlier_summary`           |     |     |     |     | a html    |
+| `results$outlier_table`             |     |     |     |     | a table   |
+| `results$method_comparison`         |     |     |     |     | a table   |
+| `results$exclusion_summary`         |     |     |     |     | a table   |
+| `results$exclusion_recommendations` |     |     |     |     | a html    |
+| `results$interpretation`            |     |     |     |     | a html    |
+| `results$save_outlier_flag`         |     |     |     |     | an output |
+| `results$save_outlier_score`        |     |     |     |     | an output |
 
 Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For

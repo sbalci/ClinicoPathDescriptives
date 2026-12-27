@@ -1,5 +1,20 @@
 # Getting Started with ClinicoPathDescriptives
 
+## First five minutes in jamovi
+
+Go to **☰ → Open → Data Library → ClinicoPathDescriptives** and choose
+**Summary of Categorical Variables**. Find `biomarker_optional`. The 40
+high results have two percentages because 180 of 300 records lack a
+result. Double-click the analysis to see the selected variables. Keep
+only that marker and compare the same two percentages. They should stay
+at 33.3% of valid results and 13.3% of all rows.
+
+Next open **Summary of Continuous Variables**. Scroll past the two
+summaries to try **Categorize Continuous Variables** and **Outlier
+Detection**. The [guided
+exercises](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/00-guided-examples.md)
+explain each setting.
+
 ## Introduction
 
 ClinicoPathDescriptives is a comprehensive R package designed for
@@ -38,9 +53,9 @@ remotes::install_github("sbalci/ClinicoPathDescriptives")
 
 ### Install as jamovi Module
 
-Download the `.jmo` file from
-[Releases](https://github.com/sbalci/ClinicoPathDescriptives/releases)
-and install in jamovi via: `jamovi menu > Modules > Install from file`
+In jamovi (2.7.27 or later) open `Modules > jamovi library`, search for
+**ClinicoPathDescriptives** and click **Install**. A `.jmo` file can
+also be side-loaded from the same `Modules` menu.
 
 ## Loading the Package
 
@@ -53,9 +68,10 @@ library(ggplot2)  # For additional plotting
 
 ## Example Dataset
 
-The package includes a comprehensive histopathology dataset with 250
-cancer patients and 38 variables including demographics, pathological
-features, biomarkers, and outcomes.
+The R dataset has 250 example records and 38 variables. The jamovi
+workbook also contains `Gender2`. Use the column names shown in each
+example. In particular, `Grade` and `Grade_Level` are distinct fields in
+these data.
 
 ``` r
 
@@ -122,13 +138,15 @@ reportcat(
 
 ## Cross-tabulation Analysis
 
-Create contingency tables with appropriate statistical tests:
+Compare variables across the levels of a grouping variable. Categorical
+variables are tested with the chi-square test by default
+(`pcat = "fisher"` for Fisher’s exact test):
 
 ``` r
 
 crosstable(
   data = histopathology,
-  vars = c("Grade"),
+  vars = c("Grade_Level"),
   group = "Group"
 )
 ```
@@ -138,7 +156,7 @@ crosstable(
 # Multiple variables cross-tabulation
 crosstable(
   data = histopathology,
-  vars = c("Grade", "TStage"),
+  vars = c("Grade_Level", "LVI", "Age"),
   group = "Group"
 )
 ```
@@ -211,16 +229,20 @@ venn(
 
 ### Benford’s Law Analysis
 
-Assess data quality using Benford’s law - useful for detecting
-fabricated data:
+Compare the leading digits of a positive variable that spans at least
+two orders of magnitude with Benford’s law. A departure is a screening
+signal that the values deserve a closer look; it is never evidence of
+fraud on its own. Age, percentages and other narrow-range measurements
+are not suitable.
 
 ``` r
 
-# Analyze first digits of age data (suitable for Benford's Law)
-# benford(
-#   data = histopathology,
-#   var = "Age"
-# )
+data(benford_test)
+
+benford(
+  data = benford_test,
+  var = "transaction_amount"
+)
 ```
 
 ### Variable Tree Summary
@@ -252,30 +274,18 @@ vartree(
 )
 ```
 
-## Working with Treatment Response Data
+## Treatment Response Data
 
-Load the treatment response dataset for oncology-specific analyses:
-
-``` r
-
-# Load treatment response data
-data(treatmentResponse)
-head(treatmentResponse)
-```
-
-### Waterfall Plot
-
-> **Not in this module.** `waterfall()` and `swimmerplot()` ship with
-> the **OncoPath** module
-> (`Analyses > OncoPath > Patient Follow-Up Plots`). The
-> `treatmentResponse` dataset is bundled here for convenience, but the
-> plotting analyses are not.
+The **Treatment Response** workbook compares two screening rules on the
+same measurements. Compare the flags with the records before making
+exclusions. **OncoPath** provides waterfall and swimmer plots.
 
 ``` r
 
 # The bundled dataset has two columns: PatientID and ResponseValue
 data(treatmentResponse)
-head(treatmentResponse)
+summarydata(data = treatmentResponse, vars = "ResponseValue", outliers = TRUE)
+checkdata(data = treatmentResponse, var = "ResponseValue", clinicalValidation = FALSE)
 ```
 
 ## Integration with jamovi
@@ -284,7 +294,10 @@ All functions in this package are also available through jamovi’s
 graphical interface:
 
 1.  **Install the module** in jamovi
-2.  **Navigate to**: `Exploration > ClinicoPath Descriptives`
+2.  **Navigate to** the `Exploration` menu; the analyses are grouped
+    under ClinicoPath Descriptives, ClinicoPath Comparisons, ClinicoPath
+    Descriptive Plots, ClinicoPath Data Quality and ClinicoPath Data
+    Preparation
 3.  **Select your analysis** function
 4.  **Configure options** through the GUI
 5.  **Generate results** with point-and-click ease
@@ -304,8 +317,6 @@ ClinicoPathDescriptives. For more advanced usage, see:
 
 - **Clinical Workflow Vignette**: Complete analysis workflows for
   clinical research
-- **Treatment Response Analysis**: Advanced oncology analysis
-  techniques  
 - **Data Quality and Exploration**: Comprehensive data assessment
   methods
 - **Visualization Gallery**: Advanced plotting techniques and
@@ -325,4 +336,4 @@ citation("ClinicoPathDescriptives")
 - 🐛 [Report
   Issues](https://github.com/sbalci/ClinicoPathJamoviModule/issues)
 - 🌐 [jamovi Module
-  Hub](https://sbalci.github.io/ClinicoPathJamoviModule/)
+  Hub](https://www.serdarbalci.com/ClinicoPathJamoviModule/)

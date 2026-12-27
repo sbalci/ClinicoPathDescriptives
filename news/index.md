@@ -1,33 +1,539 @@
 # Changelog
 
-## ClinicoPathDescriptives (development version)
+## ClinicoPathDescriptives 1.2.0 (2026-12-23)
 
-### Fixed – library review of 2026-09-16
+### Corrections from the submission review
 
-- **`checkdata` is back in this module.** It had been held in a test
-  module while it was being rewritten. In the rewrite, every sentence in
-  its summary is translated as one whole sentence; the “complete cases”
-  note and the per-grade quality sentences are no longer built from
-  pieces.
-- **`dataquality`: the three data overview plots no longer save a copy
-  of your data in the `.omv` file.** Each plot remembers only which
-  variables it shows and redraws from the dataset, so saved files stay
-  small however many rows you have.
-- **`venn` and `benford`: plots no longer re-read the dataset** when
-  they are resized or exported; they redraw from the results the
-  analysis already computed.
-- **`chisqposttest`: the residual heatmap is drawn from the residuals
-  the analysis already computed.** Resizing or exporting it no longer
-  rebuilds the table and reruns the chi-square test.
-- **Turkish:** eight Turkish messages in `chisqposttest`, `crosstable`
-  and `venn` put their numbers in a different order than the English,
-  which stopped the analysis in Turkish. They now say which number goes
-  where. More of the module’s text is translated, and the translation
-  file holds only this module’s own text.
-- **References:** every citation in the References section links to its
-  source.
-- Open TODO notes in the code were resolved or moved to the project’s
-  follow-up list.
+- Cross Tables keeps real groups named Overall, Total or All groups
+  separate from the pooled column. Missing values have a distinct label
+  even when a recorded category is called N-Miss. When there is no
+  within-group variation, the mean comparison retains descriptive
+  summaries and omits the undefined ANOVA and its significance
+  statement.
+- Multi-Variable Visual Quality uses rows with at least one observed
+  eligible measurement for Little’s test and shows the test sample size.
+  All rows still contribute to missingness summaries. Duplicate checks
+  treat numeric NA and NaN alike.
+- Single Variable Quality Check uses the existing creatinine screening
+  limits of 0.3 to 10 mg/dL across supported units. This changes flags
+  near the previous SI limits. The limits are heuristic prompts for data
+  review.
+- Standard Z-scores and variable-tree standard deviations now handle
+  extreme scales. Benford eligibility is consistent at the
+  two-order-of-magnitude boundary. Categorize reproduces the numeric
+  codes in its R example.
+- Chi-Square Post-Hoc Tests retains enough decimal places to show which
+  side of the selected threshold the p-value falls on. Small nonzero
+  percentages and incomplete coverage remain distinguishable from 0% and
+  100%.
+- Age Pyramid separates weighted totals from record counts. Age Pyramid
+  and Alluvial report unusable weight totals. The Alluvial condensation
+  panel refreshes after changing the engine or weight.
+- Categorical summaries recognize blank Unicode spaces. Continuous
+  summaries explain skipped IQR screening with tied measurements and
+  handle very large histogram estimates. Table One identifies missing
+  counts and percentages by layout.
+- Changing variables or positive levels clears obsolete rows, notes,
+  plots and saved membership flags. Configured analyses that cannot
+  produce a result now report failure to R callers. The Turkish catalog
+  and decimal-comma formatting have been updated.
+
+### Guided examples and interpretation
+
+- All nine Data Library workbooks now open with an exercise. Together
+  they contain 27 saved analyses covering all 14 functions.
+- **Histopathology Data Including Analysis** adds grade by group with
+  expected counts, a residual plot, adjusted residuals and detailed Holm
+  comparisons. **Summary of Continuous Variables** adds quantile groups
+  for tied ages and composite outlier screening with the method
+  comparison table.
+- **Benford Analysis** starts with one digit for population size and two
+  for PSA. The guide shows how to change just the digit count on the
+  same variable.
+- The histopathology workbook labels the redundant copy of `Death` as
+  `Death_duplicate` and explains which field to use for the age pyramid.
+  The previous label `Gender2` was misleading.
+- The updated articles explain valid and total percentages,
+  complete-case selection, frequency weights and missing outcome status.
+  The clinical workflow keeps unknown observations out of the
+  known-status denominator.
+
+#### Corrections from release testing
+
+- Chi-Square Post-Hoc Tests and GG Alluvial apply matching frequencies
+  once and reject conflicting weight sources. Four rows with counts 32,
+  18, 23 and 27 represent 100 cases even when the same dataset weight is
+  active.
+- Multi-Variable Visual Quality puts incomplete measurements first when
+  fitting Little’s test and withholds the test if it cannot distinguish
+  the missing-data patterns. Both quality checks count blank labels as
+  missing. Duplicate guidance asks users to verify patient, visit and
+  specimen identifiers.
+- Single Variable Quality Check recognizes additional metric units,
+  skips age in hours and avoids contradictory reassurance after a failed
+  plausibility check. Both quality checks distinguish entirely
+  unobserved fields from partial missingness.
+- Outlier Detection keeps interval flags independent of column names
+  such as `Row`. A sample can yield more or fewer flags than a full
+  analysis. Venn excludes numeric NaN while retaining a recorded text
+  category called “NaN”.
+- Continuous summaries use centered calculations for large offsets.
+  Benford Analysis recognizes a range of exactly two orders of
+  magnitude. Cross Tables distinguishes a recorded `(Missing)` category
+  from missing observations. Table One and categorical summaries clarify
+  weighted denominators.
+- The chi-square detail panel increases p-value precision near the
+  decision threshold. Changing inputs clears obsolete notes and age
+  pyramid results. Reselecting variables restores the results, including
+  the visible Variable Tree panels. The tree also handles blank labels
+  and reports when pruning hides the combinations.
+- Removed an unused import and a hidden duplicate Cross Tables result.
+  The R package now declares minimum versions for gt, jmvcore and
+  naniar.
+
+### Highlights & New Features
+
+- **`checkdata` is back in this module:** It had been held in a test
+  module while being rewritten. Every summary sentence, quality report
+  line, educational panel, skip reason, clinical penalty note, outlier
+  severity note, and data-quality pattern is now translated as a whole
+  sentence with consistent casing.
+- **`tableone` and `crosstable` native jamovi tables:** The `tableone`
+  simple frequency style (`t4` / janitor) is now one structured table
+  (Variable, Category, N, Percent, Valid Percent), and the `crosstable`
+  clinical summary style (finalfit) is now a table with one column per
+  group level. Both follow the results theme and number format, support
+  copy/export, store percentages as proportions, and keep unrounded
+  p-values.
+- **Numeric summary tables & restored R datasets:** `reportcat` and
+  `summarydata` export structured numeric tables (distinguishing
+  contributing rows from weight totals in categorical reports), and 13
+  example datasets were restored for R users.
+- **`outlierdetection` base-R Robust Mahalanobis (OGK):** Runs directly
+  in base R without needing `bigutilsr`, removing `bigutilsr`,
+  `bigparallelr`, and `RhpcBLASctl` from the module bundle while keeping
+  every multivariate and all-methods option working out of the box. The
+  outlier plot preserves original spreadsheet row numbers, stays compact
+  in `.omv` files, and redraws without re-reading the dataset.
+- **Consistent native jamovi notices across all analyses:** Errors,
+  warnings, and notes across `agepyramid`, `alluvial`, `benford`,
+  `categorize`, `checkdata`, `chisqposttest`, `crosstable`,
+  `dataquality`, `outlierdetection`, `reportcat`, `summarydata`,
+  `vartree`, and `venn` render as standard jamovi notice banners ordered
+  by severity.
+
+### Bug Fixes & Statistical Hardening
+
+- **`crosstable`:** Constant and single-arm variables no longer trigger
+  a 1-sample chi-square goodness-of-fit test or fabricated significant
+  p-values in the NEJM, Lancet, and hmisc summary sentences.
+  Missing-value exclusion (`excl = TRUE`) now drops all-missing
+  variables before listwise deletion so one empty column cannot wipe out
+  the cohort. Duplicate variable selections are deduplicated,
+  categorical missingness in `finalfit` is reported in a footnote
+  instead of inline on the first category row, `smdTable` escapes `<`
+  tags and bracketed level names in notes, zero-variance vs
+  positive-variance groups now trigger the unequal-variance ANOVA
+  warning, and undefined standardized differences remain blank.
+- **`outlierdetection`:** Base-R OGK now rejects rank-deficient
+  (collinear) variables instead of fabricating extreme distances from
+  floating-point roundoff. OPTICS now rejects `n <= 2p` in multivariate
+  mode and omits OPTICS with a notice in all-methods mode rather than
+  leaving every observation unassigned. Marked `weightsSupport: none` so
+  dataset weights cannot duplicate rows.
+- **`summarydata` and `checkdata`:** Both analyses now use shared
+  scale-safe IQR fence comparisons (preventing large measurement offsets
+  from masking outliers and eliminating boundary roundoff false
+  positives). `checkdata` now splits compound SI unit suffixes (`gdL`,
+  `mgdL`, `gL`, `umolL`) so normal `Hemoglobin_gdL` / `Hb_gdL` columns
+  are no longer misclassified as `g/L`, guards against non-finite MAD,
+  adds `rareCategoryThreshold` to `qualityText`/`naturalSummary`
+  `clearWith` and unlocks its input box, flags mixed category encodings,
+  explains coincident quartiles, and distinguishes empty columns from
+  missing-data combinations.
+- **`dataquality` and `benford`:** Both analyses declare
+  `weightsSupport: none` to prevent dataset weights from duplicating
+  rows. `dataquality` Little’s MCAR collinearity detection now checks
+  every distinct missing-data pattern with 3+ observed variables
+  (catching compositional sets even with a sparse extra column) and
+  replaces raw singular-matrix stack traces with a plain explanation.
+  `benford` measures range without isolated stray values (\>3 IQR on log
+  scale, unless \>5% of data), flags insufficient support before
+  concluding, and explains empty outputs when stopped.
+- **`chisqposttest`:** Fixed 2x2 residual multiplicity so residuals
+  agree with the overall test. Added integer and upper-bound
+  (`2147483647`) validation for `seed`, guarded both bootstrap CI paths
+  against zero-variation boundary `V = 1` resamples (fixing invalid
+  `[1.000, 1.000]` intervals at `N > 2000` and silencing `boot.ci()`
+  console output at `N <= 2000`), sanitized bracketed variable/level
+  names in table notes, added `sig` to `chisqTable` `clearWith`, hid the
+  `phi_ci` column when `phiCI = FALSE`, fixed `< 0.5%` sparse-cell
+  messages rounding to `0%`, capped cell tables at 250 displayed cells
+  (using full counts for calculations), and made Monte Carlo Fisher
+  tests reproducible.
+- **`agepyramid`:** Explicitly rejects `NaN` dataset weights, applies
+  relative tolerance to floating-point modal age-band ties under
+  fractional weights, preserves small positive weights, and clarifies
+  scaling and precision.
+- **`categorize`:** Copy-ready report sentences now explicitly disclose
+  the total-row denominator when `excl = FALSE` and missing or
+  out-of-range observations exist, and R code reproduces manual cut
+  points.
+- **`vartree`:** When `prunesmaller` hides all leaf nodes with
+  `summaryvar` set to leaf-only, the report sentence and interpretation
+  now truthfully state that no continuous summaries were displayed.
+  `percvarLevel` now uses `allowNone: true` with `enable:` guards on all
+  five level selectors, `todo`/`text1` visibility toggles cleanly,
+  Pattern Table runs only when Pattern view is enabled, and node
+  denominators distinguish recorded categories from missing values.
+- **`venn`:** Reserved column names (`x`, `color`, `intersection`, etc.)
+  are now aliased safely in UpSetR and ComplexUpset while keeping the
+  original user display labels. Discrete scales are stripped from
+  jamovi’s `ggtheme` in `ggvenn` and `ggVennDiagram`,
+  `regionLabels = "both"` trims padding and keeps uniform decimal
+  precision, distinct saved memberships are preserved on name collisions
+  (`collapse`, `sep`, `recycle0`), dense UpSet plots rotate percentage
+  labels, and help stays consistent while choosing levels.
+- **`tableone`:** Deduplicated repeated `vars`, sanitized bracketed
+  skipped-variable names in notes, aligned `t1`–`t4` style documentation
+  and error messages with the descriptive dropdown labels, completed
+  `clearWith` bindings, and clarified complete-case exclusion removing
+  all rows.
+- **`alluvial` and plot rendering:** `alluvial` clarifies scaling and
+  precision. `dataquality`, `venn`, `benford`, and `chisqposttest` plots
+  no longer save data copies or re-read the dataset unnecessarily when
+  resized or exported.
+- **Persistent table footnotes on `.omv` reload:** Run-time
+  `Table$setNote()` calls across all analyses now pass `init = FALSE` so
+  data-dependent footnotes (denominators, seeds, level mappings,
+  sparsity warnings, truncation notes) survive saving and reopening
+  `.omv` files.
+- **Notice & helper safety:** Notices no longer drop text after `<`
+  (e.g., `<pT2`, `<LOD`), `.noticeText()` strips uppercase HTML tags
+  case-insensitively, and `.pasteT()` returns `""` instead of
+  `character(0)` on empty templates.
+
+### Pre-Release Review (2026-12-20)
+
+Every analysis was run again against independent calculations before
+submission. The numbers on the default paths agreed; the fixes below
+concern edge cases, wording and display. Some change what a saved
+analysis shows.
+
+- **`benford`:** Two- and three-digit analysis no longer reports
+  “Departure detected” for values recorded with too few digits (whole
+  numbers below 10, one-decimal laboratory values), where the missing
+  digits were being read as zeros. The Assessment reads “Not assessable
+  at this digit count”, a warning gives the count and share of such
+  values, and 1-digit analysis is recommended. In the marginal MAD band
+  the Assessment and its sentence now agree, and the sentence says when
+  the chi-square test does not support the departure. The row “Flagged
+  Observations” is now “Observations in Most-Deviating Bins”; 1-digit
+  runs are no longer advised to switch to 1-digit analysis; an expected
+  count just under one is no longer printed as 1.00.
+- **`crosstable`:** A grouping level named “Total” (or another label the
+  table engines reserve, such as “label”, “levels” or “p”) no longer
+  shows whole-cohort numbers under that group in the Comprehensive
+  comparison style or fails in the Clinical summary style. NEJM, Lancet
+  and hmisc styles print proportions to three decimals instead of one,
+  choose the decimals of each continuous variable from its scale, and
+  carry a one-line legend explaining their cells. The SMD table no
+  longer gives a categorical variable a signed SMD (its size is under
+  \|SMD\|), and shows empty cells for three or more groups as its note
+  states. The summary names only the tests that were run and no longer
+  prints “p = 0.050” for a p-value just under 0.05. The Clinical summary
+  style labels its median row “Median (Q1 to Q3)”.
+- **`checkdata`:** Right-skewed variables that contain zeros (Ki-67 %,
+  mitotic counts, positive nodes) now get the skewness check on the
+  square-root scale and are pointed to the Square root transform, since
+  a Log transform cannot be applied to them. The share of distinct
+  values is no longer called “variability”: integer and rounded
+  measurements such as age are described as repeating values, and the
+  low-uniqueness pattern fires only for variables with few distinct
+  values. Categorical balance has one verdict, from the entropy index
+  shown in the Distribution table, and an ordinary split no longer
+  raises a warning. “Weight loss” and “weight gain” columns are no
+  longer judged by the body-weight range, and “Height in cm” is
+  assessed. The coefficient-of-variation note printed a raw `{min_mean}`
+  placeholder. A Grade A summary now mentions flagged outliers; the
+  rare-category row states how many categories are below the threshold
+  and their smallest count; long lists of rare or tied levels are cut to
+  the first five.
+- **`outlierdetection`:** The default composite now warns when
+  observations are unusual only as a combination of values (flagged by
+  Mahalanobis distance alone), and the summary states how many methods
+  must agree. The equal-tailed interval says plainly when, at the chosen
+  confidence level and sample size, its flags are just the minimum and
+  maximum of each variable; the highest-density-interval error no longer
+  recommends it. Linearly dependent variables (duplicates, unit
+  conversions, totals) are rejected with a message naming the redundant
+  variable. The IQR rule warns on variables where more than half the
+  values are tied. The summary sentence printed raw `{n_out}`-style
+  placeholders in one branch.
+- **`chisqposttest`:** A low post-hoc power remark no longer turns the
+  assumptions check into “Review required” when the result is
+  significant; it is shown as a recommendation for non-significant
+  results only. When a table would need more than 500 pairwise
+  comparisons the output says that is why none were run. The Methods
+  sentence mentions Fisher’s exact test for pairs only when a pair used
+  it.
+- **`categorize`:** Category labels, ranges and the written factor
+  levels no longer carry 10–11 spurious decimals for large non-round
+  break points (for example mean ± SD on platelet counts). With missing
+  rows kept and out-of-range rows present, the report sentence states
+  that percentages are of all rows. The Missing row’s Range cell is
+  blank, and a single user-defined interval no longer raises a
+  bin-imbalance warning.
+- **`tableone`:** The Comprehensive descriptive table style chooses
+  decimals per variable, so one small-scale variable no longer forces
+  six decimals on every row; the Publication-ready descriptives style
+  shows small-scale quartiles (below 0.0005) with enough decimals.
+- **`vartree`:** When missing-value exclusion is on and a continuous
+  summary variable is selected, a notice names the variable and counts
+  the cases removed only because its value is missing. A summary over a
+  single observation shows the mean only instead of “SD=NA”. A category
+  literally named “NA” is labelled “NA (category)” when missing values
+  are excluded.
+- **`venn`:** With a minimum intersection size, the annotated UpSet plot
+  keeps a row for every selected variable, and a notice reports how many
+  intersections and cases the minimum size hides.
+- **`agepyramid`:** A notice reports how many empty age bands inside the
+  observed range are left out of the table and figure. A data column
+  named `.weight` is no longer overwritten when used as the age or
+  gender variable. Notices use the singular for a single observation.
+- **`alluvial`:** “Translucent flow shading” with the Easy Alluvial
+  engine no longer replaces the diagram with an “unused argument” error
+  under the easyalluvial version jamovi installs. The weighted
+  missing-row sentence printed a raw `{total_w}` placeholder.
+- **`dataquality`:** The Data Types plot explains why F/M or T/F codes
+  and whole-number decimals appear as mixed types. A variable with no
+  observed values is reported as not imputable instead of being
+  recommended for multiple imputation. “Address missing value issues”
+  appears only when values are missing.
+- **`summarydata`:** Values smaller than the chosen decimal places are
+  printed with significant digits in the text summary and report
+  sentences instead of “0.00”.
+- **`reportcat`:** Fractional weighted counts are printed with four
+  significant digits; rows with a missing weight are disclosed in a
+  warning; a variable whose levels all tie names the first five instead
+  of listing every level as most frequent.
+- **Examples and descriptions:** The nine example files in the jamovi
+  data library were re-run and saved under this version (they had kept
+  output from earlier versions) and are named after the analyses they
+  show. The descriptions of `agepyramid`, `chisqposttest` and
+  `reportcat` were corrected. Every code chunk in the articles and the
+  README was executed against this version and repaired where it failed;
+  the Benford and Single Variable Quality Check guides were rewritten to
+  describe what the analyses do.
+
+#### Second pass (2026-12-21)
+
+The findings deferred from the first pass were fixed, and the results of
+every bundled example were read again in jamovi. Two of these changes
+alter results.
+
+- **`crosstable` (changes results):** A measurement with only a few
+  distinct non-integer values (for example doses of 0.25, 0.5 and 0.75)
+  is now summarized as continuous in the Publication-ready and Clinical
+  summary styles, as it already was in the other styles. Only
+  whole-number codes are treated as categories.
+- **`outlierdetection` (changes results):** The IQR rule is no longer
+  applied to a variable in which more than two thirds of the values are
+  one value, such as a zero-inflated marker. It used to flag nearly
+  every value that differed from the common one. The analysis says why,
+  and the composite vote counts only the methods that ran.
+- **`checkdata`, `dataquality`, `summarydata`:** The 1.5×IQR outlier
+  rule is not applied when the first and third quartiles are equal. The
+  cell is left blank or the panel says why, where every differing value
+  used to be counted as an outlier. `summarydata` and `checkdata` also
+  skip the rule when more than two thirds of the values are tied.
+- **`crosstable`:** The Clinical summary style names, on each p-value,
+  the test that produced it. The NEJM, Lancet and Hmisc legend explains
+  that the F statistic of a continuous row is a rank-based analysis of
+  variance. The Comprehensive comparison and Publication-ready styles
+  choose decimals per variable, and the Clinical summary style adds a
+  note naming variables too small for its one decimal. Each table has
+  one heading; the caption that called the grouping variable “Dependent”
+  is gone.
+- **`chisqposttest`:** A pairwise row whose two groups fall entirely in
+  one category is explained in a table note. With a counts variable, the
+  missing-value notice reports observations and not rows. Observed
+  counts are shown as whole numbers.
+- **`checkdata`:** Blank and whitespace-only text values are counted as
+  missing and not as a category. Ages in decimal years no longer raise a
+  “fractional age” flag. The coefficient of variation is not reported
+  for a variable with negative values and is not called “appropriate for
+  ratio scale data” for a coded variable. Grade A text no longer says
+  the grade “does not penalize” outliers when points were deducted. The
+  outlier table groups its three flag columns under “Flagged by”.
+- **`checkdata`, `vartree`, `venn` and others:** Upper-case emphasis
+  (“HEURISTIC:”, “PLAUSIBILITY CHECK:”, “CASE EXCLUSION:”, “NOT”) is
+  written in sentence case. Section headings in the `checkdata` summary
+  are no longer upper-cased, which also corrects the dotted İ in
+  Turkish.
+- **`agepyramid`:** The “Female (%)” and “Male (%)” columns show the
+  exact share with one decimal. A rounded value used to be printed with
+  extra zeros, so 0.778% appeared as “0.800”.
+- **`summarydata`:** Sparkline minimum and maximum labels are plain
+  numbers (0.70 no longer prints as “700 m”). A statistic smaller than
+  the chosen decimals prints the same way in the table and in the text.
+- **`benford`:** The Detailed Analysis Results block prints plain
+  decimals (no “3e-04”), and the share of observations in the two
+  most-deviating bins has one precision throughout. On a
+  standard-resolution display the diagnostic plot lost its tick labels,
+  axis titles, legend entries and the marks of two panels, because the
+  text fell below the size jamovi’s image device draws on macOS. The
+  panels now use a larger text size.
+- **`categorize`:** The report sentence prints the median and range with
+  the same decimals as the category labels.
+- **`dataquality`:** In the Missing Patterns plot the rotated labels of
+  the last columns no longer run off the right edge of the image.
+- **`crosstable`, `checkdata`:** Notes shown under the table no longer
+  refer to statistics “below”. In the `checkdata` score breakdown the
+  remaining upper-case “WARNING:” lines and a nested parenthesis were
+  tidied.
+- **`venn`:** On a standard-resolution display the UpSetR plot lost the
+  numbers on its set-size axis and the counts above the bars, and with
+  annotations switched off it also lost the set names and the numbers
+  and titles of both axes. All of its text is now large enough to be
+  drawn. In the advanced Venn diagram a long set name next to the left
+  or right edge is no longer cut off. The rotated bar labels of an
+  annotated UpSet plot with more than 32 bars had the same defect and
+  are drawn at a readable size.
+- **`venn` (Turkish):** Three advisory sentences printed the number of
+  affected variables and the number of selected variables in each
+  other’s place.
+- **Example files:** The nine bundled `.omv` examples hold results
+  computed by this version. Their data are unchanged.
+- **`vartree`:** With counts switched off, node labels no longer carry a
+  dangling comma.
+- **`alluvial`:** The “Ignored by the engine” sentence names only
+  options that were changed from their default. With the GG Alluvial
+  engine, the counts switched on by “Show counts” were not drawn on a
+  standard-resolution display; they are now the size of the category
+  names.
+- **`reportcat`:** A single missing rate is no longer reported as a
+  range (“0.4% to 0.4%”), and percentages in sentences round exact ties
+  the way the table does.
+- **`tableone`, `chisqposttest`:** The welcome text no longer names a
+  different module.
+- **All analyses:** Sentences with counts are written in the singular
+  and the plural (“1 potential outlier”, “3 potential outliers”) and no
+  longer use “(s)”.
+- **`tableone`, `vartree`:** Missing values are called “Missing” and no
+  longer “NA”, which can also be read as “not applicable”. This applies
+  to the missing row of the Simple frequency tables style and, in
+  `vartree`, to the nodes, the pattern labels, the Pattern Table and the
+  hidden-branch notice. Counts and percentages are unchanged. A recorded
+  category named “Missing” keeps its name; the missing values are then
+  labelled “Missing (NA)” in `tableone` and “NA” in `vartree`. The Table
+  One example file was saved again with the new label.
+
+#### Third pass: module audit (2026-12-21)
+
+A module-wide audit traced every analysis and tested its claims by
+running them. These changes fix what it found.
+
+- **Whole-number columns typed Nominal or Ordinal (changes results):**
+  jamovi lets such a column into a numeric box. `summarydata`,
+  `categorize`, the `alluvial` weight and the `vartree` summary variable
+  now use the recorded values. Before, they used the level codes or
+  refused the column.
+- **`checkdata` (changes classification):** A 0/1 or near-constant
+  variable is no longer flagged “High (flagged by 2 of 2 methods)” by an
+  IQR rule that cannot work there. The IQR column reads N/A, and the
+  output names the Z-score as the only method that applies. Grade A no
+  longer calls a skewed variable “suitable for planned analyses”, and a
+  grade lowered only by sample size says so. The MAD row says the value
+  is scaled by 1.4826. The missingness text is described as a heuristic,
+  not an MCAR/MAR/MNAR test.
+- **`outlierdetection`:** The skewness warning covers the robust rules
+  too, and recommends a log transform or clinical limits instead of the
+  Robust Z-score. A new warning says when the sample is too small for
+  Mahalanobis distance to flag anything, and how many cases it needs.
+  Multivariate with one variable shows guidance instead of an error. The
+  report sentence states every cut-off in force and the rows dropped for
+  missing values.
+- **`crosstable`:** The low-expected-count warning follows Cochran’s
+  rule, so a larger table with one cell just under 5 is no longer called
+  unreliable. Messages name table styles by their menu titles and
+  settings by their control labels. When missing-value exclusion leaves
+  no rows, a message says how to fix it. The summary warns when several
+  unadjusted p-values are reported. A group named “Total” or “Overall”
+  no longer shares the all-rows column title. Percentages keep their
+  decimal (“25.0%”), and the NEJM/Lancet/Hmisc tables show blank instead
+  of “NA”.
+- **`tableone`:** A small median keeps the decimals it needs instead of
+  printing 0.00. The Comprehensive style prints at least two decimals.
+  Dropped variables, unsupported types and data-quality warnings appear
+  as messages at the top of the results. A filtered-out dataset says so.
+- **`chisqposttest`:** The per-comparison significance level and the
+  seed print as plain numbers (not 1e-04 or 1e+05). An exact overall
+  test is no longer flagged for small sample size. A pairwise comparison
+  that fails is reported instead of silently dropped. Residual guidance
+  no longer assumes a significant result. The residual-cutoff and phi CI
+  controls are enabled only when they apply.
+- **`benford`:** The 3-digit MAD cut-off prints as 0.0005, and MAD
+  values carry enough decimals to tell the bands apart. Values recorded
+  with two significant digits are pointed to 2-digit analysis. An
+  unexpected failure shows R’s own message instead of a guessed cause.
+- **`categorize`:** Median and quantile splits no longer recommend
+  quantile binning back to the user. Boundary messages name the lowest
+  or highest break point, and generated labels are translated. A run
+  that stops early keeps the user’s name on the saved column.
+- **`dataquality`:** The summary column “N” is now “Rows”, with a note
+  on its denominators. The duplicate options are renamed “Duplicate
+  detection” and “Compare whole rows”. The type counts no longer claim
+  variables are “ready for analysis”.
+- **`reportcat`:** A variable with thousands of levels no longer stalls
+  the analysis: the first 100 categories are listed, with a note giving
+  how many were left out. Dose-like numeric levels are no longer called
+  continuous.
+- **`summarydata`:** One degenerate or very wide variable no longer
+  removes every inline plot, and a notice names it. Numbers have no
+  thousands separator, and plot lines follow the dark theme.
+- **`agepyramid`:** Custom colours with surrounding spaces are used
+  instead of replaced. Single-gender sentences are corrected.
+- **`alluvial`:** Weights print without scientific notation. The engine
+  sentence appears only for the engine it describes, and a note says
+  when the orientation setting is overridden.
+- **`vartree`:** A node whose children are all hidden shows its own
+  summary. A root title equal to a level name no longer merges with that
+  node.
+- **`venn`:** Styling controls are enabled only for the diagram they
+  affect. Cases negative for every set are reported. The membership
+  table lists at most 100 rows. ComplexUpset labels are translated.
+- **Restarts:** Changing an option while `reportcat`, `summarydata`,
+  `tableone`, `chisqposttest` or `venn` is running now restarts the
+  analysis cleanly. Before, the restart could be reported as an error.
+- **Turkish:** Percentages no longer print as “%60.0%”, and the
+  `reportcat` level-count caption is short enough to fit under its bar.
+
+### Improvements & Behaviour Changes
+
+- **Descriptive style labels:** `tableone` and `crosstable` style
+  dropdowns and headings describe the table format directly (e.g.,
+  *Standard medical format*, *Publication-ready*, *Comprehensive
+  comparison*) rather than naming internal R packages, while keeping
+  compatibility with saved `.omv` files.
+- **Empty & error states:** R calls with no selected variables show
+  setup guidance, and missing-column errors identify the missing column
+  even when none of the requested columns exist.
+
+### Translations & Documentation
+
+- **Turkish translations:** Fixed eight Turkish format-specifier
+  mismatches in `chisqposttest`, `crosstable`, and `venn`; expanded
+  coverage for adjusted cross tables, categorical missingness, five-set
+  Venn warnings, `dataquality`, `outlierdetection`, and all updated
+  1.2.0 messages; removed commented fragments and trimmed the catalog
+  strictly to this module’s strings.
+- **References & package metadata:** Every citation in `00refs.yaml`
+  links to its source (including Bulmer, 1979). Added the missing `venn`
+  description, updated `ClinicoPathDescriptives-package.Rd` and
+  `CITATION.cff` keywords, updated Quick Start examples, reorganized
+  vignettes with dedicated guides for `outlierdetection` and `vartree`,
+  and fixed stale vignette option names.
 
 ## ClinicoPathDescriptives 1.1.6 (2026-11-28)
 

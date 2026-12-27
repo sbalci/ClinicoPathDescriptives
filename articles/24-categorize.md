@@ -6,22 +6,16 @@
 turns one continuous numeric variable into a factor, using a binning
 rule you choose, and reports the resulting break points, the frequency
 of each category, a distribution plot with the cut-points drawn on it,
-and the plain R code that reproduces the same recoding outside jamovi.
+and the R code that reproduces the same recoding with the `jmvcore`
+package.
 
-Pathologists do this constantly, usually by hand:
-
-- Ki-67 labelling index into low / intermediate / high proliferation
-  bands;
-- ER / PR percentage into negative, low-positive, positive;
-- eGFR into CKD stages at the conventional 30 / 60 / 90 thresholds;
-- tumour size into pT-like strata;
-- any laboratory analyte split at a reference cut-point before it goes
-  into a cross-table or a Kaplan-Meier plot.
-
-The point of the analysis is that the recoding is *visible*: you can see
-where the boundaries landed, how many cases fell into each band, and
-whether the split you chose produced a group of three patients that will
-not support any subsequent test.
+Use categories to describe a prespecified reporting rule. For example, a
+study might report the distribution of a proliferation index or tumor
+size across fixed intervals. The module shows exactly where the
+boundaries fall and how many observations each interval contains. It
+cannot validate a clinical cutoff, determine a disease stage, or assess
+treatment eligibility. All boundaries below illustrate the options on
+simulated data.
 
 ## The statistical caveat, up front
 
@@ -53,7 +47,7 @@ n <- 240
 path_data <- data.frame(
   Ki67_Index   = pmin(pmax(rnorm(n, mean = 22, sd = 15), 0), 95),
   TumorSize_mm = rlnorm(n, meanlog = 3, sdlog = 0.5),
-  eGFR         = rnorm(n, mean = 68, sd = 22)
+  Marker       = rnorm(n, mean = 68, sd = 22)
 )
 
 head(path_data)
@@ -71,7 +65,7 @@ The `method` option is a list with exactly six levels: `equal`,
 
 ### `quantile` - equal numbers per group (default)
 
-Break points are the sample quantiles at
+Break points are the R type 7 sample quantiles at
 `seq(0, 1, length.out = nbins + 1)`, de-duplicated. Every category holds
 roughly the same number of patients, which is what you want for
 tertiles, quartiles or a median-free “balanced” split.
@@ -99,7 +93,7 @@ it managed to build differs from `nbins`, because calling the result
 
 `seq(min(x), max(x), length.out = nbins + 1)`. Bands are the same width
 on the measurement scale, so counts can be wildly unequal on a skewed
-variable such as tumour size. Use it when the width itself is the
+variable such as tumor size. Use it when the width itself is the
 meaningful thing (10 mm steps), not when you want comparable group
 sizes.
 
@@ -121,16 +115,16 @@ you.
 
 ``` r
 
-res_ckd <- categorize(
+res_manual <- categorize(
     data   = path_data,
-    var    = "eGFR",
+    var    = "Marker",
     method = "manual",
-    breaks = "30, 60, 90",     # the conventional CKD thresholds
+    breaks = "30, 60, 90",     # illustrative cut-points in marker units
     labels = "custom",
-    customlabels = "Stage 4-5, Stage 3, Stage 2, Stage 1"
+    customlabels = "Up to 30, Above 30 to 60, Above 60 to 90, Above 90"
 )
 
-res_ckd$breakpointsTable
+res_manual$breakpointsTable
 ```
 
 By default the outer break points are **extended** to the data minimum
@@ -147,8 +141,12 @@ determined by the break points.
 
 Break points are
 `c(min(x), mean - sdmult * sd, mean, mean + sdmult * sd, max(x))`,
-i.e. **four** categories regardless of `nbins`. `sdmult` is a number
-between 0.5 and 3, default 1.
+i.e. **up to four** categories regardless of `nbins`. `sdmult` is a
+number between 0.5 and 3, default 1. On a skewed or bounded variable
+`mean - sdmult * sd` can fall at or below the minimum (or
+`mean + sdmult * sd` at or above the maximum); that boundary is then
+dropped, you get three (or two) categories, and a notice says which band
+fell outside the data.
 
 ``` r
 
@@ -163,11 +161,13 @@ res_sd <- categorize(
 Both the mean and the SD are pulled by outliers, so a handful of extreme
 values will drag every boundary. The analysis screens for extreme values
 with a 3 x IQR rule and warns you when it finds any, suggesting
-`quantile` or `jenks` instead. If the variable has zero variance the
-break points cannot be built and you get an explicit validation error
-rather than a silent result.
+`quantile` or `jenks` instead. A constant variable or fewer than two
+observed values stops the analysis. For manual intervals, leaving the
+break points blank displays entry instructions. An invalid entry such as
+`2,5 7,5` stops the calculation. Enter `2.5, 7.5` for two decimal
+thresholds.
 
-### `median` - dichotomisation at the median
+### `median` - dichotomization at the median
 
 Break points are `c(min(x), median(x), max(x))`: two groups, `nbins`
 ignored. Convenient, ubiquitous in the pathology literature, and
@@ -188,14 +188,20 @@ res_med <- categorize(
 
 Fisher-Jenks natural breaks, computed with
 `classInt::classIntervals(x, n = nbins, style = "jenks")`. It places
-boundaries so that within-class variance is minimised, i.e. it cuts
-where the data are already sparse. Useful for a genuinely multimodal
-marker.
+boundaries to minimize the within-class sum of squared deviations from
+class means. The resulting groups depend on the observed distribution
+and have no inherent clinical meaning.
 
 `classInt` is consulted at run time; if it is not installed the analysis
 falls back to quantile break points and tells you so in a warning.
 Install it with `install.packages("classInt")` to get true Jenks
-optimisation.
+optimization.
+
+Up to 20,000 observations (or whenever there are 3,000 or fewer distinct
+values) the breaks are computed on all the data. Above both limits
+`classInt` works from a random subsample; `seed` (default `20240101`)
+fixes that subsample so repeated runs give the same break points, and a
+notice reports that subsampling was used.
 
 ``` r
 
@@ -211,17 +217,17 @@ res_jk <- categorize(
 
 `nbins` is an integer between 2 and 20, default 4. It is used by
 `equal`, `quantile` and `jenks` only - `manual` takes its category count
-from the break points, `meansd` always produces four bands and `median`
-always produces two.
+from the break points, `meansd` produces up to four bands. A median
+split requires the median to be strictly inside the observed range.
 
-## Labelling the categories
+## Labeling the categories
 
 `labels` has five levels:
 
 | `labels` | What you get |
 |----|----|
 | `auto` (default) | Interval notation built from the break points, e.g. `[0.0, 12.4]`, `(12.4, 20.7]` - brackets follow the closure options below |
-| `semantic` | 2 bins: Low / High. 3: Low / Medium / High. 4: Low / Medium-Low / Medium-High / High. 5: Very Low / Low / Medium / High / Very High. 6-7: the first *n* of Very Low, Low, Medium-Low, Medium, Medium-High, High, Very High. More than 7: `Level 1`, `Level 2`, … |
+| `semantic` | 2 bins: Low / High. 3: Low / Medium / High. 4: Low / Medium-Low / Medium-High / High. 5: Very Low / Low / Medium / High / Very High. 6: Very Low / Low / Medium-Low / Medium-High / High / Very High. 7: Very Low / Low / Medium-Low / Medium / Medium-High / High / Very High. More than 7: `Level 1`, `Level 2`, … |
 | `numbered` | `1`, `2`, `3`, … |
 | `lettered` | `A`, `B`, `C`, … |
 | `custom` | Your own names, from `customlabels` |
@@ -241,12 +247,16 @@ res_lab <- categorize(
     method       = "quantile",
     nbins        = 3,
     labels       = "custom",
-    customlabels = "Low proliferation, Intermediate, High proliferation"
+    customlabels = "Lower third, Middle third, Upper third"
 )
 ```
 
 `newvarname` (default `""`) names the derived variable. Left empty, the
 name is the original variable plus `_cat`, e.g. `Ki67_Index_cat`.
+
+The labels “Low” and “High” describe relative position in the chosen
+split. Check the numerical intervals before applying the labels to any
+other cohort.
 
 ## Interval closure
 
@@ -257,12 +267,12 @@ threshold.
 - `rightclosed` (default `TRUE`) - intervals are right-closed /
   left-open: `(a, b]`. A Ki-67 of exactly 20 with a break at 20 falls in
   the *lower* band. Set it to `FALSE` for left-closed / right-open
-  intervals `[a, b)`, where 20 falls in the *upper* band. This is the
-  usual convention for “Ki-67 \>= 20% is high”, so set
-  `rightclosed = FALSE` when your threshold is written with `>=`.
+  intervals `[a, b)`, where 20 falls in the *upper* band. Use
+  `rightclosed = FALSE` when an illustrative reporting rule includes
+  equality in the upper interval.
 - `includelowest` (default `TRUE`) - the extreme interval is closed at
   the outer end so the minimum (with `rightclosed = TRUE`) or the
-  maximum (with `rightclosed = FALSE`) is not left uncategorised.
+  maximum (with `rightclosed = FALSE`) is not left uncategorized.
 
 Both map directly onto [`cut()`](https://rdrr.io/r/base/cut.html)’s
 `right =` and `include.lowest =` arguments, and the bracket notation in
@@ -270,7 +280,7 @@ the *Range* column of the frequency table follows whatever you chose.
 
 ``` r
 
-# "Ki-67 >= 20% is high" - the threshold belongs to the upper band
+# Illustrative boundary only. A value of 20 belongs to the upper band.
 res_ge20 <- categorize(
     data        = path_data,
     var         = "Ki67_Index",
@@ -282,25 +292,46 @@ res_ge20 <- categorize(
 )
 ```
 
-`ordered` (default `TRUE`) makes the result an ordered factor, which
-preserves Low \< Medium \< High in every downstream table and plot. Turn
-it off only if a later analysis insists on an unordered factor.
+`ordered` (default `TRUE`) requests an ordered factor in R. Check the
+level order and measurement type in downstream analyses, especially when
+custom labels are used.
 
-`excl` (default `TRUE`) excludes missing values when the break points
-are computed. Missing cases are still reported: the frequency table adds
-a *Missing* row, and percentages are calculated over valid observations
-only.
+`excl` (default `TRUE`) uses the number categorized as the percentage
+denominator. Set `excl = FALSE` to include every row, including missing
+and uncategorized observations. The table shows these separately when
+present. Infinite input values are counted as missing.
+
+### Check boundaries on a small example
+
+``` r
+
+edges <- data.frame(x = c(29, 30, 60, 90, 91, NA))
+edge_result <- categorize(
+  data = edges, var = "x", method = "manual", breaks = "30,60,90",
+  excludeoutofrange = TRUE, rightclosed = FALSE, includelowest = TRUE,
+  excl = FALSE, showplot = FALSE
+)
+edge_result$freqTable$asDF
+```
+
+The intervals are `[30,60)` and `[60,90]`. They contain one and two
+rows, respectively. Two values fall outside the range and one is
+missing. The first interval accounts for 1/6 of all rows or 1/3 of
+categorized rows if you switch `excl` to `TRUE`. Turn off
+`includelowest` with the same left-closed intervals and 90 becomes
+uncategorized.
 
 ## Outputs
 
 | Output | Contents |
 |----|----|
-| `todo` | Instructions before a variable is chosen; afterwards, the validation errors and the warning / information notices |
+| `todo` | Instructions before a variable is chosen. Warnings and information appear above the results. A fatal error stops the analysis. |
 | `summaryText` | N total, N valid, N missing, range, mean, median, SD of the input variable |
-| `breakpointsTable` | Every break point, in order, rounded to 4 decimals |
-| `freqTable` | Category, range, count, percent, cumulative percent (plus a Missing row when needed) |
+| `breakpointsTable` | Every break point, in order |
+| `freqTable` | Category, range, count, percent, cumulative percent (plus a Missing row, and an Out of range row, when needed) |
 | `plot` | Histogram with density curve and the break points as red dashed lines, shown when `showplot = TRUE` (default) |
 | `rcode` | Copy-paste R that reproduces the recoding, shown when `showcode = TRUE` (default) |
+| `reportSentence` | A copy-ready methods and results sentence (method, break points, category frequencies), shown when `showsummary = TRUE` (default `FALSE`) |
 
 ``` r
 
@@ -324,17 +355,18 @@ res$rcode
 
 These are quality gates worth reading rather than dismissing:
 
-- **Small bins** - at least one category has fewer than 5 observations.
-  Any test built on that category will be unreliable.
-- **Severe bin imbalance** - one category holds more than 70% of the
-  valid observations, which usually means the cut-points are in the
-  wrong place.
+- **Small bins** - at least one category has fewer than 5 observations
+  or less than 2% of categorized observations. Inspect precision and
+  expected counts.
+- **Severe bin imbalance** - one category holds more than 70% of
+  categorized observations. The imbalance may reflect the study
+  population.
 - **Bin collapse** - fewer distinct categories than `nbins` were
   achievable because of ties or limited range, so “quartiles” or
   “tertiles” is no longer an accurate description.
 - **Custom labels mismatch / duplicates** - label count does not match
-  the category count, or labels repeat; numbered labels are used
-  instead.
+  the category count, or labels repeat; `Category 1`, `Category 2`, …
+  are used instead.
 - **Jenks fallback** - `classInt` is not installed and quantile breaks
   were used.
 - **Outlier sensitivity** - extreme values detected while using
@@ -350,13 +382,32 @@ immediately, named by `newvarname` or `<variable>_cat`, and can be used
 straight away in Cross Tables, Alluvial Diagrams, Table One, survival
 analyses and so on.
 
-`addtodata` is an `Output`-type option: it exists to write a column into
-a jamovi data set, and it is **not** an argument of the
-[`categorize()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/categorize.md)
-R function. When you are working in R, take the generated code from the
-`rcode` output instead - it is exactly the
-[`cut()`](https://rdrr.io/r/base/cut.html) call the analysis performed,
-and it appends the new column to your own data frame:
+The `addtodata` output writes directly to a jamovi spreadsheet. In R,
+enable `showcode = TRUE` and copy the recipe from `rcode`. Set `data` to
+a copy of your source frame. The recipe calls
+[`jmvcore::toNumeric()`](https://rdrr.io/pkg/jmvcore/man/toNumeric.html)
+to recover recorded numeric values when jamovi has stored a measurement
+as a coded factor. An ordinary factor with text labels alone cannot
+supply those measurements.
+
+For example, the three recorded values below are 10, 40 and 80. Two
+equal intervals have a boundary at 45. With the default interval
+closure, the first group contains 40 observations, the second contains
+20, and one observation is missing.
+
+``` r
+
+x <- factor(c(rep(c("a", "b", "c"), each = 20), NA))
+attr(x, "values") <- c(10, 40, 80)
+coded <- data.frame(measurement = x)
+groups <- categorize(data = coded, var = "measurement", method = "equal",
+                     nbins = 2, showcode = TRUE)
+groups$freqTable$asDF
+```
+
+Use this conversion only when the recorded numbers are genuine
+measurements. For the earlier numeric example, the following code
+reproduces the recoding.
 
 ``` r
 
@@ -380,12 +431,10 @@ table(path_data$Ki67_Index_cat)
 
 ## Values outside your break points
 
-With `method = "manual"`, your break points are used exactly as entered
-and the range is then **extended** to the data minimum and maximum, so
-every observation lands in a category and no case is lost. Entering
-`30,60,90` on eGFR data spanning 12.3-109.2 therefore gives five break
-points - `12.26, 30, 60, 90, 109.21` - and four bins, which is what CKD
-staging wants.
+With `method = "manual"` and the default closure settings, jamovi keeps
+the entered thresholds and extends the range when necessary. Entering
+`30,60,90` on this simulated marker yields four bins because the
+observed minimum is below 30 and the maximum exceeds 90.
 
 That also means you get a bin below your lowest threshold and one above
 your highest. If you would rather **drop** those observations and keep
@@ -394,8 +443,8 @@ only the range you specified, set `excludeoutofrange = TRUE`:
 ``` r
 
 categorize(
-    data              = ckd_data,
-    var               = "eGFR",
+    data              = path_data,
+    var               = "Marker",
     method            = "manual",
     breaks            = "30,60,90",
     excludeoutofrange = TRUE      # keep 30-90 only; drop everything outside
@@ -404,17 +453,19 @@ categorize(
 
 The break points are then exactly `30, 60, 90` (two bins), and
 observations below 30 or above 90 are excluded. The analysis reports how
-many went, split by direction - for example *“Excluded 60 observation(s)
-(33.3%) that fall outside the break points \[30, 90\]: 30 below and 30
-above”* - so the loss is never silent.
+many went, split by direction - here *“Excluded 45 observations (18.8%
+of non-missing) that fall outside the break points (30 to 90): 12 below
+and 33 above”* - and the frequency table lists them in an *Out of range*
+row, so the loss is never silent.
 
-The option applies to `manual` only. The computed methods build their
-break points from the data minimum and maximum, so nothing can fall
-outside them.
+The option applies to `manual` only. Computed methods span the observed
+range. Even then, turning off `includelowest` can leave an endpoint
+uncategorized.
 
 ## Practical checklist
 
-1.  Have a reason to categorise that is clinical, not statistical.
+1.  Specify why the reporting groups are useful before inspecting
+    outcomes.
 2.  Prefer an established threshold (`manual`) over a data-derived one.
 3.  Check `rightclosed` against how your threshold is written (`>` vs
     `>=`).

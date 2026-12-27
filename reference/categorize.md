@@ -1,11 +1,13 @@
 # Categorize Continuous Variables
 
 Converts a continuous numeric variable into an ordered set of categories
-using equal-width intervals, sample quantiles, hand-entered break
-points, mean +/- SD bands, a median split, or Fisher-Jenks natural
-breaks. Reports the break points and the resulting category frequencies,
-draws the distribution with the boundaries marked, and can add the
-categorized variable straight to the dataset.
+using equal-width intervals, sample quantiles (Hyndman-Fan type 7),
+hand-entered break points, mean +/- SD bands, a median split, or
+Fisher-Jenks natural breaks. Reports the break points and the resulting
+category frequencies, draws the distribution with the boundaries marked,
+and can add the categorized variable straight to the dataset. Break
+points and frequencies treat each row as one observation; aggregate to
+patient level first when multiple specimens per patient are present.
 
 ## Usage
 
@@ -27,7 +29,8 @@ categorize(
   ordered = TRUE,
   excl = TRUE,
   showcode = TRUE,
-  showplot = TRUE
+  showplot = TRUE,
+  showsummary = FALSE
 )
 ```
 
@@ -46,12 +49,13 @@ categorize(
   Method for creating bins. Options are 'equal' for equal-width
   intervals, 'quantile' for quantile-based bins, 'manual' for custom
   break points, 'meansd' for cut points at the mean and at mean +/- k SD
-  (four bands, as in SPSS Visual Binning; a band that falls outside the
-  data is dropped and reported), 'median' for median split, or 'jenks'
-  for Fisher-Jenks natural breaks clustering. Jenks breaks are computed
-  exactly up to 20000 observations; above that classInt works from a
-  fixed-seed subsample and a note reports its size. Repeated runs always
-  give identical break points.
+  (four bands, following IBM SPSS Statistics Visual Binning; a band that
+  falls outside the data is dropped and reported), 'median' for median
+  split, or 'jenks' for Fisher-Jenks natural breaks clustering. Jenks
+  breaks are computed exactly up to 20000 observations (or whenever
+  there are 3000 or fewer distinct values); above both thresholds
+  classInt works from a fixed-seed subsample and a note reports its
+  exact size. Repeated runs always give identical break points.
 
 - nbins:
 
@@ -73,10 +77,11 @@ categorize(
 
 - seed:
 
-  Random seed for natural breaks (Jenks) above 20000 observations, where
-  the break points are computed on a random subsample. The break points
-  table names the seed whenever it was used. The default reproduces the
-  previous fixed behavior.
+  Random seed for natural breaks (Jenks) above 20000 observations when
+  more than 3000 distinct values are present, where break points are
+  computed on a random subsample. The break points table names the seed
+  whenever it was used. The default reproduces the previous fixed
+  behavior.
 
 - labels:
 
@@ -104,8 +109,9 @@ categorize(
 
 - includelowest:
 
-  If TRUE, the first interval will be left-closed (include.lowest in
-  cut).
+  If TRUE, closes the open outer boundary (the minimum in the first
+  interval when rightclosed = TRUE, or the maximum in the last interval
+  when rightclosed = FALSE; corresponds to include.lowest in cut()).
 
 - rightclosed:
 
@@ -136,6 +142,12 @@ categorize(
   Display a histogram/density plot showing the original distribution and
   cut points.
 
+- showsummary:
+
+  Display a copy-ready plain-language methods and results sentence
+  summarizing the categorization, break points, and category
+  frequencies.
+
 ## Value
 
 A results object containing:
@@ -143,12 +155,12 @@ A results object containing:
 |                            |     |     |     |     |           |
 |----------------------------|-----|-----|-----|-----|-----------|
 | `results$todo`             |     |     |     |     | a html    |
-| `results$notices`          |     |     |     |     | a html    |
 | `results$summaryText`      |     |     |     |     | a html    |
 | `results$freqTable`        |     |     |     |     | a table   |
 | `results$breakpointsTable` |     |     |     |     | a table   |
 | `results$plot`             |     |     |     |     | an image  |
 | `results$rcode`            |     |     |     |     | a html    |
+| `results$reportSentence`   |     |     |     |     | a html    |
 | `results$addtodata`        |     |     |     |     | an output |
 
 Tables can be converted to data frames with `asDF` or

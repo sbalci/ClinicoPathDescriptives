@@ -1,16 +1,16 @@
 # Chi-Square Post-Hoc Tests
 
-Performs Chi-Square test and post-hoc pairwise comparisons. Post-hoc
-pairwise comparisons are ONLY performed when the overall chi-square test
-is significant (p \< alpha). This enforces proper statistical workflow
-and prevents data dredging. Selecting 'None' for post-hoc method
-DISABLES all pairwise testing. If you want unadjusted pairwise
-comparisons, this feature is not available (by design, as it would
-encourage inappropriate multiple testing). The chi-square statistic, the
-pairwise p-values and their adjustment are checked against base R
-(chisq.test, fisher.test, p.adjust) in the package tests. Read the
-pairwise results together with the effect sizes and the residuals, not
-from the p-values alone.
+Tests the association between two categorical variables with a
+chi-square or Fisher's exact test, then locates it with adjusted
+standardized residuals and pairwise comparisons corrected for multiple
+testing (Bonferroni, Holm or FDR). Pairwise comparisons are run only
+when the overall test is significant, and unadjusted pairwise p-values
+are not offered, because either would invite selective reporting.
+Choosing no post-hoc method turns pairwise testing off. The chi-square
+statistic, the pairwise p-values and their adjustment are checked
+against base R (chisq.test, fisher.test, p.adjust) in the package tests.
+Read the pairwise results together with the effect sizes and the
+residuals, not from the p-values alone.
 
 ## Usage
 
@@ -57,8 +57,12 @@ chisqposttest(
 
 - counts:
 
-  Frequency/weight variable for contingency table data. When specified,
-  the data is treated as already summarized with counts per combination.
+  Observed integer frequency counts for aggregated contingency table
+  data. When specified, each row is treated as a category combination
+  with its observed case count. If the same frequency column is active
+  as dataset weights, it is applied once. Clear either selection if they
+  differ. Do not supply survey or sampling weights: standard Pearson
+  chi-square tests require unweighted case frequencies.
 
 - posthoc:
 
@@ -102,7 +106,8 @@ chisqposttest(
 
 - showDetailedTables:
 
-  display individual 2x2 tables for each pairwise comparison
+  display individual pairwise contingency sub-tables (2xC or Rx2) for
+  each pairwise comparison
 
 - residualsCriterion:
 
@@ -122,11 +127,15 @@ chisqposttest(
 - phiCI:
 
   calculate bootstrap 95 percent confidence intervals (BCa method,
-  bias-corrected and accelerated) for the pairwise effect size
-  sqrt(chi-square / n), which is Cramer's V for a 2xC or Rx2 sub-table
-  and equals the phi coefficient for a 2x2. Each interval is computed
-  per comparison and is not adjusted for multiple testing. Note: This is
-  computationally intensive and may take longer for large tables.
+  bias-corrected and accelerated, with disclosed percentile fallback
+  when resamples lose a category) for the pairwise effect size
+  sqrt(chi-square / n), which is Cramér's V for a 2xC or Rx2 sub-table
+  and equals \|phi\| for a 2x2. Each interval is computed per comparison
+  and is not adjusted for multiple testing. Because Cramér's V is
+  bounded below at 0, nonparametric bootstrap intervals are
+  upward-biased near 0 and under-cover when true V = 0; rely on the
+  p-values for hypothesis testing. Note: This is computationally
+  intensive and may take longer for large tables.
 
 - seed:
 
@@ -138,15 +147,16 @@ chisqposttest(
 
 - testSelection:
 
-  Which test to use. Automatic applies Fisher's exact test to any
-  pairwise comparison whose expected counts fall below 5. Always
-  Fisher's exact applies it to the overall table as well as to every
-  pairwise comparison.
+  Which test to use. Automatic uses Pearson chi-square for the overall
+  table and applies Fisher's exact test to any pairwise comparison whose
+  expected counts fall below 5. Always Fisher's exact applies it to the
+  overall table as well as to every pairwise comparison.
 
 - exportResults:
 
-  Export comprehensive analysis results to downloadable format for
-  further analysis
+  Add a table that lists every reported statistic as one row (measure,
+  value, interpretation), ready to copy into a spreadsheet. Nothing is
+  written to a file.
 
 - showClinicalSummary:
 
@@ -169,25 +179,26 @@ chisqposttest(
 
 A results object containing:
 
-|                               |     |     |     |     |                |
-|-------------------------------|-----|-----|-----|-----|----------------|
-| `results$todo`                |     |     |     |     | a html         |
-| `results$notices`             |     |     |     |     | a preformatted |
-| `results$chisqTable`          |     |     |     |     | a table        |
-| `results$assumptionsCheck`    |     |     |     |     | a html         |
-| `results$clinicalSummary`     |     |     |     |     | a html         |
-| `results$educationalOverview` |     |     |     |     | a html         |
-| `results$weightedDataInfo`    |     |     |     |     | a html         |
-| `results$contingencyTable`    |     |     |     |     | a html         |
-| `results$residualsGuidance`   |     |     |     |     | a html         |
-| `results$residualsAnalysis`   |     |     |     |     | a html         |
-| `results$multipleTestingInfo` |     |     |     |     | a html         |
-| `results$posthocTable`        |     |     |     |     | a table        |
-| `results$detailedComparisons` |     |     |     |     | a html         |
-| `results$exportTable`         |     |     |     |     | a table        |
-| `results$reportSentences`     |     |     |     |     | a html         |
-| `results$glossaryPanel`       |     |     |     |     | a html         |
-| `results$plot`                |     |     |     |     | an image       |
+|                               |     |     |     |     |          |
+|-------------------------------|-----|-----|-----|-----|----------|
+| `results$todo`                |     |     |     |     | a html   |
+| `results$chisqTable`          |     |     |     |     | a table  |
+| `results$assumptionsCheck`    |     |     |     |     | a html   |
+| `results$clinicalSummary`     |     |     |     |     | a html   |
+| `results$educationalOverview` |     |     |     |     | a html   |
+| `results$weightedDataInfo`    |     |     |     |     | a html   |
+| `results$contingencyTable`    |     |     |     |     | a table  |
+| `results$residualsGuidance`   |     |     |     |     | a html   |
+| `results$residualsAnalysis`   |     |     |     |     | a html   |
+| `results$residualCells`       |     |     |     |     | a table  |
+| `results$multipleTestingInfo` |     |     |     |     | a html   |
+| `results$posthocTable`        |     |     |     |     | a table  |
+| `results$detailedComparisons` |     |     |     |     | a html   |
+| `results$pairwiseCells`       |     |     |     |     | a table  |
+| `results$exportTable`         |     |     |     |     | a table  |
+| `results$reportSentences`     |     |     |     |     | a html   |
+| `results$glossaryPanel`       |     |     |     |     | a html   |
+| `results$plot`                |     |     |     |     | an image |
 
 Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
@@ -201,7 +212,7 @@ example:
 
 ``` r
 if (FALSE) { # \dontrun{
-# Tumour grade by treatment group, using the histopathology data
+# Tumor grade by treatment group, using the histopathology data
 # bundled with the module. The overall test is significant
 # (p = 0.010) and the three grade levels give three pairwise
 # comparisons, so the post-hoc table is populated.

@@ -1,14 +1,18 @@
-# ClinicoPathDescriptives: Analysis for Clinicopathological Research
+# ClinicoPathDescriptives: Descriptive Analysis for Clinicopathological Research
 
-`ClinicoPathDescriptives` ClinicoPathDescriptives help researchers to
-generate natural language summaries of their dataset, generate cross
-tables with statistical tests, and survival analysis with survival
-tables, survival plots, and natural language summaries.
+`ClinicoPathDescriptives` provides descriptive statistics,
+publication-ready baseline and comparison tables (Table One and cross
+tables), single- and multi-variable data-quality checks, outlier
+detection, Benford's Law screening, continuous-variable categorization,
+chi-square post-hoc testing, and descriptive visualizations (age
+pyramids, alluvial diagrams, variable trees, and Venn/UpSet diagrams)
+for clinicopathological research through R and the jamovi statistical
+platform.
 
-For more documentation, see the [ClinicoPathJamoviModule
-Website](https://www.serdarbalci.com/ClinicoPathJamoviModule/). also see
-the [ClinicoPathDescriptives
-Website](https://www.serdarbalci.com/ClinicoPathDescriptives/).
+For more documentation, see the [ClinicoPathDescriptives
+Website](https://www.serdarbalci.com/ClinicoPathDescriptives/) and the
+[ClinicoPathJamoviModule
+Website](https://www.serdarbalci.com/ClinicoPathJamoviModule/).
 
 ## Details
 
@@ -27,7 +31,7 @@ Useful links:
 - <https://www.serdarbalci.com/ClinicoPathDescriptives/>
 
 - Report bugs at
-  <https://github.com/sbalci/ClinicoPathDescriptives/issues/>
+  <https://github.com/sbalci/ClinicoPathJamoviModule/issues/>
 
 ## Author
 

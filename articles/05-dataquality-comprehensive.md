@@ -2,20 +2,19 @@
 
 ## Introduction to Enhanced Data Quality Assessment
 
-The `dataquality` function in ClinicoPath provides sophisticated data
-quality assessment capabilities specifically designed for clinical
-research. Unlike general data quality tools, this function integrates
-advanced visual analysis using the `visdat` package, offering
-researchers a comprehensive suite of tools for data validation, pattern
-detection, and quality assurance.
+**Multi-Variable Visual Quality** (`dataquality` in R) reports missing
+values, repeated entries, constant and high-cardinality variables,
+IQR-based outlier counts and the number of complete rows. Its options
+include Little’s MCAR test and three plots from the `visdat` package.
 
 ### Why Enhanced Data Quality Assessment?
 
 #### **Clinical Research Requirements**
 
-- **Regulatory Compliance**: Meet ICH E6 and FDA data quality standards
-- **Patient Safety**: Ensure treatment decisions are based on reliable
-  data
+- **Data Review**: Document missingness, duplicates, and data types
+  before analysis
+- Verify units, measurement methods and data definitions against study
+  records
 - **Research Integrity**: Validate data before statistical analysis
 - **Publication Quality**: Enhance credibility of research findings
 
@@ -27,23 +26,24 @@ detection, and quality assurance.
   completeness analysis
 - **Flexible Configuration**: Customizable thresholds and analysis
   options
-- **Export Capabilities**: Professional plots ready for publication
+- **Narrative Output**: Plain-language summary, recommended actions, and
+  optional explanations
 
 ### What Makes dataquality Different?
 
 #### **Unique Capabilities**
 
-1.  **visdat Integration**: First jamovi module to integrate visdat
-    visual analysis
+1.  **visdat Integration**: Data overview, missing-pattern, and
+    data-type plots
 2.  **Clinical Context**: Designed specifically for medical research
     workflows
 3.  **Comprehensive Analysis**: Combined statistical and visual
     assessment
-4.  **Flexible Outputs**: HTML reports with interactive insights
+4.  **Flexible Outputs**: A per-variable summary table plus text panels
 
 #### **Analysis Types Available**
 
-Each visualisation is a separate boolean switch - there is no single
+Each visualization is a separate boolean switch - there is no single
 “analysis type” selector. Turn on as many as you need:
 
 - **Data Overview** (`plot_data_overview`, uses `vis_dat`): Variable
@@ -54,9 +54,8 @@ Each visualisation is a separate boolean switch - there is no single
   detection and validation
 - **Comprehensive Analysis**: enable all three switches together
 
-> **Not yet available:** a value-expectation plot (`vis_expect`) is not
-> shipped in this version - it requires an expectation formula that the
-> module does not yet expose. It is planned for a future release.
+> **Not available:** a value-expectation plot (`vis_expect`) is not part
+> of this analysis.
 
 ## Getting Started
 
@@ -71,6 +70,11 @@ library(knitr)
 # Load clinical research datasets
 data("histopathology")
 data("treatmentResponse")
+
+# Represent ordered or categorical codes as categories for this quality screen.
+# Otherwise the numeric codes may be included in the IQR and MCAR calculations.
+histopathology$Grade <- factor(histopathology$Grade)
+histopathology$TStage <- factor(histopathology$TStage)
 
 # Display overview of available datasets
 cat("📊 Clinical Research Datasets Available:\n")
@@ -102,7 +106,7 @@ steps:
 1.  **Variable Selection**: Choose variables for quality assessment
     (`vars`)
 2.  **Analysis Configuration**: Enable `check_duplicates`,
-    `check_missing`, `complete_cases_only`
+    `check_missing`, `row_level_duplicates`
 3.  **Visual Analysis**: Switch on any of `plot_data_overview`,
     `plot_missing_patterns`, `plot_data_types`
 4.  **Threshold Setting**: Configure `missing_threshold_visual` (default
@@ -111,6 +115,22 @@ steps:
     `showExplanations`
 6.  **Execution**: Run comprehensive quality assessment
 7.  **Interpretation**: Review results and recommendations
+
+### Try the saved example
+
+Open `dataquality_test.omv` in the Data Library. The example selects the
+full set of columns and enables all three plots, detailed missingness,
+duplicate values and educational explanations. Find
+`psa_moderate_missing` and change **Missing-data flag threshold** from
+10% to 25%. The missing-value count stays at 30 of 205 (14.6%). This
+column exceeds 10% but falls below 25%. The 62 missing entries in
+`biomarker_high_missing` (30.2%) exceed both thresholds.
+
+Now restrict the selection to `age_perfect`, `tumor_size_low_missing`
+and `psa_moderate_missing`. Compare the complete-case count before and
+after the change. It increases from 21 to 167 of 205 rows. A row must be
+observed on **all selected columns** to count as complete. The analysis
+does not remove incomplete rows from the per-column summaries.
 
 ## Core Examples and Applications
 
@@ -126,7 +146,7 @@ basic_quality <- dataquality(
   vars = c("Age", "Sex", "Grade"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = FALSE,  # FALSE = duplicate VALUES within each variable
+  row_level_duplicates = FALSE,  # FALSE = duplicate VALUES within each variable
   plot_data_overview = FALSE,   # Start without any visual analysis
   plot_missing_patterns = FALSE,
   plot_data_types = FALSE,
@@ -143,6 +163,25 @@ basic_quality$text
 variables - Duplicate value detection within each variable - Data
 completeness summary - Recommendations based on quality findings
 
+The per-variable figures are also available as a data frame:
+`basic_quality$qualitySummary$asDF` (percentage columns are stored as
+proportions).
+
+A duplicate value is a repeat after the first occurrence within a
+column. Missing entries are excluded from the denominator. For example,
+among `A, A, B, NA`, one of three observed values is a repeat. Matching
+ages or treatment labels are often expected. Recode empty strings,
+whitespace and sentinel codes explicitly if they represent missing
+values in your study.
+
+The IQR screen uses 1.5 × IQR fences for numeric columns with more than
+ten observed values. Where a varying column has zero IQR the count is
+withheld. The outlier percentage uses the observed values for that
+column. A constant flag means exactly one distinct observed value. The
+high-cardinality flag applies to factor or text columns with more than
+50 distinct values and more than half as many distinct values as
+observations.
+
 ### Example 2: Enhanced Visual Data Quality Assessment
 
 Using visdat integration for comprehensive visual analysis.
@@ -155,7 +194,7 @@ visual_quality <- dataquality(
   vars = c("Age", "Sex", "Grade", "TStage", "LVI", "PNI"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_overview = TRUE,     # Data overview visualization (vis_dat)
   missing_threshold_visual = 5   # Highlight variables with >5% missing
 )
@@ -172,9 +211,9 @@ visual_quality$plotDataOverview
 
 **Visual Analysis Benefits:** - **Pattern Recognition**: Identify
 systematic missing data patterns - **Type Validation**: Verify variable
-types match expectations - **Missing Clustering**: Detect non-random
-missing data mechanisms - **Quality Overview**: Comprehensive visual
-summary of data structure
+types match expectations - **Missing Clustering**: See whether missing
+values cluster in particular rows or variables - **Quality Overview**:
+Comprehensive visual summary of data structure
 
 ### Example 3: Missing Data Pattern Analysis
 
@@ -188,7 +227,6 @@ missing_analysis <- dataquality(
   vars = c("Age", "Grade", "TStage", "MeasurementA", "MeasurementB"),
   check_duplicates = FALSE,  # Focus on missing data
   check_missing = TRUE,
-  complete_cases_only = TRUE,     # TRUE = look for duplicate ROWS across all vars
   plot_missing_patterns = TRUE,   # Missing pattern visualization (vis_miss)
   missing_threshold_visual = 10
 )
@@ -200,11 +238,61 @@ missing_analysis$text
 missing_analysis$plotMissingPatterns
 ```
 
-**Missing Pattern Insights:** - **MCAR Detection**: Identify missing
-completely at random patterns - **MAR Assessment**: Detect missing at
-random relationships - **MNAR Warning**: Flag potentially missing not at
-random issues - **Pattern Clustering**: Visualize missing data
-relationships
+Read the count and percentage for each variable. A flag appears above
+`missing_threshold_visual`. The case-level summary counts missing
+entries per row. The pattern plot shows where these entries occur.
+
+#### Which records contribute to the test?
+
+Little’s test uses every row with at least one observed, eligible
+numeric measurement. **Test N** reports this count alongside the total.
+A row with only categorical entries still contributes to descriptive
+missingness. A complete case requires every selected variable to be
+observed.
+
+``` r
+
+set.seed(1711)
+panel <- data.frame(x = rnorm(90), y = rnorm(90))
+panel$y[31:60] <- NA
+panel$x[61:90] <- NA
+panel <- rbind(panel, data.frame(x = rep(NA_real_, 10), y = NA_real_))
+
+review <- dataquality(data = panel, vars = c("x", "y"), check_missing = TRUE)
+review$qualitySummary$asDF
+```
+
+    ##     variable    type   n missing missing_pct unique dup_pct constant high_card
+    ## "x"        x numeric 100      40         0.4     60       0       No        No
+    ## "y"        y numeric 100      40         0.4     60       0       No        No
+    ##     outliers outlier_pct
+    ## "x"        0  0.00000000
+    ## "y"        1  0.01666667
+
+The 100 records include 30 complete cases, 60 with one measurement and
+10 with neither. Each variable has 40 missing values. Little’s test uses
+90 records. A small p-value weighs against missing completely at random
+under the model assumptions. A large p-value cannot establish MCAR. The
+test cannot distinguish MAR from MNAR.
+
+#### When to interpret Little’s test
+
+Use a prespecified group of **2–53 varying numeric measurements** with
+independent rows. Omit identifiers and numeric codes for categories. The
+test fits a multivariate normal model. Inadequate overlap between
+measurements, collinearity or too little information in the missingness
+patterns can prevent a result. Check the reason shown in the output.
+
+Little’s test groups records by which measurements are missing. The
+analysis moves incomplete columns first for this calculation. With 33
+measurements and two incomplete columns, the test therefore uses all 33
+regardless of where the two columns occur. The calculation cannot encode
+more than 31 incomplete columns or a row missing all 31. In those cases
+the report explains why the test was withheld. A smaller panel answers a
+question about **only that panel**. Choose it before viewing the
+p-values. Check how missingness relates to site, visit, treatment and
+follow-up. Neither a plot nor a test can identify the reason a
+measurement was missed.
 
 ### Example 4: Data Type Validation
 
@@ -218,7 +306,7 @@ type_validation <- dataquality(
   vars = c("Age", "Sex", "Grade", "OverallTime", "Death"),
   check_duplicates = FALSE,
   check_missing = FALSE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_types = TRUE,      # Type detection visualization (vis_guess)
   missing_threshold_visual = 15
 )
@@ -247,7 +335,7 @@ comprehensive_quality <- dataquality(
   vars = c("Age", "Sex", "Grade", "TStage", "LVI", "PNI", "OverallTime", "Death"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = TRUE,
+  row_level_duplicates = TRUE,
   plot_data_overview = TRUE,     # All three visual analyses
   plot_missing_patterns = TRUE,
   plot_data_types = TRUE,
@@ -272,11 +360,22 @@ comprehensive_quality$plotMissingPatterns
 comprehensive_quality$plotDataTypes
 ```
 
-**Comprehensive Benefits:** - **Complete Coverage**: All quality
-dimensions assessed - **Integrated Analysis**: Statistical and visual
-assessment combined - **Publication Ready**: Professional output for
-research documentation - **Regulatory Compliance**: Meets clinical
-research standards
+**Comprehensive Benefits:** - A combined view of selected variables and
+missingness patterns - **Integrated Analysis**: Statistical and visual
+assessment combined - **Documentation**: Tables, text panels, and plots
+are saved with the jamovi file
+
+With **Duplicate rows** selected, each repeated combination after the
+first counts once. Numeric `NA` and `NaN` match as missing values. A
+literal text label such as `"NA"` remains a recorded category unless you
+declare it missing. Value-level duplicate counts exclude missing
+observations.
+
+Two patients can share a pattern and one patient can have several
+visits. Check the study key, such as patient plus visit, before
+interpreting matches. Including a unique row number can hide otherwise
+identical records. Preserve distinct visits and specimens. Merge only
+confirmed duplicate entries under a documented reconciliation rule.
 
 ## Advanced Configuration Options
 
@@ -331,15 +430,19 @@ type_config <- dataquality(
 **Use Cases:** - Data import validation - Type conversion verification -
 Analysis preparation - Error detection
 
-#### **Value Expectations (vis_expect) - planned for a future release**
+The plot classifies each cell from its printed text. In a column coded
+F/M or T/F the F and T cells are therefore shown as logical, and decimal
+values that happen to be whole numbers are shown as integer. Stripes of
+this kind within one column are expected and do not indicate corrupted
+data; the output carries the same note.
 
-A value-expectation plot is **not available in this version** of
-`dataquality`; there is no option for it. It needs an expectation
-formula (e.g. “flag every value greater than 100”) that the module does
-not yet let you specify. It is planned for a future release.
+#### **Value Expectations (vis_expect) - not available**
 
-Until then, use `plot_data_overview` together with the `checkdata`
-analysis, which reports out-of-range and outlier values for a single
+A value-expectation plot is **not available** in `dataquality`; there is
+no option for it.
+
+Use `plot_data_overview` together with the `checkdata` analysis, which
+reports outliers and optional clinical plausibility checks for a single
 variable:
 
 ``` r
@@ -360,9 +463,6 @@ checkdata(
   clinicalValidation = TRUE
 )
 ```
-
-**Use Cases:** - Outlier pattern detection - Expected value validation -
-Data anomaly identification - Quality threshold assessment
 
 ### Missing Data Threshold Configuration
 
@@ -395,10 +495,11 @@ permissive_analysis <- dataquality(
 )
 ```
 
-**Threshold Recommendations:** - **Primary Endpoints**: 2-5% (strict
-quality requirements) - **Secondary Variables**: 10-15% (standard
-clinical research) - **Exploratory Analysis**: 20-25% (hypothesis
-generation)
+The flag is triggered **above** the chosen percentage. A separate
+warning can still appear above 50% missing. These are prompts for
+review. No single percentage determines whether a complete-case analysis
+or imputation is appropriate. State which participants were eligible for
+each measurement and which assumptions support the planned analysis.
 
 ### Narrative Output Options
 
@@ -415,7 +516,7 @@ narrative_analysis <- dataquality(
   vars = c("Age", "Sex", "Grade", "TStage"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_overview = TRUE,
   plot_missing_patterns = TRUE,
   plot_data_types = TRUE,
@@ -444,12 +545,13 @@ test means (off by default)
 ``` r
 
 # Create biomarker test data (simulated for demonstration)
+set.seed(123)
 biomarker_data <- data.frame(
   patient_id = paste0("BM", sprintf("%03d", 1:100)),
   her2_expression = c(
-    # HER2 negative patients
+    # Simulated lower-expression subgroup
     rlnorm(80, meanlog = 1.5, sdlog = 0.8),
-    # HER2 positive patients  
+    # Simulated higher-expression subgroup
     rlnorm(20, meanlog = 3.2, sdlog = 0.6)
   ),
   pdl1_percentage = pmax(0, pmin(100, rnorm(100, 25, 20))),  # Bounded 0-100%
@@ -463,7 +565,7 @@ biomarker_quality <- dataquality(
   vars = c("her2_expression", "pdl1_percentage", "response_status"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_overview = TRUE,
   missing_threshold_visual = 5  # Strict for biomarkers
 )
@@ -473,18 +575,20 @@ biomarker_quality$text
 biomarker_quality$plotDataOverview
 ```
 
-**Biomarker Quality Standards:** - **Coefficient of Variation**: \<20%
-for most assays - **Missing Data**: \<5% for regulatory submissions -
-**Range Validation**: Biologically meaningful bounds - **Outlier
-Investigation**: Essential for clinical decisions
+**Points to Check for Biomarker Data** (acceptable limits depend on the
+assay and the study protocol): - **Missing Data**: Proportion missing
+per marker - **Range**: Values within biologically plausible and
+assay-reportable bounds - **Outliers**: Verify flagged values against
+source records before any exclusion
 
 ### Clinical Trial Data Monitoring
 
-#### **Real-Time Quality Monitoring**
+#### **Review of a Trial Snapshot**
 
 ``` r
 
-# Simulate ongoing clinical trial data
+# Simulate a snapshot of ongoing data collection
+set.seed(124)
 trial_data <- data.frame(
   patient_id = paste0("CT", sprintf("%03d", 1:75)),
   enrollment_date = seq(as.Date("2024-01-01"), as.Date("2024-03-15"), length.out = 75),
@@ -493,7 +597,7 @@ trial_data <- data.frame(
     rep(NA, 10),          # Recent enrollments, not yet assessed
     c(8.5, -2.1, 15.3, 0.1, 9.8)  # Some outliers
   ),
-  safety_score = sample(0:4, 75, replace = TRUE, prob = c(0.4, 0.3, 0.2, 0.08, 0.02)),
+  safety_score = factor(sample(0:4, 75, replace = TRUE, prob = c(0.4, 0.3, 0.2, 0.08, 0.02))),
   treatment_group = factor(sample(c("Treatment", "Control"), 75, replace = TRUE))
 )
 
@@ -501,9 +605,8 @@ trial_data <- data.frame(
 trial_quality <- dataquality(
   data = trial_data,
   vars = c("primary_endpoint", "safety_score", "treatment_group"),
-  check_duplicates = FALSE,  # Not applicable for trial data
+  check_duplicates = FALSE,  # Repeated endpoint values are expected
   check_missing = TRUE,
-  complete_cases_only = TRUE,
   plot_missing_patterns = TRUE,  # Focus on missing patterns
   missing_threshold_visual = 10
 )
@@ -512,12 +615,13 @@ print("🏥 Clinical Trial Data Quality Monitoring:")
 trial_quality$text
 trial_quality$plotMissingPatterns
 
-# Check if quality meets regulatory standards
+# Compare all blank entries with this example’s threshold. Check separately
+# which measurements are already due and which are still scheduled.
 missing_pct <- 100 * sum(is.na(trial_data$primary_endpoint)) / nrow(trial_data)
 if (missing_pct > 10) {
   cat("⚠️  WARNING: Missing data exceeds 10% - investigate data collection procedures\n")
 } else {
-  cat("✅ PASS: Missing data within acceptable limits\n")
+  cat("✅ Missing data within the study threshold\n")
 }
 ```
 
@@ -528,9 +632,10 @@ if (missing_pct > 10) {
 ``` r
 
 # Simulate adverse event data
+set.seed(125)
 ae_data <- data.frame(
   patient_id = paste0("AE", sprintf("%03d", 1:150)),
-  severity_score = sample(1:5, 150, replace = TRUE, prob = c(0.4, 0.3, 0.2, 0.08, 0.02)),
+  severity_score = factor(sample(1:5, 150, replace = TRUE, prob = c(0.4, 0.3, 0.2, 0.08, 0.02))),
   onset_days = c(
     sample(1:30, 120, replace = TRUE),  # Normal onset times
     rep(NA, 20),                       # Missing onset times
@@ -548,7 +653,7 @@ ae_quality <- dataquality(
   vars = c("severity_score", "onset_days", "recovery_status"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_overview = TRUE,      # Comprehensive analysis for safety
   plot_missing_patterns = TRUE,
   plot_data_types = TRUE,
@@ -568,6 +673,11 @@ ae_quality$plotDataTypes
 
 #### **Pre-Analysis Quality Check**
 
+The analysis functions capture `vars` unevaluated, so a variable that
+holds column names must be injected with `!!` (as below) or passed
+through [`do.call()`](https://rdrr.io/r/base/do.call.html); writing
+`vars = primary_vars` would look for a column called `primary_vars`.
+
 ``` r
 
 # Function for standardized pre-analysis quality assessment
@@ -581,10 +691,10 @@ perform_preanalysis_quality_check <- function(data, primary_vars, secondary_vars
   # Primary variables quality assessment
   primary_quality <- dataquality(
     data = data,
-    vars = primary_vars,
+    vars = !!primary_vars,
     check_duplicates = TRUE,
     check_missing = TRUE,
-    complete_cases_only = TRUE,
+    row_level_duplicates = TRUE,
     plot_data_overview = TRUE,
     plot_missing_patterns = TRUE,
     plot_data_types = TRUE,
@@ -593,23 +703,23 @@ perform_preanalysis_quality_check <- function(data, primary_vars, secondary_vars
   
   cat("PRIMARY VARIABLES ASSESSMENT:\n")
   cat("----------------------------\n")
-  primary_quality$text
+  print(primary_quality$text)
   
   # Secondary variables if provided
   if (!is.null(secondary_vars)) {
     secondary_quality <- dataquality(
       data = data,
-      vars = secondary_vars,
+      vars = !!secondary_vars,
       check_duplicates = TRUE,
       check_missing = TRUE,
-      complete_cases_only = FALSE,
+      row_level_duplicates = FALSE,
       plot_missing_patterns = TRUE,
       missing_threshold_visual = 15  # More lenient for secondary
     )
     
     cat("\nSECONDARY VARIABLES ASSESSMENT:\n")
     cat("------------------------------\n")
-    secondary_quality$text
+    print(secondary_quality$text)
   }
   
   return(list(primary = primary_quality, secondary = secondary_quality))
@@ -626,23 +736,15 @@ quality_results <- perform_preanalysis_quality_check(
 )
 ```
 
-#### **Quality Grading System**
+#### **No Overall Grade**
 
-The dataquality function provides implicit quality grading based on
-analysis results:
-
-**Grade A: Excellent Quality** - Missing data: 0-5% - Minimal
-duplicates - Appropriate data types - No systematic patterns
-
-**Grade B: Good Quality** - Missing data: 5-15% - Some duplicate
-patterns - Minor type issues - Limited systematic concerns
-
-**Grade C: Concerning Quality** - Missing data: 15-30% - Notable
-duplicate issues - Type validation problems - Systematic patterns
-detected
-
-**Grade D: Poor Quality** - Missing data: \>30% - Significant quality
-issues - Multiple systematic problems - Requires intervention
+`dataquality` does not assign a quality grade. It reports the figures
+(missingness, duplicates, constant variables, outlier counts,
+completeness) and flags variables above the missing-data threshold;
+whether they are acceptable depends on the study. For a single variable,
+the `checkdata` analysis reports a heuristic letter grade with its
+penalty breakdown, which is a screening aid and not a validated quality
+metric.
 
 ### Integration with jamovi Workflow
 
@@ -656,21 +758,28 @@ issues - Multiple systematic problems - Requires intervention
 2.  **Duplicate values**: `check_duplicates` - duplicate detection
 3.  **Missing value analysis**: `check_missing` - detailed missing
     statistics
-4.  **Duplicate rows**: `complete_cases_only` - when on, look for
+4.  **Duplicate rows**: `row_level_duplicates` - when on, look for
     duplicate *rows* across all selected variables instead of duplicate
-    *values* within each variable
-5.  **Data overview plot (vis_dat)**: `plot_data_overview`
-6.  **Missing patterns plot (vis_miss)**: `plot_missing_patterns`
-7.  **Data types plot (vis_guess)**: `plot_data_types`
-8.  **Missing-data highlight threshold (percent)**:
+    *values* within each variable (requires **Duplicate values**. With
+    one selected column this mode also counts repeated missing entries)
+5.  **Data overview plot**: `plot_data_overview` (drawn with `vis_dat`)
+6.  **Missing patterns plot**: `plot_missing_patterns` (drawn with
+    `vis_miss`)
+7.  **Data types plot**: `plot_data_types` (drawn with `vis_guess`)
+8.  **Missing-data flag threshold (percent)**:
     `missing_threshold_visual` (0-100, default 10)
 9.  **Plain-language summary / Action recommendations / Educational
-    notes**: `showSummary`, `showRecommendations`, `showExplanations`
+    explanations**: `showSummary`, `showRecommendations`,
+    `showExplanations`
 
 #### **Interpreting jamovi Results**
 
-- **Instructions Panel**: Comprehensive guidance for using the function
-- **Text Results**: Detailed quality assessment summary
+- **Instructions Panel**: Guidance shown until variables are selected
+- **Variable Quality Summary**: One row per variable with type, N,
+  missing, unique values, duplicates, constant and high-cardinality
+  flags, and IQR-based outlier counts
+- **Data Quality Summary**: Missing-value, duplicate, and completeness
+  details
 - **Summary / Recommendations / Explanations**: Plain-language
   interpretation panels
 - **Visual Results**: Plots showing data quality patterns
@@ -682,12 +791,6 @@ issues - Multiple systematic problems - Requires intervention
 #### **Installation Requirements**
 
 ``` r
-
-# Check visdat availability
-if (!requireNamespace("visdat", quietly = TRUE)) {
-  cat("📦 Installing visdat package for enhanced visual analysis...\n")
-  install.packages("visdat")
-}
 
 # Verify installation
 if (requireNamespace("visdat", quietly = TRUE)) {
@@ -708,7 +811,7 @@ no_visual_quality <- dataquality(
   vars = c("Age", "Sex", "Grade"),
   check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_overview = FALSE,   # All three plot switches off
   plot_missing_patterns = FALSE,
   plot_data_types = FALSE,
@@ -726,20 +829,23 @@ no_visual_quality$text
 ``` r
 
 # Tips for large datasets (>1000 rows, >50 variables)
+# The data types plot is not drawn above 200,000 cells (rows x variables);
+# the other checks and plots still run.
 
 # 1. Subset variables for initial assessment
 key_vars <- c("Age", "Sex", "Grade", "TStage", "Death")
 subset_quality <- dataquality(
   data = histopathology,
-  vars = key_vars,  # Focus on key variables first
+  vars = !!key_vars,  # Focus on key variables first (!! injects the names)
   check_duplicates = FALSE,  # Skip duplicates for speed
   check_missing = TRUE,
-  complete_cases_only = FALSE,
+  row_level_duplicates = FALSE,
   plot_data_overview = TRUE,  # One plot is faster than all three
   missing_threshold_visual = 10
 )
 
-# 2. Use sampling for very large datasets
+# 2. Preview large datasets on a sample. Verify counts again on the full data.
+set.seed(2026)
 if (nrow(histopathology) > 1000) {
   sample_data <- histopathology[sample(nrow(histopathology), 500), ]
   sample_quality <- dataquality(
@@ -792,18 +898,17 @@ quality_check <- dataquality(
 print("Quality assessment before crosstable analysis:")
 quality_check$text
 
-# Step 2: Proceed with crosstable if quality is acceptable
-if (# quality meets standards - implement quality check logic here
-    TRUE) {  # Placeholder condition
-  
-  crosstable_result <- crosstable(
-    data = histopathology,
-    vars = c("Sex", "Grade"),
-    group = "Group"
-  )
-  
-  cat("✅ Quality check passed - proceeding with crosstable analysis\n")
-}
+# Step 2: Inspect percentages (stored as proportions) and the study design.
+quality_table <- quality_check$qualitySummary$asDF
+quality_table[quality_table$missing_pct > 0.10, , drop = FALSE]
+
+# Step 3: Describe the recorded categories by group.
+crosstable_result <- crosstable(
+  data = histopathology,
+  vars = c("Sex", "Grade"),
+  group = "Group"
+)
+crosstable_result
 ```
 
 #### **Quality Assessment Before Survival Analysis**
@@ -814,9 +919,9 @@ if (# quality meets standards - implement quality check logic here
 survival_quality <- dataquality(
   data = histopathology,
   vars = c("OverallTime", "Death", "Grade", "TStage"),
-  check_duplicates = FALSE,  # Not applicable for survival data
+  check_duplicates = TRUE,
   check_missing = TRUE,
-  complete_cases_only = TRUE,  # Look for duplicate rows across all four variables
+  row_level_duplicates = TRUE,  # Look for duplicate rows across all four variables
   plot_data_overview = TRUE,
   missing_threshold_visual = 5  # Strict for survival endpoints
 )
@@ -844,10 +949,10 @@ generate_quality_report <- function(data, variables, report_title = "Data Qualit
   # Comprehensive quality assessment
   quality_result <- dataquality(
     data = data,
-    vars = variables,
+    vars = !!variables,
     check_duplicates = TRUE,
     check_missing = TRUE,
-    complete_cases_only = TRUE,
+    row_level_duplicates = TRUE,
     plot_data_overview = TRUE,
     plot_missing_patterns = TRUE,
     plot_data_types = TRUE,
@@ -859,15 +964,15 @@ generate_quality_report <- function(data, variables, report_title = "Data Qualit
 
   cat("QUALITY ASSESSMENT RESULTS:\n")
   cat("-------------------------\n")
-  quality_result$text
-  quality_result$summary
-  quality_result$recommendations
+  print(quality_result$text)
+  print(quality_result$summary)
+  print(quality_result$recommendations)
 
   cat("\nVISUAL ANALYSIS:\n")
   cat("---------------\n")
-  quality_result$plotDataOverview
-  quality_result$plotMissingPatterns
-  quality_result$plotDataTypes
+  print(quality_result$plotDataOverview)
+  print(quality_result$plotMissingPatterns)
+  print(quality_result$plotDataTypes)
 
   return(quality_result)
 }
@@ -882,11 +987,9 @@ quality_report <- generate_quality_report(
 
 ## Conclusion
 
-The ClinicoPath `dataquality` function represents a significant
-advancement in clinical research data validation tools. By integrating
-sophisticated visual analysis capabilities with traditional statistical
-quality assessment, it provides researchers with unprecedented insight
-into data quality issues.
+The `dataquality` function combines a per-variable quality summary with
+visdat-based plots, so that missingness, duplicates, data types, and
+outlier counts can be reviewed together before analysis.
 
 ### Key Benefits
 
@@ -894,14 +997,11 @@ into data quality issues.
     tool
 2.  **Clinical Focus**: Designed specifically for medical research
     workflows
-3.  **Advanced Visualization**: First jamovi integration with visdat
-    package
+3.  **Visualization**: Data overview, missing-pattern, and data-type
+    plots drawn with visdat
 4.  **Flexible Configuration**: Customizable analysis options and
     thresholds
-5.  **Export Capabilities**: Publication-ready outputs for research
-    documentation
-6.  **Regulatory Compliance**: Supports ICH E6 and FDA data quality
-    standards
+5.  **Export**: Plots and tables can be copied or exported from jamovi
 
 ### Success Factors
 
@@ -915,27 +1015,12 @@ into data quality issues.
     trails
 5.  **Continuous Monitoring**: Implement ongoing quality surveillance
 
-### Future Enhancements
-
-- **Machine Learning Integration**: Automated pattern recognition and
-  anomaly detection
-- **Real-Time Monitoring**: Continuous quality assessment during data
-  collection
-- **Predictive Quality Models**: Early warning systems for quality
-  deterioration
-- **Advanced Export Options**: Enhanced publication-ready output formats
-- **Integration Expansion**: Deeper connections with other ClinicoPath
-  modules
-
-The `dataquality` function establishes a new standard for clinical
-research data validation, combining the power of statistical analysis
-with the insight of visual exploration to ensure the highest quality
-foundation for medical research and evidence-based healthcare decisions.
+Check the source and collection process before acting on a rejected MCAR
+test, duplicate row or flagged outlier. The analysis leaves the original
+data unchanged.
 
 ------------------------------------------------------------------------
 
-*This comprehensive guide demonstrates the full capabilities of enhanced
-data quality assessment in the ClinicoPath dataquality function,
-providing users with the theoretical foundation, practical skills, and
-professional standards needed for effective clinical research data
-management and quality assurance.*
+*This guide covers the options and outputs of the `dataquality` analysis
+in ClinicoPathDescriptives with worked examples for clinical research
+data.*

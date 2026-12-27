@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots • ClinicoPathDescriptives</title>
+<title>Visualizing Set Overlaps with Venn Diagrams and UpSet Plots • ClinicoPathDescriptives</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Visualizing Set Overlaps with Venn Diagrams and UpSet Plots">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,69 +32,17 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/01-biomarkerresponse-comprehensive.html">Biomarker Response Association Analysis - Comprehensive Guide for Precision Medicine</a></li>
-    <li><a class="dropdown-item" href="../articles/01-comprehensive-data-quality.html">Data Quality Assessment - Comprehensive Guide for Clinical Research</a></li>
+<li><a class="dropdown-item" href="../articles/00-guided-examples.html">Nine guided examples in jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-getting-started.html">Getting Started with ClinicoPathDescriptives</a></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">ClinicoPath Descriptives 01: Introduction to Descriptive Statistics for Pathologists</a></li>
     <li><a class="dropdown-item" href="../articles/02-data-quality.html">Data Quality Assessment and Exploration</a></li>
-    <li><a class="dropdown-item" href="../articles/02-tableone.html">Vignette: Generating a 'Table 1' with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/03-data-summary.html">Summarising Clinicopathological Data</a></li>
-    <li><a class="dropdown-item" href="../articles/03-getting-started-alt.html">General 02: Getting Started with Statistical Analysis for Pathologists</a></li>
-    <li><a class="dropdown-item" href="../articles/03-reportcat.html">Vignette: Generating Quick Summaries of Categorical Pathology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/03-summarydata.html">Vignette: Descriptive Analysis of Continuous Variables in Clinical Data</a></li>
-    <li><a class="dropdown-item" href="../articles/04-benford-comprehensive.html">Benford's Law Analysis - Comprehensive Guide for Data Validation and Fraud Detection</a></li>
-    <li><a class="dropdown-item" href="../articles/04-benford.html">Vignette: Checking Data Authenticity with Benford's Law</a></li>
+    <li><a class="dropdown-item" href="../articles/03-data-summary.html">Summarizing Clinicopathological Data</a></li>
     <li><a class="dropdown-item" href="../articles/04-data-quality-exploration.html">ClinicoPath Descriptives 04: Data Quality Assessment for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/05-alluvial.html">Comprehensive Guide to Alluvial Diagrams in ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/05-dataquality-comprehensive.html">Data Quality Assessment - Enhanced Visual Analysis with visdat Integration</a></li>
-    <li><a class="dropdown-item" href="../articles/05-digital-pathology.html">Digital Pathology Validation: AI-Assisted Quantification and Method Comparison</a></li>
-    <li><a class="dropdown-item" href="../articles/06-agepyramid.html">Vignette: Creating an Age Pyramid with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/06-molecular-workflow.html">Modern Molecular Pathology Workflow: Integrated Morphologic and Molecular Diagnostics</a></li>
-    <li><a class="dropdown-item" href="../articles/07-ihcstats-comprehensive-guide.html">Comprehensive IHC Analysis Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/08-autoeda.html">Automated Exploratory Data Analysis with AutoEDA</a></li>
-    <li><a class="dropdown-item" href="../articles/08-function-agepyramid.html">Vignette: Creating an Age Pyramid with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/09-crosstable.html">Vignette: Generating a Publication-Ready 'Table 1' with crosstable</a></li>
-    <li><a class="dropdown-item" href="../articles/09-function-alluvial.html">Function Reference: alluvial() - Complete Parameter Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/10-function-benford.html">Vignette: Performing a Benford's Law Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/10-riverplot-comprehensive.html">riverplot: Comprehensive River Plot and Flow Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/10-visualization-gallery.html">Visualization Gallery for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/11-function-crosstable.html">Vignette: Generating a Publication-Ready 'Table 1' with crosstable</a></li>
-    <li><a class="dropdown-item" href="../articles/12-chisqposttest.html">Chi-Square Post-Hoc Tests for Clinicopathological Research</a></li>
-    <li><a class="dropdown-item" href="../articles/12-function-reportcat.html">Vignette: Generating Quick Summaries of Categorical Pathology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/13-cisingle.html">Confidence Intervals for Mean Values in Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/13-enhancedcrosstable.html">Enhanced Cross Tables with danchaltiel/crosstable - Professional Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/13-function-summarydata.html">Vignette: Descriptive Analysis of Continuous Variables in Clinical Data</a></li>
-    <li><a class="dropdown-item" href="../articles/14-enhancedtables.html">Enhanced Tables with gt Package - Professional Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/14-function-tableone.html">Vignette: Generating a 'Table 1' with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/15-clinical-hemodynamic-monitoring.html">Clinical Hemodynamic Monitoring and Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/15-eurostatmap.html">Creating European Statistical Maps with eurostatmap</a></li>
-    <li><a class="dropdown-item" href="../articles/15-function-venn.html">Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/15-groupsummary-comprehensive.html">Group and Summarize: Data Aggregation and Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/16-coefficient-plots.html">Coefficient Plots for Regression Models</a></li>
-    <li><a class="dropdown-item" href="../articles/16-data-summary-legacy.html">Summarising Clinicopathological Data</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-clinicopath-in-r.html">Use ClinicoPathDescriptives in R</a></li>
-    <li><a class="dropdown-item" href="../articles/17-desctools.html">Advanced Statistical Tests with DescTools</a></li>
-    <li><a class="dropdown-item" href="../articles/17-introduction-legacy.html">ClinicoPathDescriptives: Introduction to Clinical and Pathological Descriptive Statistics</a></li>
-    <li><a class="dropdown-item" href="../articles/18-consort-flowcharts.html">CONSORT Flow Charts for Clinical Trial Reporting</a></li>
-    <li><a class="dropdown-item" href="../articles/18-digital-pathology-validation-legacy.html">Digital Pathology Validation: AI-Assisted Quantification and Method Comparison</a></li>
-    <li><a class="dropdown-item" href="../articles/19-contingency-tables.html">Vignette: Contingency Tables and Association Tests with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/19-flowchart-comprehensive.html">Creating Study Flowcharts with the jflowchart Function</a></li>
-    <li><a class="dropdown-item" href="../articles/19-molecular-pathology-workflow-legacy.html">Modern Molecular Pathology Workflow: Integrated Morphologic and Molecular Diagnostics</a></li>
-    <li><a class="dropdown-item" href="../articles/20-clinical-workflow-legacy.html">Clinical Research Workflow with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/20-ggflowchart-comprehensive.html">Modern Flowcharts with ggFlowchart</a></li>
-    <li><a class="dropdown-item" href="../articles/20-ihcstats-comprehensive-legacy.html">Comprehensive Guide to IHC Expression Analysis with ihcstats</a></li>
-    <li><a class="dropdown-item" href="../articles/20-paired-contingency-tables.html">Vignette: Paired Samples Contingency Tables and McNemar's Test with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/21-correlation-analysis.html">Vignette: Comprehensive Correlation Analysis with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/21-ggprism-comprehensive.html">GraphPad Prism Style Plots with ggprism</a></li>
-    <li><a class="dropdown-item" href="../articles/21-use-in-r-legacy.html">Use ClinicoPathDescriptives in R</a></li>
-    <li><a class="dropdown-item" href="../articles/21-visualization-gallery-legacy.html">Visualization Gallery for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/22-gtsummary-comprehensive.html">Publication-Ready Tables with gtsummary</a></li>
-    <li><a class="dropdown-item" href="../articles/22-venn-legacy.html">Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/23-hullplot-comprehensive.html">Hull Plot Visualization for Group Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/24-categorize.html">Vignette: Categorizing Continuous Variables for Clinicopathological Reporting</a></li>
-    <li><a class="dropdown-item" href="../articles/37-missingdata-comprehensive.html">Missing Data Analysis and Multiple Imputation</a></li>
     <li><a class="dropdown-item" href="../articles/clinical-workflow.html">Clinical Research Workflow with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/clinicopath-descriptives-01-oncodatasets-examples.html">ClinicoPath Descriptives: Oncology Data Examples</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -117,58 +65,352 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots</h1>
-                        <h4 data-toc-skip class="author">Analysis by
-Gemini</h4>
+      <h1>Visualizing Set Overlaps with Venn Diagrams and UpSet Plots</h1>
             
-            <h4 data-toc-skip class="date">2026-12-09</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/master/vignettes/15-function-venn.Rmd" class="external-link"><code>vignettes/15-function-venn.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/vignettes/15-function-venn.Rmd" class="external-link"><code>vignettes/15-function-venn.Rmd</code></a></small>
       <div class="d-none name"><code>15-function-venn.Rmd</code></div>
     </div>
 
     
     
+<div class="section level2">
+<h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
+</h2>
+<p><code><a href="../reference/venn.html">venn()</a></code> visualizes co-occurrence across <strong>two to
+seven</strong> categorical variables in several ways.</p>
+<ul>
+<li>
+<strong>Classic Venn diagram (<code>ggvenn</code>)</strong> — up to
+4 sets, with an Okabe-Ito palette.</li>
+<li>
+<strong>Advanced Venn diagram (<code>ggVennDiagram</code>)</strong>
+— 2 to 7 sets, customizable region labels and shapes, using all analyzed
+cases (<code>total_n</code>) as the percentage denominator across every
+table and plot.</li>
+<li>
+<strong>UpSet plots (<code>UpSetR</code> and
+<code>ComplexUpset</code>)</strong> — scalable intersection charts, most
+useful with three or more sets, where overlapping circles become hard to
+read.</li>
+<li>
+<strong>Summary, set calculations and membership table</strong> —
+positive counts per set, inclusive intersections, unique members and
+row-level membership. In jamovi you can also save membership groups in a
+new column.</li>
+</ul>
+<div class="section level3">
+<h3 id="try-the-jamovi-workbook">Try the jamovi workbook<a class="anchor" aria-label="anchor" href="#try-the-jamovi-workbook"></a>
+</h3>
+<p>Open <code>histopathologyDescriptives.omv</code> and select
+<strong>Venn Diagram</strong> under <strong>Exploration &gt; ClinicoPath
+Descriptive Plots</strong>. Choose <code>LVI</code> and <code>PNI</code>
+and select <strong>Present</strong> as the true level for both. These
+represent lymphovascular and perineural invasion. In the packaged R
+data, 37 of 248 complete records meet both criteria. Add
+<code>PreinvasiveComponent</code> with true level
+<strong>Present</strong>. Before comparing the two pictures, check
+<strong>Total Count</strong> again.</p>
+<p>One recorded level per variable counts as positive. Other observed
+levels count as negative, so first resolve codes for unknown,
+indeterminate and untested status. Use proper missing values for
+unavailable results. Numeric <code>NaN</code> and missing values are
+excluded. A recorded text label <code>"NaN"</code> remains a selectable
+level. If that label means unavailable, mark it missing before selecting
+levels. Use one record per intended unit. Venn uses unweighted
+records.</p>
+<p>Because <code>var1true</code> through <code>var7true</code> are
+jamovi <code>Level</code> options (which never carry schema defaults),
+pass <code>NULL</code> for unused slots when calling <code><a href="../reference/venn.html">venn()</a></code>
+from R.</p>
+</div>
+</div>
+<div class="section level2">
+<h2 id="loading-the-example-data">Loading the Example Data<a class="anchor" aria-label="anchor" href="#loading-the-example-data"></a>
+</h2>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># For vignette demonstration, ensure 'histopathology' is available.</span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/exists.html" class="external-link">exists</a></span><span class="op">(</span><span class="st">"histopathology"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span></span>
-<span>  <span class="va">histopathology</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>    LVI <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Present"</span>, <span class="st">"Absent"</span>, <span class="cn">NA</span><span class="op">)</span>, <span class="fl">150</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>, prob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.3</span>, <span class="fl">0.6</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    PNI <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Present"</span>, <span class="st">"Absent"</span><span class="op">)</span>, <span class="fl">150</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>, prob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.2</span>, <span class="fl">0.8</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    PreinvasiveComponent <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Yes"</span>, <span class="st">"No"</span><span class="op">)</span>, <span class="fl">150</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>, prob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.4</span>, <span class="fl">0.6</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">histopathology</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">ClinicoPathDescriptives</a></span><span class="op">)</span></span>
-<span><span class="co"># data(histopathology, package="ClinicoPathDescriptives") # if needed</span></span>
-<span></span>
-<span><span class="co"># venn() accepts up to seven variables. Each `varNtrue` is a Level option, which</span></span>
-<span><span class="co"># jamovi never gives a default, so every one of var1true ... var7true is a</span></span>
-<span><span class="co"># REQUIRED argument of the R wrapper - pass NULL for the slots you do not use.</span></span>
-<span><span class="co"># show_ggvenn is TRUE by default; the UpSet plot needs show_upsetR = TRUE.</span></span>
-<span><span class="va">results_venn</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/venn.html">venn</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"ClinicoPathDescriptives"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="three-set-overlap-venn-upset">Three-Set Overlap (Venn + UpSet)<a class="anchor" aria-label="anchor" href="#three-set-overlap-venn-upset"></a>
+</h2>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">res_venn</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/venn.html">venn</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
 <span>  var1 <span class="op">=</span> <span class="st">"LVI"</span>,</span>
 <span>  var1true <span class="op">=</span> <span class="st">"Present"</span>,</span>
 <span>  var2 <span class="op">=</span> <span class="st">"PNI"</span>,</span>
 <span>  var2true <span class="op">=</span> <span class="st">"Present"</span>,</span>
 <span>  var3 <span class="op">=</span> <span class="st">"PreinvasiveComponent"</span>,</span>
-<span>  var3true <span class="op">=</span> <span class="st">"Yes"</span>,</span>
+<span>  var3true <span class="op">=</span> <span class="st">"Present"</span>,</span>
 <span>  var4 <span class="op">=</span> <span class="cn">NULL</span>, var4true <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  var5 <span class="op">=</span> <span class="cn">NULL</span>, var5true <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  var6 <span class="op">=</span> <span class="cn">NULL</span>, var6true <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  var7 <span class="op">=</span> <span class="cn">NULL</span>, var7true <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  show_ggvenn <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  show_upsetR <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span>  show_ggVennDiagram <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  show_upsetR <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  show_complexUpset <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  showAnnotations <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  showSetCalculations <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  calculateOverlap <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  calculateDiscern <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  calculateUnite <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  regionLabels <span class="op">=</span> <span class="st">"both"</span>,</span>
+<span>  labelPrecisionDigits <span class="op">=</span> <span class="fl">1</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">res_venn</span><span class="op">$</span><span class="va">summary</span></span></code></pre></div>
+<div class="jmv-results">
+<style>
+.jmv-results {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+    color: #333333;
+    font-size: 12px;
+}
+.jmv-results h1, .jmv-results h2, .jmv-results h3,
+.jmv-results h4, .jmv-results h5, .jmv-results h6 {
+    font-family: inherit; font-weight: bold; border: none; padding: 0;
+    margin-top: 16px; margin-bottom: 12px; font-size: 110%; color: inherit;
+}
+.jmv-results h1 { font-size: 160%; color: #3E6DA9; margin-top: 24px; }
+.jmv-results h2 { font-size: 130%; color: #3E6DA9; margin-top: 24px; }
+.jmv-results table { width: auto; margin: 0; }
+.jmv-results th { font-weight: normal; }
+.jmv-results img { max-width: 100%; height: auto; }
+.jmv-results a { color: #3E6DA9; }
+</style>
+<table data-quarto-disable-processing="true" style="border-collapse: collapse;" class="table">
+<thead>
+<tr><th colspan="5" style="padding: 4px 8px 4px 0px; position: relative; text-align: left; border-bottom: 1px solid #333333;">Summary of True Counts</th></tr>
+<tr>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Variable</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">True Count</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">False Count</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Total Count</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">True %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">LVI</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">105</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">142</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">247</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">42.51 %</td>
+</tr>
+<tr>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">PNI</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">82</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">165</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">247</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">33.20 %</td>
+</tr>
+<tr>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">PreinvasiveComponent</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">62</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">185</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">247</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">25.10 %</td>
+</tr>
+<tr><td colspan="5" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<em>Note.</em> "True" means the variable equals the level selected for it: LVI = Present; PNI = Present; PreinvasiveComponent = Present. Every count, percentage and sentence below calls that level positive.</td></tr>
+</tbody>
+</table>
+<p></p>
+</div>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Venn diagram (ggvenn engine)</span></span>
-<span><span class="va">results_venn</span><span class="op">$</span><span class="va">plotGgvenn</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">res_venn</span><span class="op">$</span><span class="va">plotGgVennDiagram</span><span class="op">)</span></span></code></pre></div>
+<p><img src="15-function-venn_files/figure-html/three-set-1.png" class="r-plt" alt="" width="864"></p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># UpSet plot (requires show_upsetR = TRUE above)</span></span>
-<span><span class="va">results_venn</span><span class="op">$</span><span class="va">plotUpsetR</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">res_venn</span><span class="op">$</span><span class="va">plotComplexUpset</span><span class="op">)</span></span></code></pre></div>
+<p><img src="15-function-venn_files/figure-html/three-set-2.png" class="r-plt" alt="" width="864"></p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="va">markers</span> <span class="op">&lt;-</span> <span class="va">histopathology</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"LVI"</span>, <span class="st">"PNI"</span>, <span class="st">"PreinvasiveComponent"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">observed</span> <span class="op">&lt;-</span> <span class="va">markers</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/stats/complete.cases.html" class="external-link">complete.cases</a></span><span class="op">(</span><span class="va">markers</span><span class="op">)</span>, <span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/with.html" class="external-link">with</a></span><span class="op">(</span><span class="va">observed</span>, <span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">LVI</span>, <span class="va">PNI</span>, <span class="va">PreinvasiveComponent</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; , , PreinvasiveComponent = Absent</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;          PNI</span></span>
+<span><span class="co">#&gt; LVI       Absent Present</span></span>
+<span><span class="co">#&gt;   Absent      77      32</span></span>
+<span><span class="co">#&gt;   Present     50      26</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; , , PreinvasiveComponent = Present</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;          PNI</span></span>
+<span><span class="co">#&gt; LVI       Absent Present</span></span>
+<span><span class="co">#&gt;   Absent      19      14</span></span>
+<span><span class="co">#&gt;   Present     19      10</span></span></code></pre></div>
+<p>The third variable excludes one additional record that met both
+original criteria. The three-set analysis has 247 complete records.</p>
+<table class="table">
+<colgroup>
+<col width="30%">
+<col width="30%">
+<col width="40%">
+</colgroup>
+<thead><tr class="header">
+<th>Question</th>
+<th>How to read the result</th>
+<th align="right">Count</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Are both LVI and PNI present, regardless of the third finding?</td>
+<td>Inclusive overlap in <strong>Set calculations</strong>
+</td>
+<td align="right">36</td>
+</tr>
+<tr class="even">
+<td>Are only LVI and PNI present?</td>
+<td>Exclusive two-set region</td>
+<td align="right">26</td>
+</tr>
+<tr class="odd">
+<td>Are all three present?</td>
+<td>Central region</td>
+<td align="right">10</td>
+</tr>
+<tr class="even">
+<td>Is at least one present?</td>
+<td>Union</td>
+<td align="right">170</td>
+</tr>
+<tr class="odd">
+<td>Are all three absent?</td>
+<td>Outside the union</td>
+<td align="right">77</td>
+</tr>
+</tbody>
+</table>
+<p>The inclusive count already contains the ten records in the center.
+Adding the center again double-counts them. A large overlap alone says
+nothing about causation, diagnostic accuracy or agreement beyond
+chance.</p>
+</div>
+<div class="section level2">
+<h2 id="interpreting-denominators-and-missing-values">Interpreting Denominators and Missing Values<a class="anchor" aria-label="anchor" href="#interpreting-denominators-and-missing-values"></a>
+</h2>
+<p>Only the selected variables determine completeness. The summary and
+region percentages include complete records outside the union in the
+denominator. The LVI and PNI only region therefore represents 26/247 =
+10.5%. Per-set percentages can add to more than 100% because sets
+overlap. For rare findings, keep the numerator and denominator with the
+percentage. One shared positive result in 2,500 complete records is
+0.04%. The clinical summary and report sentences retain extra decimal
+places near zero and 100%. A diagram label can round more coarsely
+depending on <strong>Percentage decimal places</strong>.</p>
+<p>The classic UpSet plot omits the all-negative combination. The
+annotated plot can show it. <code>minSize</code> filters displayed
+intersections, so totals from the visible bars alone may undercount the
+analyzed sample. <code>showAnnotations</code> adds counts in the classic
+plot and percentages in the annotated plot.</p>
+</div>
+<div class="section level2">
+<h2 id="membership-table-and-five-to-seven-set-workflows">Membership Table and Five-to-Seven Set Workflows<a class="anchor" aria-label="anchor" href="#membership-table-and-five-to-seven-set-workflows"></a>
+</h2>
+<p>For five or more sets, disable classic <code>ggvenn</code> and choose
+an UpSet plot or the advanced Venn diagram.
+<code>showMembershipTable = TRUE</code> displays the first
+<strong>100</strong> analyzed records. In jamovi, <strong>Membership
+groups</strong> saves assignments for all analyzed records. Excluded
+rows remain missing. Use the row number to match a record to the source
+data.</p>
+<p>Try changing the true level for LVI from <code>Present</code> to
+<code>Absent</code>. A record with both markers present now belongs to
+PNI alone in a two-set analysis. Compare the membership table with the
+saved column for that record. Return the level to <code>Present</code>
+before interpreting overlap of positive findings. Clearing a true level
+pauses the analysis until you select one.</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">res_mem</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/venn.html">venn</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
+<span>  var1 <span class="op">=</span> <span class="st">"LVI"</span>,</span>
+<span>  var1true <span class="op">=</span> <span class="st">"Present"</span>,</span>
+<span>  var2 <span class="op">=</span> <span class="st">"PNI"</span>,</span>
+<span>  var2true <span class="op">=</span> <span class="st">"Present"</span>,</span>
+<span>  var3 <span class="op">=</span> <span class="cn">NULL</span>, var3true <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  var4 <span class="op">=</span> <span class="cn">NULL</span>, var4true <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  var5 <span class="op">=</span> <span class="cn">NULL</span>, var5true <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  var6 <span class="op">=</span> <span class="cn">NULL</span>, var6true <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  var7 <span class="op">=</span> <span class="cn">NULL</span>, var7true <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  show_ggvenn <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  show_complexUpset <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  showMembershipTable <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">res_mem</span><span class="op">$</span><span class="va">summary</span></span></code></pre></div>
+<div class="jmv-results">
+<style>
+.jmv-results {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+    color: #333333;
+    font-size: 12px;
+}
+.jmv-results h1, .jmv-results h2, .jmv-results h3,
+.jmv-results h4, .jmv-results h5, .jmv-results h6 {
+    font-family: inherit; font-weight: bold; border: none; padding: 0;
+    margin-top: 16px; margin-bottom: 12px; font-size: 110%; color: inherit;
+}
+.jmv-results h1 { font-size: 160%; color: #3E6DA9; margin-top: 24px; }
+.jmv-results h2 { font-size: 130%; color: #3E6DA9; margin-top: 24px; }
+.jmv-results table { width: auto; margin: 0; }
+.jmv-results th { font-weight: normal; }
+.jmv-results img { max-width: 100%; height: auto; }
+.jmv-results a { color: #3E6DA9; }
+</style>
+<table data-quarto-disable-processing="true" style="border-collapse: collapse;" class="table">
+<thead>
+<tr><th colspan="5" style="padding: 4px 8px 4px 0px; position: relative; text-align: left; border-bottom: 1px solid #333333;">Summary of True Counts</th></tr>
+<tr>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Variable</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">True Count</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">False Count</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Total Count</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">True %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">LVI</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">106</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">142</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">248</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">42.74 %</td>
+</tr>
+<tr>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">PNI</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">83</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">165</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">248</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">33.47 %</td>
+</tr>
+<tr><td colspan="5" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<em>Note.</em> "True" means the variable equals the level selected for it: LVI = Present; PNI = Present. Every count, percentage and sentence below calls that level positive.</td></tr>
+</tbody>
+</table>
+<p></p>
+</div>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">res_mem</span><span class="op">$</span><span class="va">membershipTable</span><span class="op">$</span><span class="va">asDF</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   Row     Group LVI PNI</span></span>
+<span><span class="co">#&gt; 1   1       LVI Yes  No</span></span>
+<span><span class="co">#&gt; 2   2      None  No  No</span></span>
+<span><span class="co">#&gt; 3   3      None  No  No</span></span>
+<span><span class="co">#&gt; 4   4       LVI Yes  No</span></span>
+<span><span class="co">#&gt; 5   5      None  No  No</span></span>
+<span><span class="co">#&gt; 6   6 LVI &amp; PNI Yes Yes</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="changelog">Changelog<a class="anchor" aria-label="anchor" href="#changelog"></a>
+</h2>
+<p>The 1.2.0 guide distinguishes inclusive overlaps from exclusive
+regions, shows how adding a set changes the denominator and corrects the
+membership display limit.</p>
+</div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>

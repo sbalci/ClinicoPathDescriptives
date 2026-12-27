@@ -21,6 +21,8 @@ documentation.
 
 - [`tableoneClass$init()`](#method-tableoneClass-init)
 
+- [`tableoneClass$run()`](#method-tableoneClass-run)
+
 - [`tableoneClass$asSource()`](#method-tableoneClass-asSource)
 
 - [`tableoneClass$clone()`](#method-tableoneClass-clone)
@@ -48,7 +50,6 @@ Inherited methods
 - [`jmvcore::Analysis$postInit()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-postInit)
 - [`jmvcore::Analysis$print()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-print)
 - [`jmvcore::Analysis$readDataset()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-readDataset)
-- [`jmvcore::Analysis$run()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-run)
 - [`jmvcore::Analysis$serialize()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-serialize)
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
@@ -71,6 +72,22 @@ selections.
 - `noThrow`:
 
   Whether initialization errors are stored in the results.
+
+------------------------------------------------------------------------
+
+### `tableoneClass$run()`
+
+Retain the unexpanded input when reusing a weighted analysis.
+
+#### Usage
+
+    tableoneClass$run(noThrow = FALSE)
+
+#### Arguments
+
+- `noThrow`:
+
+  Whether run errors are stored in the results.
 
 ------------------------------------------------------------------------
 

@@ -12,6 +12,8 @@ data("histopathology")
 
 ``` r
 
+
+
 dplyr::glimpse(histopathology)
 ```
 
@@ -39,7 +41,7 @@ agepyramid(
     gender = Sex,
     female = "Female",
     male = "Male",
-    age_groups = "custom",   # custom | pediatric | reproductive | geriatric | lifecourse
+    age_groups = "custom",   # custom | who | who_infant | pediatric | reproductive | geriatric | lifecourse
     bin_width = 5)
 ```
 
@@ -71,81 +73,48 @@ age_pyramid$plot$plot
 ``` r
 
 temp_file_png <- tempfile(fileext = ".png")
-age_pyramid$plot$saveAs(paste0(temp_file_png, ".png"))
+age_pyramid$plot$saveAs(temp_file_png)
 
-age_pyramid_plot <- png::readPNG(paste0(temp_file_png, ".png"))
+age_pyramid_plot <- png::readPNG(temp_file_png)
 
 temp_file_tiff <- tempfile(fileext = ".tiff")
 
 tiff::writeTIFF(what = age_pyramid_plot,
-                where = paste0(temp_file_tiff, ".tiff"),
+                where = temp_file_tiff,
                 compression = "LZW")
 ```
 
 ``` r
 
-htmlTable::htmlTable(
-  kableExtra::kable(
-    age_pyramid$pyramidTable$asDF
-    ))
+knitr::kable(age_pyramid$pyramidTable$asDF)
 ```
 
-Age Pyramid
+## Passing variable names
 
-agepyramidClass
+Column names can be given as strings (`age = "Age"`) or as bare names
+(`age = Age`). Because of this, a bare name is always read as a column
+name: if the names are stored in an R variable, unquote it with `!!` (or
+pass the arguments through
+[`do.call()`](https://rdrr.io/r/base/do.call.html)), otherwise the
+analysis looks for a column called `my_vars`.
 
-Age Pyramid
+``` r
 
-alluvial()
+my_vars <- c("Age", "OverallTime")
 
-Alluvial Diagrams
+res <- summarydata(data = histopathology, vars = !!my_vars)
 
-alluvialClass
+# equivalent
+res <- do.call(summarydata, list(data = histopathology, vars = my_vars))
+```
 
-Alluvial Plot
+## Reading results
 
-benford()
+A result table is converted to a data frame with `$asDF`; percentage
+columns hold proportions (0-1). HTML results keep their text in
+`$content`.
 
-Benford Analysis
+``` r
 
-crosstable()
-
-Cross Tables
-
-crosstableClass
-
-Cross Table
-
-histopathology
-
-histopathology
-
-reportcat()
-
-Summary of Categorical Variables
-
-reportcatClass
-
-Summary of Categorical Variables
-
-summarydata()
-
-Summary of Continuous Variables
-
-summarydataClass
-
-Summary of Continuous Variables
-
-tableone()
-
-Table One
-
-tableoneClass
-
-Table One
-
-venn()
-
-Venn Diagram
-
-vennClass
+res$statistics$asDF
+```

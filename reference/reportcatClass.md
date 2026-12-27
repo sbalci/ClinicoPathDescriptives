@@ -4,8 +4,7 @@ Summary of Categorical Variables
 
 ## Value
 
-A results object containing HTML summaries of the selected categorical
-variables.
+Category frequencies, visual summaries and explanatory text.
 
 ## Super classes
 
@@ -15,6 +14,8 @@ variables.
 ## Methods
 
 ### Public methods
+
+- [`reportcatClass$new()`](#method-reportcatClass-initialize)
 
 - [`reportcatClass$clone()`](#method-reportcatClass-clone)
 
@@ -48,7 +49,30 @@ Inherited methods
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
-- `reportcatBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `reportcatClass$new()`
+
+Create a new `reportcatClass` analysis instance.
+
+#### Usage
+
+    reportcatClass$new(options, data = NULL, ...)
+
+#### Arguments
+
+- `options`:
+
+  A `reportcatOptions` object specifying analysis options.
+
+- `data`:
+
+  Optional data frame containing the variables to summarize.
+
+- `...`:
+
+  Additional arguments passed to `super$initialize()`.
 
 ------------------------------------------------------------------------
 

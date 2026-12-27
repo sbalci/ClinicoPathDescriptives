@@ -2,70 +2,30 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  01-biomarkerresponse-comprehensive: 01-biomarkerresponse-comprehensive.html
+  00-guided-examples: 00-guided-examples.html
   01-comprehensive-data-quality: 01-comprehensive-data-quality.html
   01-getting-started: 01-getting-started.html
   01-introduction: 01-introduction.html
   02-data-quality: 02-data-quality.html
   02-tableone: 02-tableone.html
   03-data-summary: 03-data-summary.html
-  03-getting-started-alt: 03-getting-started-alt.html
   03-reportcat: 03-reportcat.html
   03-summarydata: 03-summarydata.html
   04-benford-comprehensive: 04-benford-comprehensive.html
-  04-benford: 04-benford.html
   04-data-quality-exploration: 04-data-quality-exploration.html
   05-alluvial: 05-alluvial.html
   05-dataquality-comprehensive: 05-dataquality-comprehensive.html
-  05-digital-pathology: 05-digital-pathology.html
   06-agepyramid: 06-agepyramid.html
-  06-molecular-workflow: 06-molecular-workflow.html
-  07-ihcstats-comprehensive-guide: 07-ihcstats-comprehensive-guide.html
-  08-autoeda: 08-autoeda.html
-  08-function-agepyramid: 08-function-agepyramid.html
   09-crosstable: 09-crosstable.html
-  09-function-alluvial: 09-function-alluvial.html
-  10-function-benford: 10-function-benford.html
-  10-riverplot-comprehensive: 10-riverplot-comprehensive.html
   10-visualization-gallery: 10-visualization-gallery.html
-  11-function-crosstable: 11-function-crosstable.html
+  11-outlierdetection: 11-outlierdetection.html
   12-chisqposttest: 12-chisqposttest.html
-  12-function-reportcat: 12-function-reportcat.html
-  13-cisingle: 13-cisingle.html
-  13-enhancedcrosstable: 13-enhancedcrosstable.html
-  13-function-summarydata: 13-function-summarydata.html
-  14-enhancedtables: 14-enhancedtables.html
-  14-function-tableone: 14-function-tableone.html
-  15-clinical-hemodynamic-monitoring: 15-clinical-hemodynamic-monitoring.html
-  15-eurostatmap: 15-eurostatmap.html
+  13-vartree: 13-vartree.html
   15-function-venn: 15-function-venn.html
-  15-groupsummary-comprehensive: 15-groupsummary-comprehensive.html
-  16-coefficient-plots: 16-coefficient-plots.html
-  16-data-summary-legacy: 16-data-summary-legacy.html
   16-use-clinicopath-in-r: 16-use-clinicopath-in-r.html
-  17-desctools: 17-desctools.html
-  17-introduction-legacy: 17-introduction-legacy.html
-  18-consort-flowcharts: 18-consort-flowcharts.html
-  18-digital-pathology-validation-legacy: 18-digital-pathology-validation-legacy.html
-  19-contingency-tables: 19-contingency-tables.html
-  19-flowchart-comprehensive: 19-flowchart-comprehensive.html
-  19-molecular-pathology-workflow-legacy: 19-molecular-pathology-workflow-legacy.html
-  20-clinical-workflow-legacy: 20-clinical-workflow-legacy.html
-  20-ggflowchart-comprehensive: 20-ggflowchart-comprehensive.html
-  20-ihcstats-comprehensive-legacy: 20-ihcstats-comprehensive-legacy.html
-  20-paired-contingency-tables: 20-paired-contingency-tables.html
-  21-correlation-analysis: 21-correlation-analysis.html
-  21-ggprism-comprehensive: 21-ggprism-comprehensive.html
-  21-use-in-r-legacy: 21-use-in-r-legacy.html
-  21-visualization-gallery-legacy: 21-visualization-gallery-legacy.html
-  22-gtsummary-comprehensive: 22-gtsummary-comprehensive.html
-  22-venn-legacy: 22-venn-legacy.html
-  23-hullplot-comprehensive: 23-hullplot-comprehensive.html
   24-categorize: 24-categorize.html
-  37-missingdata-comprehensive: 37-missingdata-comprehensive.html
   clinical-workflow: clinical-workflow.html
-  clinicopath-descriptives-01-oncodatasets-examples: clinicopath-descriptives-01-oncodatasets-examples.html
-last_built: 2026-12-09T18:18Z
+last_built: 2026-12-27T09:51Z
 urls:
   reference: https://www.serdarbalci.com/ClinicoPathDescriptives/reference
   article: https://www.serdarbalci.com/ClinicoPathDescriptives/articles

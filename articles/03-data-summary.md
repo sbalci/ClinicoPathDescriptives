@@ -1,20 +1,26 @@
-# Summarising Clinicopathological Data
+# Summarizing Clinicopathological Data
 
 This vignette focuses on the functions that generate tables and textual
 summaries.
+
+``` r
+
+library(ClinicoPathDescriptives)
+data(histopathology)
+```
 
 ## Continuous Variables
 
 [`summarydata()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/summarydata.md)
 provides descriptive statistics (mean, median, quartiles) for numeric
 variables. Beyond `vars` it accepts `distr`, `decimal_places`,
-`outliers` and `report_sentences`.
+`outliers`, `report_sentences` and `show_guidance`.
 
 ``` r
 
 summarydata(
   data = histopathology,
-  vars = vars(Age, OverallTime),  # `vars` is restricted to numeric variables
+  vars = c("Age", "OverallTime"),  # `vars` is restricted to numeric variables
   distr = TRUE,
   decimal_places = 2
 )
@@ -23,7 +29,7 @@ summarydata(
 ## Categorical Variables
 
 [`reportcat()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/reportcat.md)
-summarises categorical variables with counts and percentages. Its `vars`
+summarizes categorical variables with counts and percentages. Its `vars`
 argument only accepts categorical variables, so use `Grade_Level`
 (character) rather than `Grade` (numeric).
 
@@ -31,7 +37,7 @@ argument only accepts categorical variables, so use `Grade_Level`
 
 reportcat(
   data = histopathology,
-  vars = vars(Sex, Grade_Level)
+  vars = c("Sex", "Grade_Level")
 )
 ```
 
@@ -41,18 +47,24 @@ Use
 [`crosstable()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/crosstable.md)
 to create cross tabulations with statistical tests. The `group` argument
 defines the column variable and must be categorical. Styles (`sty`) are
-`arsenal`, `finalfit`, `gtsummary`, `nejm` (default), `lancet` and
-`hmisc`.
+`arsenal`, `finalfit`, `gtsummary` (default), `nejm`, `lancet` and
+`hmisc`. In `arsenal` and `finalfit`, `cont` selects a summary and test.
+In `gtsummary`, it changes the display while the continuous test remains
+rank-based. A requested chi-square test can switch to Fisher’s exact
+test in `gtsummary` when expected counts are sparse. The three journal
+layouts apply their own tests. See [Cross
+Tables](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/09-crosstable.md)
+for details.
 
 ``` r
 
 crosstable(
   data = histopathology,
-  vars = vars(Sex, Grade),
+  vars = c("Sex", "Age"),
   group = "PreinvasiveComponent",
-  sty = "nejm",
+  sty = "arsenal",
   excl = TRUE,
-  cont = "mean",   # mean | median
+  cont = "mean",   # mean (ANOVA) | median (Kruskal-Wallis)
   pcat = "chisq"   # chisq | fisher
 )
 ```
@@ -60,19 +72,23 @@ crosstable(
 ## Table One for Publications
 
 [`tableone()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/tableone.md)
-creates publication-ready tables of baseline characteristics. `sty`
-selects the rendering engine: `t1` = tableone (default), `t2` =
-gtsummary, `t3` = arsenal, `t4` = janitor.
+creates publication-ready tables of baseline characteristics for the
+whole cohort (no grouping, no p-values). `sty` selects the layout: `t1`
+= Standard medical format (default), `t2` = Publication-ready
+descriptives, `t3` = Comprehensive descriptive table, `t4` = Simple
+frequency tables.
 
 ``` r
 
 tableone(
   data = histopathology,
-  vars = vars(Sex, PreinvasiveComponent, LVI, PNI, Grade, Age),
+  vars = c("Sex", "PreinvasiveComponent", "LVI", "PNI", "Grade_Level", "Age"),
   sty = "t3",
   excl = TRUE
 )
 ```
 
-These functions output results objects that contain tables which can be
-converted to data frames for further customisation.
+These functions return results objects. Native tables can be converted
+to data frames with `$asDF` (for example
+`summarydata(...)$statistics$asDF`); the styled tables are HTML and are
+read with `$content`.

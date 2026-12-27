@@ -5,8 +5,8 @@
 Data quality assessment is fundamental to reliable clinical research.
 This vignette demonstrates comprehensive data exploration and quality
 assessment techniques using ClinicoPathDescriptives, including missing
-data analysis, distribution assessment, outlier detection, and fraud
-detection using Benford’s law.
+data analysis, distribution assessment, outlier detection, and
+leading-digit screening with Benford’s law.
 
 ## Data Quality Framework
 
@@ -29,6 +29,12 @@ library(knitr)
 # Load the dataset
 data(histopathology)
 
+# Numeric codes in this example represent categories. Preserve the original data.
+coded <- histopathology
+code_vars <- c("Grade", "TStage", "Outcome", "Rater 1", "Rater 2", "Rater 3",
+               "Rater A", "Rater B", "New Test", "Golden Standart")
+coded[code_vars] <- lapply(coded[code_vars], factor)
+
 # Initial data overview
 cat("Dataset Dimensions:", dim(histopathology), "\n")
 cat("Variables:", ncol(histopathology), "\n")
@@ -42,6 +48,11 @@ str(histopathology, give.attr = FALSE)
 
 ### Missing Data Analysis
 
+Record why each value is missing. For example, a test that was never
+indicated and a measurement lost during data entry require different
+follow-up. Compare rates by site and group, even when the overall
+percentage is small.
+
 ``` r
 
 # Calculate missing data percentages
@@ -49,21 +60,14 @@ missing_summary <- histopathology %>%
   summarise_all(~sum(is.na(.))) %>%
   pivot_longer(everything(), names_to = "Variable", values_to = "Missing_Count") %>%
   mutate(
-    Missing_Percentage = round(Missing_Count / nrow(histopathology) * 100, 1),
-    Data_Quality = case_when(
-      Missing_Percentage == 0 ~ "Complete",
-      Missing_Percentage <= 5 ~ "Excellent", 
-      Missing_Percentage <= 10 ~ "Good",
-      Missing_Percentage <= 20 ~ "Acceptable",
-      TRUE ~ "Poor"
-    )
+    Missing_Percentage = 100 * Missing_Count / nrow(histopathology)
   ) %>%
   arrange(desc(Missing_Percentage))
 
 # Display missing data summary
 kable(missing_summary %>% filter(Missing_Count > 0),
       caption = "Missing Data Summary",
-      col.names = c("Variable", "Missing Count", "Missing %", "Quality Rating"))
+      col.names = c("Variable", "Missing Count", "Missing %"), digits = 1)
 ```
 
 The same assessment is available as a shipped analysis.
@@ -76,11 +80,11 @@ drills into a single variable:
 
 # Multi-variable visual quality overview
 dataquality(
-  data = histopathology,
+  data = coded,
   vars = c("Age", "Sex", "Grade", "TStage", "MeasurementA", "MeasurementB"),
   check_duplicates = TRUE,           # default FALSE
   check_missing = TRUE,              # default FALSE
-  complete_cases_only = FALSE,       # default FALSE
+  row_level_duplicates = FALSE,      # default FALSE
   plot_data_overview = TRUE,         # default FALSE
   plot_missing_patterns = TRUE,      # default FALSE
   plot_data_types = FALSE,           # default FALSE
@@ -100,12 +104,31 @@ checkdata(
   showPatterns = FALSE,              # default FALSE
   rareCategoryThreshold = 5,         # default 5 (%)
   clinicalValidation = TRUE,         # default TRUE
-  unitSystem = "auto",               # auto | metric | imperial
   outlierTransform = "none",         # none | log | sqrt
   mcarTest = FALSE,                  # default FALSE
   cvMinMean = 0.01                   # default 0.01
 )
 ```
+
+Use `dataquality_test.omv` to try the three plots and change the 10%
+flag threshold. The missingness percentages refer to individual columns.
+A row must have a value in **every selected column** to count as
+complete. Recode empty labels and special missing-value codes before
+comparing screens.
+
+Little’s test concerns only the eligible numeric variables. Use a
+prespecified panel of 2–53 varying continuous measurements. **Test N**
+includes rows with at least one observed measurement in this panel. The
+descriptive rates include all records. For example, with 100 records, 10
+missing every panel measurement and 15 missing only some, the test uses
+90 records and 75 are complete for the panel.
+
+Among the test rows, more than 31 incomplete measurements or a row
+missing all 31 incomplete measurements prevents the calculation. A small
+p-value is evidence against MCAR under the test assumptions. A larger
+one cannot establish MCAR, and this test cannot distinguish MAR from
+MNAR. The single-variable `mcarTest` option only explains why Little’s
+test needs additional variables.
 
 ### Completeness by Variable Type
 
@@ -166,25 +189,12 @@ kable(group_summary,
 # Analyze distributions of continuous variables
 continuous_vars <- c("Age", "OverallTime", "MeasurementA", "MeasurementB")
 
-# Check which variables exist in the dataset
-available_vars <- continuous_vars[continuous_vars %in% names(histopathology)]
-if(length(available_vars) > 0) {
-  tryCatch({
-    summarydata(
-      data = histopathology,
-      vars = available_vars,
-      distr = TRUE,        # normality / distribution diagnostics (default FALSE)
-      outliers = TRUE      # outlier report (default FALSE)
-    )
-  }, error = function(e) {
-    cat("Error with summarydata:", conditionMessage(e), "\n")
-    cat("Available continuous variables:", paste(available_vars, collapse = ", "), "\n")
-    cat("Variable types:\n")
-    print(sapply(histopathology[available_vars], class))
-  })
-} else {
-  cat("No continuous variables found in dataset\n")
-}
+summarydata(
+  data = histopathology,
+  vars = !!continuous_vars,  # inject a vector of column names
+  distr = TRUE,
+  outliers = TRUE
+)
 ```
 
 ### Categorical Variables Analysis
@@ -194,21 +204,7 @@ if(length(available_vars) > 0) {
 # Analyze categorical variable distributions
 categorical_vars <- c("Sex", "Grade", "TStage", "Group", "LVI", "PNI")
 
-# Check which categorical variables exist in the dataset
-available_cat_vars <- categorical_vars[categorical_vars %in% names(histopathology)]
-if(length(available_cat_vars) > 0) {
-  tryCatch({
-    reportcat(
-      data = histopathology,
-      vars = available_cat_vars
-    )
-  }, error = function(e) {
-    cat("Error with reportcat:", conditionMessage(e), "\n")
-    cat("Available categorical variables:", paste(available_cat_vars, collapse = ", "), "\n")
-  })
-} else {
-  cat("No categorical variables found in dataset\n")
-}
+reportcat(data = coded, vars = !!categorical_vars)
 ```
 
 ### Variable Relationship Overview
@@ -216,38 +212,13 @@ if(length(available_cat_vars) > 0) {
 ``` r
 
 # Hierarchical overview of key variables
-vartree_vars <- c("Group", "Grade", "TStage", "LVI", "PNI", "LymphNodeMetastasis", "Outcome")
-available_vartree_vars <- vartree_vars[vartree_vars %in% names(histopathology)]
-
-if(length(available_vartree_vars) > 0) {
-  tryCatch({
-    vartree(
-      data = histopathology,
-      vars = available_vartree_vars,
-      percvar = NULL,
-      percvarLevel = NULL,
-      summaryvar = NULL,
-      prunebelow = NULL,
-      pruneLevel1 = NULL,
-      pruneLevel2 = NULL,
-      follow = NULL,
-      followLevel1 = NULL,
-      followLevel2 = NULL,
-      excl = FALSE,
-      vp = TRUE,
-      horizontal = FALSE,
-      sline = TRUE,
-      varnames = FALSE,
-      nodelabel = TRUE,
-      pct = FALSE
-    )
-  }, error = function(e) {
-    cat("Error with vartree:", conditionMessage(e), "\n")
-    cat("Available variables for tree:", paste(available_vartree_vars, collapse = ", "), "\n")
-  })
-} else {
-  cat("No variables found for variable tree\n")
-}
+vartree(
+  data = coded,
+  vars = c("Group", "Grade", "TStage"),
+  percvarLevel = NULL, pruneLevel1 = NULL, pruneLevel2 = NULL,
+  followLevel1 = NULL, followLevel2 = NULL,
+  excl = FALSE, vp = TRUE, nodelabel = TRUE
+)
 ```
 
 ## Phase 3: Consistency and Logic Checks
@@ -256,28 +227,20 @@ if(length(available_vartree_vars) > 0) {
 
 ``` r
 
-# Check date consistency (if dates are properly formatted)
-date_vars <- histopathology %>%
-  select(contains("Date")) %>%
-  names()
-
-if(length(date_vars) > 0) {
-  cat("Date variables found:", paste(date_vars, collapse = ", "), "\n")
-  
-  # Basic date analysis
-  tryCatch({
-    reportcat(
-      data = histopathology,
-      vars = date_vars[1:min(2, length(date_vars))]
-    )
-  }, error = function(e) {
-    cat("Error with date variables reportcat:", conditionMessage(e), "\n")
-    cat("Date variables:", paste(date_vars, collapse = ", "), "\n")
-  })
-}
+# Parse the dates in this file and retain the original row numbers.
+surgery <- as.Date(histopathology$SurgeryDate, format = "%Y.%m.%d")
+follow_up <- as.Date(histopathology$LastFollowUpDate, format = "%Y.%m.%d")
+which(is.na(surgery) | is.na(follow_up))  # check missing or unparsed dates
+which(follow_up < surgery)               # verify chronology against source data
 ```
 
 ### Logical Relationship Checks
+
+Confirm the event codes, time origin and ascertainment window in the
+data dictionary before treating an apparent discrepancy as an error. A
+participant last seen before five years may have unknown five-year
+status, even with a recorded status at the last visit. The cross tables
+below compare recorded labels and cannot verify follow-up.
 
 ``` r
 
@@ -293,7 +256,7 @@ crosstable(
 
 # Outcome consistency check
 crosstable(
-  data = histopathology,
+  data = coded,
   vars = "Outcome",
   group = "Death"
 )
@@ -305,7 +268,7 @@ crosstable(
 
 # Check pathological grade vs stage relationships
 crosstable(
-  data = histopathology,
+  data = coded,
   vars = "Grade",
   group = "TStage"
 )
@@ -313,9 +276,23 @@ crosstable(
 
 ## Phase 4: Benford’s Law Analysis
 
-Benford’s law states that in naturally occurring datasets, the leading
-digit 1 appears about 30.1% of the time, digit 2 about 17.6%, and so on.
-Deviation from this pattern may indicate data fabrication.
+Benford’s law states that in many naturally occurring datasets that span
+several orders of magnitude, the leading digit 1 appears about 30.1% of
+the time, digit 2 about 17.6%, and so on. A departure from this pattern
+is a screening signal: it shows that the values do not follow the
+Benford pattern, but it does not identify a cause and is never evidence
+of fabrication on its own.
+
+The `benford` analysis gives an assessment only when the variable is
+positive, has at least 100 observations, spans at least two orders of
+magnitude (at least a 100-fold span after screening for isolated
+extremes), and has an expected count of at least one in every digit bin.
+Zero or negative values and fewer than 30 observations stop the
+analysis. Other limitations can yield “Not assessable” or “Limited
+evidence”. With two or three digits it reports “Not assessable at this
+digit count” when too many values are recorded with fewer significant
+digits than the analysis reads (for example, 7 or 0.4), and recommends
+1-digit analysis.
 
 ### Financial Amount Analysis
 
@@ -332,19 +309,20 @@ financial_data <- data.frame(
 # Display data characteristics for Benford analysis
 cat("Financial data summary:\n")
 print(summary(financial_data$FinancialAmount))
-cat("\nRange ratio (should be > 10 for Benford's Law):", 
+cat("\nRange ratio (must be at least 100, i.e. two orders of magnitude):",
     max(financial_data$FinancialAmount)/min(financial_data$FinancialAmount), "\n")
-cat("Sample size:", nrow(financial_data), "\n")
+cat("Sample size (must be at least 100):", nrow(financial_data), "\n")
 
-# Note: Benford analysis would be performed here.
-# benford() takes only `var` and `digits` (Integer, default 2, range 1-3):
-# benford(data = financial_data, var = "FinancialAmount", digits = 2)
-cat("\nBenford's Law Analysis:\n")
-cat("This dataset would be suitable for Benford analysis due to:\n")
-cat("- Large range ratio (>", round(max(financial_data$FinancialAmount)/min(financial_data$FinancialAmount)), "x)\n")
-cat("- Sufficient sample size (n =", nrow(financial_data), ")\n")
-cat("- Naturally occurring positive values\n")
+# benford() takes only `var` and `digits` (Integer, default 2, range 1-3)
+benford_financial <- benford(data = financial_data, var = "FinancialAmount", digits = 2)
+
+# The Analysis Summary table; its last row is the Assessment
+benford_financial$summary$asDF
 ```
+
+The assessment reports “No departure detected”. Many of the 90 expected
+counts are below five at this sample size. Inspect the one-digit result
+as a comparison.
 
 ### Expense Amount Analysis (with Anomalies)
 
@@ -356,106 +334,76 @@ expense_data <- data.frame(
   ID = 1:250,
   ExpenseAmount = c(
     round(exp(rnorm(230, mean = 6, sd = 1.5)), 2),  # Natural expenses
-    rep(c(1000, 5000, 10000), c(7, 7, 6))  # Suspicious round numbers
+    rep(c(1000, 5000, 10000), c(7, 7, 6))  # Repeated round amounts
   )
 )
 
 # Display data characteristics
 cat("Expense data summary:\n")
 print(summary(expense_data$ExpenseAmount))
-cat("\nSuspicious round numbers analysis:\n")
+cat("\nRepeated round amounts:\n")
 round_numbers <- expense_data$ExpenseAmount[expense_data$ExpenseAmount %in% c(1000, 5000, 10000)]
-cat("Number of suspicious round amounts:", length(round_numbers), "\n")
-cat("Percentage of suspicious entries:", round(length(round_numbers)/nrow(expense_data)*100, 1), "%\n")
+cat("Number of repeated round amounts:", length(round_numbers), "\n")
+cat("Percentage of entries:", round(length(round_numbers)/nrow(expense_data)*100, 1), "%\n")
+cat("Range ratio:", round(max(expense_data$ExpenseAmount)/min(expense_data$ExpenseAmount)), "x\n")
 
-# Note: Benford analysis would be performed here
-# benford(data = expense_data, var = "ExpenseAmount", digits = 2)
-cat("\nBenford's Law Analysis Indicators:\n")
-cat("- Presence of suspicious round numbers suggests potential manipulation\n")
-cat("- High frequency of amounts ending in 000 may indicate fraud\n")
-cat("- Range ratio:", round(max(expense_data$ExpenseAmount)/min(expense_data$ExpenseAmount)), "x (suitable for Benford)\n")
+benford_expense <- benford(data = expense_data, var = "ExpenseAmount", digits = 2)
+benford_expense$summary$asDF
 ```
+
+With two leading digits the Assessment is “Departure detected”: the 20
+repeated amounts (8% of entries) pile up in the bins 10 and 50. At this
+sample size many expected frequencies are below five, so treat the
+approximate p-value cautiously. The analysis cannot identify the cause
+of the departure. Repeated round amounts can come from fixed fees,
+estimates, or rounding conventions as easily as from anything improper,
+so the next step is to look at how those entries were recorded. With
+`digits = 1` the same data give “No departure detected”, which shows
+that a first-digit screen can miss heaping on particular two-digit
+values.
 
 ### Overall Time Analysis
 
 ``` r
 
 # Benford's law analysis for follow-up time
-# Note: OverallTime may not be suitable for Benford analysis due to limited range
+# OverallTime is not suitable for Benford analysis: its range is too narrow
 cat("Overall Time data summary:\n")
 print(summary(histopathology$OverallTime))
 cat("\nRange ratio:", max(histopathology$OverallTime, na.rm=TRUE)/min(histopathology$OverallTime, na.rm=TRUE), "\n")
 cat("Sample size:", sum(!is.na(histopathology$OverallTime)), "\n")
 
-# Note: Benford analysis would be performed here if data is suitable
-# benford(data = histopathology, var = "OverallTime", digits = 2)
-cat("\nBenford's Law Assessment:\n")
-cat("- Range ratio is", round(max(histopathology$OverallTime, na.rm=TRUE)/min(histopathology$OverallTime, na.rm=TRUE), 1), 
-    "(should be > 10 for optimal Benford analysis)\n")
-cat("- This dataset may have limited applicability for Benford's Law\n")
-cat("- Consider using financial or measurement data with broader ranges\n")
+# The analysis still runs, warns that the data span less than two orders of
+# magnitude, and reports the Assessment as "Not assessable"
+benford_time <- benford(data = histopathology, var = "OverallTime", digits = 2)
+benford_time$summary$asDF
 ```
 
-## Phase 5: Inter-rater Reliability Assessment
+Follow-up time here runs from 2.9 to 58.2 months, a range ratio of about
+20 (1.3 orders of magnitude). Below two orders of magnitude the
+leading-digit frequencies are set by where the range starts and stops,
+so the test statistics are shown but not interpreted. The same applies
+to most single clinical measurements.
 
-### Rater Agreement Analysis
+## Phase 5: Rater Score Comparison
+
+This module describes and cross-tabulates rater scores. Agreement
+statistics such as kappa are provided by the separate meddecide module.
+
+### Rater Score Distributions
 
 ``` r
 
-# Analyze inter-rater reliability data
-rater_vars <- histopathology %>%
-  select(starts_with("Rater")) %>%
-  names()
-
-if(length(rater_vars) > 0) {
-  # Binary rater variables
-  binary_raters <- rater_vars[grepl("[0-9]$", rater_vars)]
-  if(length(binary_raters) > 0) {
-    tryCatch({
-      reportcat(
-        data = histopathology,
-        vars = binary_raters[1:min(3, length(binary_raters))]
-      )
-    }, error = function(e) {
-      cat("Error with binary raters reportcat:", conditionMessage(e), "\n")
-      cat("Binary rater variables:", paste(binary_raters, collapse = ", "), "\n")
-    })
-  } else {
-    cat("No binary rater variables found (ending with digits)\n")
-  }
-  
-  # Categorical rater variables  
-  categorical_raters <- rater_vars[grepl("[A-Z]$", rater_vars)]
-  if(length(categorical_raters) > 0) {
-    tryCatch({
-      reportcat(
-        data = histopathology,
-        vars = categorical_raters
-      )
-    }, error = function(e) {
-      cat("Error with categorical raters reportcat:", conditionMessage(e), "\n")
-      cat("Categorical rater variables:", paste(categorical_raters, collapse = ", "), "\n")
-    })
-  } else {
-    cat("No categorical rater variables found (ending with letters)\n")
-  }
-} else {
-  cat("No rater variables found in dataset\n")
-}
+# Factor levels preserve the two and three category scales.
+reportcat(data = coded, vars = c("Rater 1", "Rater 2", "Rater 3"))
+reportcat(data = coded, vars = c("Rater A", "Rater B"))
 ```
 
-### Agreement Cross-tabulation
+### Rater Cross-tabulation
 
 ``` r
 
-# Cross-tabulate raters for agreement assessment
-if(length(rater_vars) >= 2) {
-  crosstable(
-    data = histopathology,
-    vars = rater_vars[1],
-    group = rater_vars[2]
-  )
-}
+crosstable(data = coded, vars = "Rater 1", group = "Rater 2")
 ```
 
 ## Phase 6: Outlier Detection
@@ -485,36 +433,44 @@ outlierdetection(
 )
 ```
 
-#### Large datasets are subsampled — and that costs you outliers
+#### How sampling affects the count
 
-Above `sampleThreshold` rows (default `10000`), the analysis draws a
-random subsample of `sampleSize` rows (default `5000`) and works on
-that. This matters more here than for most statistics: a random subset
-can only reveal the outliers it happens to *contain*, so the reported
-count is a **lower bound**, not a complete list. On a 12,000-row dataset
-with four planted gross outliers, only the one that fell in the
-subsample could be found.
+In composite mode, the individual method selectors are inactive. The
+default vote uses robust Z, IQR and, for several variables, classical
+Mahalanobis distance. With all three available, at least two must flag a
+row.
 
-The analysis says so in its own panel, reports the original N alongside
-the subsample, and names the proportion retained. If you are screening
-for individual erroneous values to verify against source records —
-rather than looking for a systematic pattern — raise `sampleThreshold`
-above your row count so the whole dataset is analysed:
+The analysis first keeps rows with finite measurements on every selected
+variable. Above `sampleThreshold` complete rows (default 10,000), it
+draws up to `sampleSize` rows (default 5,000). **A sample count can be
+higher or lower than the full-data count** because each run estimates
+its own cutoffs. Unsampled and incomplete rows remain unevaluated.
+
+For individual record review, raise `sampleThreshold` to cover all
+complete rows. The following resampling example illustrates the setting
+only.
 
 ``` r
+
+# A 12,000-row example built by resampling the bundled data
+set.seed(1)
+big_cohort <- histopathology[sample(nrow(histopathology), 12000, replace = TRUE), ]
 
 outlierdetection(
   data            = big_cohort,
   vars            = c("Age", "MeasurementA"),
-  sampleThreshold = 100000    # above nrow(big_cohort): analyse every row
+  sampleThreshold = 100000    # above nrow(big_cohort): analyze every complete row
 )
 ```
 
-Raising `sampleSize` instead keeps more of the data without disabling
-subsampling altogether. Both are slower; `seed` makes whichever
-subsample you get reproducible.
+Alternatively, set `sampleSize` to cover all complete rows. Record the
+`seed` and row order to reproduce a sample.
 
 ### Statistical Outlier Analysis (manual, for comparison)
+
+The next two examples use the 1.5 × IQR rule separately on each column.
+The composite screen above uses a 1.7 multiplier and a shared
+complete-case sample, so the counts can differ.
 
 ``` r
 
@@ -562,49 +518,26 @@ kable(extreme_values,
       caption = "Extreme Value Counts by Variable")
 ```
 
-## Phase 7: Diagnostic Test Validation
+## Phase 7: Diagnostic Test Columns
 
-### Test Performance Analysis
+### Test Result Cross-tabulation
+
+A cross table shows how a new test and the reference standard were
+recorded against each other. Sensitivity, specificity, and related
+measures are provided by the separate meddecide module.
 
 ``` r
 
-# Analyze diagnostic test performance if available
-test_vars <- histopathology %>%
-  select(contains("Test"), contains("Standard")) %>%
-  names()
-
-if(length(test_vars) >= 2) {
-  # Cross-tabulate new test vs gold standard
-  crosstable(
-    data = histopathology,
-    vars = test_vars[1],
-    group = test_vars[2]
-  )
-}
+# "Golden Standart" is the spelling in the supplied data.
+crosstable(data = coded, vars = "New Test", group = "Golden Standart")
 ```
 
 ### Validity Assessment
 
 ``` r
 
-# Analyze data validity flags
-validity_vars <- histopathology %>%
-  select(contains("Valid")) %>%
-  names()
-
-if(length(validity_vars) > 0) {
-  tryCatch({
-    reportcat(
-      data = histopathology,
-      vars = validity_vars[1]
-    )
-  }, error = function(e) {
-    cat("Error with validity variables reportcat:", conditionMessage(e), "\n")
-    cat("Validity variables:", paste(validity_vars, collapse = ", "), "\n")
-  })
-} else {
-  cat("No validity variables found in dataset\n")
-}
+# Inspect the recorded indicator. Verify its definition in the data dictionary.
+reportcat(data = coded, vars = "Valid")
 ```
 
 ## Phase 8: Data Quality Dashboard
@@ -620,7 +553,7 @@ quality_metrics <- data.frame(
     "Total Variables", 
     "Complete Cases",
     "Variables with No Missing Data",
-    "Variables with <5% Missing",
+    "Variables with at most 5% Missing",
     "Variables with >20% Missing",
     "Mean Completeness Rate"
   ),
@@ -641,6 +574,11 @@ kable(quality_metrics,
 
 ### Quality Recommendations
 
+These bands organize a review list. They cannot establish the cause or
+impact of missing data. Decide how to handle missingness from the study
+design, variable role, reasons for missing values and sensitivity
+analyses.
+
 ``` r
 
 # Generate quality recommendations
@@ -657,10 +595,10 @@ recommendations <- data.frame(
   Action = c(
     ifelse(length(high_missing) > 0, 
            paste("Investigate high missing data in:", paste(high_missing, collapse = ", ")),
-           "No high-priority missing data issues"),
+           "No variable above 20% missing"),
     ifelse(length(moderate_missing) > 0,
-           paste("Consider imputation for:", paste(moderate_missing, collapse = ", ")),
-           "No moderate missing data issues"), 
+           paste("Review missingness by group for:", paste(moderate_missing, collapse = ", ")),
+           "No variable above 5% and up to 20% missing"),
     "Continue routine quality monitoring"
   )
 )
@@ -679,7 +617,7 @@ kable(recommendations,
 if(any(missing_summary$Missing_Count > 0)) {
   # Create missing data profile
   missing_profile <- histopathology %>%
-    summarise_all(~ifelse(is.na(.), "Missing", "Present")) %>%
+    mutate_all(~ifelse(is.na(.), "Missing", "Present")) %>%
     pivot_longer(everything(), names_to = "Variable", values_to = "Status") %>%
     count(Variable, Status) %>%
     pivot_wider(names_from = Status, values_from = n, values_fill = 0) %>%
@@ -695,20 +633,23 @@ if(any(missing_summary$Missing_Count > 0)) {
 }
 ```
 
-### Benford’s Law Compliance Summary
+### Benford’s Law Assessment Summary
 
 ``` r
 
-# Summary of Benford's law results
+# Collect the Assessment row from the three Benford analyses run in Phase 4
+benford_assessment <- function(res) {
+  s <- res$summary$asDF
+  s$value[s$statistic == "Assessment"]
+}
+
 benford_summary <- data.frame(
-  Variable = c("MeasurementA", "MeasurementB", "OverallTime"),
-  Expected_Pattern = "Natural logarithmic distribution",
+  Variable = c("FinancialAmount", "ExpenseAmount", "OverallTime"),
   Assessment = c(
-    "Evaluate first digit distribution",
-    "Evaluate first digit distribution", 
-    "Evaluate first digit distribution"
-  ),
-  Recommendation = "Review any significant deviations from expected pattern"
+    benford_assessment(benford_financial),
+    benford_assessment(benford_expense),
+    benford_assessment(benford_time)
+  )
 )
 
 kable(benford_summary,
@@ -741,13 +682,14 @@ This comprehensive data quality assessment provides:
 
 1.  **Completeness Evaluation**: Systematic missing data analysis
 2.  **Consistency Checks**: Logical relationship validation
-3.  **Accuracy Assessment**: Statistical distribution analysis and
-    outlier detection
-4.  **Fraud Detection**: Benford’s law analysis for data integrity
-5.  **Reliability Testing**: Inter-rater agreement evaluation
+3.  **Distribution review** — Identify extreme values to verify against
+    source records
+4.  **Leading-Digit Screening**: Benford’s law analysis, where the
+    variable is suitable for it
+5.  **Rater Comparison**: Descriptive cross-tabulation of rater scores
 
-Regular data quality assessment using these techniques ensures reliable
-and trustworthy clinical research results.
+Document the source checks, corrections and unresolved uncertainties
+alongside the analysis.
 
 ## Best Practices
 

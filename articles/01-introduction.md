@@ -2,16 +2,19 @@
 
 ## Introduction
 
-The ClinicoPathDescriptives domain provides comprehensive tools for
-descriptive statistics specifically designed for clinical and
-pathological research. This module bridges the gap between traditional
-statistical analysis and specialized needs of medical researchers,
-offering clinically meaningful output formats and interpretations.
+Begin with a question about the data. For a description of the whole
+cohort, choose Table One. For a comparison across groups, choose Cross
+Tables. For a particular cell in a contingency table, inspect the
+observed and expected counts in Chi-Square Post-Hoc Tests. All three are
+saved in **Histopathology Data Including Analysis** in the jamovi Data
+Library. The [workbook
+exercises](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/00-guided-examples.md)
+show why their sample sizes differ.
 
 ### What is ClinicoPathDescriptives?
 
-ClinicoPathDescriptives is a specialized suite of statistical analysis
-tools within the ClinicoPath package that focuses on:
+ClinicoPathDescriptives is a jamovi module and R package from the
+ClinicoPath family that focuses on:
 
 - **Clinical Data Summarization**: Generate Table One summaries,
   cross-tabulations, and descriptive statistics tailored for medical
@@ -20,16 +23,15 @@ tools within the ClinicoPath package that focuses on:
   outlier detection, and Benford’s law screening
 - **Visual Exploration**: Age pyramids, alluvial diagrams, Venn
   diagrams, and variable trees
-- **Enhanced Reporting**: Medical terminology, clinical guidelines
-  compliance, and journal-ready outputs
+- **Reporting Aids**: Plain-language summaries, copy-ready report
+  sentences, and journal-style table layouts
 
-> **Scope note.** Agreement / inter-rater reliability analyses
-> (`agreement()`, `icccoeff()`) are **not** part of
-> ClinicoPathDescriptives - they are provided by the **meddecide**
-> module. This module ships exactly fourteen analyses: `agepyramid`,
-> `alluvial`, `benford`, `categorize`, `checkdata`, `chisqposttest`,
-> `crosstable`, `dataquality`, `outlierdetection`, `reportcat`,
-> `summarydata`, `tableone`, `vartree`, `venn`.
+> **Scope note.** Agreement / inter-rater reliability analyses are
+> **not** part of ClinicoPathDescriptives - they are provided by the
+> **meddecide** module. This module ships exactly fourteen analyses:
+> `agepyramid`, `alluvial`, `benford`, `categorize`, `checkdata`,
+> `chisqposttest`, `crosstable`, `dataquality`, `outlierdetection`,
+> `reportcat`, `summarydata`, `tableone`, `vartree`, `venn`.
 
 ### Key Features
 
@@ -50,8 +52,9 @@ data(histopathology)
 # Basic Table One
 tableone(
   data = histopathology,
-  vars = c("Grade", "Age", "MeasurementA"),
-  sty = "t1",   # t1 = tableone, t2 = gtsummary, t3 = arsenal, t4 = janitor
+  vars = c("Grade_Level", "Age", "MeasurementA"),
+  sty = "t1",   # t1 Standard medical format | t2 Publication-ready descriptives |
+                # t3 Comprehensive descriptive table | t4 Simple frequency tables
   excl = FALSE
 )
 ```
@@ -66,27 +69,14 @@ uses `vars` (the row variables) and `group` (the column variable).
 # Enhanced cross-tabulation with medical formatting
 crosstable(
   data = histopathology,
-  vars = c("Grade", "LVI"),
+  vars = c("Grade_Level", "LVI"),
   group = "Group",  # must be a factor - `Outcome` is stored as numeric 0/1
-  sty = "nejm",     # arsenal | finalfit | gtsummary | nejm | lancet | hmisc
+  sty = "gtsummary", # arsenal | finalfit | gtsummary | nejm | lancet | hmisc
   pcat = "chisq"    # chisq | fisher
 )
 ```
 
-#### 3. Agreement Analysis
-
-> **Not in this module.** `agreement()` and the `breast_agreement_data`
-> dataset are provided by the **meddecide** module
-> (`Analyses > meddecide > Agreement`), not by ClinicoPathDescriptives.
-> The chunk below is kept for reference only and is not evaluated.
-
-``` r
-
-# Inter-rater agreement analysis - requires the meddecide module
-# meddecide::agreement(...)
-```
-
-#### 4. Data Quality Assessment
+#### 3. Data Quality Assessment
 
 ``` r
 
@@ -107,10 +97,10 @@ dataquality(
 
 #### Pathology Research
 
-- Digital pathology validation studies
-- Biomarker concordance analysis
-- Multi-platform validation
-- Quality assurance metrics
+- Cohort and specimen characteristics tables
+- Biomarker distributions and marker overlap (Venn / UpSet)
+- Category flow between stages or time points (alluvial diagrams)
+- Data-quality screening before analysis
 
 #### Clinical Trials
 
@@ -128,7 +118,8 @@ dataquality(
 
 ### Integration with Clinical Workflows
 
-ClinicoPathDescriptives is designed to integrate seamlessly with:
+ClinicoPathDescriptives has no direct connection to clinical systems. It
+works on tabular data opened in jamovi or R, for example exports from:
 
 1.  **Laboratory Information Systems (LIS)**
 2.  **Electronic Health Records (EHR)**
@@ -149,8 +140,10 @@ These are the fourteen analyses shipped by ClinicoPathDescriptives.
   Descriptive statistics for continuous variables
 - [`reportcat()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/reportcat.md):
   Counts and percentages for categorical variables
+- [`chisqposttest()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/chisqposttest.md):
+  Chi-square post-hoc pairwise comparisons
 
-#### Data Quality Functions
+#### Data Quality and Preparation Functions
 
 - [`dataquality()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/dataquality.md):
   Multi-variable visual quality assessment
@@ -159,7 +152,8 @@ These are the fourteen analyses shipped by ClinicoPathDescriptives.
 - [`outlierdetection()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/outlierdetection.md):
   Univariate / multivariate / composite outlier identification
 - [`benford()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/benford.md):
-  Benford’s law screening for fabricated or unusual numeric data
+  Leading-digit (Benford’s law) screening of positive numeric data; a
+  departure is a prompt to look closer, never evidence of fraud
 - [`categorize()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/categorize.md):
   Convert a continuous variable into categories
 
@@ -168,25 +162,16 @@ These are the fourteen analyses shipped by ClinicoPathDescriptives.
 - [`agepyramid()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/agepyramid.md):
   Age-sex pyramid
 - [`alluvial()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/alluvial.md):
-  Alluvial / Sankey diagrams
+  Alluvial diagrams
 - [`venn()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/venn.md):
   Venn and UpSet diagrams (up to 7 sets)
 - [`vartree()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/vartree.md):
   Hierarchical variable tree
-- [`chisqposttest()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/chisqposttest.md):
-  Chi-square post-hoc pairwise comparisons
 
-#### Functions provided by other modules
+#### Analyses provided by other modules
 
-Documentation occasionally refers to the following; they are **not**
-installed with ClinicoPathDescriptives:
-
-- `agreement()`, `icccoeff()` - **meddecide** module
-- `waterfall()`, `swimmerplot()` - **OncoPath** module
-- `groupsummary()`, `missingdata()`, `enhancedcrosstable()` - present in
-  the upstream ClinicoPath development module only; not shipped here
-- `gtsummary`, `tinytable` - third-party R packages used internally for
-  table styling, not analyses in this module
+- Agreement / inter-rater reliability - **meddecide** module
+- Waterfall and swimmer plots - **OncoPath** module
 
 ### Getting Started
 
@@ -194,11 +179,9 @@ installed with ClinicoPathDescriptives:
 
 ``` r
 
-# ClinicoPath is available through jamovi
-# For R users:
-# install.packages("ClinicoPath") # When available on CRAN
-# Or development version:
-# remotes::install_github("sbalci/ClinicoPathJamoviModule")
+# In jamovi: Modules > jamovi library > ClinicoPathDescriptives
+# For R users (development version):
+# remotes::install_github("sbalci/ClinicoPathDescriptives")
 
 library(ClinicoPathDescriptives)
 ```
@@ -226,12 +209,12 @@ table_one <- tableone(
 # 4. Create cross-tabulations
 cross_tab <- crosstable(
   data = histopathology,
-  vars = c("Grade"),
+  vars = "Grade_Level",
   group = "Group"
 )
 
-# 5. Export results
-# Results are automatically formatted for clinical reporting
+# 5. Print a result object to see its tables
+cross_tab
 ```
 
 ### Best Practices
@@ -268,10 +251,6 @@ cross_tab <- crosstable(
 
 For more specific applications, see:
 
-- [Digital Pathology Validation
-  Studies](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/05-digital-pathology.md)
-- [Modern Molecular Pathology
-  Workflows](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/06-molecular-workflow.md)
 - [Data Quality and
   Exploration](https://www.serdarbalci.com/ClinicoPathDescriptives/articles/04-data-quality-exploration.md)
 - [Comprehensive Data Quality
@@ -294,26 +273,21 @@ For more specific applications, see:
 
 #### Community
 
-- GitHub Issues: Report bugs and request features
-- Discussion Forum: Share experiences and best practices
-- Training Materials: Workshops and tutorials
+- [GitHub
+  Issues](https://github.com/sbalci/ClinicoPathJamoviModule/issues):
+  Report bugs and request features
 
 #### Citation
 
 When using ClinicoPathDescriptives in your research, please cite:
 
-    Balci S (2024). ClinicoPath: Clinical and Pathological Data Analysis.
-    R package version X.X.X. https://github.com/sbalci/ClinicoPathJamoviModule
+    Balci S (2026). ClinicoPathDescriptives: Descriptive Analysis for
+    Clinicopathological Research. R package version 1.2.0.
+    https://www.serdarbalci.com/ClinicoPathDescriptives/ doi:10.5281/zenodo.3997188
 
-### Conclusion
+### Reporting
 
-ClinicoPathDescriptives provides a comprehensive suite of tools
-specifically designed for clinical and pathological research. By
-combining statistical rigor with clinical relevance, it enables
-researchers to generate publication-ready results while maintaining
-compliance with medical research standards.
-
-The module’s integration with jamovi makes advanced statistical analysis
-accessible to clinical researchers regardless of their programming
-background, while R users benefit from programmatic access and
-reproducible workflows.
+Give the number of records contributing to each result. Explain missing
+values and exclusions, the test actually run, and any adjustment for
+multiple comparisons. Review the generated prose against the table
+before quoting it.

@@ -16,6 +16,10 @@ internally by the jamovi analysis wrapper and not called directly.
 
 ### Public methods
 
+- [`vartreeClass$init()`](#method-vartreeClass-init)
+
+- [`vartreeClass$run()`](#method-vartreeClass-run)
+
 - [`vartreeClass$clone()`](#method-vartreeClass-clone)
 
 Inherited methods
@@ -38,17 +42,47 @@ Inherited methods
 - [`jmvcore::Analysis$asProtoBuf()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asProtoBuf)
 - [`jmvcore::Analysis$asSource()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asSource)
 - [`jmvcore::Analysis$check()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-check)
-- [`jmvcore::Analysis$init()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-init)
 - [`jmvcore::Analysis$optionsChangedHandler()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-optionsChangedHandler)
 - [`jmvcore::Analysis$postInit()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-postInit)
 - [`jmvcore::Analysis$print()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-print)
 - [`jmvcore::Analysis$readDataset()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-readDataset)
-- [`jmvcore::Analysis$run()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-run)
 - [`jmvcore::Analysis$serialize()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-serialize)
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
 - `vartreeBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `vartreeClass$init()`
+
+Validate the R selection before loading columns.
+
+#### Usage
+
+    vartreeClass$init(noThrow = FALSE)
+
+#### Arguments
+
+- `noThrow`:
+
+  Whether initialization errors are stored in the results.
+
+------------------------------------------------------------------------
+
+### `vartreeClass$run()`
+
+Expand dataset weights only for the current run.
+
+#### Usage
+
+    vartreeClass$run(noThrow = FALSE)
+
+#### Arguments
+
+- `noThrow`:
+
+  Whether execution errors are stored in the results.
 
 ------------------------------------------------------------------------
 

@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Vignette: Creating an Age Pyramid with ClinicoPathDescriptives • ClinicoPathDescriptives</title>
+<title>Creating an Age Pyramid with ClinicoPathDescriptives • ClinicoPathDescriptives</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Vignette: Creating an Age Pyramid with ClinicoPathDescriptives">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Creating an Age Pyramid with ClinicoPathDescriptives">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,69 +32,17 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/01-biomarkerresponse-comprehensive.html">Biomarker Response Association Analysis - Comprehensive Guide for Precision Medicine</a></li>
-    <li><a class="dropdown-item" href="../articles/01-comprehensive-data-quality.html">Data Quality Assessment - Comprehensive Guide for Clinical Research</a></li>
+<li><a class="dropdown-item" href="../articles/00-guided-examples.html">Nine guided examples in jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-getting-started.html">Getting Started with ClinicoPathDescriptives</a></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">ClinicoPath Descriptives 01: Introduction to Descriptive Statistics for Pathologists</a></li>
     <li><a class="dropdown-item" href="../articles/02-data-quality.html">Data Quality Assessment and Exploration</a></li>
-    <li><a class="dropdown-item" href="../articles/02-tableone.html">Vignette: Generating a 'Table 1' with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/03-data-summary.html">Summarising Clinicopathological Data</a></li>
-    <li><a class="dropdown-item" href="../articles/03-getting-started-alt.html">General 02: Getting Started with Statistical Analysis for Pathologists</a></li>
-    <li><a class="dropdown-item" href="../articles/03-reportcat.html">Vignette: Generating Quick Summaries of Categorical Pathology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/03-summarydata.html">Vignette: Descriptive Analysis of Continuous Variables in Clinical Data</a></li>
-    <li><a class="dropdown-item" href="../articles/04-benford-comprehensive.html">Benford's Law Analysis - Comprehensive Guide for Data Validation and Fraud Detection</a></li>
-    <li><a class="dropdown-item" href="../articles/04-benford.html">Vignette: Checking Data Authenticity with Benford's Law</a></li>
+    <li><a class="dropdown-item" href="../articles/03-data-summary.html">Summarizing Clinicopathological Data</a></li>
     <li><a class="dropdown-item" href="../articles/04-data-quality-exploration.html">ClinicoPath Descriptives 04: Data Quality Assessment for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/05-alluvial.html">Comprehensive Guide to Alluvial Diagrams in ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/05-dataquality-comprehensive.html">Data Quality Assessment - Enhanced Visual Analysis with visdat Integration</a></li>
-    <li><a class="dropdown-item" href="../articles/05-digital-pathology.html">Digital Pathology Validation: AI-Assisted Quantification and Method Comparison</a></li>
-    <li><a class="dropdown-item" href="../articles/06-agepyramid.html">Vignette: Creating an Age Pyramid with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/06-molecular-workflow.html">Modern Molecular Pathology Workflow: Integrated Morphologic and Molecular Diagnostics</a></li>
-    <li><a class="dropdown-item" href="../articles/07-ihcstats-comprehensive-guide.html">Comprehensive IHC Analysis Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/08-autoeda.html">Automated Exploratory Data Analysis with AutoEDA</a></li>
-    <li><a class="dropdown-item" href="../articles/08-function-agepyramid.html">Vignette: Creating an Age Pyramid with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/09-crosstable.html">Vignette: Generating a Publication-Ready 'Table 1' with crosstable</a></li>
-    <li><a class="dropdown-item" href="../articles/09-function-alluvial.html">Function Reference: alluvial() - Complete Parameter Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/10-function-benford.html">Vignette: Performing a Benford's Law Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/10-riverplot-comprehensive.html">riverplot: Comprehensive River Plot and Flow Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/10-visualization-gallery.html">Visualization Gallery for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/11-function-crosstable.html">Vignette: Generating a Publication-Ready 'Table 1' with crosstable</a></li>
-    <li><a class="dropdown-item" href="../articles/12-chisqposttest.html">Chi-Square Post-Hoc Tests for Clinicopathological Research</a></li>
-    <li><a class="dropdown-item" href="../articles/12-function-reportcat.html">Vignette: Generating Quick Summaries of Categorical Pathology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/13-cisingle.html">Confidence Intervals for Mean Values in Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/13-enhancedcrosstable.html">Enhanced Cross Tables with danchaltiel/crosstable - Professional Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/13-function-summarydata.html">Vignette: Descriptive Analysis of Continuous Variables in Clinical Data</a></li>
-    <li><a class="dropdown-item" href="../articles/14-enhancedtables.html">Enhanced Tables with gt Package - Professional Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/14-function-tableone.html">Vignette: Generating a 'Table 1' with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/15-clinical-hemodynamic-monitoring.html">Clinical Hemodynamic Monitoring and Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/15-eurostatmap.html">Creating European Statistical Maps with eurostatmap</a></li>
-    <li><a class="dropdown-item" href="../articles/15-function-venn.html">Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/15-groupsummary-comprehensive.html">Group and Summarize: Data Aggregation and Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/16-coefficient-plots.html">Coefficient Plots for Regression Models</a></li>
-    <li><a class="dropdown-item" href="../articles/16-data-summary-legacy.html">Summarising Clinicopathological Data</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-clinicopath-in-r.html">Use ClinicoPathDescriptives in R</a></li>
-    <li><a class="dropdown-item" href="../articles/17-desctools.html">Advanced Statistical Tests with DescTools</a></li>
-    <li><a class="dropdown-item" href="../articles/17-introduction-legacy.html">ClinicoPathDescriptives: Introduction to Clinical and Pathological Descriptive Statistics</a></li>
-    <li><a class="dropdown-item" href="../articles/18-consort-flowcharts.html">CONSORT Flow Charts for Clinical Trial Reporting</a></li>
-    <li><a class="dropdown-item" href="../articles/18-digital-pathology-validation-legacy.html">Digital Pathology Validation: AI-Assisted Quantification and Method Comparison</a></li>
-    <li><a class="dropdown-item" href="../articles/19-contingency-tables.html">Vignette: Contingency Tables and Association Tests with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/19-flowchart-comprehensive.html">Creating Study Flowcharts with the jflowchart Function</a></li>
-    <li><a class="dropdown-item" href="../articles/19-molecular-pathology-workflow-legacy.html">Modern Molecular Pathology Workflow: Integrated Morphologic and Molecular Diagnostics</a></li>
-    <li><a class="dropdown-item" href="../articles/20-clinical-workflow-legacy.html">Clinical Research Workflow with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/20-ggflowchart-comprehensive.html">Modern Flowcharts with ggFlowchart</a></li>
-    <li><a class="dropdown-item" href="../articles/20-ihcstats-comprehensive-legacy.html">Comprehensive Guide to IHC Expression Analysis with ihcstats</a></li>
-    <li><a class="dropdown-item" href="../articles/20-paired-contingency-tables.html">Vignette: Paired Samples Contingency Tables and McNemar's Test with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/21-correlation-analysis.html">Vignette: Comprehensive Correlation Analysis with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/21-ggprism-comprehensive.html">GraphPad Prism Style Plots with ggprism</a></li>
-    <li><a class="dropdown-item" href="../articles/21-use-in-r-legacy.html">Use ClinicoPathDescriptives in R</a></li>
-    <li><a class="dropdown-item" href="../articles/21-visualization-gallery-legacy.html">Visualization Gallery for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/22-gtsummary-comprehensive.html">Publication-Ready Tables with gtsummary</a></li>
-    <li><a class="dropdown-item" href="../articles/22-venn-legacy.html">Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/23-hullplot-comprehensive.html">Hull Plot Visualization for Group Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/24-categorize.html">Vignette: Categorizing Continuous Variables for Clinicopathological Reporting</a></li>
-    <li><a class="dropdown-item" href="../articles/37-missingdata-comprehensive.html">Missing Data Analysis and Multiple Imputation</a></li>
     <li><a class="dropdown-item" href="../articles/clinical-workflow.html">Clinical Research Workflow with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/clinicopath-descriptives-01-oncodatasets-examples.html">ClinicoPath Descriptives: Oncology Data Examples</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -117,19 +65,74 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Vignette: Creating an Age Pyramid with ClinicoPathDescriptives</h1>
-                        <h4 data-toc-skip class="author">Analysis by
-Gemini</h4>
+      <h1>Creating an Age Pyramid with ClinicoPathDescriptives</h1>
+                        <h4 data-toc-skip class="author">ClinicoPath
+Development Team</h4>
             
-            <h4 data-toc-skip class="date">2026-12-09</h4>
+            <h4 data-toc-skip class="date">2026-12-27</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/master/vignettes/06-agepyramid.Rmd" class="external-link"><code>vignettes/06-agepyramid.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/vignettes/06-agepyramid.Rmd" class="external-link"><code>vignettes/06-agepyramid.Rmd</code></a></small>
       <div class="d-none name"><code>06-agepyramid.Rmd</code></div>
     </div>
 
     
     
+<div class="section level2">
+<h2 id="start-with-the-jamovi-workbook">Start with the jamovi workbook<a class="anchor" aria-label="anchor" href="#start-with-the-jamovi-workbook"></a>
+</h2>
+<p>Open <code>agepyramid_test.omv</code> and select <strong>Age
+Pyramid</strong> under <strong>Exploration &gt; ClinicoPath Descriptive
+Plots</strong>. Use <code>age</code> in years and <code>gender</code> as
+the grouping column. Choose <code>Female</code> and <code>Male</code>
+explicitly. For the following exercise choose the <strong>WHO/UN
+standard</strong> preset, enable <strong>Split-panel pyramid</strong>,
+and switch <strong>Bar values</strong> to
+<strong>Percentages</strong>.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">ClinicoPathDescriptives</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"agepyramid_test"</span>, package <span class="op">=</span> <span class="st">"ClinicoPathDescriptives"</span><span class="op">)</span></span>
+<span><span class="va">pyramid</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agepyramid.html">agepyramid</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">agepyramid_test</span>,</span>
+<span>  age <span class="op">=</span> <span class="st">"age"</span>, gender <span class="op">=</span> <span class="st">"gender"</span>,</span>
+<span>  female <span class="op">=</span> <span class="st">"Female"</span>, male <span class="op">=</span> <span class="st">"Male"</span>,</span>
+<span>  age_groups <span class="op">=</span> <span class="st">"who"</span>,</span>
+<span>  enableGGCharts <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  plot_values <span class="op">=</span> <span class="st">"percent"</span>,</span>
+<span>  pct_base <span class="op">=</span> <span class="st">"within_gender"</span>,</span>
+<span>  showSummary <span class="op">=</span> <span class="cn">TRUE</span>, showExplanations <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">pyramid</span><span class="op">$</span><span class="va">dataInfo</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="co">#&gt;                                                  metric count  pct details</span></span>
+<span><span class="co">#&gt; "initial"                          Initial observations   500   NA    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "final"                              Final observations   485   NA    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "excluded"                                     Excluded    15 0.03    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "source_na"    Excluded: missing age/gender (source NA)    15   NA    &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "female_level"                             Female level    NA   NA  Female</span></span>
+<span><span class="co">#&gt; "male_level"                                 Male level    NA   NA    Male</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">tail</a></span><span class="op">(</span><span class="va">pyramid</span><span class="op">$</span><span class="va">pyramidTable</span><span class="op">$</span><span class="va">asDF</span>, <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="co">#&gt;      Pop Female Male Female_Pct   Male_Pct</span></span>
+<span><span class="co">#&gt; 17   5-9     15   12 0.05836576 0.05263158</span></span>
+<span><span class="co">#&gt; 18   0-4     13   18 0.05058366 0.07894737</span></span>
+<span><span class="co">#&gt; 19 Total    257  228 1.00000000 1.00000000</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">pyramid</span><span class="op">$</span><span class="va">plotGGCharts</span><span class="op">)</span></span></code></pre></div>
+<p><img src="06-agepyramid_files/figure-html/workbook-1.png" class="r-plt" alt="" width="768"></p>
+<p>In the R data, 15 of 500 records lack an age. The two columns contain
+257 female and 228 male observations. In the youngest band, 13 female
+observations account for 13/257 = 5.1% of that column. Switch
+<strong>Percentage base</strong> to <strong>Of all
+observations</strong>. The same 13 observations now account for 13/485 =
+2.7% of the analyzed cohort. Counts stay fixed. The two plots show the
+same data in different layouts.</p>
+<p>Use the recorded category names and report what the source column
+measures. The two-sided display can omit other levels. Check
+<strong>Data Summary</strong> before describing the cohort. When only
+one level is observed, assign it explicitly and supply <code>NULL</code>
+for the unused side in R.</p>
+</div>
+<div class="section level2">
+<h2 id="example-1--create-a-ten-year-age-pyramid">Example 1. Create a ten-year age pyramid<a class="anchor" aria-label="anchor" href="#example-1--create-a-ten-year-age-pyramid"></a>
+</h2>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Create a sample data frame</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span> <span class="co"># for reproducibility</span></span>
 <span><span class="va">cohort_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
@@ -139,19 +142,16 @@ Gemini</h4>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># View the first few rows</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">cohort_data</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># This code simulates how the jamovi module would be called in an R environment.</span></span>
-<span><span class="co"># You would need the ClinicoPathDescriptives package installed.</span></span>
-<span></span>
-<span><span class="co"># Load the library</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">ClinicoPathDescriptives</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># Example 1: Basic age pyramid analysis</span></span>
-<span><span class="co"># NOTE: `female` and `male` are `Level` options. jamovi forbids defaults on</span></span>
-<span><span class="co"># `Level`, so BOTH are required arguments of the R wrapper and must be passed</span></span>
-<span><span class="co"># explicitly (pass NULL if the corresponding level is not present in the data).</span></span>
-<span><span class="va">results1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agepyramid.html">agepyramid</a></span><span class="op">(</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">cohort_data</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   patient_id age gender</span></span>
+<span><span class="co">#&gt; 1          1  50      M</span></span>
+<span><span class="co">#&gt; 2          2  70      F</span></span>
+<span><span class="co">#&gt; 3          3  33      F</span></span>
+<span><span class="co">#&gt; 4          4  61      F</span></span>
+<span><span class="co">#&gt; 5          5  69      F</span></span>
+<span><span class="co">#&gt; 6          6  62      F</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">results1</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agepyramid.html">agepyramid</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">cohort_data</span>,</span>
 <span>    age <span class="op">=</span> <span class="st">"age"</span>,</span>
 <span>    gender <span class="op">=</span> <span class="st">"gender"</span>,</span>
@@ -161,21 +161,39 @@ Gemini</h4>
 <span>    plot_title <span class="op">=</span> <span class="st">"Age Distribution of Study Cohort"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># To view the results:</span></span>
-<span><span class="co"># View the summary table</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">results1</span><span class="op">$</span><span class="va">pyramidTable</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;  Population Data                                                   </span></span>
+<span><span class="co">#&gt;  ───────────────────────────────────────────────────────────────── </span></span>
+<span><span class="co">#&gt;    Age Group    Female (n)    Male (n)    Female (%)    Male (%)   </span></span>
+<span><span class="co">#&gt;  ───────────────────────────────────────────────────────────────── </span></span>
+<span><span class="co">#&gt;    80-89                 5           1        5.21 %      1.85 %   </span></span>
+<span><span class="co">#&gt;    70-79                14          10       14.58 %     18.52 %   </span></span>
+<span><span class="co">#&gt;    60-69                12           9       12.50 %     16.67 %   </span></span>
+<span><span class="co">#&gt;    50-59                17          12       17.71 %     22.22 %   </span></span>
+<span><span class="co">#&gt;    40-49                21           9       21.88 %     16.67 %   </span></span>
+<span><span class="co">#&gt;    30-39                13           4       13.54 %      7.41 %   </span></span>
+<span><span class="co">#&gt;    20-29                14           9       14.58 %     16.67 %   </span></span>
+<span><span class="co">#&gt;    Total                96          54      100.00 %    100.00 %   </span></span>
+<span><span class="co">#&gt;  ───────────────────────────────────────────────────────────────── </span></span>
+<span><span class="co">#&gt;    Note. Percentages are column percentages within each gender</span></span>
+<span><span class="co">#&gt;    (Female and Male each sum to 100%). Rounded per-bin</span></span>
+<span><span class="co">#&gt;    percentages may not total exactly 100.</span></span>
 <span></span>
 <span><span class="co"># View the plot</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">results1</span><span class="op">$</span><span class="va">plot</span><span class="op">)</span></span></code></pre></div>
+<p><img src="06-agepyramid_files/figure-html/ten-year-bands-1.png" class="r-plt" alt="" width="768"></p>
+</div>
 <div class="section level2">
-<h2 id="example-2-customizing-colors">Example 2: Customizing Colors<a class="anchor" aria-label="anchor" href="#example-2-customizing-colors"></a>
+<h2 id="example-2--customizing-colors">Example 2. Customizing Colors<a class="anchor" aria-label="anchor" href="#example-2--customizing-colors"></a>
 </h2>
-<p>Bar colours are chosen with <code>color_palette</code>, which accepts
-<code>"standard"</code> (the default), <code>"colorblind"</code>,
-<code>"grayscale"</code> or <code>"custom"</code>. The
-<code>female_color</code> and <code>male_color</code> parameters are
-only honoured when <code>color_palette = "custom"</code>:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p>Bar colors are chosen with <code>color_palette</code>, which accepts
+<code>"standard"</code> (the default), <code>"jamovi"</code>,
+<code>"colorblind"</code>, <code>"grayscale"</code> or
+<code>"custom"</code>. The <code>female_color</code> and
+<code>male_color</code> settings take effect when
+<code>color_palette = "custom"</code>.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Age pyramid with custom colors</span></span>
 <span><span class="va">results2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agepyramid.html">agepyramid</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">cohort_data</span>,</span>
@@ -192,11 +210,12 @@ only honoured when <code>color_palette = "custom"</code>:</p>
 <span></span>
 <span><span class="co"># View the customized plot</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">results2</span><span class="op">$</span><span class="va">plot</span><span class="op">)</span></span></code></pre></div>
+<p><img src="06-agepyramid_files/figure-html/custom-colors-1.png" class="r-plt" alt="" width="768"></p>
 </div>
 <div class="section level2">
-<h2 id="example-3-different-age-bin-sizes">Example 3: Different Age Bin Sizes<a class="anchor" aria-label="anchor" href="#example-3-different-age-bin-sizes"></a>
+<h2 id="example-3--different-age-bin-sizes">Example 3. Different Age Bin Sizes<a class="anchor" aria-label="anchor" href="#example-3--different-age-bin-sizes"></a>
 </h2>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Compare different bin widths</span></span>
 <span><span class="co"># Fine granularity with 2-year bins</span></span>
 <span><span class="va">results3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agepyramid.html">agepyramid</a></span><span class="op">(</span></span>
@@ -213,13 +232,14 @@ only honoured when <code>color_palette = "custom"</code>:</p>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">results3</span><span class="op">$</span><span class="va">plot</span><span class="op">)</span></span></code></pre></div>
+<p><img src="06-agepyramid_files/figure-html/two-year-bands-1.png" class="r-plt" alt="" width="768"></p>
 </div>
 <div class="section level2">
-<h2 id="example-4-using-real-clinical-data">Example 4: Using Real Clinical Data<a class="anchor" aria-label="anchor" href="#example-4-using-real-clinical-data"></a>
+<h2 id="example-4--use-the-histopathology-teaching-data">Example 4. Use the histopathology teaching data<a class="anchor" aria-label="anchor" href="#example-4--use-the-histopathology-teaching-data"></a>
 </h2>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Load the histopathology dataset</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">histopathology</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"histopathology"</span>, package <span class="op">=</span> <span class="st">"ClinicoPathDescriptives"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Create age pyramid for clinical cohort</span></span>
 <span><span class="va">clinical_results</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agepyramid.html">agepyramid</a></span><span class="op">(</span></span>
@@ -237,20 +257,38 @@ only honoured when <code>color_palette = "custom"</code>:</p>
 <span></span>
 <span><span class="co"># View results</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">clinical_results</span><span class="op">$</span><span class="va">pyramidTable</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;  Population Data                                                   </span></span>
+<span><span class="co">#&gt;  ───────────────────────────────────────────────────────────────── </span></span>
+<span><span class="co">#&gt;    Age Group    Female (n)    Male (n)    Female (%)    Male (%)   </span></span>
+<span><span class="co">#&gt;  ───────────────────────────────────────────────────────────────── </span></span>
+<span><span class="co">#&gt;    70-79                10           7        8.33 %      5.47 %   </span></span>
+<span><span class="co">#&gt;    60-69                34          21       28.33 %     16.41 %   </span></span>
+<span><span class="co">#&gt;    50-59                23          28       19.17 %     21.88 %   </span></span>
+<span><span class="co">#&gt;    40-49                23          29       19.17 %     22.66 %   </span></span>
+<span><span class="co">#&gt;    30-39                22          28       18.33 %     21.88 %   </span></span>
+<span><span class="co">#&gt;    20-29                 8          15        6.67 %     11.72 %   </span></span>
+<span><span class="co">#&gt;    Total               120         128      100.00 %    100.00 %   </span></span>
+<span><span class="co">#&gt;  ───────────────────────────────────────────────────────────────── </span></span>
+<span><span class="co">#&gt;    Note. Percentages are column percentages within each gender</span></span>
+<span><span class="co">#&gt;    (Female and Male each sum to 100%). Rounded per-bin</span></span>
+<span><span class="co">#&gt;    percentages may not total exactly 100.</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">clinical_results</span><span class="op">$</span><span class="va">plot</span><span class="op">)</span></span></code></pre></div>
+<p><img src="06-agepyramid_files/figure-html/histopathology-pyramid-1.png" class="r-plt" alt="" width="768"></p>
 </div>
 <div class="section level2">
 <h2 id="color-options">Color Options<a class="anchor" aria-label="anchor" href="#color-options"></a>
 </h2>
-<p><code>color_palette</code> selects the colour scheme:</p>
 <ul>
 <li>
 <code>"standard"</code> (default) - the built-in pink/blue pair</li>
 <li>
-<code>"colorblind"</code> - a colour-vision-deficiency safe
-pair</li>
+<code>"jamovi"</code> - follows the palette set in jamovi’s global
+plot settings</li>
 <li>
-<code>"grayscale"</code> - print-friendly greys</li>
+<code>"colorblind"</code> - a color-vision-deficiency safe pair</li>
+<li>
+<code>"grayscale"</code> - print-friendly grays</li>
 <li>
 <code>"custom"</code> - use <code>female_color</code> and
 <code>male_color</code>
@@ -258,17 +296,8 @@ pair</li>
 </ul>
 <p>When <code>color_palette = "custom"</code>, <code>female_color</code>
 (default <code>"#E91E63"</code>) and <code>male_color</code> (default
-<code>"#2196F3"</code>) accept any string R recognises as a colour:</p>
-<ul>
-<li>
-<strong>Hex codes</strong>: <code>"#FF5733"</code>,
-<code>"#3498DB"</code>
-</li>
-<li>
-<strong>Named colors</strong>: <code>"red"</code>,
-<code>"blue"</code>, <code>"darkgreen"</code>
-</li>
-</ul>
+<code>"#2196F3"</code>) accept hex codes such as <code>"#FF5733"</code>
+or R color names such as <code>"darkgreen"</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="age-grouping">Age Grouping<a class="anchor" aria-label="anchor" href="#age-grouping"></a>
@@ -280,64 +309,137 @@ or <code>custom_breaks</code> when you supply a comma-separated list of
 cut points), <code>"who"</code>, <code>"who_infant"</code>,
 <code>"pediatric"</code>, <code>"reproductive"</code>,
 <code>"geriatric"</code> or <code>"lifecourse"</code>.</p>
+<p>With custom breaks such as <code>"0,18,45,65"</code> the last band
+remains open-ended and <code>bin_width</code> is ignored. Starting the
+list at 18 excludes records below 18. Age presets instead retain bands
+outside the range of special interest. For example,
+<code>"geriatric"</code> puts all ages below 65 in one band. To restrict
+the study to older adults, apply an explicit sample filter. Bars show
+counts or proportions per band, so bands covering different numbers of
+years cannot be compared as frequencies per year.</p>
 <div class="section level3">
-<h3 id="whoun-standard-age-bands">WHO/UN standard age bands<a class="anchor" aria-label="anchor" href="#whoun-standard-age-bands"></a>
+<h3 id="five-year-and-infant-age-bands">Five-year and infant age bands<a class="anchor" aria-label="anchor" href="#five-year-and-infant-age-bands"></a>
 </h3>
-<p>Two presets give the published standard groupings:</p>
 <ul>
 <li>
-<code>"who"</code> - the WHO/UN standard five-year bands
-<code>0-4, 5-9, ... 80-84, 85+</code> (18 groups). These are the groups
-of the WHO World Standard Population (Ahmad OB <em>et al.</em>, <em>Age
-standardization of rates: a new WHO standard</em>, GPE Discussion Paper
-31, WHO 2001) and the UN convention for population pyramids.</li>
+<code>"who"</code> gives 17 five-year bands from birth to under 85,
+plus a single open-ended band for ages 85 and over.</li>
 <li>
-<code>"who_infant"</code> - the WHO abridged life-table grouping,
-which reports infants separately from young children:
-<code>&lt;1, 1-4, 5-9, ... 85+</code>.</li>
+<code>"who_infant"</code> splits the first interval into ages below
+1 and ages 1 to under 5. Use years consistently, so six months is 0.5
+years.</li>
 </ul>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/agepyramid.html">agepyramid</a></span><span class="op">(</span></span>
+<p>These presets group ages. The analysis does not apply population age
+standardization. Check that the final open-ended band matches the age
+grouping required for your comparison.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">standard_bands</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/agepyramid.html">agepyramid</a></span><span class="op">(</span></span>
 <span>    data       <span class="op">=</span> <span class="va">histopathology</span>,</span>
 <span>    age        <span class="op">=</span> <span class="st">"Age"</span>,</span>
 <span>    gender     <span class="op">=</span> <span class="st">"Sex"</span>,</span>
 <span>    female     <span class="op">=</span> <span class="st">"Female"</span>,</span>
 <span>    male       <span class="op">=</span> <span class="st">"Male"</span>,</span>
-<span>    age_groups <span class="op">=</span> <span class="st">"who"</span>        <span class="co"># 0-4, 5-9, ... 85+</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span>    age_groups <span class="op">=</span> <span class="st">"who"</span>,</span>
+<span>    show_empty_bands <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">standard_bands</span><span class="op">$</span><span class="va">pyramidTable</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="co">#&gt;      Pop Female Male Female_Pct  Male_Pct</span></span>
+<span><span class="co">#&gt; 1  70-74     10    7 0.08333333 0.0546875</span></span>
+<span><span class="co">#&gt; 2  65-69     17   13 0.14166667 0.1015625</span></span>
+<span><span class="co">#&gt; 3  60-64     17    8 0.14166667 0.0625000</span></span>
+<span><span class="co">#&gt; 4  55-59     12   18 0.10000000 0.1406250</span></span>
+<span><span class="co">#&gt; 5  50-54     11   10 0.09166667 0.0781250</span></span>
+<span><span class="co">#&gt; 6  45-49      8   18 0.06666667 0.1406250</span></span>
+<span><span class="co">#&gt; 7  40-44     15   11 0.12500000 0.0859375</span></span>
+<span><span class="co">#&gt; 8  35-39     13   14 0.10833333 0.1093750</span></span>
+<span><span class="co">#&gt; 9  30-34      9   14 0.07500000 0.1093750</span></span>
+<span><span class="co">#&gt; 10 25-29      8   15 0.06666667 0.1171875</span></span>
+<span><span class="co">#&gt; 11 Total    120  128 1.00000000 1.0000000</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="which-bin-edge-is-closed">Which bin edge is closed<a class="anchor" aria-label="anchor" href="#which-bin-edge-is-closed"></a>
 </h3>
-<p><code>age_interval</code> controls how an age that falls exactly on a
-boundary is assigned:</p>
+<p>Presets always use left-closed bands. For <strong>Custom</strong>,
+choose <code>age_interval</code>.</p>
 <ul>
 <li>
-<code>"left"</code> (the default) gives left-closed bands
-<code>[lower, upper)</code>. A person aged exactly 65 starts the
-<code>65-69</code> band, and equal-width bands hold equal numbers of
-single years. This is the WHO/UN and demographic convention, and it is
-what the presets above assume.</li>
+<code>"left"</code> includes the lower endpoint and excludes the
+upper endpoint. Age 65 starts the band from 65 to under 70.</li>
 <li>
-<code>"right"</code> gives right-closed bands
-<code>(lower, upper]</code>, reproducing the behaviour of releases
-before 1.0.52. Note that this makes the lowest band one year wider than
-the others, which inflates the youngest bar of the pyramid.</li>
+<code>"right"</code> includes the upper endpoint. The lowest band
+also includes its lower endpoint. With five-year breaks starting at
+zero, whole-year ages 0 through 5 contribute to the first band, then 6
+through 10 to the next. Compare those widths before interpreting a
+larger first bar.</li>
 </ul>
-<p>Leave this at <code>"left"</code> unless you are reproducing an older
-analysis.</p>
+<p>Set <code>show_empty_bands = TRUE</code> to keep gaps visible. For
+example, leaving out an empty 50–54 band can place the 45–49 and 55–59
+bands side by side.</p>
 </div>
 </div>
 <div class="section level2">
 <h2 id="interpretation">Interpretation<a class="anchor" aria-label="anchor" href="#interpretation"></a>
 </h2>
-<p>The age pyramid plot shows: - <strong>Population
-distribution</strong> by age groups and gender - <strong>Age
-structure</strong> of your study cohort - <strong>Gender
-balance</strong> across different age ranges - <strong>Data
-completeness</strong> for demographic analysis</p>
-<p>The accompanying table provides exact counts for each age group and
-gender category.</p>
+<p>Use one row per person if the figure describes people. With dataset
+weights active, the bars and percentage calculations use sums of
+positive weights, including fractions. Missing and zero weights do not
+contribute. Report the analyzed row count separately from the total
+weight. These descriptive summaries do not estimate survey-design
+variance or confidence intervals.</p>
+<p>The summary uses interpolated quartiles (R type 7) for equal weights.
+With unequal weights it uses the first age reaching the requested
+cumulative weight fraction, averaging adjacent distinct ages at exact
+boundaries.</p>
+<p>To check the denominator, enter the following four teaching records
+and select <code>Weight</code> as the dataset weight. Set
+<strong>Percentage base</strong> to <strong>Of all observations</strong>
+and enable <strong>Natural-language summary</strong>.</p>
+<table class="table">
+<thead><tr class="header">
+<th align="right">Age</th>
+<th>Gender</th>
+<th align="right">Weight</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="right">20</td>
+<td>Female</td>
+<td align="right">0.50</td>
+</tr>
+<tr class="even">
+<td align="right">21</td>
+<td>Male</td>
+<td align="right">0.25</td>
+</tr>
+<tr class="odd">
+<td align="right">31</td>
+<td>Female</td>
+<td align="right">0.10</td>
+</tr>
+<tr class="even">
+<td align="right">32</td>
+<td>Male</td>
+<td align="right">0.15</td>
+</tr>
+</tbody>
+</table>
+<p>Two of four records are female. Their combined weight is 0.60 out of
+1.00, so their share of the total weight is 60%. Turn weighting off to
+see the share of records, 50%. If only the first weight is positive, the
+summary describes one contributing observation with a total weight of
+0.50.</p>
+<p>If the custom range excludes everyone or two adjacent boundaries
+produce indistinguishable labels, correct the breaks and rerun. If the
+total weight exceeds the numeric range, divide all weights by the same
+positive factor. The percentages stay the same. Report the new units for
+totals.</p>
+</div>
+<div class="section level2">
+<h2 id="changelog">Changelog<a class="anchor" aria-label="anchor" href="#changelog"></a>
+</h2>
+<p>The 1.2.0 guide adds a workbook example, compares percentage
+denominators and explains missing ages, weights, open-ended bands and
+boundary ages.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

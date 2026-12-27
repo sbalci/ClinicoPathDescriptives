@@ -1,6 +1,17 @@
 # Cross Tables
 
-Function for making Cross Tables with multiple table styles.
+Generate publication-ready cross tables comparing continuous and
+categorical variables across groups in six styles (Comprehensive
+comparison, Clinical summary, Publication-ready, NEJM, Lancet, and
+Hmisc) with style-appropriate hypothesis tests (chi-square, Fisher's
+exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based F),
+optional multiple-testing correction in Publication-ready style
+(Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli), unweighted
+two-group standardized mean differences, plain-language summaries, and
+data-quality warnings. Runs unweighted per row assuming independent
+observations (dataset weights are not applied; clustered multi-core or
+repeated-measure data require patient-level aggregation or mixed-effects
+models).
 
 ## Usage
 
@@ -66,21 +77,24 @@ crosstable(
 - p_adjust:
 
   Method for adjusting p-values for multiple comparisons across
-  variables. Only available with gtsummary table style.
+  variables. Only available with the Publication-ready (gtsummary) table
+  style.
 
 - showSMD:
 
-  Add a standardized mean difference (SMD) column comparing the groups
-  for each variable - the standard balance diagnostic for matched,
-  weighted, or propensity cohorts. Requires exactly two groups. \|SMD\|
-  \< 0.1 conventionally indicates negligible imbalance.
+  Add an unweighted standardized mean difference (SMD) table comparing
+  the two groups for each variable - a standard balance diagnostic for
+  matched or randomized cohorts. Requires exactly two groups; dataset
+  weights are not applied. \|SMD\| \< 0.1 conventionally indicates
+  negligible imbalance (Austin, 2009).
 
 - showSummary:
 
   Add a copy-ready paragraph below the table naming the sample size, the
   groups, the tests the chosen style applied and the variables that
-  differed at p \< 0.05 (q \< 0.05 when a p-value adjustment is applied
-  in the gtsummary style).
+  differed at p \< 0.05 (adjusted p \< 0.05 for Bonferroni/Holm or q \<
+  0.05 for BH/BY when a p-value adjustment is applied in the gtsummary
+  style).
 
 ## Value
 
@@ -88,19 +102,14 @@ A results object containing:
 
 |                             |     |     |     |     |                |
 |-----------------------------|-----|-----|-----|-----|----------------|
-| `results$notices`           |     |     |     |     | a preformatted |
-| `results$errorNotice`       |     |     |     |     | a html         |
-| `results$dataQualityNotice` |     |     |     |     | a html         |
-| `results$subtitle`          |     |     |     |     | a preformatted |
 | `results$todo`              |     |     |     |     | a html         |
 | `results$todo2`             |     |     |     |     | a html         |
 | `results$tablestyle1`       |     |     |     |     | a html         |
-| `results$tablestyle2`       |     |     |     |     | a html         |
+| `results$finalfitTable`     |     |     |     |     | a table        |
 | `results$tablestyle3`       |     |     |     |     | a html         |
 | `results$tablestyle4`       |     |     |     |     | a html         |
 | `results$summary`           |     |     |     |     | a html         |
 | `results$qvalueExplanation` |     |     |     |     | a html         |
-| `results$testInformation`   |     |     |     |     | a html         |
 | `results$smdTable`          |     |     |     |     | a table        |
 | `results$notes`             |     |     |     |     | a preformatted |
 
@@ -108,27 +117,9 @@ Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
 example:
 
-`results$smdTable$asDF`
+`results$finalfitTable$asDF`
 
-`as.data.frame(results$smdTable)`
-
-## Details
-
-Currently implemented features:
-
-- Multiple table styles (arsenal, finalfit, gtsummary, NEJM, Lancet,
-  hmisc)
-
-- Test selection (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis;
-  which one applies depends on the table style and on whether means or
-  medians are shown)
-
-- Multiple testing correction (Bonferroni, Holm, Benjamini-Hochberg,
-  Benjamini-Yekutieli)
-
-- Variable name safety (special characters, spaces)
-
-- Data quality validation warnings
+`as.data.frame(results$finalfitTable)`
 
 ## Examples
 

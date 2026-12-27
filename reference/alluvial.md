@@ -25,7 +25,7 @@ alluvial(
   showFlowTable = FALSE,
   colorPalette = "default",
   showCounts = FALSE,
-  themeStyle = "default",
+  themeStyle = "jamovi",
   enhancedGradients = FALSE,
   plotSubtitle = "",
   weight = NULL,
@@ -50,7 +50,12 @@ alluvial(
 
 - condensationvar:
 
-  The primary variable to be used for condensation.
+  The starting variable for counting distinct paths as axes are added.
+  The ratio is 100 times the number of distinct paths divided by the
+  number of analyzed rows. Dataset frequencies expand rows unless an
+  explicit GG Alluvial weight is selected. With an explicit weight, the
+  denominator counts source rows once. A value of 100 means every path
+  is unique.
 
 - excl:
 
@@ -92,14 +97,16 @@ alluvial(
 - showFlowTable:
 
   Add a table of every path through the plotted variables with the
-  number of cases on it and its percentage of all cases; with a weight
-  variable under the GG Alluvial engine the weight total is listed as
-  well. Rows are ordered by frequency, so the first row is the commonest
-  path.
+  number of cases on it and its percentage of all plotted cases; with a
+  weight variable under the GG Alluvial engine, the weight total and
+  percentage of total weight are listed as well. Rows are ordered by
+  frequency (commonest first), or by weight total (largest weight first)
+  when weighted under the GG Alluvial engine.
 
 - colorPalette:
 
-  Color palette for the diagram flows.
+  Color palette for the diagram flows. Choose 'jamovi' to follow
+  jamovi's global palette.
 
 - showCounts:
 
@@ -107,12 +114,13 @@ alluvial(
 
 - themeStyle:
 
-  Theme style for the plot background and elements.
+  Theme style for the plot background and elements. Choose 'jamovi' to
+  follow jamovi's global plot theme.
 
 - enhancedGradients:
 
-  Apply sophisticated color gradients to flow edges for better visual
-  appeal.
+  Apply translucent flow shading with softened edges using a
+  perceptually uniform palette (when Color palette is set to Default).
 
 - plotSubtitle:
 
@@ -120,8 +128,10 @@ alluvial(
 
 - weight:
 
-  Optional weight variable for flow thickness. If not provided, counts
-  are used.
+  Optional GG Alluvial weight for flow thickness. When dataset weights
+  are active, select the same frequency column to apply it once or turn
+  off dataset weighting. With this weight selected, the condensation
+  panel counts each analyzed source row once.
 
 - sankeyStyle:
 
@@ -148,14 +158,12 @@ alluvial(
 
 A results object containing:
 
-|                               |     |     |     |     |                |
-|-------------------------------|-----|-----|-----|-----|----------------|
-| `results$notices`             |     |     |     |     | a preformatted |
-| `results$todo`                |     |     |     |     | a html         |
-| `results$flowTable`           |     |     |     |     | a table        |
-| `results$plot`                |     |     |     |     | an image       |
-| `results$condensationWarning` |     |     |     |     | a html         |
-| `results$plot2`               |     |     |     |     | an image       |
+|                     |     |     |     |     |          |
+|---------------------|-----|-----|-----|-----|----------|
+| `results$todo`      |     |     |     |     | a html   |
+| `results$flowTable` |     |     |     |     | a table  |
+| `results$plot`      |     |     |     |     | an image |
+| `results$plot2`     |     |     |     |     | an image |
 
 Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For

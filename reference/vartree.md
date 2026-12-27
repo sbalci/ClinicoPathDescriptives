@@ -1,9 +1,10 @@
 # Variable Tree
 
-Enhanced function for generating comprehensive tree summaries of
-variables. Supports current CRAN vtree package with advanced styling,
-statistical summaries, and interpretation features. Consolidates
-functionality from legacy versions with modern vtree capabilities.
+Generates hierarchical variable trees summarizing counts, percentages,
+optional continuous variable summaries (mean/SD or median/IQR), and
+ordered pattern or sequence tables across categorical variables.
+Supports pruning small subgroups, following or pruning below specific
+levels, reference-level percentages, and plain-language interpretation.
 
 ## Usage
 
@@ -14,6 +15,8 @@ vartree(
   percvar = NULL,
   percvarLevel,
   summaryvar = NULL,
+  summarystat = "meansd",
+  cdigits = "auto",
   summarylocation = "leafonly",
   style = "default",
   palette = "default",
@@ -30,6 +33,7 @@ vartree(
   varnames = FALSE,
   nodelabel = TRUE,
   pct = FALSE,
+  pctdigits = 0,
   showcount = TRUE,
   legend = FALSE,
   pattern = FALSE,
@@ -38,7 +42,7 @@ vartree(
   mytitle = "",
   useprunesmaller = FALSE,
   prunesmaller = 5,
-  showInterpretation = TRUE,
+  showInterpretation = FALSE,
   maxwidth = 600
 )
 ```
@@ -55,7 +59,9 @@ vartree(
 
 - percvar:
 
-  Variable for percentage calculations.
+  Reference variable for node percentages. With missing-value exclusion,
+  a chosen reference level and percentages enabled, its missing values
+  exclude cases from the entire tree and pattern table.
 
 - percvarLevel:
 
@@ -63,12 +69,27 @@ vartree(
 
 - summaryvar:
 
-  Continuous variable for statistical summaries (mean, SD) in tree
-  nodes.
+  Continuous variable for statistical summaries (mean/SD or median/IQR)
+  in tree nodes.
+
+- summarystat:
+
+  Summary statistic displayed for the continuous variable: parametric
+  mean and sample SD, or nonparametric median and interquartile range
+  (Q1, Q3) for skewed clinical measurements.
+
+- cdigits:
+
+  Decimal places for continuous summaries. 'auto' uses 1 decimal place
+  for typical clinical scales (\[1, 1e9)), 3 decimal places for small
+  scales (\[0.001, 1)), and 3 significant digits in scientific notation
+  for extreme scales (\< 0.001 or \>= 1e9).
 
 - summarylocation:
 
-  Where to display statistical summaries in the tree.
+  Where to display statistical summaries in the tree. In pattern or
+  sequence mode, 'leafonly' places summaries on each pattern/sequence
+  node and 'allnodes' adds the root node.
 
 - style:
 
@@ -111,7 +132,9 @@ vartree(
 
 - excl:
 
-  Exclude rows with missing values from analysis.
+  Exclude rows missing any tree variable, the selected continuous
+  summary variable or an active reference variable. The reference is
+  active only with a selected level and percentages enabled.
 
 - vp:
 
@@ -135,7 +158,15 @@ vartree(
 
 - pct:
 
-  Display percentages in tree nodes.
+  Pattern or sequence percentages use all analyzed cases. Child nodes
+  use their parent as the base. Reference percentages use recorded
+  reference values within each node. With exclusion enabled and a
+  reference level selected, this option can change the analyzed sample.
+
+- pctdigits:
+
+  Number of decimal places for displayed node, reference-level, and
+  pattern-table percentages (0 to 2).
 
 - showcount:
 
@@ -147,11 +178,13 @@ vartree(
 
 - pattern:
 
-  Generate pattern-based tree analysis.
+  Generate a pattern tree showing each unique ordered combination of the
+  selected variables as a single chain without arrowheads.
 
 - sequence:
 
-  Generate sequence-based tree analysis.
+  Generate a sequence tree showing each unique ordered combination of
+  the selected variables with directional arrows for temporal pathways.
 
 - ptable:
 
@@ -185,7 +218,6 @@ A results object containing:
 
 |                          |     |     |     |     |                |
 |--------------------------|-----|-----|-----|-----|----------------|
-| `results$notices`        |     |     |     |     | a preformatted |
 | `results$todo`           |     |     |     |     | a html         |
 | `results$text1`          |     |     |     |     | a html         |
 | `results$text2`          |     |     |     |     | a table        |

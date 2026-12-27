@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Vignette: Generating a 'Table 1' with ClinicoPathDescriptives • ClinicoPathDescriptives</title>
+<title>Table One for a Clinical Cohort • ClinicoPathDescriptives</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Vignette: Generating a 'Table 1' with ClinicoPathDescriptives">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Table One for a Clinical Cohort">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,69 +32,17 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/01-biomarkerresponse-comprehensive.html">Biomarker Response Association Analysis - Comprehensive Guide for Precision Medicine</a></li>
-    <li><a class="dropdown-item" href="../articles/01-comprehensive-data-quality.html">Data Quality Assessment - Comprehensive Guide for Clinical Research</a></li>
+<li><a class="dropdown-item" href="../articles/00-guided-examples.html">Nine guided examples in jamovi</a></li>
     <li><a class="dropdown-item" href="../articles/01-getting-started.html">Getting Started with ClinicoPathDescriptives</a></li>
     <li><a class="dropdown-item" href="../articles/01-introduction.html">ClinicoPath Descriptives 01: Introduction to Descriptive Statistics for Pathologists</a></li>
     <li><a class="dropdown-item" href="../articles/02-data-quality.html">Data Quality Assessment and Exploration</a></li>
-    <li><a class="dropdown-item" href="../articles/02-tableone.html">Vignette: Generating a 'Table 1' with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/03-data-summary.html">Summarising Clinicopathological Data</a></li>
-    <li><a class="dropdown-item" href="../articles/03-getting-started-alt.html">General 02: Getting Started with Statistical Analysis for Pathologists</a></li>
-    <li><a class="dropdown-item" href="../articles/03-reportcat.html">Vignette: Generating Quick Summaries of Categorical Pathology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/03-summarydata.html">Vignette: Descriptive Analysis of Continuous Variables in Clinical Data</a></li>
-    <li><a class="dropdown-item" href="../articles/04-benford-comprehensive.html">Benford's Law Analysis - Comprehensive Guide for Data Validation and Fraud Detection</a></li>
-    <li><a class="dropdown-item" href="../articles/04-benford.html">Vignette: Checking Data Authenticity with Benford's Law</a></li>
+    <li><a class="dropdown-item" href="../articles/03-data-summary.html">Summarizing Clinicopathological Data</a></li>
     <li><a class="dropdown-item" href="../articles/04-data-quality-exploration.html">ClinicoPath Descriptives 04: Data Quality Assessment for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/05-alluvial.html">Comprehensive Guide to Alluvial Diagrams in ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/05-dataquality-comprehensive.html">Data Quality Assessment - Enhanced Visual Analysis with visdat Integration</a></li>
-    <li><a class="dropdown-item" href="../articles/05-digital-pathology.html">Digital Pathology Validation: AI-Assisted Quantification and Method Comparison</a></li>
-    <li><a class="dropdown-item" href="../articles/06-agepyramid.html">Vignette: Creating an Age Pyramid with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/06-molecular-workflow.html">Modern Molecular Pathology Workflow: Integrated Morphologic and Molecular Diagnostics</a></li>
-    <li><a class="dropdown-item" href="../articles/07-ihcstats-comprehensive-guide.html">Comprehensive IHC Analysis Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/08-autoeda.html">Automated Exploratory Data Analysis with AutoEDA</a></li>
-    <li><a class="dropdown-item" href="../articles/08-function-agepyramid.html">Vignette: Creating an Age Pyramid with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/09-crosstable.html">Vignette: Generating a Publication-Ready 'Table 1' with crosstable</a></li>
-    <li><a class="dropdown-item" href="../articles/09-function-alluvial.html">Function Reference: alluvial() - Complete Parameter Guide</a></li>
-    <li><a class="dropdown-item" href="../articles/10-function-benford.html">Vignette: Performing a Benford's Law Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/10-riverplot-comprehensive.html">riverplot: Comprehensive River Plot and Flow Visualization</a></li>
     <li><a class="dropdown-item" href="../articles/10-visualization-gallery.html">Visualization Gallery for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/11-function-crosstable.html">Vignette: Generating a Publication-Ready 'Table 1' with crosstable</a></li>
-    <li><a class="dropdown-item" href="../articles/12-chisqposttest.html">Chi-Square Post-Hoc Tests for Clinicopathological Research</a></li>
-    <li><a class="dropdown-item" href="../articles/12-function-reportcat.html">Vignette: Generating Quick Summaries of Categorical Pathology Data</a></li>
-    <li><a class="dropdown-item" href="../articles/13-cisingle.html">Confidence Intervals for Mean Values in Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/13-enhancedcrosstable.html">Enhanced Cross Tables with danchaltiel/crosstable - Professional Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/13-function-summarydata.html">Vignette: Descriptive Analysis of Continuous Variables in Clinical Data</a></li>
-    <li><a class="dropdown-item" href="../articles/14-enhancedtables.html">Enhanced Tables with gt Package - Professional Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/14-function-tableone.html">Vignette: Generating a 'Table 1' with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/15-clinical-hemodynamic-monitoring.html">Clinical Hemodynamic Monitoring and Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/15-eurostatmap.html">Creating European Statistical Maps with eurostatmap</a></li>
-    <li><a class="dropdown-item" href="../articles/15-function-venn.html">Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/15-groupsummary-comprehensive.html">Group and Summarize: Data Aggregation and Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/16-coefficient-plots.html">Coefficient Plots for Regression Models</a></li>
-    <li><a class="dropdown-item" href="../articles/16-data-summary-legacy.html">Summarising Clinicopathological Data</a></li>
     <li><a class="dropdown-item" href="../articles/16-use-clinicopath-in-r.html">Use ClinicoPathDescriptives in R</a></li>
-    <li><a class="dropdown-item" href="../articles/17-desctools.html">Advanced Statistical Tests with DescTools</a></li>
-    <li><a class="dropdown-item" href="../articles/17-introduction-legacy.html">ClinicoPathDescriptives: Introduction to Clinical and Pathological Descriptive Statistics</a></li>
-    <li><a class="dropdown-item" href="../articles/18-consort-flowcharts.html">CONSORT Flow Charts for Clinical Trial Reporting</a></li>
-    <li><a class="dropdown-item" href="../articles/18-digital-pathology-validation-legacy.html">Digital Pathology Validation: AI-Assisted Quantification and Method Comparison</a></li>
-    <li><a class="dropdown-item" href="../articles/19-contingency-tables.html">Vignette: Contingency Tables and Association Tests with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/19-flowchart-comprehensive.html">Creating Study Flowcharts with the jflowchart Function</a></li>
-    <li><a class="dropdown-item" href="../articles/19-molecular-pathology-workflow-legacy.html">Modern Molecular Pathology Workflow: Integrated Morphologic and Molecular Diagnostics</a></li>
-    <li><a class="dropdown-item" href="../articles/20-clinical-workflow-legacy.html">Clinical Research Workflow with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/20-ggflowchart-comprehensive.html">Modern Flowcharts with ggFlowchart</a></li>
-    <li><a class="dropdown-item" href="../articles/20-ihcstats-comprehensive-legacy.html">Comprehensive Guide to IHC Expression Analysis with ihcstats</a></li>
-    <li><a class="dropdown-item" href="../articles/20-paired-contingency-tables.html">Vignette: Paired Samples Contingency Tables and McNemar's Test with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/21-correlation-analysis.html">Vignette: Comprehensive Correlation Analysis with ClinicoPath</a></li>
-    <li><a class="dropdown-item" href="../articles/21-ggprism-comprehensive.html">GraphPad Prism Style Plots with ggprism</a></li>
-    <li><a class="dropdown-item" href="../articles/21-use-in-r-legacy.html">Use ClinicoPathDescriptives in R</a></li>
-    <li><a class="dropdown-item" href="../articles/21-visualization-gallery-legacy.html">Visualization Gallery for Clinical Research</a></li>
-    <li><a class="dropdown-item" href="../articles/22-gtsummary-comprehensive.html">Publication-Ready Tables with gtsummary</a></li>
-    <li><a class="dropdown-item" href="../articles/22-venn-legacy.html">Vignette: Visualizing Co-occurrence with Venn &amp; Upset Plots</a></li>
-    <li><a class="dropdown-item" href="../articles/23-hullplot-comprehensive.html">Hull Plot Visualization for Group Analysis</a></li>
-    <li><a class="dropdown-item" href="../articles/24-categorize.html">Vignette: Categorizing Continuous Variables for Clinicopathological Reporting</a></li>
-    <li><a class="dropdown-item" href="../articles/37-missingdata-comprehensive.html">Missing Data Analysis and Multiple Imputation</a></li>
     <li><a class="dropdown-item" href="../articles/clinical-workflow.html">Clinical Research Workflow with ClinicoPathDescriptives</a></li>
-    <li><a class="dropdown-item" href="../articles/clinicopath-descriptives-01-oncodatasets-examples.html">ClinicoPath Descriptives: Oncology Data Examples</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/index.html">More articles...</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -117,59 +65,498 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Vignette: Generating a 'Table 1' with ClinicoPathDescriptives</h1>
-                        <h4 data-toc-skip class="author">Analysis by
-Gemini</h4>
+      <h1>Table One for a Clinical Cohort</h1>
+                        <h4 data-toc-skip class="author">ClinicoPath
+Development Team</h4>
             
-            <h4 data-toc-skip class="date">2026-12-09</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/master/vignettes/02-tableone.Rmd" class="external-link"><code>vignettes/02-tableone.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/vignettes/02-tableone.Rmd" class="external-link"><code>vignettes/02-tableone.Rmd</code></a></small>
       <div class="d-none name"><code>02-tableone.Rmd</code></div>
     </div>
 
     
     
+<div class="section level2">
+<h2 id="describe-the-cohort-before-comparing-groups">Describe the cohort before comparing groups<a class="anchor" aria-label="anchor" href="#describe-the-cohort-before-comparing-groups"></a>
+</h2>
+<p>Open <code>tableone_test.omv</code> in jamovi and select a Table One
+output to inspect its settings. To start a new analysis choose
+<strong>Exploration &gt; ClinicoPath Descriptives &gt; Table
+One</strong>. The example has 150 synthetic records. Decide what a row
+represents before calling this a patient count. Multiple samples from a
+single patient can change a patient-level summary.</p>
+<p>Table One summarizes the whole cohort. For group columns, hypothesis
+tests or standardized differences, use <strong>Cross Tables</strong>.
+Table One supplies descriptive summaries without confidence
+intervals.</p>
+</div>
+<div class="section level2">
+<h2 id="standard-medical-format">Standard medical format<a class="anchor" aria-label="anchor" href="#standard-medical-format"></a>
+</h2>
+<p>Select <code>Age</code> and <code>Sex</code> as
+<strong>Variables</strong>. Turn on <strong>Analysis summary</strong>,
+<strong>About this analysis</strong> and <strong>Copy-ready report
+sentence</strong>. The default continuous summary is mean (SD). Enable
+<strong>Median (Q1, Q3)</strong> to see how the same records look with
+the median and quartiles.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># For vignette demonstration, create a sample if 'histopathology' isn't loaded</span></span>
-<span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/exists.html" class="external-link">exists</a></span><span class="op">(</span><span class="st">"histopathology"</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span></span>
-<span>  <span class="va">histopathology</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>    Age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">60</span>, <span class="fl">10</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    Sex <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Male"</span>, <span class="st">"Female"</span><span class="op">)</span>, <span class="fl">100</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    Grade <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Low"</span>, <span class="st">"High"</span><span class="op">)</span>, <span class="fl">100</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>, prob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.7</span>, <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    TumorSize <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">30</span>, <span class="fl">10</span><span class="op">)</span>,</span>
-<span>    LVI <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Present"</span>, <span class="st">"Absent"</span>, <span class="cn">NA</span><span class="op">)</span>, <span class="fl">100</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>, prob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.2</span>, <span class="fl">0.7</span>, <span class="fl">0.1</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">histopathology</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># This code simulates how the jamovi module would be called in an R environment.</span></span>
-<span><span class="co"># You would need the ClinicoPathDescriptives package installed and dplyr for vars().</span></span>
-<span><span class="co"># Alternatively, pass variables as a character vector: c("Age", "Sex", "Grade", "TumorSize", "LVI")</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">ClinicoPathDescriptives</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"tableone_test"</span>, package <span class="op">=</span> <span class="st">"ClinicoPathDescriptives"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">ClinicoPathDescriptives</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span> <span class="co"># For the vars() helper, not strictly needed if using character vector</span></span>
-<span></span>
-<span><span class="co"># Ensure the data is available (e.g., from the package or your own)</span></span>
-<span><span class="co"># data(histopathology, package = "ClinicoPathDescriptives") </span></span>
-<span></span>
-<span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tableone.html">tableone</a></span><span class="op">(</span></span>
-<span>    data <span class="op">=</span> <span class="va">histopathology</span>,</span>
-<span>    vars <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/vars.html" class="external-link">vars</a></span><span class="op">(</span><span class="va">Age</span>, <span class="va">Sex</span>, <span class="va">Grade</span>, <span class="va">LVI</span><span class="op">)</span>, <span class="co"># From dplyr</span></span>
-<span>    <span class="co"># Or: vars = c("Age", "Sex", "Grade", "LVI"),</span></span>
-<span>    sty <span class="op">=</span> <span class="st">"t2"</span>,  <span class="co"># t1 = tableone (default), t2 = gtsummary, t3 = arsenal, t4 = janitor</span></span>
-<span>    excl <span class="op">=</span> <span class="cn">FALSE</span> <span class="co"># Do not exclude NAs for this example to show how they are handled</span></span>
+<span><span class="va">basic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tableone.html">tableone</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">tableone_test</span>, vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Age"</span>, <span class="st">"Sex"</span><span class="op">)</span>, sty <span class="op">=</span> <span class="st">"t1"</span>,</span>
+<span>  nonnormal <span class="op">=</span> <span class="cn">TRUE</span>, showSummary <span class="op">=</span> <span class="cn">TRUE</span>, showAbout <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  showReportSentence <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co"># tableone() accepts only: vars, sty, excl, showSummary, showAbout, showReportSentence.</span></span>
-<span></span>
-<span><span class="co"># To render in a Quarto/R Markdown document for HTML output:</span></span>
-<span><span class="co"># The object 'results$tablestyle2' (for gtsummary) contains HTML.</span></span>
-<span><span class="co"># If results$tablestyle2 is a pre-rendered HTML string or kable object:</span></span>
-<span><span class="co"># htmltools::HTML(results$tablestyle2$content) # or just results$tablestyle2 if it's already raw HTML</span></span>
-<span><span class="co"># In an interactive RStudio session, it might print directly to the Viewer.</span></span>
-<span><span class="co"># Within jamovi, the HTML table is rendered automatically.</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">basic</span><span class="op">$</span><span class="va">tablestyle1</span><span class="op">$</span><span class="va">content</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">##                     </span></span>
+<span><span class="co">##                      Overall              Missing</span></span>
+<span><span class="co">##   n                  150                         </span></span>
+<span><span class="co">##   Age (median [IQR]) 61.50 [55.00, 70.00] 0.0    </span></span>
+<span><span class="co">##   Sex = Male (%)     91 (60.7)            0.0    </span></span>
+<span><span class="co">## </span></span>
+<span><span class="co">## Missing = percentage of cases with a missing value for that variable.</span></span>
+<span><span class="co">## Continuous variables are shown as median (Q1, Q3) using R type-7 quartiles (brackets hold Q1 and Q3 despite the engine's IQR row header); categorical variables as N (percent of cases with a recorded value for that variable).</span></span></code></pre>
+<p>Median age is 61.5 years and the middle half of recorded ages runs
+from 55 to 70. The brackets give the two quartiles. Their difference, 15
+years, is the interquartile range. The binary row identifies the level
+being counted (here 91/150 Male). Check which level appears before
+quoting its percentage. The <strong>Missing</strong> column is a
+percentage. To check its units, add <code>PreinvasiveComponent</code>
+and leave <strong>Missing-value exclusion (NA)</strong> off. Three of
+150 records lack this result, so the missing percentage is 2.0%. Switch
+to <strong>Publication-ready descriptives</strong> or
+<strong>Comprehensive descriptive table</strong> to see the missing
+count of 3.</p>
+</div>
+<div class="section level2">
+<h2 id="publication-ready-descriptives">Publication-ready descriptives<a class="anchor" aria-label="anchor" href="#publication-ready-descriptives"></a>
+</h2>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">htmltools</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/htmltools/reference/HTML.html" class="external-link">HTML</a></span><span class="op">(</span><span class="va">results</span><span class="op">$</span><span class="va">tablestyle2</span><span class="op">$</span><span class="va">content</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="va">pathology</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tableone.html">tableone</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">tableone_test</span>,</span>
+<span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"TumorSize"</span>, <span class="st">"TumorStage"</span>, <span class="st">"Grade"</span>, <span class="st">"LymphNodes"</span>,</span>
+<span>           <span class="st">"LVI"</span>, <span class="st">"PNI"</span>, <span class="st">"PreinvasiveComponent"</span>, <span class="st">"TumorType"</span><span class="op">)</span>,</span>
+<span>  sty <span class="op">=</span> <span class="st">"t2"</span>, excl <span class="op">=</span> <span class="cn">FALSE</span>, showReportSentence <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">pathology</span><span class="op">$</span><span class="va">tablestyle2</span><span class="op">$</span><span class="va">content</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<table style="NAborder-bottom: 0;" class="table">
+<thead><tr>
+<th scope="col" style="text-align:left;">
+Characteristic
+</th>
+<th scope="col" style="text-align:center;">
+N = 150
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+TumorSize
+</td>
+<td style="text-align:center;">
+4.55 (2.90, 6.40)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+TumorStage
+</td>
+<td style="text-align:center;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+I
+</td>
+<td style="text-align:center;">
+34 (23%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+II
+</td>
+<td style="text-align:center;">
+56 (37%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+III
+</td>
+<td style="text-align:center;">
+37 (25%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+IV
+</td>
+<td style="text-align:center;">
+23 (15%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Grade
+</td>
+<td style="text-align:center;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+1
+</td>
+<td style="text-align:center;">
+29 (19%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+2
+</td>
+<td style="text-align:center;">
+85 (57%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+3
+</td>
+<td style="text-align:center;">
+36 (24%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+LymphNodes
+</td>
+<td style="text-align:center;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Negative
+</td>
+<td style="text-align:center;">
+68 (45%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Positive
+</td>
+<td style="text-align:center;">
+82 (55%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+LVI
+</td>
+<td style="text-align:center;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Absent
+</td>
+<td style="text-align:center;">
+87 (58%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Present
+</td>
+<td style="text-align:center;">
+63 (42%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+PNI
+</td>
+<td style="text-align:center;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Absent
+</td>
+<td style="text-align:center;">
+116 (77%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Present
+</td>
+<td style="text-align:center;">
+34 (23%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+PreinvasiveComponent
+</td>
+<td style="text-align:center;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Absent
+</td>
+<td style="text-align:center;">
+80 (54%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Present
+</td>
+<td style="text-align:center;">
+67 (46%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Unknown
+</td>
+<td style="text-align:center;">
+3
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+TumorType
+</td>
+<td style="text-align:center;">
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Adenocarcinoma
+</td>
+<td style="text-align:center;">
+80 (53%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Mixed
+</td>
+<td style="text-align:center;">
+23 (15%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Other
+</td>
+<td style="text-align:center;">
+7 (4.7%)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;padding-left: 2em;" indentlevel="1">
+Squamous Cell
+</td>
+<td style="text-align:center;">
+40 (27%)
+</td>
+</tr>
+</tbody>
+<tfoot><tr>
+<td style="padding: 0; " colspan="100%">
+<sup>1</sup> Median (Q1, Q3); n (%)
+</td>
+</tr></tfoot>
+</table>
+<p>This style reports medians and quartiles for continuous measurements.
+It uses R quantile type 2, which can differ from the type 7 quartiles of
+Standard medical format. The <code>nonnormal</code> switch only affects
+<code>"t1"</code>. Check how numeric variables with fewer than ten
+distinct values are displayed, as this style can classify them as
+categories. Set category codes to Nominal or Ordinal in jamovi, or use a
+factor in R.</p>
+<p>With <code>excl = FALSE</code> (default), each variable uses its
+recorded cases. For example, three records lack
+<code>PreinvasiveComponent</code> in this dataset. Its category
+percentages use 147 recorded values. The other variables can retain all
+150 cases.</p>
+</div>
+<div class="section level2">
+<h2 id="comprehensive-descriptive-table">Comprehensive descriptive table<a class="anchor" aria-label="anchor" href="#comprehensive-descriptive-table"></a>
+</h2>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">labs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tableone.html">tableone</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">tableone_test</span>, vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Hemoglobin"</span>, <span class="st">"WBC"</span>, <span class="st">"Ki67"</span>, <span class="st">"CA199"</span><span class="op">)</span>,</span>
+<span>  sty <span class="op">=</span> <span class="st">"t3"</span>, excl <span class="op">=</span> <span class="cn">TRUE</span>, showSummary <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">labs</span><span class="op">$</span><span class="va">tablestyle3</span><span class="op">$</span><span class="va">content</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr>
+<th>
+</th>
+<th>
+Overall (N=123)
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>
+<strong>Hemoglobin</strong>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+   Mean (SD)
+</td>
+<td>
+12.39 (2.27)
+</td>
+</tr>
+<tr>
+<td>
+   Range
+</td>
+<td>
+6.00 - 19.50
+</td>
+</tr>
+<tr>
+<td>
+<strong>WBC</strong>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+   Mean (SD)
+</td>
+<td>
+8.43 (3.03)
+</td>
+</tr>
+<tr>
+<td>
+   Range
+</td>
+<td>
+2.00 - 16.40
+</td>
+</tr>
+<tr>
+<td>
+<strong>Ki67</strong>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+   Mean (SD)
+</td>
+<td>
+36.41 (20.48)
+</td>
+</tr>
+<tr>
+<td>
+   Range
+</td>
+<td>
+0.00 - 87.00
+</td>
+</tr>
+<tr>
+<td>
+<strong>CA199</strong>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+   Mean (SD)
+</td>
+<td>
+63.69 (124.56)
+</td>
+</tr>
+<tr>
+<td>
+   Range
+</td>
+<td>
+0.70 - 1228.30
+</td>
+</tr>
+</tbody>
+</table>
+<p>Here <strong>Missing-value exclusion (NA)</strong> restricts all four
+laboratory summaries to the same 123 records. This style includes means,
+standard deviations and observed ranges. Turn exclusion off to compare
+variable-specific samples. A complete-case analysis can select a
+different clinical population when testing depends on patient
+characteristics. Describe the exclusions and confirm measurement units
+before using any draft text.</p>
+</div>
+<div class="section level2">
+<h2 id="simple-frequency-tables">Simple frequency tables<a class="anchor" aria-label="anchor" href="#simple-frequency-tables"></a>
+</h2>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">outcomes</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/tableone.html">tableone</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">tableone_test</span>, vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Treatment"</span>, <span class="st">"Response"</span>, <span class="st">"VitalStatus"</span><span class="op">)</span>,</span>
+<span>  sty <span class="op">=</span> <span class="st">"t4"</span>, excl <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">freq</span> <span class="op">&lt;-</span> <span class="va">outcomes</span><span class="op">$</span><span class="va">frequencyTable</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="va">freq</span><span class="op">[</span><span class="va">freq</span><span class="op">$</span><span class="va">variable</span> <span class="op">==</span> <span class="st">"Response"</span>, <span class="op">]</span></span></code></pre></div>
+<pre><code><span><span class="co">##    variable               level   n   percent validPercent</span></span>
+<span><span class="co">## 6  Response   Complete Response  20 0.1333333    0.1360544</span></span>
+<span><span class="co">## 7  Response    Partial Response  54 0.3600000    0.3673469</span></span>
+<span><span class="co">## 8  Response Progressive Disease  34 0.2266667    0.2312925</span></span>
+<span><span class="co">## 9  Response      Stable Disease  39 0.2600000    0.2653061</span></span>
+<span><span class="co">## 10 Response             Missing   3 0.0200000           NA</span></span>
+<span><span class="co">## 11 Response               Total 150 1.0000000    1.0000000</span></span></code></pre>
+<p>Twenty records show Complete Response. <strong>Percent</strong> uses
+all 150 records (13.3%). <strong>Valid Percent</strong> uses the 147
+with recorded response (13.6%). The R columns <code>percent</code> and
+<code>validPercent</code> store proportions from 0 to 1. Keep the three
+missing responses visible and avoid counting them as treatment failures
+without a specified endpoint definition.</p>
+<p>This style accepts nominal, ordinal, text and logical variables with
+at most 20 recorded categories. It omits unused levels and skips numeric
+measurements. Variables omitted from a style or entirely missing do not
+define the complete-case sample.</p>
+<p>Try selecting <code>Age</code> and <code>Response</code> together.
+The <strong>Not tabulated</strong> note explains why the frequency table
+covers only <code>Response</code>. For a missing response, use the
+dataset’s missing-value code. A recorded blank string counts as a
+category in this style. Check for blank strings before comparing these
+results with <strong>Summary of Categorical Variables</strong>, which
+counts them as missing.</p>
+<p>If a calculation fails for one column, review the surviving tables
+and the note for that column. Table One withholds the analysis summary
+and copy-ready text until the error is resolved. If no table can be
+produced, check the selected variables, active filters and missing-value
+exclusion.</p>
+</div>
+<div class="section level2">
+<h2 id="check-weights-before-reporting">Check weights before reporting<a class="anchor" aria-label="anchor" href="#check-weights-before-reporting"></a>
+</h2>
+<p>With dataset weights active, Table One can expand integer frequencies
+into repeated observations. The reported N can therefore be the sum of
+frequencies even where the draft refers to rows. Keep a record of the
+source row count and the frequency total. Turn weights off for raw
+record counts. Fractional weights may be rounded during expansion. A
+complex survey needs methods that account for its design.</p>
+</div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>

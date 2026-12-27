@@ -47,7 +47,8 @@ checkdata(
   The single variable to assess. Any type is accepted; numeric variables
   additionally receive outlier detection and the numeric distribution
   summary, while factor and character variables receive the categorical
-  summary instead.
+  summary instead. Empty and whitespace-only labels count as missing.
+  The literal label "NA" remains an observed category.
 
 - showOutliers:
 
@@ -80,8 +81,12 @@ checkdata(
 
 - clinicalValidation:
 
-  Perform context-specific validation for clinical variables (age, lab
-  values, etc.). Heuristic ranges may need adjustment.
+  Screen age in years, weight in kilograms, height in cm or m,
+  hemoglobin in g/L or g/dL, and creatinine in mg/L, mg/dL, umol/L or
+  mmol/L. Names and unit labels determine which heuristic checks apply.
+  Without labels, the checks assume years and kilograms and infer height
+  and laboratory units from the median. Confirm units and relevance to
+  the study population before acting on flags.
 
 - outlierTransform:
 
@@ -97,7 +102,9 @@ checkdata(
   mechanism; enable this to state that limitation explicitly in the
   Quality Assessment Summary (and, when Data patterns is also enabled,
   as a row of that table). No formal MCAR test is performed by this
-  analysis.
+  analysis. To request the test, open Multi-Variable Visual Quality,
+  select at least two varying numeric variables and enable Missing value
+  analysis. The report explains when the test cannot be run.
 
 - cvMinMean:
 
@@ -124,7 +131,6 @@ A results object containing:
 
 |  |  |  |  |  |  |
 |----|----|----|----|----|----|
-| `results$notices` |  |  |  |  | a html |
 | `results$todo` |  |  |  |  | a html |
 | `results$qualityText` |  |  |  |  | a preformatted |
 | `results$missingVals` |  |  |  |  | a table |
