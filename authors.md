@@ -11,13 +11,13 @@ Source:
 [`DESCRIPTION`](https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/DESCRIPTION)
 
 Balci S (2026). *ClinicoPathDescriptives: Descriptive Analysis for
-Clinicopathological Research*. R package version 1.2.0,
+Clinicopathological Research*. R package version 1.2.1,
 <https://github.com/sbalci/ClinicoPathJamoviModule/>.
 
     @Manual{,
       title = {ClinicoPathDescriptives: Descriptive Analysis for Clinicopathological Research},
       author = {Serdar Balci},
       year = {2026},
-      note = {R package version 1.2.0},
+      note = {R package version 1.2.1},
       url = {https://github.com/sbalci/ClinicoPathJamoviModule/},
     }
