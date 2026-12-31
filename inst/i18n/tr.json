@@ -599,9 +599,6 @@
             "%": [
                 "%"
             ],
-            "% of Complete": [
-                "Tam Olgulara Göre %"
-            ],
             "% of Observations Flagged": [
                 "İşaretlenen Gözlem (%)"
             ],
@@ -8101,6 +8098,9 @@
             ],
             "Percent of cases": [
                 "Olgu yüzdesi"
+            ],
+            "Percent of complete": [
+                "Tam olgular içindeki yüzde"
             ],
             "Percent of rows": [
                 "Satır yüzdesi"

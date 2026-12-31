@@ -1,7 +1,7 @@
 # ClinicoPathDescriptives 1.2.3 (2026-12-27)
 
-- No analysis, default or result has changed since 1.2.0. Saved analyses do not need to be recalculated for this version.
-- Versions 1.2.1, 1.2.2 and 1.2.3 update only version numbers and release dates, so that all modules of the ClinicoPath suite carry the same version.
+- No statistic or default has changed since 1.2.0. Versions 1.2.1 and 1.2.2 updated only version numbers and release dates.
+- **Single Variable Quality Check:** the percentage column of the duplicate values table, now titled *Percent of complete*, holds a proportion (0.2 instead of 20) and is no longer rounded. jamovi shows it as a percentage, with the number format chosen in its settings. R scripts that read `duplicates$percentage` need this change. Re-run saved analyses that show this table.
 
 # ClinicoPathDescriptives 1.2.0 (2026-12-23)
 

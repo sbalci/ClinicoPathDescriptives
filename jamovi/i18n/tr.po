@@ -1403,10 +1403,6 @@ msgstr "#FF7F0E"
 msgid "%"
 msgstr "%"
 
-#: checkdata/results/duplicates.columns.title
-msgid "% of Complete"
-msgstr "Tam Olgulara Göre %"
-
 #: outlierdetection/results/method_comparison.columns.title
 msgid "% of Observations Flagged"
 msgstr "İşaretlenen Gözlem (%)"
@@ -16963,6 +16959,10 @@ msgstr "Tüm gözlemlerin yüzdesi"
 #: alluvial/results/flowTable.columns.title
 msgid "Percent of cases"
 msgstr "Olgu yüzdesi"
+
+#: checkdata/results/duplicates.columns.title
+msgid "Percent of complete"
+msgstr "Tam olgular içindeki yüzde"
 
 #: R/alluvial.b.R
 msgid "Percent of rows"

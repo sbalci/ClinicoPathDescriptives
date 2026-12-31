@@ -1085,10 +1085,6 @@ msgstr ""
 msgid "%"
 msgstr ""
 
-#: checkdata/results/duplicates.columns.title
-msgid "% of Complete"
-msgstr ""
-
 #: outlierdetection/results/method_comparison.columns.title
 msgid "% of Observations Flagged"
 msgstr ""
@@ -13900,6 +13896,10 @@ msgstr ""
 #: R/alluvial.b.R
 #: alluvial/results/flowTable.columns.title
 msgid "Percent of cases"
+msgstr ""
+
+#: checkdata/results/duplicates.columns.title
+msgid "Percent of complete"
 msgstr ""
 
 #: R/alluvial.b.R
