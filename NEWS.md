@@ -1,6 +1,7 @@
 # ClinicoPathDescriptives 1.2.3 (2026-12-27)
 
 - No statistic or default has changed since 1.2.0. Versions 1.2.1 and 1.2.2 updated only version numbers and release dates.
+- **After an input error** the previous results stay on screen, greyed, below the error message. Before, they disappeared. jamovi still removes tables and plots that depend on the setting you changed.
 - **Single Variable Quality Check:** the percentage column of the duplicate values table, now titled *Percent of complete*, holds a proportion (0.2 instead of 20) and is no longer rounded. jamovi shows it as a percentage, with the number format chosen in its settings. R scripts that read `duplicates$percentage` need this change. Re-run saved analyses that show this table.
 
 # ClinicoPathDescriptives 1.2.0 (2026-12-23)

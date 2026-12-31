@@ -14309,28 +14309,6 @@ msgid "No data available for outlier detection"
 msgstr "Aykırı değer tespiti için veri bulunamadı"
 
 #: R/tableone.b.R
-msgid ""
-"No data quality check was performed because no selected variable could be "
-"summarized; the message at the top of the results explains why."
-msgstr ""
-"Seçilen hiçbir değişken özetlenemediği için veri kalitesi denetimi "
-"yapılmadı; sonuçların en üstündeki mesaj nedenini açıklıyor."
-
-#: R/tableone.b.R
-msgid ""
-"No data quality check was performed because no selected variable could be "
-"tabulated in the Simple frequency tables style; the Frequency Tables panel "
-"below explains why."
-msgstr ""
-"Basit frekans tabloları stilinde seçilen hiçbir değişken tablolanamadığı "
-"için veri kalitesi denetimi yapılmadı; aşağıdaki Frekans Tabloları paneli "
-"nedenini açıklıyor."
-
-#: R/tableone.b.R
-msgid "No data quality check was performed because the dataset has no rows."
-msgstr "Veri kümesinde hiç satır bulunmadığından veri kalitesi kontrolü yapılmadı."
-
-#: R/tableone.b.R
 msgid "No data quality recommendation beyond the warnings at the top of the results."
 msgstr "Sonuçların en üstündeki uyarıların ötesinde veri kalitesi önerisi yok."
 
@@ -15224,10 +15202,6 @@ msgstr "Kategorize edilmedi"
 #: R/checkdata.b.R
 msgid "Not computable"
 msgstr "Hesaplanamaz"
-
-#: R/benford.b.R
-msgid "Not computed because the analysis stopped. The reason is given above."
-msgstr "Analiz durduğu için hesaplanmadı. Nedeni yukarıda belirtilmiştir."
 
 #: R/checkdata.b.R
 msgid ""

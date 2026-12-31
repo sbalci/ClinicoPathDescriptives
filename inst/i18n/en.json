@@ -6860,15 +6860,6 @@
             "No data available for outlier detection": [
                 ""
             ],
-            "No data quality check was performed because no selected variable could be summarized; the message at the top of the results explains why.": [
-                ""
-            ],
-            "No data quality check was performed because no selected variable could be tabulated in the Simple frequency tables style; the Frequency Tables panel below explains why.": [
-                ""
-            ],
-            "No data quality check was performed because the dataset has no rows.": [
-                "No data quality check was performed because the dataset has no rows."
-            ],
             "No data quality recommendation beyond the warnings at the top of the results.": [
                 ""
             ],
@@ -7263,9 +7254,6 @@
                 ""
             ],
             "Not computable": [
-                ""
-            ],
-            "Not computed because the analysis stopped. The reason is given above.": [
                 ""
             ],
             "Not computed: needs more than 3 complete values and a non-zero MAD; detection here rests on the other methods": [

@@ -11750,23 +11750,6 @@ msgid "No data available for outlier detection"
 msgstr ""
 
 #: R/tableone.b.R
-msgid ""
-"No data quality check was performed because no selected variable could be "
-"summarized; the message at the top of the results explains why."
-msgstr ""
-
-#: R/tableone.b.R
-msgid ""
-"No data quality check was performed because no selected variable could be "
-"tabulated in the Simple frequency tables style; the Frequency Tables panel "
-"below explains why."
-msgstr ""
-
-#: R/tableone.b.R
-msgid "No data quality check was performed because the dataset has no rows."
-msgstr "No data quality check was performed because the dataset has no rows."
-
-#: R/tableone.b.R
 msgid "No data quality recommendation beyond the warnings at the top of the results."
 msgstr ""
 
@@ -12474,10 +12457,6 @@ msgstr ""
 
 #: R/checkdata.b.R
 msgid "Not computable"
-msgstr ""
-
-#: R/benford.b.R
-msgid "Not computed because the analysis stopped. The reason is given above."
 msgstr ""
 
 #: R/checkdata.b.R

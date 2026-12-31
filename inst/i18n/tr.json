@@ -6860,15 +6860,6 @@
             "No data available for outlier detection": [
                 "Aykırı değer tespiti için veri bulunamadı"
             ],
-            "No data quality check was performed because no selected variable could be summarized; the message at the top of the results explains why.": [
-                "Seçilen hiçbir değişken özetlenemediği için veri kalitesi denetimi yapılmadı; sonuçların en üstündeki mesaj nedenini açıklıyor."
-            ],
-            "No data quality check was performed because no selected variable could be tabulated in the Simple frequency tables style; the Frequency Tables panel below explains why.": [
-                "Basit frekans tabloları stilinde seçilen hiçbir değişken tablolanamadığı için veri kalitesi denetimi yapılmadı; aşağıdaki Frekans Tabloları paneli nedenini açıklıyor."
-            ],
-            "No data quality check was performed because the dataset has no rows.": [
-                "Veri kümesinde hiç satır bulunmadığından veri kalitesi kontrolü yapılmadı."
-            ],
             "No data quality recommendation beyond the warnings at the top of the results.": [
                 "Sonuçların en üstündeki uyarıların ötesinde veri kalitesi önerisi yok."
             ],
@@ -7264,9 +7255,6 @@
             ],
             "Not computable": [
                 "Hesaplanamaz"
-            ],
-            "Not computed because the analysis stopped. The reason is given above.": [
-                "Analiz durduğu için hesaplanmadı. Nedeni yukarıda belirtilmiştir."
             ],
             "Not computed: needs more than 3 complete values and a non-zero MAD; detection here rests on the other methods": [
                 "Hesaplanmadı: 3'ten fazla tam değer ve sıfır olmayan bir MAD gerekir; buradaki tespit diğer yöntemlere dayanır"
