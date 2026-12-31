@@ -419,6 +419,14 @@ msgid "{level}: n = {n}, {percent} of valid cases."
 msgstr ""
 
 #: R/outlierdetection.b.R
+msgid "{method} at least {min}"
+msgstr ""
+
+#: R/outlierdetection.b.R
+msgid "{method} at most {max}"
+msgstr ""
+
+#: R/outlierdetection.b.R
 msgid ""
 "{method} returned no classification for any of the {n} observations "
 "analyzed, so no outlier result can be shown. Choose another detection method "
@@ -1982,6 +1990,13 @@ msgid ""
 "<strong>Methods Failed to Classify:</strong> %s returned NA for all %d "
 "observations and were excluded from the composite proportion and "
 "method-agreement count."
+msgstr ""
+
+#: R/outlierdetection.b.R
+msgid ""
+"<strong>Methods omitted (number of cases):</strong> some methods cannot be "
+"computed with {n} complete cases and {p} variables and were omitted from "
+"this run. Number of complete cases they need: {needs}."
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -10331,6 +10346,10 @@ msgstr ""
 msgid "MCD"
 msgstr ""
 
+#: R/outlierdetection.b.R
+msgid "MCD was omitted from this run."
+msgstr ""
+
 #: R/checkdata.b.R
 #: R/summarydata.b.R
 #: summarydata/results/statistics.columns.title
@@ -10748,6 +10767,12 @@ msgstr ""
 
 #: outlierdetection/options/multivariate_methods/mcd.title
 msgid "Minimum covariance determinant (MCD)"
+msgstr ""
+
+#: R/outlierdetection.b.R
+msgid ""
+"Minimum covariance determinant (MCD) cannot be computed because the first "
+"and third quartiles coincide in: {vars}."
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -14970,6 +14995,10 @@ msgstr ""
 msgid "Regression models may not converge or produce unreliable estimates"
 msgstr ""
 
+#: R/outlierdetection.b.R
+msgid "Remove these variables or choose Mahalanobis distance."
+msgstr ""
+
 #: R/vartree.b.R
 msgid "Removing branches below certain conditions to simplify tree"
 msgstr ""
@@ -18520,6 +18549,13 @@ msgid ""
 "The scored components earned the top grade, but the outlier screen flagged "
 "values that the grade does not penalize at this rate. Verify the flagged "
 "values before analysis."
+msgstr ""
+
+#: R/outlierdetection.b.R
+msgid ""
+"The selected method cannot be computed with {n} complete cases and {p} "
+"variables. Number of complete cases needed: {needs}. Select fewer variables, "
+"provide more observations, or choose a univariate method."
 msgstr ""
 
 #: R/benford.b.R

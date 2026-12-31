@@ -549,6 +549,14 @@ msgid "{level}: n = {n}, {percent} of valid cases."
 msgstr "{level}: n = {n}, geçerli vakaların {percent} kadarı."
 
 #: R/outlierdetection.b.R
+msgid "{method} at least {min}"
+msgstr "{method} en az {min}"
+
+#: R/outlierdetection.b.R
+msgid "{method} at most {max}"
+msgstr "{method} en fazla {max}"
+
+#: R/outlierdetection.b.R
 msgid ""
 "{method} returned no classification for any of the {n} observations "
 "analyzed, so no outlier result can be shown. Choose another detection method "
@@ -917,7 +925,10 @@ msgstr ""
 msgid ""
 "{n} variables have more than 20 observed categories: {vars}. As a "
 "convention, such variables are usually easier to interpret after recoding."
-msgstr "Gözlenen kategori sayısı 20'den fazla olan {n} değişken var: {vars}. Genel olarak bu tür değişkenleri yeniden kodladıktan sonra yorumlamak daha kolaydır."
+msgstr ""
+"Gözlenen kategori sayısı 20'den fazla olan {n} değişken var: {vars}. Genel "
+"olarak bu tür değişkenleri yeniden kodladıktan sonra yorumlamak daha "
+"kolaydır."
 
 #: R/dataquality.b.R
 msgid "{n} variables have no variation at all ({vars})"
@@ -927,14 +938,19 @@ msgstr "{n} değişkende hiçbir değişkenlik yok ({vars})"
 msgid ""
 "{n} variables have only 1 observed category among rows with positive weight: "
 "{vars}. They cannot distinguish groups within these rows."
-msgstr "Ağırlığı pozitif olan satırlarda yalnızca 1 kategorisi gözlenen {n} değişken var: {vars}. Bu değişkenler söz konusu satırlarda grupları ayırt edemez."
+msgstr ""
+"Ağırlığı pozitif olan satırlarda yalnızca 1 kategorisi gözlenen {n} değişken "
+"var: {vars}. Bu değişkenler söz konusu satırlarda grupları ayırt edemez."
 
 #: R/reportcat.b.R
 msgid ""
 "{n} variables have only 1 observed category: {vars}. A constant "
 "(zero-variance) variable cannot stratify or serve as a predictor in "
 "downstream analyses."
-msgstr "Yalnızca 1 kategorisi gözlenen {n} değişken var: {vars}. Sabit (varyansı sıfır olan) bir değişken sonraki analizlerde tabakalandırma veya yordama için kullanılamaz."
+msgstr ""
+"Yalnızca 1 kategorisi gözlenen {n} değişken var: {vars}. Sabit (varyansı "
+"sıfır olan) bir değişken sonraki analizlerde tabakalandırma veya yordama "
+"için kullanılamaz."
 
 #: R/vartree.b.R
 msgid "{name} (levels: {n})"
@@ -2649,6 +2665,13 @@ msgstr ""
 
 #: R/outlierdetection.b.R
 msgid ""
+"<strong>Methods omitted (number of cases):</strong> some methods cannot be "
+"computed with {n} complete cases and {p} variables and were omitted from "
+"this run. Number of complete cases they need: {needs}."
+msgstr "<strong>Atlanan yöntemler (vaka sayısı):</strong> bazı yöntemler {n} eksiksiz vaka ve {p} değişkenle hesaplanamadığından bu çalıştırmada atlandı. Gereken eksiksiz vaka sayısı: {needs}."
+
+#: R/outlierdetection.b.R
+msgid ""
 "<strong>Missing Package:</strong> The %s method needs the dbscan package, "
 "which is not available in this session. It ships with the module, so this "
 "usually means a broken installation; meanwhile, choose Mahalanobis distance "
@@ -2716,7 +2739,12 @@ msgid ""
 "for the {v1} run: interval methods set bounds from observed quantiles, while "
 "composite, all-methods, and robust/density multivariate detectors lack a "
 "single calibrated closed-form tail probability across finite samples."
-msgstr "<strong>Gözlenen oran:</strong> {v1} çalıştırması için tek bir şans eseri beklenen oran bildirilmez: aralık yöntemleri sınırlarını gözlenen kantillerden belirlerken, bileşik, tüm yöntemler ve dayanıklı/yoğunluk tabanlı çok değişkenli detektörler sonlu örneklemlerde tek bir kalibre edilmiş kapalı form kuyruk olasılığına sahip değildir."
+msgstr ""
+"<strong>Gözlenen oran:</strong> {v1} çalıştırması için tek bir şans eseri "
+"beklenen oran bildirilmez: aralık yöntemleri sınırlarını gözlenen "
+"kantillerden belirlerken, bileşik, tüm yöntemler ve dayanıklı/yoğunluk "
+"tabanlı çok değişkenli detektörler sonlu örneklemlerde tek bir kalibre "
+"edilmiş kapalı form kuyruk olasılığına sahip değildir."
 
 #: R/outlierdetection.b.R
 msgid ""
@@ -2727,7 +2755,14 @@ msgid ""
 "not a calibrated expectation for dependent variables. The comparison between "
 "those two numbers, not the observed rate on its own, is what indicates "
 "whether the data carry more extreme values than the threshold anticipates."
-msgstr "<strong>Gözlenen ve beklenen karşılaştırması:</strong> Hariç Tutma Özeti tablosundaki Saptanan Aykırı Değerler ve Şans Eseri Beklenen satırlarının yüzdelerini karşılaştırın. Beklenen oran normal dağılımlı büyük bir örneklem içindir ve değişkenlerin bağımsız olduğunu varsayar. Korelasyon bu ölçütü değiştirir; bağımlı değişkenler için kalibre edilmiş bir beklenti değildir. Verinin eşiğin öngördüğünden daha aşırı değerler taşıyıp taşımadığını tek başına gözlenen oran değil, bu iki sayı arasındaki karşılaştırma gösterir."
+msgstr ""
+"<strong>Gözlenen ve beklenen karşılaştırması:</strong> Hariç Tutma Özeti "
+"tablosundaki Saptanan Aykırı Değerler ve Şans Eseri Beklenen satırlarının "
+"yüzdelerini karşılaştırın. Beklenen oran normal dağılımlı büyük bir örneklem "
+"içindir ve değişkenlerin bağımsız olduğunu varsayar. Korelasyon bu ölçütü "
+"değiştirir; bağımlı değişkenler için kalibre edilmiş bir beklenti değildir. "
+"Verinin eşiğin öngördüğünden daha aşırı değerler taşıyıp taşımadığını tek "
+"başına gözlenen oran değil, bu iki sayı arasındaki karşılaştırma gösterir."
 
 #: R/outlierdetection.b.R
 msgid ""
@@ -2737,7 +2772,13 @@ msgid ""
 "chi-square cut-off under multivariate normality, regardless of variable "
 "correlations (finite-sample rates follow a scaled Beta distribution and are "
 "slightly lower on clean normal data)."
-msgstr "<strong>Gözlenen ve beklenen karşılaştırması:</strong> Hariç Tutma Özeti tablosundaki Saptanan Aykırı Değerler ve Şans Eseri Beklenen satırlarının yüzdelerini karşılaştırın. Beklenen oran, değişken korelasyonlarından bağımsız olarak, ki-kare kesim noktasının çok değişkenli normallik altındaki büyük örneklem yanlış pozitif oranıdır (sonlu örneklem oranları ölçekli Beta dağılımını izler ve temiz normal verilerde biraz daha düşüktür)."
+msgstr ""
+"<strong>Gözlenen ve beklenen karşılaştırması:</strong> Hariç Tutma Özeti "
+"tablosundaki Saptanan Aykırı Değerler ve Şans Eseri Beklenen satırlarının "
+"yüzdelerini karşılaştırın. Beklenen oran, değişken korelasyonlarından "
+"bağımsız olarak, ki-kare kesim noktasının çok değişkenli normallik altındaki "
+"büyük örneklem yanlış pozitif oranıdır (sonlu örneklem oranları ölçekli Beta "
+"dağılımını izler ve temiz normal verilerde biraz daha düşüktür)."
 
 #: R/outlierdetection.b.R
 msgid ""
@@ -3464,7 +3505,11 @@ msgid ""
 "a pair of levels reproduces the whole table, so the overall test is already "
 "the only comparison there is. The residuals analysis shows which cells the "
 "association comes from."
-msgstr "2x2 bir tablonun ikili alt karşılaştırması yoktur. Değişkenlerden herhangi birini bir düzey çiftine ayırmak tablonun tamamını yeniden üretir, bu yüzden genel test zaten tek karşılaştırmadır. Artık analizi ilişkinin hangi hücrelerden kaynaklandığını gösterir."
+msgstr ""
+"2x2 bir tablonun ikili alt karşılaştırması yoktur. Değişkenlerden herhangi "
+"birini bir düzey çiftine ayırmak tablonun tamamını yeniden üretir, bu yüzden "
+"genel test zaten tek karşılaştırmadır. Artık analizi ilişkinin hangi "
+"hücrelerden kaynaklandığını gösterir."
 
 #: R/crosstable.b.R
 msgid ""
@@ -8016,7 +8061,9 @@ msgstr "Veri türleri (vis_guess):"
 msgid ""
 "Data types are the storage types of the columns. See the Data Types plot "
 "below for cell-level inference."
-msgstr "Veri türleri sütunların saklama türleridir. Hücre düzeyinde çıkarım için aşağıdaki Veri Türleri grafiğine bakın."
+msgstr ""
+"Veri türleri sütunların saklama türleridir. Hücre düzeyinde çıkarım için "
+"aşağıdaki Veri Türleri grafiğine bakın."
 
 #: dataquality/options/plot_data_types.title
 msgid "Data types plot"
@@ -12598,6 +12645,10 @@ msgstr ""
 msgid "MCD"
 msgstr "MCD"
 
+#: R/outlierdetection.b.R
+msgid "MCD was omitted from this run."
+msgstr "MCD bu çalıştırmada atlandı."
+
 #: R/checkdata.b.R
 #: R/summarydata.b.R
 #: summarydata/results/statistics.columns.title
@@ -13093,6 +13144,12 @@ msgstr "Minimum Kovaryans Determinantı (MCD)"
 #: outlierdetection/options/multivariate_methods/mcd.title
 msgid "Minimum covariance determinant (MCD)"
 msgstr "Minimum kovaryans determinantı (MCD)"
+
+#: R/outlierdetection.b.R
+msgid ""
+"Minimum covariance determinant (MCD) cannot be computed because the first "
+"and third quartiles coincide in: {vars}."
+msgstr "Minimum kovaryans determinantı (MCD) hesaplanamıyor, çünkü şu değişkenlerde birinci ve üçüncü çeyreklikler çakışıyor: {vars}."
 
 #: R/outlierdetection.b.R
 msgid "minimum covariance determinant, which needs MASS"
@@ -14485,7 +14542,9 @@ msgstr "ikili karşılaştırma yok (post-hoc yöntemi Hiçbiri olarak ayarland�
 msgid ""
 "No pairwise comparisons could be made for this table; the notice above the "
 "results says why."
-msgstr "Bu tablo için ikili karşılaştırma yapılamadı; nedeni sonuçların üstündeki bildirimde açıklanıyor."
+msgstr ""
+"Bu tablo için ikili karşılaştırma yapılamadı; nedeni sonuçların üstündeki "
+"bildirimde açıklanıyor."
 
 #: R/chisqposttest.b.R
 msgid "No pairwise comparisons were performed for this table."
@@ -18209,6 +18268,10 @@ msgstr "Bölge etiketleri"
 #: R/dataquality.b.R
 msgid "Regression models may not converge or produce unreliable estimates"
 msgstr "Regresyon modelleri yakınsamayabilir veya güvenilmez tahminler üretebilir"
+
+#: R/outlierdetection.b.R
+msgid "Remove these variables or choose Mahalanobis distance."
+msgstr "Bu değişkenleri çıkarın veya Mahalanobis uzaklığını seçin."
 
 #: R/vartree.b.R
 msgid "Removing branches below certain conditions to simplify tree"
@@ -22754,6 +22817,13 @@ msgstr ""
 "bu oranda cezalandırmadığı değerleri işaretledi. Analizden önce işaretlenen "
 "değerleri doğrulayın."
 
+#: R/outlierdetection.b.R
+msgid ""
+"The selected method cannot be computed with {n} complete cases and {p} "
+"variables. Number of complete cases needed: {needs}. Select fewer variables, "
+"provide more observations, or choose a univariate method."
+msgstr "Seçilen yöntem {n} eksiksiz vaka ve {p} değişkenle hesaplanamaz. Gereken eksiksiz vaka sayısı: {needs}. Daha az değişken seçin, daha fazla gözlem sağlayın veya tek değişkenli bir yöntem seçin."
+
 #: R/benford.b.R
 msgid ""
 "The selected variable contains {zeros} zero and {negatives} negative values. "
@@ -23024,7 +23094,10 @@ msgid ""
 "The Venn and UpSet diagrams and the Summary of True Counts table are "
 "computed separately and are unaffected. Select fewer variables and run "
 "again, or switch off 'Set calculations'."
-msgstr "Venn ve UpSet diyagramları ile Doğru Sayımların Özeti tablosu ayrı hesaplandığı için etkilenmedi. Daha az değişken seçip analizi yeniden çalıştırın veya 'Küme hesaplamaları' seçeneğini kapatın."
+msgstr ""
+"Venn ve UpSet diyagramları ile Doğru Sayımların Özeti tablosu ayrı "
+"hesaplandığı için etkilenmedi. Daha az değişken seçip analizi yeniden "
+"çalıştırın veya 'Küme hesaplamaları' seçeneğini kapatın."
 
 #: R/reportcat.b.R
 msgid ""

@@ -224,6 +224,12 @@
             "{level}: n = {n}, {percent} of valid cases.": [
                 ""
             ],
+            "{method} at least {min}": [
+                ""
+            ],
+            "{method} at most {max}": [
+                ""
+            ],
             "{method} returned no classification for any of the {n} observations analyzed, so no outlier result can be shown. Choose another detection method or inspect the data for tied or degenerate values.": [
                 ""
             ],
@@ -1020,6 +1026,9 @@
                 ""
             ],
             "<strong>Methods Failed to Classify:</strong> %s returned NA for all %d observations and were excluded from the composite proportion and method-agreement count.": [
+                ""
+            ],
+            "<strong>Methods omitted (number of cases):</strong> some methods cannot be computed with {n} complete cases and {p} variables and were omitted from this run. Number of complete cases they need: {needs}.": [
                 ""
             ],
             "<strong>Missing Package:</strong> The %s method needs the dbscan package, which is not available in this session. It ships with the module, so this usually means a broken installation; meanwhile, choose Mahalanobis distance or MCD instead.": [
@@ -6011,6 +6020,9 @@
             "MCD": [
                 ""
             ],
+            "MCD was omitted from this run.": [
+                ""
+            ],
             "Mean": [
                 ""
             ],
@@ -6258,6 +6270,9 @@
                 ""
             ],
             "Minimum covariance determinant (MCD)": [
+                ""
+            ],
+            "Minimum covariance determinant (MCD) cannot be computed because the first and third quartiles coincide in: {vars}.": [
                 ""
             ],
             "minimum covariance determinant, which needs MASS": [
@@ -8741,6 +8756,9 @@
             "Regression models may not converge or produce unreliable estimates": [
                 ""
             ],
+            "Remove these variables or choose Mahalanobis distance.": [
+                ""
+            ],
             "Removing branches below certain conditions to simplify tree": [
                 ""
             ],
@@ -10656,6 +10674,9 @@
                 ""
             ],
             "The scored components earned the top grade, but the outlier screen flagged values that the grade does not penalize at this rate. Verify the flagged values before analysis.": [
+                ""
+            ],
+            "The selected method cannot be computed with {n} complete cases and {p} variables. Number of complete cases needed: {needs}. Select fewer variables, provide more observations, or choose a univariate method.": [
                 ""
             ],
             "The selected variable contains {zeros} zero and {negatives} negative values. A leading digit is undefined for these, so nothing below was computed. Filter them out, analyze increases and decreases separately if the variable is a change score, or choose a naturally positive measurement.": [

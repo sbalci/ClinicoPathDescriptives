@@ -224,6 +224,12 @@
             "{level}: n = {n}, {percent} of valid cases.": [
                 "{level}: n = {n}, geçerli vakaların {percent} kadarı."
             ],
+            "{method} at least {min}": [
+                "{method} en az {min}"
+            ],
+            "{method} at most {max}": [
+                "{method} en fazla {max}"
+            ],
             "{method} returned no classification for any of the {n} observations analyzed, so no outlier result can be shown. Choose another detection method or inspect the data for tied or degenerate values.": [
                 "{method}, analiz edilen {n} gözlemin hiçbiri için sınıflandırma döndürmedi; bu nedenle aykırı değer sonucu gösterilemiyor. Başka bir tespit yöntemi seçin veya verileri eşit ya da dejenere değerler açısından inceleyin."
             ],
@@ -1021,6 +1027,9 @@
             ],
             "<strong>Methods Failed to Classify:</strong> %s returned NA for all %d observations and were excluded from the composite proportion and method-agreement count.": [
                 "<strong>Sınıflandıramayan yöntemler:</strong> %s, %d gözlemin tümü için NA döndürdüğünden birleşik oranın ve yöntemler arası uyum sayısının hesabından çıkarıldı."
+            ],
+            "<strong>Methods omitted (number of cases):</strong> some methods cannot be computed with {n} complete cases and {p} variables and were omitted from this run. Number of complete cases they need: {needs}.": [
+                "<strong>Atlanan yöntemler (vaka sayısı):</strong> bazı yöntemler {n} eksiksiz vaka ve {p} değişkenle hesaplanamadığından bu çalıştırmada atlandı. Gereken eksiksiz vaka sayısı: {needs}."
             ],
             "<strong>Missing Package:</strong> The %s method needs the dbscan package, which is not available in this session. It ships with the module, so this usually means a broken installation; meanwhile, choose Mahalanobis distance or MCD instead.": [
                 "<strong>Eksik Paket:</strong> %s yöntemi bu oturumda mevcut olmayan dbscan paketini gerektirir. Modülle birlikte gelir; bu nedenle genellikle bozuk bir kuruluma işaret eder. Bu arada yerine Mahalanobis uzaklığı veya MCD seçin."
@@ -6011,6 +6020,9 @@
             "MCD": [
                 "MCD"
             ],
+            "MCD was omitted from this run.": [
+                "MCD bu çalıştırmada atlandı."
+            ],
             "Mean": [
                 "Ortalama"
             ],
@@ -6259,6 +6271,9 @@
             ],
             "Minimum covariance determinant (MCD)": [
                 "Minimum kovaryans determinantı (MCD)"
+            ],
+            "Minimum covariance determinant (MCD) cannot be computed because the first and third quartiles coincide in: {vars}.": [
+                "Minimum kovaryans determinantı (MCD) hesaplanamıyor, çünkü şu değişkenlerde birinci ve üçüncü çeyreklikler çakışıyor: {vars}."
             ],
             "minimum covariance determinant, which needs MASS": [
                 "MASS gerektiren minimum kovaryans determinantı"
@@ -8741,6 +8756,9 @@
             "Regression models may not converge or produce unreliable estimates": [
                 "Regresyon modelleri yakınsamayabilir veya güvenilmez tahminler üretebilir"
             ],
+            "Remove these variables or choose Mahalanobis distance.": [
+                "Bu değişkenleri çıkarın veya Mahalanobis uzaklığını seçin."
+            ],
             "Removing branches below certain conditions to simplify tree": [
                 "Ağacı sadeleştirmek için belirli koşulların altındaki dalları kaldırma"
             ],
@@ -10657,6 +10675,9 @@
             ],
             "The scored components earned the top grade, but the outlier screen flagged values that the grade does not penalize at this rate. Verify the flagged values before analysis.": [
                 "Puanlanan bileşenler en yüksek notu aldı, ancak aykırı değer taraması notun bu oranda cezalandırmadığı değerleri işaretledi. Analizden önce işaretlenen değerleri doğrulayın."
+            ],
+            "The selected method cannot be computed with {n} complete cases and {p} variables. Number of complete cases needed: {needs}. Select fewer variables, provide more observations, or choose a univariate method.": [
+                "Seçilen yöntem {n} eksiksiz vaka ve {p} değişkenle hesaplanamaz. Gereken eksiksiz vaka sayısı: {needs}. Daha az değişken seçin, daha fazla gözlem sağlayın veya tek değişkenli bir yöntem seçin."
             ],
             "The selected variable contains {zeros} zero and {negatives} negative values. A leading digit is undefined for these, so nothing below was computed. Filter them out, analyze increases and decreases separately if the variable is a change score, or choose a naturally positive measurement.": [
                 "Seçilen değişken {zeros} sıfır ve {negatives} negatif değer içeriyor. Bunlar için baştaki basamak tanımsızdır, bu nedenle aşağıda hiçbir şey hesaplanmadı. Bunları filtreleyin, değişken bir değişim puanıysa artışları ve azalışları ayrı analiz edin veya doğal olarak pozitif bir ölçüm seçin."
