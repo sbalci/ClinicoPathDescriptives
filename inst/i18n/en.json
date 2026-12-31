@@ -122,12 +122,6 @@
             "{chi} = {stat}, df = {df}": [
                 ""
             ],
-            "{cnt} variable": [
-                ""
-            ],
-            "{cnt} variables": [
-                ""
-            ],
             "{comparison}: adjusted p-value": [
                 ""
             ],
@@ -410,7 +404,16 @@
             "{n} variables exceed 20% missing data (up to {rate}: {vars}); review Data Quality & Assumptions.": [
                 ""
             ],
+            "{n} variables have more than 20 observed categories: {vars}. As a convention, such variables are usually easier to interpret after recoding.": [
+                ""
+            ],
             "{n} variables have no variation at all ({vars})": [
+                ""
+            ],
+            "{n} variables have only 1 observed category among rows with positive weight: {vars}. They cannot distinguish groups within these rows.": [
+                ""
+            ],
+            "{n} variables have only 1 observed category: {vars}. A constant (zero-variance) variable cannot stratify or serve as a predictor in downstream analyses.": [
                 ""
             ],
             "{name} (levels: {n})": [
@@ -779,9 +782,6 @@
             "<br><em>Distribution diagnostics for {variable}:</em> skewness = {skewness}; kurtosis = {kurtosis} (Type 1 method-of-moments; Pearson kurtosis, normal = 3). {assessment}": [
                 ""
             ],
-            "<strong> Note:</strong> Statistics below refer to the {nAnalyzed} sampled observations from the original {originalN} observations.": [
-                ""
-            ],
             "<strong>{var}</strong> has {rows} rows (weighted total {wt_total}) and {levels} levels.": [
                 ""
             ],
@@ -1043,16 +1043,13 @@
             "<strong>Observational Studies:</strong> Data integrity assessment": [
                 ""
             ],
-            "<strong>Observed rate:</strong> {exclusionRate}% of the observations analyzed were flagged by the {v1} run. No single chance-expected rate is reported for it: interval methods set bounds from observed quantiles, while composite, all-methods, and robust/density multivariate detectors lack a single calibrated closed-form tail probability across finite samples.": [
+            "<strong>Observed rate:</strong> no single chance-expected rate is reported for the {v1} run: interval methods set bounds from observed quantiles, while composite, all-methods, and robust/density multivariate detectors lack a single calibrated closed-form tail probability across finite samples.": [
                 ""
             ],
-            "<strong>Observed vs expected:</strong> {exclusionRate}% of the observations analyzed were flagged by Classical Mahalanobis Distance. Under multivariate normality, the asymptotic chi-square cut-off (qchisq(0.999, df = {data})) corresponds to a 0.10% large-sample false-positive rate regardless of variable correlations (finite-sample rates follow a scaled Beta distribution and are slightly lower on clean normal data).": [
+            "<strong>Observed vs expected:</strong> compare the percentages of the Outliers Detected and Expected by Chance rows of the Exclusion Summary table. The expected rate is for a large sample from a normal distribution and assumes independent variables. Correlation changes this benchmark; it is not a calibrated expectation for dependent variables. The comparison between those two numbers, not the observed rate on its own, is what indicates whether the data carry more extreme values than the threshold anticipates.": [
                 ""
             ],
-            "<strong>Observed vs expected:</strong> {exclusionRate}% of the observations analyzed were flagged. At the threshold in force ({v1}), a large sample from a normal distribution would produce about {v2}% flags across {data} variable, assuming independent variables. Correlation changes this benchmark; it is not a calibrated expectation for dependent variables. The comparison between those two numbers, not the observed rate on its own, is what indicates whether the data carry more extreme values than the threshold anticipates.": [
-                ""
-            ],
-            "<strong>Observed vs expected:</strong> {exclusionRate}% of the observations analyzed were flagged. At the threshold in force ({v1}), a large sample from a normal distribution would produce about {v2}% flags across {data} variables, assuming independent variables. Correlation changes this benchmark; it is not a calibrated expectation for dependent variables. The comparison between those two numbers, not the observed rate on its own, is what indicates whether the data carry more extreme values than the threshold anticipates.": [
+            "<strong>Observed vs expected:</strong> compare the percentages of the Outliers Detected and Expected by Chance rows of the Exclusion Summary table. The expected rate is the large-sample false-positive rate of the chi-square cut-off under multivariate normality, regardless of variable correlations (finite-sample rates follow a scaled Beta distribution and are slightly lower on clean normal data).": [
                 ""
             ],
             "<strong>Only %d of %d complete cases were analyzed.</strong> Outliers in unsampled rows cannot be detected in this run. Fitting the rules to all complete cases may flag more or fewer observations.": [
@@ -1062,9 +1059,6 @@
                 ""
             ],
             "<strong>Outlier Analysis:</strong> Consensus-based detection ({ge}2 of 3 methods: Z-score |z|>3, IQR 1.5{times}rule, Modified Z-score |M|>3.5)": [
-                ""
-            ],
-            "<strong>Overlap calculations:</strong> how many cases fall in every intersection of two or more sets": [
                 ""
             ],
             "<strong>Pattern Analysis:</strong> Where the missing values sit in row order, and systematic issues": [
@@ -1127,13 +1121,7 @@
             "<strong>Treatment response:</strong> Compare response across different therapies": [
                 ""
             ],
-            "<strong>Union calculations:</strong> how many cases are positive for at least one set": [
-                ""
-            ],
             "<strong>Union:</strong> Cases positive for any of the variables (total covered area)": [
-                ""
-            ],
-            "<strong>Unique member calculations:</strong> how many cases are positive for exactly one set": [
                 ""
             ],
             "<strong>Univariate Methods:</strong> Z-scores (robust/standard), IQR, confidence intervals": [
@@ -1334,7 +1322,7 @@
             "5% to ≤10% missing:": [
                 ""
             ],
-            "A 2x2 table has no pairwise sub-comparisons. Splitting either variable into a pair of levels reproduces the whole table, so the overall test reported above is already the only comparison there is. The residuals analysis shows which cells the association comes from.": [
+            "A 2x2 table has no pairwise sub-comparisons. Splitting either variable into a pair of levels reproduces the whole table, so the overall test is already the only comparison there is. The residuals analysis shows which cells the association comes from.": [
                 ""
             ],
             "A blank |SMD| cell and a dash in Balance indicate an undefined SMD. Possible causes include zero within-group variance, complete separation or too few observations in a group.": [
@@ -2495,7 +2483,10 @@
             "Central Tendency: Mean = {mean}, Median = {median}": [
                 ""
             ],
-            "Character variables: {count} (may need conversion)": [
+            "Character variables (may need conversion)": [
+                ""
+            ],
+            "Check": [
                 ""
             ],
             "Check assumptions specific to your planned analysis (normality, homoscedasticity, etc.)": [
@@ -3692,13 +3683,13 @@
             "Data Type Analysis:": [
                 ""
             ],
-            "Data Type Distribution:": [
-                ""
-            ],
             "Data Types": [
                 ""
             ],
             "Data Types (vis_guess):": [
+                ""
+            ],
+            "Data types are the storage types of the columns. See the Data Types plot below for cell-level inference.": [
                 ""
             ],
             "Data types plot": [
@@ -3761,7 +3752,7 @@
             "Date, date-time, duration and custom scalar storage classes are omitted before exclusion. Matrix, array and list columns are rejected before R data selection. Convert unsupported inputs to explicitly defined scalar measurements or categories first.": [
                 ""
             ],
-            "Date/Time variables: {count}": [
+            "Date/Time variables": [
                 ""
             ],
             "Decimal places": [
@@ -4247,9 +4238,6 @@
             "Enable Annotated UpSet plot, Classic Venn diagram, or Advanced Venn diagram to view the all-negative cohort.": [
                 ""
             ],
-            "Enable calculations:": [
-                ""
-            ],
             "Enable Distribution diagnostics to inspect normality, skewness, and kurtosis.": [
                 ""
             ],
@@ -4445,6 +4433,9 @@
             "Expected": [
                 ""
             ],
+            "Expected by Chance (large normal sample)": [
+                ""
+            ],
             "Expected Counts": [
                 ""
             ],
@@ -4496,7 +4487,7 @@
             "Extremely wide data range detected - possible data entry errors": [
                 ""
             ],
-            "Factor variables: {count}": [
+            "Factor variables": [
                 ""
             ],
             "Fair (70-79)": [
@@ -4725,9 +4716,6 @@
                 ""
             ],
             "Flow direction": [
-                ""
-            ],
-            "Flow Options": [
                 ""
             ],
             "Flow table": [
@@ -5357,9 +5345,6 @@
             "Input and missing-data policy": [
                 ""
             ],
-            "Install via: {cmd}": [
-                ""
-            ],
             "Instructions": [
                 ""
             ],
@@ -5828,7 +5813,7 @@
             "Logical": [
                 ""
             ],
-            "Logical variables: {count}": [
+            "Logical variables": [
                 ""
             ],
             "Long dash": [
@@ -6350,9 +6335,6 @@
             "Missing Data Assessment Limitations": [
                 ""
             ],
-            "Missing Data Handling": [
-                ""
-            ],
             "Missing data is handled by exclusion": [
                 ""
             ],
@@ -6449,9 +6431,6 @@
             "Missing value patterns (threshold for warnings: {threshold}%)": [
                 ""
             ],
-            "Missing Value Patterns:": [
-                ""
-            ],
             "Missing Values": [
                 ""
             ],
@@ -6459,6 +6438,9 @@
                 ""
             ],
             "Missing values across selected variables reduce complete cases to {complete} out of {n} rows (minimum non-missing per variable: {minObs}).": [
+                ""
+            ],
+            "Missing values always excluded": [
                 ""
             ],
             "Missing values excluded from categorization: {nmiss} observation.": [
@@ -6525,12 +6507,6 @@
                 ""
             ],
             "Missing-Value Duplicate Note:": [
-                ""
-            ],
-            "Missing-value exclusion": [
-                ""
-            ],
-            "Missing-value exclusion (always applied)": [
                 ""
             ],
             "Missing-value exclusion (NA)": [
@@ -6974,7 +6950,7 @@
             "no pairwise comparisons (post-hoc method set to None)": [
                 ""
             ],
-            "No pairwise comparisons could be made for this table; see Multiple Testing Information above.": [
+            "No pairwise comparisons could be made for this table; the notice above the results says why.": [
                 ""
             ],
             "No pairwise comparisons were performed for this table.": [
@@ -6983,7 +6959,7 @@
             "No pairwise comparisons were performed. Select Bonferroni, Holm or FDR to obtain them.": [
                 ""
             ],
-            "No pairwise comparisons were run because the overall test is not significant; see Multiple Testing Information above.": [
+            "No pairwise comparisons were run because the overall test is not significant.": [
                 ""
             ],
             "no pairwise sub-comparisons for this table shape": [
@@ -7421,6 +7397,9 @@
             "Numeric NA and NaN count as the same missing value when comparing rows.": [
                 ""
             ],
+            "Numeric variables": [
+                ""
+            ],
             "Numeric variables plotted as categories": [
                 ""
             ],
@@ -7428,9 +7407,6 @@
                 ""
             ],
             "Numeric variables with fewer than 10 distinct values may be reported as categories by the Publication-ready descriptives style but as measurements by the Standard medical format and Comprehensive descriptive table styles. Set category codes to Nominal or Ordinal in jamovi, or factor() in R.": [
-                ""
-            ],
-            "Numeric variables: {count}": [
                 ""
             ],
             "Numeric/Continuous": [
@@ -7646,7 +7622,7 @@
             "Other levels found: {levels}.": [
                 ""
             ],
-            "Other variable types: {count}": [
+            "Other variable types": [
                 ""
             ],
             "Out of range": [
@@ -9812,9 +9788,6 @@
             "Statistical Glossary & Clinical Guide": [
                 ""
             ],
-            "Statistical Guidance": [
-                ""
-            ],
             "Statistical judgment for analysis planning": [
                 ""
             ],
@@ -10721,7 +10694,7 @@
             "The study may be underpowered (Power = %.1f%% at α = %g) to detect a medium effect size (w = 0.3, Cohen's convention).": [
                 ""
             ],
-            "The summary table could not be produced ({detail}). The variable summaries above are unaffected.": [
+            "The summary table could not be produced ({reason}). The other results are unaffected.": [
                 ""
             ],
             "The table lists observations for {variable}.": [
@@ -10784,7 +10757,7 @@
             "The variable(s) that will appear as rows in the cross table.": [
                 ""
             ],
-            "The Venn and UpSet diagrams and the Summary of True Counts table are computed separately and are unaffected. Switch off 'Set calculations' to hide this panel, or select fewer variables and run again.": [
+            "The Venn and UpSet diagrams and the Summary of True Counts table are computed separately and are unaffected. Select fewer variables and run again, or switch off 'Set calculations'.": [
                 ""
             ],
             "The visual distribution summary could not be produced; counts only are shown below.": [
@@ -11069,7 +11042,7 @@
             "Total Count": [
                 ""
             ],
-            "Total missing values: {count}": [
+            "Total missing values": [
                 ""
             ],
             "Total Observations": [
@@ -11152,9 +11125,6 @@
             ],
             "Type": [
                 "Type"
-            ],
-            "Type Detection Results (Storage Types; see vis_guess plot below for cell-level inference):": [
-                ""
             ],
             "typical for a large approximately normal distribution": [
                 ""
@@ -11483,9 +11453,6 @@
             "Variable '{var}' contains no observations, so no quality assessment can be computed. This happens when the dataset has no rows, or when a row filter excludes every case. Load data or relax the filter, then re-run.": [
                 ""
             ],
-            "Variable '{var}' contains numeric decimal values that appear continuous. Categorical summaries treat each distinct number as a separate category; for continuous measurements, use continuous summary statistics instead.": [
-                ""
-            ],
             "Variable '{var}' has {n} non-missing observation. At least two are needed to form categories.": [
                 ""
             ],
@@ -11493,12 +11460,6 @@
                 ""
             ],
             "Variable '{var}' has {n} observed categories. As a convention, variables with more than 20 categories are usually easier to interpret after recoding.": [
-                ""
-            ],
-            "Variable '{var}' has {n} of {total} observed categories with fewer than 5 contributing rows (unweighted, positive weight only). Sparse cells can lead to low expected cell counts in downstream chi-square tests (Cochran, 1954) or unstable regression estimates; consider exact tests, penalized models, or combining rare categories where clinically appropriate.": [
-                ""
-            ],
-            "Variable '{var}' has {rate} missing data (above the 20% rule-of-thumb threshold). High missing rates may indicate data quality issues or selection bias.": [
                 ""
             ],
             "Variable '{var}' has only 1 observed category ({n} valid cases). A constant (zero-variance) variable cannot stratify or serve as a predictor in downstream analyses.": [
@@ -11747,7 +11708,7 @@
             "Variables {vars} contain values whose magnitude overflows double-precision variance calculation (SD = Inf), so outlier statistics cannot be computed reliably. Rescale the variables to standard units before running outlier detection.": [
                 ""
             ],
-            "Variables above {threshold}% missing threshold: {count}": [
+            "Variables above {threshold}% missing threshold": [
                 ""
             ],
             "Variables affected (>{threshold}% to ≤50% missing):": [
@@ -11957,10 +11918,10 @@
             "visdat integration for visual exploration": [
                 ""
             ],
-            "visdat package not installed. Visual exploration disabled.": [
+            "visdat provides visual exploratory data analysis for whole data frames (Tierney, 2017, Journal of Open Source Software, 2(16):355; doi:10.21105/joss.00355).": [
                 ""
             ],
-            "visdat provides visual exploratory data analysis for whole data frames (Tierney, 2017, Journal of Open Source Software, 2(16):355; doi:10.21105/joss.00355).": [
+            "Visual Analysis Counts": [
                 ""
             ],
             "Visual Analysis Insights": [
@@ -12027,9 +11988,6 @@
                 ""
             ],
             "Waiting for a True Level": [
-                ""
-            ],
-            "Warning:": [
                 ""
             ],
             "Warning: %.0f%% of cells have expected counts < 5": [

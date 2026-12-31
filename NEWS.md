@@ -3,6 +3,12 @@
 - No statistic or default has changed since 1.2.0. Versions 1.2.1 and 1.2.2 updated only version numbers and release dates.
 - **After an input error** the previous results stay on screen, greyed, below the error message. Before, they disappeared. jamovi still removes tables and plots that depend on the setting you changed.
 - **Single Variable Quality Check:** the percentage column of the duplicate values table, now titled *Percent of complete*, holds a proportion (0.2 instead of 20) and is no longer rounded. jamovi shows it as a percentage, with the number format chosen in its settings. R scripts that read `duplicates$percentage` need this change. Re-run saved analyses that show this table.
+- **Tables show their rows from the start.** Single Variable Quality Check keeps an outlier table without rows on screen, with a note that gives the reason. In R, the row names of the finalfit table in Cross Tables changed; read its rows by number.
+- **Cautions are jamovi notices** instead of coloured boxes or text inside a panel. This affects Summary of Categorical Variables (sparse, constant and very many categories, missing values), Table One (small sample, missing values, lost cases), Chi-Square Post-Hoc Tests (why no pairwise tests were run), Venn Diagram and Alluvial Diagrams. R scripts that read these messages from `assumptions`, `multipleTestingInfo` or `setCalculations` no longer find them there.
+- **Alluvial Diagrams** keeps the area of the condensation plot when the plot cannot be drawn, and a notice says why.
+- **Multi-Variable Visual Quality** lists its counts in a new table, `visualCounts` in R. They were part of the text before.
+- **Outlier Detection** adds an *Expected by Chance* row to the Exclusion Summary for the methods that have a known rate. The text no longer repeats that rate.
+- **For developers:** the longest functions are split into short ones. Their results were compared before and after the split.
 
 # ClinicoPathDescriptives 1.2.0 (2026-12-23)
 

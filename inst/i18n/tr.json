@@ -122,12 +122,6 @@
             "{chi} = {stat}, df = {df}": [
                 "{chi} = {stat}, sd = {df}"
             ],
-            "{cnt} variable": [
-                "{cnt} değişken"
-            ],
-            "{cnt} variables": [
-                "{cnt} değişken"
-            ],
             "{comparison}: adjusted p-value": [
                 "{comparison}: düzeltilmiş p-değeri"
             ],
@@ -410,8 +404,17 @@
             "{n} variables exceed 20% missing data (up to {rate}: {vars}); review Data Quality & Assumptions.": [
                 "{n} değişkende eksik veri oranı %20'yi aşıyor (en yüksek oran {rate}: {vars}). Veri Kalitesi ve Varsayımlar bölümünü inceleyin."
             ],
+            "{n} variables have more than 20 observed categories: {vars}. As a convention, such variables are usually easier to interpret after recoding.": [
+                "Gözlenen kategori sayısı 20'den fazla olan {n} değişken var: {vars}. Genel olarak bu tür değişkenleri yeniden kodladıktan sonra yorumlamak daha kolaydır."
+            ],
             "{n} variables have no variation at all ({vars})": [
                 "{n} değişkende hiçbir değişkenlik yok ({vars})"
+            ],
+            "{n} variables have only 1 observed category among rows with positive weight: {vars}. They cannot distinguish groups within these rows.": [
+                "Ağırlığı pozitif olan satırlarda yalnızca 1 kategorisi gözlenen {n} değişken var: {vars}. Bu değişkenler söz konusu satırlarda grupları ayırt edemez."
+            ],
+            "{n} variables have only 1 observed category: {vars}. A constant (zero-variance) variable cannot stratify or serve as a predictor in downstream analyses.": [
+                "Yalnızca 1 kategorisi gözlenen {n} değişken var: {vars}. Sabit (varyansı sıfır olan) bir değişken sonraki analizlerde tabakalandırma veya yordama için kullanılamaz."
             ],
             "{name} (levels: {n})": [
                 "{name} (düzey sayısı: {n})"
@@ -779,9 +782,6 @@
             "<br><em>Distribution diagnostics for {variable}:</em> skewness = {skewness}; kurtosis = {kurtosis} (Type 1 method-of-moments; Pearson kurtosis, normal = 3). {assessment}": [
                 "<br><em>{variable} için dağılım kontrolleri:</em> Çarpıklık = {skewness}, basıklık = {kurtosis} (Tip 1 momentler yöntemi, Pearson basıklığı, normal = 3). {assessment}"
             ],
-            "<strong> Note:</strong> Statistics below refer to the {nAnalyzed} sampled observations from the original {originalN} observations.": [
-                "<strong>Not:</strong> Aşağıdaki istatistikler özgün {originalN} gözlemden örneklenen {nAnalyzed} gözleme aittir."
-            ],
             "<strong>{var}</strong> has {rows} rows (weighted total {wt_total}) and {levels} levels.": [
                 "<strong>{var}</strong> değişkeninde {rows} satır (ağırlıklı toplam {wt_total}) ve {levels} düzey var."
             ],
@@ -1043,17 +1043,14 @@
             "<strong>Observational Studies:</strong> Data integrity assessment": [
                 "<strong>Gözlemsel çalışmalar:</strong> Veri bütünlüğünün değerlendirilmesi"
             ],
-            "<strong>Observed rate:</strong> {exclusionRate}% of the observations analyzed were flagged by the {v1} run. No single chance-expected rate is reported for it: interval methods set bounds from observed quantiles, while composite, all-methods, and robust/density multivariate detectors lack a single calibrated closed-form tail probability across finite samples.": [
-                "<strong>Gözlenen oran:</strong> Analiz edilen gözlemlerin %{exclusionRate} kadarı {v1} çalıştırmasıyla işaretlendi. Bunun için tek bir şans eseri beklenen oran bildirilmez: aralık yöntemleri sınırlarını gözlenen kantillerden belirlerken, bileşik, tüm yöntemler ve dayanıklı/yoğunluk tabanlı çok değişkenli detektörler sonlu örneklemlerde tek bir kalibre edilmiş kapalı form kuyruk olasılığına sahip değildir."
+            "<strong>Observed rate:</strong> no single chance-expected rate is reported for the {v1} run: interval methods set bounds from observed quantiles, while composite, all-methods, and robust/density multivariate detectors lack a single calibrated closed-form tail probability across finite samples.": [
+                "<strong>Gözlenen oran:</strong> {v1} çalıştırması için tek bir şans eseri beklenen oran bildirilmez: aralık yöntemleri sınırlarını gözlenen kantillerden belirlerken, bileşik, tüm yöntemler ve dayanıklı/yoğunluk tabanlı çok değişkenli detektörler sonlu örneklemlerde tek bir kalibre edilmiş kapalı form kuyruk olasılığına sahip değildir."
             ],
-            "<strong>Observed vs expected:</strong> {exclusionRate}% of the observations analyzed were flagged by Classical Mahalanobis Distance. Under multivariate normality, the asymptotic chi-square cut-off (qchisq(0.999, df = {data})) corresponds to a 0.10% large-sample false-positive rate regardless of variable correlations (finite-sample rates follow a scaled Beta distribution and are slightly lower on clean normal data).": [
-                "<strong>Gözlenen ve beklenen karşılaştırması:</strong> Analiz edilen gözlemlerin %{exclusionRate} kadarı Klasik Mahalanobis Uzaklığı ile işaretlendi. Çok değişkenli normallik altında asimptotik ki-kare kesim noktası (qchisq(0.999, df = {data})) değişken korelasyonlarından bağımsız olarak büyük örneklemde %0,10 yanlış pozitif oranına karşılık gelir (sonlu örneklem oranları ölçekli Beta dağılımını izler ve temiz normal verilerde biraz daha düşüktür)."
+            "<strong>Observed vs expected:</strong> compare the percentages of the Outliers Detected and Expected by Chance rows of the Exclusion Summary table. The expected rate is for a large sample from a normal distribution and assumes independent variables. Correlation changes this benchmark; it is not a calibrated expectation for dependent variables. The comparison between those two numbers, not the observed rate on its own, is what indicates whether the data carry more extreme values than the threshold anticipates.": [
+                "<strong>Gözlenen ve beklenen karşılaştırması:</strong> Hariç Tutma Özeti tablosundaki Saptanan Aykırı Değerler ve Şans Eseri Beklenen satırlarının yüzdelerini karşılaştırın. Beklenen oran normal dağılımlı büyük bir örneklem içindir ve değişkenlerin bağımsız olduğunu varsayar. Korelasyon bu ölçütü değiştirir; bağımlı değişkenler için kalibre edilmiş bir beklenti değildir. Verinin eşiğin öngördüğünden daha aşırı değerler taşıyıp taşımadığını tek başına gözlenen oran değil, bu iki sayı arasındaki karşılaştırma gösterir."
             ],
-            "<strong>Observed vs expected:</strong> {exclusionRate}% of the observations analyzed were flagged. At the threshold in force ({v1}), a large sample from a normal distribution would produce about {v2}% flags across {data} variable, assuming independent variables. Correlation changes this benchmark; it is not a calibrated expectation for dependent variables. The comparison between those two numbers, not the observed rate on its own, is what indicates whether the data carry more extreme values than the threshold anticipates.": [
-                "<strong>Gözlenen ve beklenen karşılaştırması:</strong> Analiz edilen gözlemlerin %{exclusionRate} kadarı işaretlendi. Geçerli eşikte ({v1}), bağımsız değişkenler varsayımı altında normal dağılımlı büyük bir örneklem {data} değişken boyunca yaklaşık %{v2} oranında işaretleme üretir. Korelasyon bu ölçütü değiştirir; bağımlı değişkenler için kalibre edilmiş bir beklenti değildir. Verinin eşiğin öngördüğünden daha aşırı değerler taşıyıp taşımadığını tek başına gözlenen oran değil, bu iki sayı arasındaki karşılaştırma gösterir."
-            ],
-            "<strong>Observed vs expected:</strong> {exclusionRate}% of the observations analyzed were flagged. At the threshold in force ({v1}), a large sample from a normal distribution would produce about {v2}% flags across {data} variables, assuming independent variables. Correlation changes this benchmark; it is not a calibrated expectation for dependent variables. The comparison between those two numbers, not the observed rate on its own, is what indicates whether the data carry more extreme values than the threshold anticipates.": [
-                "<strong>Gözlenen ve beklenen karşılaştırması:</strong> Analiz edilen gözlemlerin %{exclusionRate} kadarı işaretlendi. Geçerli eşikte ({v1}), bağımsız değişkenler varsayımı altında normal dağılımlı büyük bir örneklem {data} değişken boyunca yaklaşık %{v2} oranında işaretleme üretir. Korelasyon bu ölçütü değiştirir; bağımlı değişkenler için kalibre edilmiş bir beklenti değildir. Verinin eşiğin öngördüğünden daha aşırı değerler taşıyıp taşımadığını tek başına gözlenen oran değil, bu iki sayı arasındaki karşılaştırma gösterir."
+            "<strong>Observed vs expected:</strong> compare the percentages of the Outliers Detected and Expected by Chance rows of the Exclusion Summary table. The expected rate is the large-sample false-positive rate of the chi-square cut-off under multivariate normality, regardless of variable correlations (finite-sample rates follow a scaled Beta distribution and are slightly lower on clean normal data).": [
+                "<strong>Gözlenen ve beklenen karşılaştırması:</strong> Hariç Tutma Özeti tablosundaki Saptanan Aykırı Değerler ve Şans Eseri Beklenen satırlarının yüzdelerini karşılaştırın. Beklenen oran, değişken korelasyonlarından bağımsız olarak, ki-kare kesim noktasının çok değişkenli normallik altındaki büyük örneklem yanlış pozitif oranıdır (sonlu örneklem oranları ölçekli Beta dağılımını izler ve temiz normal verilerde biraz daha düşüktür)."
             ],
             "<strong>Only %d of %d complete cases were analyzed.</strong> Outliers in unsampled rows cannot be detected in this run. Fitting the rules to all complete cases may flag more or fewer observations.": [
                 "<strong>Eksiksiz %2$d gözlemden yalnızca %1$d tanesi analiz edildi.</strong> Bu analizde örnekleme alınmayan satırlardaki aykırı değerler saptanamaz. Kurallar tüm eksiksiz gözlemlerle yeniden hesaplandığında daha çok veya daha az gözlem işaretlenebilir."
@@ -1063,9 +1060,6 @@
             ],
             "<strong>Outlier Analysis:</strong> Consensus-based detection ({ge}2 of 3 methods: Z-score |z|>3, IQR 1.5{times}rule, Modified Z-score |M|>3.5)": [
                 "<strong>Aykırı Değer Analizi:</strong> Uzlaşıya dayalı tespit (3 yöntemden {ge}2: Z-puanı |z|>3, IQR 1.5{times}kuralı, Değiştirilmiş Z-puanı |M|>3.5)"
-            ],
-            "<strong>Overlap calculations:</strong> how many cases fall in every intersection of two or more sets": [
-                "<strong>Örtüşme hesaplamaları:</strong> İki veya daha fazla kümenin her bir kesişiminde kaç olgu bulunduğu"
             ],
             "<strong>Pattern Analysis:</strong> Where the missing values sit in row order, and systematic issues": [
                 "<strong>Örüntü Analizi:</strong> Eksik değerlerin satır sırasındaki konumu ve sistematik sorunlar"
@@ -1127,14 +1121,8 @@
             "<strong>Treatment response:</strong> Compare response across different therapies": [
                 "<strong>Tedavi yanıtı:</strong> Farklı tedavilere verilen yanıtları karşılaştırın"
             ],
-            "<strong>Union calculations:</strong> how many cases are positive for at least one set": [
-                "<strong>Birleşim hesaplamaları:</strong> En az bir küme için pozitif olan olgu sayısı"
-            ],
             "<strong>Union:</strong> Cases positive for any of the variables (total covered area)": [
                 "<strong>Birleşim:</strong> Değişkenlerin en az biri için pozitif olgular (kapsanan toplam alan)"
-            ],
-            "<strong>Unique member calculations:</strong> how many cases are positive for exactly one set": [
-                "<strong>Tek kümeye özgü üye hesaplamaları:</strong> Yalnızca bir küme için pozitif olan olgu sayısı"
             ],
             "<strong>Univariate Methods:</strong> Z-scores (robust/standard), IQR, confidence intervals": [
                 "<strong>Tek Değişkenli Yöntemler:</strong> Z-puanları (dayanıklı/standart), IQR, güven aralıkları"
@@ -1334,8 +1322,8 @@
             "5% to ≤10% missing:": [
                 "Eksik veri oranı %5 ile %10 arasında (%10 dahil):"
             ],
-            "A 2x2 table has no pairwise sub-comparisons. Splitting either variable into a pair of levels reproduces the whole table, so the overall test reported above is already the only comparison there is. The residuals analysis shows which cells the association comes from.": [
-                "2x2 bir tablonun ikili alt karşılaştırması yoktur. Değişkenlerden herhangi birini bir düzey çiftine ayırmak tablonun tamamını yeniden üretir, bu yüzden yukarıda raporlanan genel test zaten tek karşılaştırmadır. Artık analizi ilişkinin hangi hücrelerden kaynaklandığını gösterir."
+            "A 2x2 table has no pairwise sub-comparisons. Splitting either variable into a pair of levels reproduces the whole table, so the overall test is already the only comparison there is. The residuals analysis shows which cells the association comes from.": [
+                "2x2 bir tablonun ikili alt karşılaştırması yoktur. Değişkenlerden herhangi birini bir düzey çiftine ayırmak tablonun tamamını yeniden üretir, bu yüzden genel test zaten tek karşılaştırmadır. Artık analizi ilişkinin hangi hücrelerden kaynaklandığını gösterir."
             ],
             "A blank |SMD| cell and a dash in Balance indicate an undefined SMD. Possible causes include zero within-group variance, complete separation or too few observations in a group.": [
                 "Boş bir |SMD| hücresi ve Denge sütunundaki çizgi, SMD değerinin tanımsız olduğunu gösterir. Olası nedenler arasında grup içi varyansın sıfır olması, tam ayrışma veya bir grupta çok az gözlem bulunması yer alır."
@@ -2495,8 +2483,11 @@
             "Central Tendency: Mean = {mean}, Median = {median}": [
                 "Merkezi Eğilim: Ortalama = {mean}, Medyan = {median}"
             ],
-            "Character variables: {count} (may need conversion)": [
-                "Metin değişkenleri: {count} (dönüştürme gerekebilir)"
+            "Character variables (may need conversion)": [
+                "Metin değişkenleri (dönüştürme gerekebilir)"
+            ],
+            "Check": [
+                "Kontrol"
             ],
             "Check assumptions specific to your planned analysis (normality, homoscedasticity, etc.)": [
                 "Planladığınız analize özgü varsayımları kontrol edin (normallik, varyans homojenliği vb.)"
@@ -3692,14 +3683,14 @@
             "Data Type Analysis:": [
                 "Veri türü analizi:"
             ],
-            "Data Type Distribution:": [
-                "Veri türü dağılımı:"
-            ],
             "Data Types": [
                 "Veri Türleri"
             ],
             "Data Types (vis_guess):": [
                 "Veri türleri (vis_guess):"
+            ],
+            "Data types are the storage types of the columns. See the Data Types plot below for cell-level inference.": [
+                "Veri türleri sütunların saklama türleridir. Hücre düzeyinde çıkarım için aşağıdaki Veri Türleri grafiğine bakın."
             ],
             "Data types plot": [
                 "Veri türleri grafiği"
@@ -3761,8 +3752,8 @@
             "Date, date-time, duration and custom scalar storage classes are omitted before exclusion. Matrix, array and list columns are rejected before R data selection. Convert unsupported inputs to explicitly defined scalar measurements or categories first.": [
                 "Tarih, tarih-saat, süre ve özel skaler veri sınıfları dışlamadan önce atlanır. Matris, dizi ve liste sütunları R veri seçimi öncesinde reddedilir. Desteklenmeyen girdileri önce açıkça tanımlanmış skaler ölçümlere veya kategorilere dönüştürün."
             ],
-            "Date/Time variables: {count}": [
-                "Tarih ve saat değişkenleri: {count}"
+            "Date/Time variables": [
+                "Tarih ve saat değişkenleri"
             ],
             "Decimal places": [
                 "Ondalık basamak sayısı"
@@ -4247,9 +4238,6 @@
             "Enable Annotated UpSet plot, Classic Venn diagram, or Advanced Venn diagram to view the all-negative cohort.": [
                 "Tüm sonuçları negatif olan grubu görmek için açıklamalı UpSet grafiğini, klasik Venn diyagramını veya gelişmiş Venn diyagramını etkinleştirin."
             ],
-            "Enable calculations:": [
-                "Hesaplamaları etkinleştirin:"
-            ],
             "Enable Distribution diagnostics to inspect normality, skewness, and kurtosis.": [
                 "Normallik, çarpıklık ve basıklığı incelemek için Dağılım tanılarını etkinleştirin."
             ],
@@ -4445,6 +4433,9 @@
             "Expected": [
                 "Beklenen"
             ],
+            "Expected by Chance (large normal sample)": [
+                "Şans Eseri Beklenen (büyük normal örneklem)"
+            ],
             "Expected Counts": [
                 "Beklenen Sayılar"
             ],
@@ -4496,8 +4487,8 @@
             "Extremely wide data range detected - possible data entry errors": [
                 "Veri aralığı son derece geniş. Veri giriş hataları olabilir"
             ],
-            "Factor variables: {count}": [
-                "Faktör değişkenler: {count}"
+            "Factor variables": [
+                "Faktör değişkenler"
             ],
             "Fair (70-79)": [
                 "Orta (70-79)"
@@ -4726,9 +4717,6 @@
             ],
             "Flow direction": [
                 "Akış yönü"
-            ],
-            "Flow Options": [
-                "Akış Seçenekleri"
             ],
             "Flow table": [
                 "Akış tablosu"
@@ -5357,9 +5345,6 @@
             "Input and missing-data policy": [
                 "Girdi ve eksik veri politikası"
             ],
-            "Install via: {cmd}": [
-                "Şu komutla yükleyin: {cmd}"
-            ],
             "Instructions": [
                 "Yönergeler"
             ],
@@ -5828,8 +5813,8 @@
             "Logical": [
                 "Mantıksal"
             ],
-            "Logical variables: {count}": [
-                "Mantıksal değişkenler: {count}"
+            "Logical variables": [
+                "Mantıksal değişkenler"
             ],
             "Long dash": [
                 "Uzun kesikli"
@@ -6350,9 +6335,6 @@
             "Missing Data Assessment Limitations": [
                 "Eksik Veri Değerlendirme Kısıtlılıkları"
             ],
-            "Missing Data Handling": [
-                "Eksik Veri İşleme"
-            ],
             "Missing data is handled by exclusion": [
                 "Eksik veriler hariç tutularak işlenir"
             ],
@@ -6449,9 +6431,6 @@
             "Missing value patterns (threshold for warnings: {threshold}%)": [
                 "Eksik değer desenleri (uyarı eşiği: %{threshold})"
             ],
-            "Missing Value Patterns:": [
-                "Eksik değer örüntüleri:"
-            ],
             "Missing Values": [
                 "Eksik değerler"
             ],
@@ -6460,6 +6439,9 @@
             ],
             "Missing values across selected variables reduce complete cases to {complete} out of {n} rows (minimum non-missing per variable: {minObs}).": [
                 "Seçilen değişkenlerdeki eksik değerler nedeniyle eksiksiz olgu sayısı {complete} düzeyine düştü (toplam {n} satır, değişken başına en az gözlenen değer sayısı: {minObs})."
+            ],
+            "Missing values always excluded": [
+                "Eksik değerler her zaman dışlanır"
             ],
             "Missing values excluded from categorization: {nmiss} observation.": [
                 "Kategorizasyon dışında bırakılan eksik değerler: {nmiss} gözlem."
@@ -6526,12 +6508,6 @@
             ],
             "Missing-Value Duplicate Note:": [
                 "Eksik değer içeren yinelenen kayıtlara ilişkin not:"
-            ],
-            "Missing-value exclusion": [
-                "Eksik değer hariç tutma"
-            ],
-            "Missing-value exclusion (always applied)": [
-                "Eksik değer hariç tutma (her zaman uygulanır)"
             ],
             "Missing-value exclusion (NA)": [
                 "Eksik değer dışlama (NA)"
@@ -6974,8 +6950,8 @@
             "no pairwise comparisons (post-hoc method set to None)": [
                 "ikili karşılaştırma yok (post-hoc yöntemi Hiçbiri olarak ayarlandı)"
             ],
-            "No pairwise comparisons could be made for this table; see Multiple Testing Information above.": [
-                "Bu tablo için ikili karşılaştırma yapılamadı; yukarıdaki Çoklu Test Bilgisi bölümüne bakın."
+            "No pairwise comparisons could be made for this table; the notice above the results says why.": [
+                "Bu tablo için ikili karşılaştırma yapılamadı; nedeni sonuçların üstündeki bildirimde açıklanıyor."
             ],
             "No pairwise comparisons were performed for this table.": [
                 "Bu tablo için hiçbir ikili karşılaştırma yapılmadı."
@@ -6983,8 +6959,8 @@
             "No pairwise comparisons were performed. Select Bonferroni, Holm or FDR to obtain them.": [
                 "Hiçbir ikili karşılaştırma yapılmadı. Bunları elde etmek için Bonferroni, Holm veya FDR seçin."
             ],
-            "No pairwise comparisons were run because the overall test is not significant; see Multiple Testing Information above.": [
-                "Genel test anlamlı olmadığından ikili karşılaştırma yapılmadı; yukarıdaki Çoklu Test Bilgisi bölümüne bakın."
+            "No pairwise comparisons were run because the overall test is not significant.": [
+                "Genel test anlamlı olmadığından ikili karşılaştırma yapılmadı."
             ],
             "no pairwise sub-comparisons for this table shape": [
                 "bu tablo şekli için ikili alt karşılaştırma yok"
@@ -7421,6 +7397,9 @@
             "Numeric NA and NaN count as the same missing value when comparing rows.": [
                 "Satırlar karşılaştırılırken sayısal NA ve NaN aynı eksik değer sayılır."
             ],
+            "Numeric variables": [
+                "Sayısal değişkenler"
+            ],
             "Numeric variables plotted as categories": [
                 "Sayısal değişkenler kategori olarak çizildi"
             ],
@@ -7429,9 +7408,6 @@
             ],
             "Numeric variables with fewer than 10 distinct values may be reported as categories by the Publication-ready descriptives style but as measurements by the Standard medical format and Comprehensive descriptive table styles. Set category codes to Nominal or Ordinal in jamovi, or factor() in R.": [
                 "10'dan az farklı değeri olan sayısal değişkenler, Yayına hazır tanımlayıcılar stilinde kategori olarak, Standart tıbbi format ve Kapsamlı tanımlayıcı tablo stillerinde ise ölçüm olarak raporlanabilir. Kategori kodlarını jamovi'de Nominal veya Ordinal, R'de factor() olarak ayarlayın."
-            ],
-            "Numeric variables: {count}": [
-                "Sayısal değişkenler: {count}"
             ],
             "Numeric/Continuous": [
                 "Sayısal/Sürekli"
@@ -7646,8 +7622,8 @@
             "Other levels found: {levels}.": [
                 "Bulunan diğer düzeyler: {levels}."
             ],
-            "Other variable types: {count}": [
-                "Diğer değişken türleri: {count}"
+            "Other variable types": [
+                "Diğer değişken türleri"
             ],
             "Out of range": [
                 "Aralık dışı"
@@ -9812,9 +9788,6 @@
             "Statistical Glossary & Clinical Guide": [
                 "İstatistik sözlüğü ve klinik rehber"
             ],
-            "Statistical Guidance": [
-                "İstatistiksel Rehberlik"
-            ],
             "Statistical judgment for analysis planning": [
                 "Analiz planlaması için istatistiksel yargı"
             ],
@@ -10721,8 +10694,8 @@
             "The study may be underpowered (Power = %.1f%% at α = %g) to detect a medium effect size (w = 0.3, Cohen's convention).": [
                 "Çalışma orta düzeyde bir etki büyüklüğünü (w = 0.3, Cohen ölçütü) saptamak için yetersiz güce sahip olabilir (Güç = %%%.1f, α = %g)."
             ],
-            "The summary table could not be produced ({detail}). The variable summaries above are unaffected.": [
-                "Özet tablo oluşturulamadı ({detail}). Yukarıdaki değişken özetleri etkilenmedi."
+            "The summary table could not be produced ({reason}). The other results are unaffected.": [
+                "Özet tablosu oluşturulamadı ({reason}). Diğer sonuçlar bundan etkilenmedi."
             ],
             "The table lists observations for {variable}.": [
                 "Tabloda {variable} değişkenine ait gözlemler listelenir."
@@ -10784,8 +10757,8 @@
             "The variable(s) that will appear as rows in the cross table.": [
                 "Çapraz tabloda satır olarak görünecek değişken(ler)."
             ],
-            "The Venn and UpSet diagrams and the Summary of True Counts table are computed separately and are unaffected. Switch off 'Set calculations' to hide this panel, or select fewer variables and run again.": [
-                "Venn ve UpSet diyagramları ile Pozitif Sayıları Özeti tablosu ayrı hesaplandığı için etkilenmedi. Bu paneli gizlemek için 'Küme hesaplamaları' seçeneğini kapatın veya daha az değişken seçip analizi yeniden çalıştırın."
+            "The Venn and UpSet diagrams and the Summary of True Counts table are computed separately and are unaffected. Select fewer variables and run again, or switch off 'Set calculations'.": [
+                "Venn ve UpSet diyagramları ile Doğru Sayımların Özeti tablosu ayrı hesaplandığı için etkilenmedi. Daha az değişken seçip analizi yeniden çalıştırın veya 'Küme hesaplamaları' seçeneğini kapatın."
             ],
             "The visual distribution summary could not be produced; counts only are shown below.": [
                 "Görsel dağılım özeti oluşturulamadı; aşağıda yalnızca sayılar gösterilmektedir."
@@ -11069,8 +11042,8 @@
             "Total Count": [
                 "Toplam Sayı"
             ],
-            "Total missing values: {count}": [
-                "Toplam eksik değer sayısı: {count}"
+            "Total missing values": [
+                "Toplam eksik değer sayısı"
             ],
             "Total Observations": [
                 "Toplam gözlem"
@@ -11152,9 +11125,6 @@
             ],
             "Type": [
                 "Tür"
-            ],
-            "Type Detection Results (Storage Types; see vis_guess plot below for cell-level inference):": [
-                "Tür saptama sonuçları (saklama türleri, hücre düzeyinde çıkarım için aşağıdaki vis_guess grafiğine bakın):"
             ],
             "typical for a large approximately normal distribution": [
                 "yaklaşık normal dağılımlı büyük bir örneklem için tipik"
@@ -11483,9 +11453,6 @@
             "Variable '{var}' contains no observations, so no quality assessment can be computed. This happens when the dataset has no rows, or when a row filter excludes every case. Load data or relax the filter, then re-run.": [
                 "'{var}' değişkeninde gözlem bulunmadığından kalite değerlendirmesi yapılamıyor. Veri kümesi satır içermediğinde veya satır filtresi tüm olguları dışladığında bu durum ortaya çıkar. Veri yükleyin veya filtreyi gevşetin, ardından analizi yineleyin."
             ],
-            "Variable '{var}' contains numeric decimal values that appear continuous. Categorical summaries treat each distinct number as a separate category; for continuous measurements, use continuous summary statistics instead.": [
-                "'{var}' değişkeninde sürekli ölçüm izlenimi veren ondalıklı sayılar var. Kategorik özetlerde her farklı sayı ayrı bir kategori olarak ele alınır. Sürekli ölçümler için sürekli değişkenlere uygun özet istatistikleri kullanın."
-            ],
             "Variable '{var}' has {n} non-missing observation. At least two are needed to form categories.": [
                 "'{var}' değişkeninde {n} eksik olmayan gözlem var. Kategori oluşturmak için en az iki gözlem gereklidir."
             ],
@@ -11494,12 +11461,6 @@
             ],
             "Variable '{var}' has {n} observed categories. As a convention, variables with more than 20 categories are usually easier to interpret after recoding.": [
                 "'{var}' değişkeninde gözlenen kategori sayısı {n}. Genel olarak 20'den fazla kategorisi olan değişkenleri yeniden kodladıktan sonra yorumlamak daha kolaydır."
-            ],
-            "Variable '{var}' has {n} of {total} observed categories with fewer than 5 contributing rows (unweighted, positive weight only). Sparse cells can lead to low expected cell counts in downstream chi-square tests (Cochran, 1954) or unstable regression estimates; consider exact tests, penalized models, or combining rare categories where clinically appropriate.": [
-                "'{var}' değişkeninde {n} kategorinin her birinde hesaba katılan satır sayısı 5'ten azdır (toplam {total} gözlenen kategori, yalnızca pozitif ağırlıklı satırların ağırlıksız sayımı). Seyrek hücreler sonraki ki-kare testlerinde düşük beklenen hücre sayılarına (Cochran, 1954) veya kararsız regresyon tahminlerine yol açabilir. Kesin testleri, cezalı modelleri veya klinik açıdan uygunsa seyrek kategorileri birleştirmeyi değerlendirin."
-            ],
-            "Variable '{var}' has {rate} missing data (above the 20% rule-of-thumb threshold). High missing rates may indicate data quality issues or selection bias.": [
-                "'{var}' değişkeninde eksik veri oranı {rate} (genel kılavuz olarak kullanılan %20 eşiğinin üzerinde). Yüksek eksiklik oranları veri kalitesi sorunlarına veya seçim yanlılığına işaret edebilir."
             ],
             "Variable '{var}' has only 1 observed category ({n} valid cases). A constant (zero-variance) variable cannot stratify or serve as a predictor in downstream analyses.": [
                 "'{var}' değişkeninde yalnızca 1 kategori gözlendi ({n} geçerli olgu). Sabit (varyansı sıfır olan) bir değişken sonraki analizlerde tabakalandırma veya yordama için kullanılamaz."
@@ -11747,8 +11708,8 @@
             "Variables {vars} contain values whose magnitude overflows double-precision variance calculation (SD = Inf), so outlier statistics cannot be computed reliably. Rescale the variables to standard units before running outlier detection.": [
                 "{vars} değişkenleri çift duyarlıklı varyans hesabını taşıran (SD = Inf) büyüklükte değerler içeriyor; bu nedenle aykırı değer istatistikleri güvenilir biçimde hesaplanamıyor. Aykırı değer tespitini çalıştırmadan önce değişkenleri standart birimlere yeniden ölçekleyin."
             ],
-            "Variables above {threshold}% missing threshold: {count}": [
-                "Eksik oranı %{threshold} eşiğini aşan değişken sayısı: {count}"
+            "Variables above {threshold}% missing threshold": [
+                "Eksik oranı %{threshold} eşiğini aşan değişkenler"
             ],
             "Variables affected (>{threshold}% to ≤50% missing):": [
                 "Etkilenen değişkenler (eksik oranı >%{threshold} ve ≤%50):"
@@ -11957,11 +11918,11 @@
             "visdat integration for visual exploration": [
                 "Görsel inceleme için visdat entegrasyonu"
             ],
-            "visdat package not installed. Visual exploration disabled.": [
-                "visdat paketi kurulu değil. Görsel inceleme devre dışı."
-            ],
             "visdat provides visual exploratory data analysis for whole data frames (Tierney, 2017, Journal of Open Source Software, 2(16):355; doi:10.21105/joss.00355).": [
                 "visdat, veri çerçevesinin tamamı için görsel keşif analizi sunar (Tierney, 2017, Journal of Open Source Software, 2(16):355, doi:10.21105/joss.00355)."
+            ],
+            "Visual Analysis Counts": [
+                "Görsel Analiz Sayıları"
             ],
             "Visual Analysis Insights": [
                 "Görsel analiz bulguları"
@@ -12028,9 +11989,6 @@
             ],
             "Waiting for a True Level": [
                 "Doğru düzey bekleniyor"
-            ],
-            "Warning:": [
-                "Uyarı:"
             ],
             "Warning: %.0f%% of cells have expected counts < 5": [
                 "Uyarı: Hücrelerin %%%.0f'inde beklenen sayılar < 5"

@@ -330,14 +330,6 @@ msgstr ""
 msgid "{chi} = {stat}, df = {df}"
 msgstr "{chi} = {stat}, sd = {df}"
 
-#: R/dataquality.b.R
-msgid "{cnt} variable"
-msgstr "{cnt} değişken"
-
-#: R/dataquality.b.R
-msgid "{cnt} variables"
-msgstr "{cnt} değişken"
-
 #: R/chisqposttest.b.R
 msgid "{comparison}: adjusted p-value"
 msgstr "{comparison}: düzeltilmiş p-değeri"
@@ -921,9 +913,28 @@ msgstr ""
 "{n} değişkende eksik veri oranı %20'yi aşıyor (en yüksek oran {rate}: "
 "{vars}). Veri Kalitesi ve Varsayımlar bölümünü inceleyin."
 
+#: R/reportcat.b.R
+msgid ""
+"{n} variables have more than 20 observed categories: {vars}. As a "
+"convention, such variables are usually easier to interpret after recoding."
+msgstr "Gözlenen kategori sayısı 20'den fazla olan {n} değişken var: {vars}. Genel olarak bu tür değişkenleri yeniden kodladıktan sonra yorumlamak daha kolaydır."
+
 #: R/dataquality.b.R
 msgid "{n} variables have no variation at all ({vars})"
 msgstr "{n} değişkende hiçbir değişkenlik yok ({vars})"
+
+#: R/reportcat.b.R
+msgid ""
+"{n} variables have only 1 observed category among rows with positive weight: "
+"{vars}. They cannot distinguish groups within these rows."
+msgstr "Ağırlığı pozitif olan satırlarda yalnızca 1 kategorisi gözlenen {n} değişken var: {vars}. Bu değişkenler söz konusu satırlarda grupları ayırt edemez."
+
+#: R/reportcat.b.R
+msgid ""
+"{n} variables have only 1 observed category: {vars}. A constant "
+"(zero-variance) variable cannot stratify or serve as a predictor in "
+"downstream analyses."
+msgstr "Yalnızca 1 kategorisi gözlenen {n} değişken var: {vars}. Sabit (varyansı sıfır olan) bir değişken sonraki analizlerde tabakalandırma veya yordama için kullanılamaz."
 
 #: R/vartree.b.R
 msgid "{name} (levels: {n})"
@@ -1859,14 +1870,6 @@ msgstr ""
 "basıklık = {kurtosis} (Tip 1 momentler yöntemi, Pearson basıklığı, normal = "
 "3). {assessment}"
 
-#: R/outlierdetection.b.R
-msgid ""
-"<strong> Note:</strong> Statistics below refer to the {nAnalyzed} sampled "
-"observations from the original {originalN} observations."
-msgstr ""
-"<strong>Not:</strong> Aşağıdaki istatistikler özgün {originalN} gözlemden "
-"örneklenen {nAnalyzed} gözleme aittir."
-
 #: R/reportcat.b.R
 msgid ""
 "<strong>{var}</strong> has {rows} rows (weighted total {wt_total}) and "
@@ -2709,75 +2712,32 @@ msgstr "<strong>Gözlemsel çalışmalar:</strong> Veri bütünlüğünün değe
 
 #: R/outlierdetection.b.R
 msgid ""
-"<strong>Observed rate:</strong> {exclusionRate}% of the observations "
-"analyzed were flagged by the {v1} run. No single chance-expected rate is "
-"reported for it: interval methods set bounds from observed quantiles, while "
+"<strong>Observed rate:</strong> no single chance-expected rate is reported "
+"for the {v1} run: interval methods set bounds from observed quantiles, while "
 "composite, all-methods, and robust/density multivariate detectors lack a "
 "single calibrated closed-form tail probability across finite samples."
-msgstr ""
-"<strong>Gözlenen oran:</strong> Analiz edilen gözlemlerin %{exclusionRate} "
-"kadarı {v1} çalıştırmasıyla işaretlendi. Bunun için tek bir şans eseri "
-"beklenen oran bildirilmez: aralık yöntemleri sınırlarını gözlenen "
-"kantillerden belirlerken, bileşik, tüm yöntemler ve dayanıklı/yoğunluk "
-"tabanlı çok değişkenli detektörler sonlu örneklemlerde tek bir kalibre "
-"edilmiş kapalı form kuyruk olasılığına sahip değildir."
+msgstr "<strong>Gözlenen oran:</strong> {v1} çalıştırması için tek bir şans eseri beklenen oran bildirilmez: aralık yöntemleri sınırlarını gözlenen kantillerden belirlerken, bileşik, tüm yöntemler ve dayanıklı/yoğunluk tabanlı çok değişkenli detektörler sonlu örneklemlerde tek bir kalibre edilmiş kapalı form kuyruk olasılığına sahip değildir."
 
 #: R/outlierdetection.b.R
 msgid ""
-"<strong>Observed vs expected:</strong> {exclusionRate}% of the observations "
-"analyzed were flagged by Classical Mahalanobis Distance. Under multivariate "
-"normality, the asymptotic chi-square cut-off (qchisq(0.999, df = {data})) "
-"corresponds to a 0.10% large-sample false-positive rate regardless of "
-"variable correlations (finite-sample rates follow a scaled Beta distribution "
-"and are slightly lower on clean normal data)."
-msgstr ""
-"<strong>Gözlenen ve beklenen karşılaştırması:</strong> Analiz edilen "
-"gözlemlerin %{exclusionRate} kadarı Klasik Mahalanobis Uzaklığı ile "
-"işaretlendi. Çok değişkenli normallik altında asimptotik ki-kare kesim "
-"noktası (qchisq(0.999, df = {data})) değişken korelasyonlarından bağımsız "
-"olarak büyük örneklemde %0,10 yanlış pozitif oranına karşılık gelir (sonlu "
-"örneklem oranları ölçekli Beta dağılımını izler ve temiz normal verilerde "
-"biraz daha düşüktür)."
+"<strong>Observed vs expected:</strong> compare the percentages of the "
+"Outliers Detected and Expected by Chance rows of the Exclusion Summary "
+"table. The expected rate is for a large sample from a normal distribution "
+"and assumes independent variables. Correlation changes this benchmark; it is "
+"not a calibrated expectation for dependent variables. The comparison between "
+"those two numbers, not the observed rate on its own, is what indicates "
+"whether the data carry more extreme values than the threshold anticipates."
+msgstr "<strong>Gözlenen ve beklenen karşılaştırması:</strong> Hariç Tutma Özeti tablosundaki Saptanan Aykırı Değerler ve Şans Eseri Beklenen satırlarının yüzdelerini karşılaştırın. Beklenen oran normal dağılımlı büyük bir örneklem içindir ve değişkenlerin bağımsız olduğunu varsayar. Korelasyon bu ölçütü değiştirir; bağımlı değişkenler için kalibre edilmiş bir beklenti değildir. Verinin eşiğin öngördüğünden daha aşırı değerler taşıyıp taşımadığını tek başına gözlenen oran değil, bu iki sayı arasındaki karşılaştırma gösterir."
 
 #: R/outlierdetection.b.R
 msgid ""
-"<strong>Observed vs expected:</strong> {exclusionRate}% of the observations "
-"analyzed were flagged. At the threshold in force ({v1}), a large sample from "
-"a normal distribution would produce about {v2}% flags across {data} "
-"variable, assuming independent variables. Correlation changes this "
-"benchmark; it is not a calibrated expectation for dependent variables. The "
-"comparison between those two numbers, not the observed rate on its own, is "
-"what indicates whether the data carry more extreme values than the threshold "
-"anticipates."
-msgstr ""
-"<strong>Gözlenen ve beklenen karşılaştırması:</strong> Analiz edilen "
-"gözlemlerin %{exclusionRate} kadarı işaretlendi. Geçerli eşikte ({v1}), "
-"bağımsız değişkenler varsayımı altında normal dağılımlı büyük bir örneklem "
-"{data} değişken boyunca yaklaşık %{v2} oranında işaretleme üretir. "
-"Korelasyon bu ölçütü değiştirir; bağımlı değişkenler için kalibre edilmiş "
-"bir beklenti değildir. Verinin eşiğin öngördüğünden daha aşırı değerler "
-"taşıyıp taşımadığını tek başına gözlenen oran değil, bu iki sayı arasındaki "
-"karşılaştırma gösterir."
-
-#: R/outlierdetection.b.R
-msgid ""
-"<strong>Observed vs expected:</strong> {exclusionRate}% of the observations "
-"analyzed were flagged. At the threshold in force ({v1}), a large sample from "
-"a normal distribution would produce about {v2}% flags across {data} "
-"variables, assuming independent variables. Correlation changes this "
-"benchmark; it is not a calibrated expectation for dependent variables. The "
-"comparison between those two numbers, not the observed rate on its own, is "
-"what indicates whether the data carry more extreme values than the threshold "
-"anticipates."
-msgstr ""
-"<strong>Gözlenen ve beklenen karşılaştırması:</strong> Analiz edilen "
-"gözlemlerin %{exclusionRate} kadarı işaretlendi. Geçerli eşikte ({v1}), "
-"bağımsız değişkenler varsayımı altında normal dağılımlı büyük bir örneklem "
-"{data} değişken boyunca yaklaşık %{v2} oranında işaretleme üretir. "
-"Korelasyon bu ölçütü değiştirir; bağımlı değişkenler için kalibre edilmiş "
-"bir beklenti değildir. Verinin eşiğin öngördüğünden daha aşırı değerler "
-"taşıyıp taşımadığını tek başına gözlenen oran değil, bu iki sayı arasındaki "
-"karşılaştırma gösterir."
+"<strong>Observed vs expected:</strong> compare the percentages of the "
+"Outliers Detected and Expected by Chance rows of the Exclusion Summary "
+"table. The expected rate is the large-sample false-positive rate of the "
+"chi-square cut-off under multivariate normality, regardless of variable "
+"correlations (finite-sample rates follow a scaled Beta distribution and are "
+"slightly lower on clean normal data)."
+msgstr "<strong>Gözlenen ve beklenen karşılaştırması:</strong> Hariç Tutma Özeti tablosundaki Saptanan Aykırı Değerler ve Şans Eseri Beklenen satırlarının yüzdelerini karşılaştırın. Beklenen oran, değişken korelasyonlarından bağımsız olarak, ki-kare kesim noktasının çok değişkenli normallik altındaki büyük örneklem yanlış pozitif oranıdır (sonlu örneklem oranları ölçekli Beta dağılımını izler ve temiz normal verilerde biraz daha düşüktür)."
 
 #: R/outlierdetection.b.R
 msgid ""
@@ -2809,14 +2769,6 @@ msgid ""
 msgstr ""
 "<strong>Aykırı Değer Analizi:</strong> Uzlaşıya dayalı tespit (3 yöntemden "
 "{ge}2: Z-puanı |z|>3, IQR 1.5{times}kuralı, Değiştirilmiş Z-puanı |M|>3.5)"
-
-#: R/venn.b.R
-msgid ""
-"<strong>Overlap calculations:</strong> how many cases fall in every "
-"intersection of two or more sets"
-msgstr ""
-"<strong>Örtüşme hesaplamaları:</strong> İki veya daha fazla kümenin her bir "
-"kesişiminde kaç olgu bulunduğu"
 
 #: R/checkdata.b.R
 msgid ""
@@ -2978,27 +2930,11 @@ msgstr ""
 
 #: R/venn.b.R
 msgid ""
-"<strong>Union calculations:</strong> how many cases are positive for at "
-"least one set"
-msgstr ""
-"<strong>Birleşim hesaplamaları:</strong> En az bir küme için pozitif olan "
-"olgu sayısı"
-
-#: R/venn.b.R
-msgid ""
 "<strong>Union:</strong> Cases positive for any of the variables (total "
 "covered area)"
 msgstr ""
 "<strong>Birleşim:</strong> Değişkenlerin en az biri için pozitif olgular "
 "(kapsanan toplam alan)"
-
-#: R/venn.b.R
-msgid ""
-"<strong>Unique member calculations:</strong> how many cases are positive for "
-"exactly one set"
-msgstr ""
-"<strong>Tek kümeye özgü üye hesaplamaları:</strong> Yalnızca bir küme için "
-"pozitif olan olgu sayısı"
 
 #: R/outlierdetection.b.R
 msgid ""
@@ -3525,14 +3461,10 @@ msgstr "Eksik veri oranı %5 ile %10 arasında (%10 dahil):"
 #: R/chisqposttest.b.R
 msgid ""
 "A 2x2 table has no pairwise sub-comparisons. Splitting either variable into "
-"a pair of levels reproduces the whole table, so the overall test reported "
-"above is already the only comparison there is. The residuals analysis shows "
-"which cells the association comes from."
-msgstr ""
-"2x2 bir tablonun ikili alt karşılaştırması yoktur. Değişkenlerden herhangi "
-"birini bir düzey çiftine ayırmak tablonun tamamını yeniden üretir, bu yüzden "
-"yukarıda raporlanan genel test zaten tek karşılaştırmadır. Artık analizi "
-"ilişkinin hangi hücrelerden kaynaklandığını gösterir."
+"a pair of levels reproduces the whole table, so the overall test is already "
+"the only comparison there is. The residuals analysis shows which cells the "
+"association comes from."
+msgstr "2x2 bir tablonun ikili alt karşılaştırması yoktur. Değişkenlerden herhangi birini bir düzey çiftine ayırmak tablonun tamamını yeniden üretir, bu yüzden genel test zaten tek karşılaştırmadır. Artık analizi ilişkinin hangi hücrelerden kaynaklandığını gösterir."
 
 #: R/crosstable.b.R
 msgid ""
@@ -5883,8 +5815,12 @@ msgid "Central Tendency: Mean = {mean}, Median = {median}"
 msgstr "Merkezi Eğilim: Ortalama = {mean}, Medyan = {median}"
 
 #: R/dataquality.b.R
-msgid "Character variables: {count} (may need conversion)"
-msgstr "Metin değişkenleri: {count} (dönüştürme gerekebilir)"
+msgid "Character variables (may need conversion)"
+msgstr "Metin değişkenleri (dönüştürme gerekebilir)"
+
+#: dataquality/results/visualCounts.columns.title
+msgid "Check"
+msgstr "Kontrol"
 
 #: R/dataquality.b.R
 msgid ""
@@ -7488,6 +7424,7 @@ msgstr "Test sonuçları tablodaki değişken etiketleriyle eşleştirilemedi."
 #: categorize/results/freqTable.columns.title
 #: checkdata/results/duplicates.columns.title
 #: dataquality/results/visualOverview.columns.title
+#: dataquality/results/visualCounts.columns.title
 #: outlierdetection/results/exclusion_summary.columns.title
 #: venn/options/regionLabels/count.title
 msgid "Count"
@@ -8067,10 +8004,6 @@ msgid "Data Type Analysis:"
 msgstr "Veri türü analizi:"
 
 #: R/dataquality.b.R
-msgid "Data Type Distribution:"
-msgstr "Veri türü dağılımı:"
-
-#: R/dataquality.b.R
 #: dataquality/results/plotDataTypes.title
 msgid "Data Types"
 msgstr "Veri Türleri"
@@ -8078,6 +8011,12 @@ msgstr "Veri Türleri"
 #: R/dataquality.b.R
 msgid "Data Types (vis_guess):"
 msgstr "Veri türleri (vis_guess):"
+
+#: R/dataquality.b.R
+msgid ""
+"Data types are the storage types of the columns. See the Data Types plot "
+"below for cell-level inference."
+msgstr "Veri türleri sütunların saklama türleridir. Hücre düzeyinde çıkarım için aşağıdaki Veri Türleri grafiğine bakın."
 
 #: dataquality/options/plot_data_types.title
 msgid "Data types plot"
@@ -8207,8 +8146,8 @@ msgstr ""
 "kategorilere dönüştürün."
 
 #: R/dataquality.b.R
-msgid "Date/Time variables: {count}"
-msgstr "Tarih ve saat değişkenleri: {count}"
+msgid "Date/Time variables"
+msgstr "Tarih ve saat değişkenleri"
 
 #: summarydata/options/decimal_places.title
 msgid "Decimal places"
@@ -9081,10 +9020,6 @@ msgstr ""
 "Tüm sonuçları negatif olan grubu görmek için açıklamalı UpSet grafiğini, "
 "klasik Venn diyagramını veya gelişmiş Venn diyagramını etkinleştirin."
 
-#: R/venn.b.R
-msgid "Enable calculations:"
-msgstr "Hesaplamaları etkinleştirin:"
-
 #: R/summarydata.b.R
 msgid "Enable Distribution diagnostics to inspect normality, skewness, and kurtosis."
 msgstr ""
@@ -9510,6 +9445,10 @@ msgstr "Hariç Tutma Özeti"
 msgid "Expected"
 msgstr "Beklenen"
 
+#: R/outlierdetection.b.R
+msgid "Expected by Chance (large normal sample)"
+msgstr "Şans Eseri Beklenen (büyük normal örneklem)"
+
 #: R/chisqposttest.b.R
 msgid "Expected Counts"
 msgstr "Beklenen Sayılar"
@@ -9621,8 +9560,8 @@ msgid "Extremely wide data range detected - possible data entry errors"
 msgstr "Veri aralığı son derece geniş. Veri giriş hataları olabilir"
 
 #: R/dataquality.b.R
-msgid "Factor variables: {count}"
-msgstr "Faktör değişkenler: {count}"
+msgid "Factor variables"
+msgstr "Faktör değişkenler"
 
 #: R/checkdata.b.R
 msgid "Fair (70-79)"
@@ -10093,10 +10032,6 @@ msgstr ""
 #: alluvial/options/flowDirection.title
 msgid "Flow direction"
 msgstr "Akış yönü"
-
-#: alluvial/ui[3][0][1][0].label
-msgid "Flow Options"
-msgstr "Akış Seçenekleri"
 
 #: alluvial/options/showFlowTable.title
 msgid "Flow table"
@@ -11377,10 +11312,6 @@ msgstr "Satır içi grafik gösterilmedi"
 msgid "Input and missing-data policy"
 msgstr "Girdi ve eksik veri politikası"
 
-#: R/dataquality.b.R
-msgid "Install via: {cmd}"
-msgstr "Şu komutla yükleyin: {cmd}"
-
 #: R/categorize.b.R
 #: R/reportcat.b.R
 #: R/tableone.b.R
@@ -12281,8 +12212,8 @@ msgid "Logical"
 msgstr "Mantıksal"
 
 #: R/dataquality.b.R
-msgid "Logical variables: {count}"
-msgstr "Mantıksal değişkenler: {count}"
+msgid "Logical variables"
+msgstr "Mantıksal değişkenler"
 
 #: venn/options/edgeLineType/longdash.title
 msgid "Long dash"
@@ -12775,6 +12706,7 @@ msgstr ""
 "iki ölçüm gerekir."
 
 #: chisqposttest/results/exportTable.columns.title
+#: dataquality/results/visualCounts.columns.title
 msgid "Measure"
 msgstr "Ölçüm"
 
@@ -13333,10 +13265,6 @@ msgstr "Eksik Veri Analizi:"
 msgid "Missing Data Assessment Limitations"
 msgstr "Eksik Veri Değerlendirme Kısıtlılıkları"
 
-#: vartree/ui[4][0][1][0].label
-msgid "Missing Data Handling"
-msgstr "Eksik Veri İşleme"
-
 #: R/venn.b.R
 msgid "Missing data is handled by exclusion"
 msgstr "Eksik veriler hariç tutularak işlenir"
@@ -13480,10 +13408,6 @@ msgstr "Eksik değer dışlama {n} olguyu ({pct}%) kaldırdı."
 msgid "Missing value patterns (threshold for warnings: {threshold}%)"
 msgstr "Eksik değer desenleri (uyarı eşiği: %{threshold})"
 
-#: R/dataquality.b.R
-msgid "Missing Value Patterns:"
-msgstr "Eksik değer örüntüleri:"
-
 #: R/checkdata.b.R
 msgid "Missing Values"
 msgstr "Eksik değerler"
@@ -13500,6 +13424,10 @@ msgstr ""
 "Seçilen değişkenlerdeki eksik değerler nedeniyle eksiksiz olgu sayısı "
 "{complete} düzeyine düştü (toplam {n} satır, değişken başına en az gözlenen "
 "değer sayısı: {minObs})."
+
+#: chisqposttest/options/excl.title
+msgid "Missing values always excluded"
+msgstr "Eksik değerler her zaman dışlanır"
 
 #: R/categorize.b.R
 msgid "Missing values excluded from categorization: {nmiss} observation."
@@ -13646,15 +13574,8 @@ msgstr "Eksik veri uyarı eşiği 0 ile 100 arasında sonlu bir sayı olmalıdı
 msgid "Missing-Value Duplicate Note:"
 msgstr "Eksik değer içeren yinelenen kayıtlara ilişkin not:"
 
-#: categorize/options/excl.title
-msgid "Missing-value exclusion"
-msgstr "Eksik değer hariç tutma"
-
-#: chisqposttest/options/excl.title
-msgid "Missing-value exclusion (always applied)"
-msgstr "Eksik değer hariç tutma (her zaman uygulanır)"
-
 #: alluvial/options/excl.title
+#: categorize/options/excl.title
 #: crosstable/options/excl.title
 #: tableone/options/excl.title
 #: tableone/ui[2]/excl.label
@@ -14562,11 +14483,9 @@ msgstr "ikili karşılaştırma yok (post-hoc yöntemi Hiçbiri olarak ayarland�
 
 #: R/chisqposttest.b.R
 msgid ""
-"No pairwise comparisons could be made for this table; see Multiple Testing "
-"Information above."
-msgstr ""
-"Bu tablo için ikili karşılaştırma yapılamadı; yukarıdaki Çoklu Test Bilgisi "
-"bölümüne bakın."
+"No pairwise comparisons could be made for this table; the notice above the "
+"results says why."
+msgstr "Bu tablo için ikili karşılaştırma yapılamadı; nedeni sonuçların üstündeki bildirimde açıklanıyor."
 
 #: R/chisqposttest.b.R
 msgid "No pairwise comparisons were performed for this table."
@@ -14581,12 +14500,8 @@ msgstr ""
 "Holm veya FDR seçin."
 
 #: R/chisqposttest.b.R
-msgid ""
-"No pairwise comparisons were run because the overall test is not "
-"significant; see Multiple Testing Information above."
-msgstr ""
-"Genel test anlamlı olmadığından ikili karşılaştırma yapılmadı; yukarıdaki "
-"Çoklu Test Bilgisi bölümüne bakın."
+msgid "No pairwise comparisons were run because the overall test is not significant."
+msgstr "Genel test anlamlı olmadığından ikili karşılaştırma yapılmadı."
 
 #: R/chisqposttest.b.R
 msgid "no pairwise sub-comparisons for this table shape"
@@ -15567,6 +15482,10 @@ msgstr "sayısal"
 msgid "Numeric NA and NaN count as the same missing value when comparing rows."
 msgstr "Satırlar karşılaştırılırken sayısal NA ve NaN aynı eksik değer sayılır."
 
+#: R/dataquality.b.R
+msgid "Numeric variables"
+msgstr "Sayısal değişkenler"
+
 #: R/alluvial.b.R
 msgid "Numeric variables plotted as categories"
 msgstr "Sayısal değişkenler kategori olarak çizildi"
@@ -15586,10 +15505,6 @@ msgstr ""
 "tanımlayıcılar stilinde kategori olarak, Standart tıbbi format ve Kapsamlı "
 "tanımlayıcı tablo stillerinde ise ölçüm olarak raporlanabilir. Kategori "
 "kodlarını jamovi'de Nominal veya Ordinal, R'de factor() olarak ayarlayın."
-
-#: R/dataquality.b.R
-msgid "Numeric variables: {count}"
-msgstr "Sayısal değişkenler: {count}"
 
 #: R/checkdata.b.R
 msgid "Numeric/Continuous"
@@ -16060,8 +15975,8 @@ msgid "Other levels found: {levels}."
 msgstr "Bulunan diğer düzeyler: {levels}."
 
 #: R/dataquality.b.R
-msgid "Other variable types: {count}"
-msgstr "Diğer değişken türleri: {count}"
+msgid "Other variable types"
+msgstr "Diğer değişken türleri"
 
 #: R/categorize.b.R
 msgid "Out of range"
@@ -16628,6 +16543,7 @@ msgstr "Genel Test"
 msgid "Overall Test Results"
 msgstr "Genel Test Sonuçları"
 
+#: R/venn.b.R
 #: venn/options/calculateOverlap.title
 msgid "Overlap calculations"
 msgstr "Örtüşme hesaplamaları"
@@ -19410,6 +19326,7 @@ msgstr ""
 msgid "Set Calculations"
 msgstr "Küme Hesaplamaları"
 
+#: R/venn.b.R
 #: venn/options/showSetCalculations.title
 msgid "Set calculations"
 msgstr "Küme hesaplamaları"
@@ -20361,10 +20278,6 @@ msgstr "İstatistiksel sözlük"
 #: R/venn.b.R
 msgid "Statistical Glossary & Clinical Guide"
 msgstr "İstatistik sözlüğü ve klinik rehber"
-
-#: R/reportcat.b.R
-msgid "Statistical Guidance"
-msgstr "İstatistiksel Rehberlik"
 
 #: R/checkdata.b.R
 msgid "Statistical judgment for analysis planning"
@@ -22952,11 +22865,9 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
-"The summary table could not be produced ({detail}). The variable summaries "
-"above are unaffected."
-msgstr ""
-"Özet tablo oluşturulamadı ({detail}). Yukarıdaki değişken özetleri "
-"etkilenmedi."
+"The summary table could not be produced ({reason}). The other results are "
+"unaffected."
+msgstr "Özet tablosu oluşturulamadı ({reason}). Diğer sonuçlar bundan etkilenmedi."
 
 #: R/benford.b.R
 msgid "The table lists observations for {variable}."
@@ -23111,12 +23022,9 @@ msgstr "Çapraz tabloda satır olarak görünecek değişken(ler)."
 #: R/venn.b.R
 msgid ""
 "The Venn and UpSet diagrams and the Summary of True Counts table are "
-"computed separately and are unaffected. Switch off 'Set calculations' to "
-"hide this panel, or select fewer variables and run again."
-msgstr ""
-"Venn ve UpSet diyagramları ile Pozitif Sayıları Özeti tablosu ayrı "
-"hesaplandığı için etkilenmedi. Bu paneli gizlemek için 'Küme hesaplamaları' "
-"seçeneğini kapatın veya daha az değişken seçip analizi yeniden çalıştırın."
+"computed separately and are unaffected. Select fewer variables and run "
+"again, or switch off 'Set calculations'."
+msgstr "Venn ve UpSet diyagramları ile Doğru Sayımların Özeti tablosu ayrı hesaplandığı için etkilenmedi. Daha az değişken seçip analizi yeniden çalıştırın veya 'Küme hesaplamaları' seçeneğini kapatın."
 
 #: R/reportcat.b.R
 msgid ""
@@ -23880,8 +23788,8 @@ msgid "Total Count"
 msgstr "Toplam Sayı"
 
 #: R/dataquality.b.R
-msgid "Total missing values: {count}"
-msgstr "Toplam eksik değer sayısı: {count}"
+msgid "Total missing values"
+msgstr "Toplam eksik değer sayısı"
 
 #: R/checkdata.b.R
 msgid "Total Observations"
@@ -24025,14 +23933,6 @@ msgid "Type"
 msgstr "Tür"
 
 #: R/dataquality.b.R
-msgid ""
-"Type Detection Results (Storage Types; see vis_guess plot below for "
-"cell-level inference):"
-msgstr ""
-"Tür saptama sonuçları (saklama türleri, hücre düzeyinde çıkarım için "
-"aşağıdaki vis_guess grafiğine bakın):"
-
-#: R/dataquality.b.R
 msgid "typical for a large approximately normal distribution"
 msgstr "yaklaşık normal dağılımlı büyük bir örneklem için tipik"
 
@@ -24133,6 +24033,7 @@ msgstr ""
 msgid "Unexpected patterns (e.g., same tumor size for multiple patients)"
 msgstr "Beklenmeyen örüntüler (örneğin birden çok hastada aynı tümör boyutu)"
 
+#: R/venn.b.R
 #: venn/options/calculateUnite.title
 msgid "Union calculations"
 msgstr "Birleşim hesaplamaları"
@@ -24149,6 +24050,7 @@ msgstr "Tüm kümelerin birleşimi:"
 msgid "Unique"
 msgstr "Benzersiz"
 
+#: R/venn.b.R
 #: venn/options/calculateDiscern.title
 msgid "Unique member calculations"
 msgstr "Benzersiz üye hesaplamaları"
@@ -24718,17 +24620,6 @@ msgstr ""
 "olguları dışladığında bu durum ortaya çıkar. Veri yükleyin veya filtreyi "
 "gevşetin, ardından analizi yineleyin."
 
-#: R/reportcat.b.R
-msgid ""
-"Variable '{var}' contains numeric decimal values that appear continuous. "
-"Categorical summaries treat each distinct number as a separate category; for "
-"continuous measurements, use continuous summary statistics instead."
-msgstr ""
-"'{var}' değişkeninde sürekli ölçüm izlenimi veren ondalıklı sayılar var. "
-"Kategorik özetlerde her farklı sayı ayrı bir kategori olarak ele alınır. "
-"Sürekli ölçümler için sürekli değişkenlere uygun özet istatistikleri "
-"kullanın."
-
 #: R/categorize.b.R
 msgid ""
 "Variable '{var}' has {n} non-missing observation. At least two are needed to "
@@ -24753,31 +24644,6 @@ msgstr ""
 "'{var}' değişkeninde gözlenen kategori sayısı {n}. Genel olarak 20'den fazla "
 "kategorisi olan değişkenleri yeniden kodladıktan sonra yorumlamak daha "
 "kolaydır."
-
-#: R/reportcat.b.R
-msgid ""
-"Variable '{var}' has {n} of {total} observed categories with fewer than 5 "
-"contributing rows (unweighted, positive weight only). Sparse cells can lead "
-"to low expected cell counts in downstream chi-square tests (Cochran, 1954) "
-"or unstable regression estimates; consider exact tests, penalized models, or "
-"combining rare categories where clinically appropriate."
-msgstr ""
-"'{var}' değişkeninde {n} kategorinin her birinde hesaba katılan satır sayısı "
-"5'ten azdır (toplam {total} gözlenen kategori, yalnızca pozitif ağırlıklı "
-"satırların ağırlıksız sayımı). Seyrek hücreler sonraki ki-kare testlerinde "
-"düşük beklenen hücre sayılarına (Cochran, 1954) veya kararsız regresyon "
-"tahminlerine yol açabilir. Kesin testleri, cezalı modelleri veya klinik "
-"açıdan uygunsa seyrek kategorileri birleştirmeyi değerlendirin."
-
-#: R/reportcat.b.R
-msgid ""
-"Variable '{var}' has {rate} missing data (above the 20% rule-of-thumb "
-"threshold). High missing rates may indicate data quality issues or selection "
-"bias."
-msgstr ""
-"'{var}' değişkeninde eksik veri oranı {rate} (genel kılavuz olarak "
-"kullanılan %20 eşiğinin üzerinde). Yüksek eksiklik oranları veri kalitesi "
-"sorunlarına veya seçim yanlılığına işaret edebilir."
 
 #: R/reportcat.b.R
 msgid ""
@@ -25309,8 +25175,8 @@ msgstr ""
 "değişkenleri standart birimlere yeniden ölçekleyin."
 
 #: R/dataquality.b.R
-msgid "Variables above {threshold}% missing threshold: {count}"
-msgstr "Eksik oranı %{threshold} eşiğini aşan değişken sayısı: {count}"
+msgid "Variables above {threshold}% missing threshold"
+msgstr "Eksik oranı %{threshold} eşiğini aşan değişkenler"
 
 #: R/dataquality.b.R
 msgid "Variables affected (>{threshold}% to ≤50% missing):"
@@ -25668,10 +25534,6 @@ msgid "visdat integration for visual exploration"
 msgstr "Görsel inceleme için visdat entegrasyonu"
 
 #: R/dataquality.b.R
-msgid "visdat package not installed. Visual exploration disabled."
-msgstr "visdat paketi kurulu değil. Görsel inceleme devre dışı."
-
-#: R/dataquality.b.R
 msgid ""
 "visdat provides visual exploratory data analysis for whole data frames "
 "(Tierney, 2017, Journal of Open Source Software, 2(16):355; "
@@ -25679,6 +25541,10 @@ msgid ""
 msgstr ""
 "visdat, veri çerçevesinin tamamı için görsel keşif analizi sunar (Tierney, "
 "2017, Journal of Open Source Software, 2(16):355, doi:10.21105/joss.00355)."
+
+#: dataquality/results/visualCounts.title
+msgid "Visual Analysis Counts"
+msgstr "Görsel Analiz Sayıları"
 
 #: R/dataquality.b.R
 msgid "Visual Analysis Insights"
@@ -25796,10 +25662,6 @@ msgstr ""
 #: R/venn.b.R
 msgid "Waiting for a True Level"
 msgstr "Doğru düzey bekleniyor"
-
-#: R/dataquality.b.R
-msgid "Warning:"
-msgstr "Uyarı:"
 
 #: R/chisqposttest.b.R
 msgid "Warning: %.0f%% of cells have expected counts < 5"

@@ -241,14 +241,6 @@ msgstr ""
 msgid "{chi} = {stat}, df = {df}"
 msgstr ""
 
-#: R/dataquality.b.R
-msgid "{cnt} variable"
-msgstr ""
-
-#: R/dataquality.b.R
-msgid "{cnt} variables"
-msgstr ""
-
 #: R/chisqposttest.b.R
 msgid "{comparison}: adjusted p-value"
 msgstr ""
@@ -721,8 +713,27 @@ msgid ""
 "Quality & Assumptions."
 msgstr ""
 
+#: R/reportcat.b.R
+msgid ""
+"{n} variables have more than 20 observed categories: {vars}. As a "
+"convention, such variables are usually easier to interpret after recoding."
+msgstr ""
+
 #: R/dataquality.b.R
 msgid "{n} variables have no variation at all ({vars})"
+msgstr ""
+
+#: R/reportcat.b.R
+msgid ""
+"{n} variables have only 1 observed category among rows with positive weight: "
+"{vars}. They cannot distinguish groups within these rows."
+msgstr ""
+
+#: R/reportcat.b.R
+msgid ""
+"{n} variables have only 1 observed category: {vars}. A constant "
+"(zero-variance) variable cannot stratify or serve as a predictor in "
+"downstream analyses."
 msgstr ""
 
 #: R/vartree.b.R
@@ -1433,12 +1444,6 @@ msgid ""
 "3). {assessment}"
 msgstr ""
 
-#: R/outlierdetection.b.R
-msgid ""
-"<strong> Note:</strong> Statistics below refer to the {nAnalyzed} sampled "
-"observations from the original {originalN} observations."
-msgstr ""
-
 #: R/reportcat.b.R
 msgid ""
 "<strong>{var}</strong> has {rows} rows (weighted total {wt_total}) and "
@@ -2027,45 +2032,31 @@ msgstr ""
 
 #: R/outlierdetection.b.R
 msgid ""
-"<strong>Observed rate:</strong> {exclusionRate}% of the observations "
-"analyzed were flagged by the {v1} run. No single chance-expected rate is "
-"reported for it: interval methods set bounds from observed quantiles, while "
+"<strong>Observed rate:</strong> no single chance-expected rate is reported "
+"for the {v1} run: interval methods set bounds from observed quantiles, while "
 "composite, all-methods, and robust/density multivariate detectors lack a "
 "single calibrated closed-form tail probability across finite samples."
 msgstr ""
 
 #: R/outlierdetection.b.R
 msgid ""
-"<strong>Observed vs expected:</strong> {exclusionRate}% of the observations "
-"analyzed were flagged by Classical Mahalanobis Distance. Under multivariate "
-"normality, the asymptotic chi-square cut-off (qchisq(0.999, df = {data})) "
-"corresponds to a 0.10% large-sample false-positive rate regardless of "
-"variable correlations (finite-sample rates follow a scaled Beta distribution "
-"and are slightly lower on clean normal data)."
+"<strong>Observed vs expected:</strong> compare the percentages of the "
+"Outliers Detected and Expected by Chance rows of the Exclusion Summary "
+"table. The expected rate is for a large sample from a normal distribution "
+"and assumes independent variables. Correlation changes this benchmark; it is "
+"not a calibrated expectation for dependent variables. The comparison between "
+"those two numbers, not the observed rate on its own, is what indicates "
+"whether the data carry more extreme values than the threshold anticipates."
 msgstr ""
 
 #: R/outlierdetection.b.R
 msgid ""
-"<strong>Observed vs expected:</strong> {exclusionRate}% of the observations "
-"analyzed were flagged. At the threshold in force ({v1}), a large sample from "
-"a normal distribution would produce about {v2}% flags across {data} "
-"variable, assuming independent variables. Correlation changes this "
-"benchmark; it is not a calibrated expectation for dependent variables. The "
-"comparison between those two numbers, not the observed rate on its own, is "
-"what indicates whether the data carry more extreme values than the threshold "
-"anticipates."
-msgstr ""
-
-#: R/outlierdetection.b.R
-msgid ""
-"<strong>Observed vs expected:</strong> {exclusionRate}% of the observations "
-"analyzed were flagged. At the threshold in force ({v1}), a large sample from "
-"a normal distribution would produce about {v2}% flags across {data} "
-"variables, assuming independent variables. Correlation changes this "
-"benchmark; it is not a calibrated expectation for dependent variables. The "
-"comparison between those two numbers, not the observed rate on its own, is "
-"what indicates whether the data carry more extreme values than the threshold "
-"anticipates."
+"<strong>Observed vs expected:</strong> compare the percentages of the "
+"Outliers Detected and Expected by Chance rows of the Exclusion Summary "
+"table. The expected rate is the large-sample false-positive rate of the "
+"chi-square cut-off under multivariate normality, regardless of variable "
+"correlations (finite-sample rates follow a scaled Beta distribution and are "
+"slightly lower on clean normal data)."
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -2087,12 +2078,6 @@ msgstr ""
 msgid ""
 "<strong>Outlier Analysis:</strong> Consensus-based detection ({ge}2 of 3 "
 "methods: Z-score |z|>3, IQR 1.5{times}rule, Modified Z-score |M|>3.5)"
-msgstr ""
-
-#: R/venn.b.R
-msgid ""
-"<strong>Overlap calculations:</strong> how many cases fall in every "
-"intersection of two or more sets"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -2216,20 +2201,8 @@ msgstr ""
 
 #: R/venn.b.R
 msgid ""
-"<strong>Union calculations:</strong> how many cases are positive for at "
-"least one set"
-msgstr ""
-
-#: R/venn.b.R
-msgid ""
 "<strong>Union:</strong> Cases positive for any of the variables (total "
 "covered area)"
-msgstr ""
-
-#: R/venn.b.R
-msgid ""
-"<strong>Unique member calculations:</strong> how many cases are positive for "
-"exactly one set"
 msgstr ""
 
 #: R/outlierdetection.b.R
@@ -2620,9 +2593,9 @@ msgstr ""
 #: R/chisqposttest.b.R
 msgid ""
 "A 2x2 table has no pairwise sub-comparisons. Splitting either variable into "
-"a pair of levels reproduces the whole table, so the overall test reported "
-"above is already the only comparison there is. The residuals analysis shows "
-"which cells the association comes from."
+"a pair of levels reproduces the whole table, so the overall test is already "
+"the only comparison there is. The residuals analysis shows which cells the "
+"association comes from."
 msgstr ""
 
 #: R/crosstable.b.R
@@ -4584,7 +4557,11 @@ msgid "Central Tendency: Mean = {mean}, Median = {median}"
 msgstr ""
 
 #: R/dataquality.b.R
-msgid "Character variables: {count} (may need conversion)"
+msgid "Character variables (may need conversion)"
+msgstr ""
+
+#: dataquality/results/visualCounts.columns.title
+msgid "Check"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -6002,6 +5979,7 @@ msgstr ""
 #: categorize/results/freqTable.columns.title
 #: checkdata/results/duplicates.columns.title
 #: dataquality/results/visualOverview.columns.title
+#: dataquality/results/visualCounts.columns.title
 #: outlierdetection/results/exclusion_summary.columns.title
 #: venn/options/regionLabels/count.title
 msgid "Count"
@@ -6500,16 +6478,18 @@ msgid "Data Type Analysis:"
 msgstr ""
 
 #: R/dataquality.b.R
-msgid "Data Type Distribution:"
-msgstr ""
-
-#: R/dataquality.b.R
 #: dataquality/results/plotDataTypes.title
 msgid "Data Types"
 msgstr ""
 
 #: R/dataquality.b.R
 msgid "Data Types (vis_guess):"
+msgstr ""
+
+#: R/dataquality.b.R
+msgid ""
+"Data types are the storage types of the columns. See the Data Types plot "
+"below for cell-level inference."
 msgstr ""
 
 #: dataquality/options/plot_data_types.title
@@ -6615,7 +6595,7 @@ msgid ""
 msgstr ""
 
 #: R/dataquality.b.R
-msgid "Date/Time variables: {count}"
+msgid "Date/Time variables"
 msgstr ""
 
 #: summarydata/options/decimal_places.title
@@ -7376,10 +7356,6 @@ msgid ""
 "to view the all-negative cohort."
 msgstr ""
 
-#: R/venn.b.R
-msgid "Enable calculations:"
-msgstr ""
-
 #: R/summarydata.b.R
 msgid "Enable Distribution diagnostics to inspect normality, skewness, and kurtosis."
 msgstr ""
@@ -7718,6 +7694,10 @@ msgstr ""
 msgid "Expected"
 msgstr ""
 
+#: R/outlierdetection.b.R
+msgid "Expected by Chance (large normal sample)"
+msgstr ""
+
 #: R/chisqposttest.b.R
 msgid "Expected Counts"
 msgstr ""
@@ -7821,7 +7801,7 @@ msgid "Extremely wide data range detected - possible data entry errors"
 msgstr ""
 
 #: R/dataquality.b.R
-msgid "Factor variables: {count}"
+msgid "Factor variables"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -8207,10 +8187,6 @@ msgstr ""
 
 #: alluvial/options/flowDirection.title
 msgid "Flow direction"
-msgstr ""
-
-#: alluvial/ui[3][0][1][0].label
-msgid "Flow Options"
 msgstr ""
 
 #: alluvial/options/showFlowTable.title
@@ -9266,10 +9242,6 @@ msgstr ""
 msgid "Input and missing-data policy"
 msgstr ""
 
-#: R/dataquality.b.R
-msgid "Install via: {cmd}"
-msgstr ""
-
 #: R/categorize.b.R
 #: R/reportcat.b.R
 #: R/tableone.b.R
@@ -10040,7 +10012,7 @@ msgid "Logical"
 msgstr ""
 
 #: R/dataquality.b.R
-msgid "Logical variables: {count}"
+msgid "Logical variables"
 msgstr ""
 
 #: venn/options/edgeLineType/longdash.title
@@ -10449,6 +10421,7 @@ msgid ""
 msgstr ""
 
 #: chisqposttest/results/exportTable.columns.title
+#: dataquality/results/visualCounts.columns.title
 msgid "Measure"
 msgstr ""
 
@@ -10919,10 +10892,6 @@ msgstr ""
 msgid "Missing Data Assessment Limitations"
 msgstr ""
 
-#: vartree/ui[4][0][1][0].label
-msgid "Missing Data Handling"
-msgstr ""
-
 #: R/venn.b.R
 msgid "Missing data is handled by exclusion"
 msgstr ""
@@ -11059,10 +11028,6 @@ msgstr ""
 msgid "Missing value patterns (threshold for warnings: {threshold}%)"
 msgstr ""
 
-#: R/dataquality.b.R
-msgid "Missing Value Patterns:"
-msgstr ""
-
 #: R/checkdata.b.R
 msgid "Missing Values"
 msgstr ""
@@ -11075,6 +11040,10 @@ msgstr ""
 msgid ""
 "Missing values across selected variables reduce complete cases to {complete} "
 "out of {n} rows (minimum non-missing per variable: {minObs})."
+msgstr ""
+
+#: chisqposttest/options/excl.title
+msgid "Missing values always excluded"
 msgstr ""
 
 #: R/categorize.b.R
@@ -11192,15 +11161,8 @@ msgstr ""
 msgid "Missing-Value Duplicate Note:"
 msgstr ""
 
-#: categorize/options/excl.title
-msgid "Missing-value exclusion"
-msgstr ""
-
-#: chisqposttest/options/excl.title
-msgid "Missing-value exclusion (always applied)"
-msgstr ""
-
 #: alluvial/options/excl.title
+#: categorize/options/excl.title
 #: crosstable/options/excl.title
 #: tableone/options/excl.title
 #: tableone/ui[2]/excl.label
@@ -11955,8 +11917,8 @@ msgstr ""
 
 #: R/chisqposttest.b.R
 msgid ""
-"No pairwise comparisons could be made for this table; see Multiple Testing "
-"Information above."
+"No pairwise comparisons could be made for this table; the notice above the "
+"results says why."
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -11970,9 +11932,7 @@ msgid ""
 msgstr ""
 
 #: R/chisqposttest.b.R
-msgid ""
-"No pairwise comparisons were run because the overall test is not "
-"significant; see Multiple Testing Information above."
+msgid "No pairwise comparisons were run because the overall test is not significant."
 msgstr ""
 
 #: R/chisqposttest.b.R
@@ -12749,6 +12709,10 @@ msgstr ""
 msgid "Numeric NA and NaN count as the same missing value when comparing rows."
 msgstr ""
 
+#: R/dataquality.b.R
+msgid "Numeric variables"
+msgstr ""
+
 #: R/alluvial.b.R
 msgid "Numeric variables plotted as categories"
 msgstr ""
@@ -12763,10 +12727,6 @@ msgid ""
 "categories by the Publication-ready descriptives style but as measurements "
 "by the Standard medical format and Comprehensive descriptive table styles. "
 "Set category codes to Nominal or Ordinal in jamovi, or factor() in R."
-msgstr ""
-
-#: R/dataquality.b.R
-msgid "Numeric variables: {count}"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -13143,7 +13103,7 @@ msgid "Other levels found: {levels}."
 msgstr ""
 
 #: R/dataquality.b.R
-msgid "Other variable types: {count}"
+msgid "Other variable types"
 msgstr ""
 
 #: R/categorize.b.R
@@ -13608,6 +13568,7 @@ msgstr ""
 msgid "Overall Test Results"
 msgstr ""
 
+#: R/venn.b.R
 #: venn/options/calculateOverlap.title
 msgid "Overlap calculations"
 msgstr ""
@@ -15937,6 +15898,7 @@ msgstr ""
 msgid "Set Calculations"
 msgstr ""
 
+#: R/venn.b.R
 #: venn/options/showSetCalculations.title
 msgid "Set calculations"
 msgstr ""
@@ -16731,10 +16693,6 @@ msgstr ""
 
 #: R/venn.b.R
 msgid "Statistical Glossary & Clinical Guide"
-msgstr ""
-
-#: R/reportcat.b.R
-msgid "Statistical Guidance"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -18649,8 +18607,8 @@ msgstr ""
 
 #: R/reportcat.b.R
 msgid ""
-"The summary table could not be produced ({detail}). The variable summaries "
-"above are unaffected."
+"The summary table could not be produced ({reason}). The other results are "
+"unaffected."
 msgstr ""
 
 #: R/benford.b.R
@@ -18771,8 +18729,8 @@ msgstr ""
 #: R/venn.b.R
 msgid ""
 "The Venn and UpSet diagrams and the Summary of True Counts table are "
-"computed separately and are unaffected. Switch off 'Set calculations' to "
-"hide this panel, or select fewer variables and run again."
+"computed separately and are unaffected. Select fewer variables and run "
+"again, or switch off 'Set calculations'."
 msgstr ""
 
 #: R/reportcat.b.R
@@ -19346,7 +19304,7 @@ msgid "Total Count"
 msgstr ""
 
 #: R/dataquality.b.R
-msgid "Total missing values: {count}"
+msgid "Total missing values"
 msgstr ""
 
 #: R/checkdata.b.R
@@ -19477,12 +19435,6 @@ msgid "Type"
 msgstr "Type"
 
 #: R/dataquality.b.R
-msgid ""
-"Type Detection Results (Storage Types; see vis_guess plot below for "
-"cell-level inference):"
-msgstr ""
-
-#: R/dataquality.b.R
 msgid "typical for a large approximately normal distribution"
 msgstr ""
 
@@ -19561,6 +19513,7 @@ msgstr ""
 msgid "Unexpected patterns (e.g., same tumor size for multiple patients)"
 msgstr ""
 
+#: R/venn.b.R
 #: venn/options/calculateUnite.title
 msgid "Union calculations"
 msgstr ""
@@ -19577,6 +19530,7 @@ msgstr ""
 msgid "Unique"
 msgstr ""
 
+#: R/venn.b.R
 #: venn/options/calculateDiscern.title
 msgid "Unique member calculations"
 msgstr ""
@@ -20043,13 +19997,6 @@ msgid ""
 "excludes every case. Load data or relax the filter, then re-run."
 msgstr ""
 
-#: R/reportcat.b.R
-msgid ""
-"Variable '{var}' contains numeric decimal values that appear continuous. "
-"Categorical summaries treat each distinct number as a separate category; for "
-"continuous measurements, use continuous summary statistics instead."
-msgstr ""
-
 #: R/categorize.b.R
 msgid ""
 "Variable '{var}' has {n} non-missing observation. At least two are needed to "
@@ -20066,22 +20013,6 @@ msgstr ""
 msgid ""
 "Variable '{var}' has {n} observed categories. As a convention, variables "
 "with more than 20 categories are usually easier to interpret after recoding."
-msgstr ""
-
-#: R/reportcat.b.R
-msgid ""
-"Variable '{var}' has {n} of {total} observed categories with fewer than 5 "
-"contributing rows (unweighted, positive weight only). Sparse cells can lead "
-"to low expected cell counts in downstream chi-square tests (Cochran, 1954) "
-"or unstable regression estimates; consider exact tests, penalized models, or "
-"combining rare categories where clinically appropriate."
-msgstr ""
-
-#: R/reportcat.b.R
-msgid ""
-"Variable '{var}' has {rate} missing data (above the 20% rule-of-thumb "
-"threshold). High missing rates may indicate data quality issues or selection "
-"bias."
 msgstr ""
 
 #: R/reportcat.b.R
@@ -20524,7 +20455,7 @@ msgid ""
 msgstr ""
 
 #: R/dataquality.b.R
-msgid "Variables above {threshold}% missing threshold: {count}"
+msgid "Variables above {threshold}% missing threshold"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -20843,14 +20774,14 @@ msgid "visdat integration for visual exploration"
 msgstr ""
 
 #: R/dataquality.b.R
-msgid "visdat package not installed. Visual exploration disabled."
-msgstr ""
-
-#: R/dataquality.b.R
 msgid ""
 "visdat provides visual exploratory data analysis for whole data frames "
 "(Tierney, 2017, Journal of Open Source Software, 2(16):355; "
 "doi:10.21105/joss.00355)."
+msgstr ""
+
+#: dataquality/results/visualCounts.title
+msgid "Visual Analysis Counts"
 msgstr ""
 
 #: R/dataquality.b.R
@@ -20953,10 +20884,6 @@ msgstr ""
 
 #: R/venn.b.R
 msgid "Waiting for a True Level"
-msgstr ""
-
-#: R/dataquality.b.R
-msgid "Warning:"
 msgstr ""
 
 #: R/chisqposttest.b.R
