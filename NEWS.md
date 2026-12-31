@@ -1,3 +1,8 @@
+# ClinicoPathDescriptives 1.2.3 (2026-12-27)
+
+- No analysis, default or result has changed since 1.2.0. Saved analyses do not need to be recalculated for this version.
+- Versions 1.2.1, 1.2.2 and 1.2.3 update only version numbers and release dates, so that all modules of the ClinicoPath suite carry the same version.
+
 # ClinicoPathDescriptives 1.2.0 (2026-12-23)
 
 ## Corrections from the submission review
