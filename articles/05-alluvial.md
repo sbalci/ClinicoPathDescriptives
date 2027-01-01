@@ -549,7 +549,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] ClinicoPathDescriptives_1.2.3
+#> [1] ClinicoPathDescriptives_1.2.4
 #> 
 #> loaded via a namespace (and not attached):
 #>   [1] naniar_1.1.0           RColorBrewer_1.1-3     gtExtras_0.6.2        

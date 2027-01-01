@@ -1,5 +1,12 @@
 # Changelog
 
+## ClinicoPathDescriptives 1.2.4 (2027-01-01)
+
+- Benford Analysis keeps the finding in the summary table and places the
+  full assessment and supplementary test explanation in the table notes.
+- Single Variable Quality explains where to run the multivariate MCAR
+  test below the patterns table. Refreshed the Data Library examples.
+
 ## ClinicoPathDescriptives 1.2.3 (2026-12-27)
 
 No statistic has changed since 1.2.0. Versions 1.2.1 and 1.2.2 updated
