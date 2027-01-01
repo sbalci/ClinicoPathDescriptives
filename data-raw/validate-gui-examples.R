@@ -34,7 +34,7 @@ pyramid <- function(age, gender, split) {
 }
 summary_model <- function(vars, diagnostic) {
   model("summarydata", vars = vars, distr = diagnostic, outliers = diagnostic,
-        report_sentences = diagnostic, decimal_places = 2)
+        report_sentences = diagnostic, distribution_plots = TRUE, images = "distributionPlots")
 }
 books <- list(
   histopathologyDescriptives.omv = book(250, c("245", "248", "Holm", "Counts"),
@@ -44,7 +44,7 @@ books <- list(
           excl = TRUE, engine = "easyalluvial", images = "plot"),
     pyramid("Age", "Sex", FALSE),
     model("crosstable", vars = c("Age", "Sex", "LVI", "PNI"), group = "Mortality5yr",
-          sty = "nejm", excl = TRUE),
+          sty = "nejm", excl = TRUE, styledTable = TRUE),
     summary_model(c("Age", "MeasurementA", "MeasurementB"), FALSE),
     model("reportcat", vars = c("Sex", "Race", "LVI", "PNI")),
     model("vartree", vars = c("Race", "Sex"), prunebelow = "Race", pruneLevel1 = "Bi-Racial",
@@ -130,6 +130,8 @@ read_response <- function(file, listing, member) {
   # The saved examples set 'stale' even on completed nodes. Check each
   # status, error and saved value directly. Desktop reopening is a separate check.
   check(all(vapply(items, complete, logical(1))), paste(member, "incomplete or failed results"))
+  check(!any(vapply(items, function(e) e$has("notice") && e$notice$type == 0L, logical(1))),
+        paste(member, "error notice"))
   options <- setNames(lapply(x$options$options, decode), unlist(x$options$names))
   list(ns = x$ns, name = x$name, options = options, items = items, id = x$analysisId,
        prefix = dirname(member))
@@ -170,11 +172,26 @@ check_chisq <- function(d, items) {
   equal(observed["high", "Control"], 56, "high grade controls")
   equal(column(items, "chisqTable", "value"), as.numeric(overall$statistic), "Pearson statistic")
   equal(column(items, "chisqTable", "p"), overall$p.value, "Pearson p")
-  idx <- cbind(column(items, "contingencyTable", "rowLevel", TRUE),
-               column(items, "contingencyTable", "colLevel", TRUE))
-  check(nrow(unique(idx)) == length(observed), "missing cells")
-  equal(column(items, "contingencyTable", "observed"), as.numeric(observed[idx]), "cell counts")
-  equal(column(items, "contingencyTable", "expected"), overall$expected[idx], "expected cells")
+  equal(column(items, "chisqTable", "cramersV"),
+        sqrt(as.numeric(overall$statistic) / sum(observed)), "Cramér's V")
+  # In the native grid, each column category has separate observed and expected cells.
+  rows <- rownames(observed)
+  equal(column(items, "contingencyTable", "rowLevel", TRUE), c(rows, "Total"), "grade labels")
+  equal(column(items, "residualCells", "rowLevel", TRUE), rows, "residual labels")
+  for (j in seq_len(ncol(observed))) {
+    field <- paste0(j, "[observed]")
+    cols <- items$contingencyTable$table$columns
+    label <- Filter(function(x) x$name == field, cols)[[1L]]$title
+    equal(label, colnames(observed)[j], "group heading")
+    equal(column(items, "contingencyTable", field),
+          c(observed[, j], sum(observed[, j])), "cell counts")
+    equal(column(items, "contingencyTable", paste0(j, "[expected]")),
+          c(overall$expected[, j], sum(observed[, j])), "expected counts")
+    equal(column(items, "residualCells", paste0(j, "[residual]")),
+          overall$stdres[, j], "adjusted residuals")
+  }
+  equal(column(items, "contingencyTable", "total[observed]"),
+        c(rowSums(observed), sum(observed)), "row totals")
   pairs <- combn(rownames(observed), 2, simplify = FALSE)
   labels <- vapply(pairs, paste, character(1), collapse = " vs ")
   p <- vapply(pairs, function(i) chisq.test(observed[i, ], correct = FALSE)$p.value, numeric(1))
@@ -183,6 +200,16 @@ check_chisq <- function(d, items) {
   equal(column(items, "posthocTable", "p"), p[match(saved, labels)], "pairwise p")
   equal(column(items, "posthocTable", "padj"), p.adjust(p, "holm")[match(saved, labels)],
         "Holm adjusted p")
+  equal(column(items, "pairwiseCells", "comparison", TRUE), rep(labels, each = 3),
+        "pairwise table headings")
+  for (j in seq_len(ncol(observed))) {
+    shares <- lapply(pairs, function(pair) {
+      x <- observed[pair, ]
+      c(x[, j] / rowSums(x), sum(x[, j]) / sum(x))
+    })
+    equal(column(items, "pairwiseCells", paste0(j, "[rowPercent]")),
+          unlist(shares, use.names = FALSE), "pairwise row shares")
+  }
 }
 
 iqr_flags <- function(x, multiplier = 1.5) {
@@ -271,6 +298,14 @@ check_results <- function(response, d) {
           setNames(quantile(z, type = 7), c("minimum", "q1", "median", "q3", "maximum")))
       }, numeric(9))
       for (key in rownames(values)) equal(column(items, "statistics", key), values[key, ], key)
+      if (isTRUE(opt$distr)) {
+        shapiro <- lapply(d[vars], shapiro.test)
+        equal(column(items, "distribution", "variable", TRUE), vars, "diagnostic variables")
+        equal(column(items, "distribution", "w"), vapply(shapiro, function(x) x$statistic, 0),
+              "Shapiro-Wilk statistic")
+        equal(column(items, "distribution", "p"), vapply(shapiro, function(x) x$p.value, 0),
+              "Shapiro-Wilk p")
+      }
       if (isTRUE(opt$outliers)) for (name in vars) {
         count <- sum(iqr_flags(d[[name]]), na.rm = TRUE)
         fragment <- sprintf("%s: %d observations flagged", name, count)
@@ -290,8 +325,9 @@ check_results <- function(response, d) {
         equal(sort(column(items, "outliers", "rowNumber")), which(rowSums(flags) >= 2),
               "flagged records")
       } else {
-        equal(column(items, "duplicates", "count"), as.numeric(sort(table(x), decreasing = TRUE)),
-              "site frequencies")
+        counts <- as.numeric(sort(table(x), decreasing = TRUE))
+        equal(column(items, "duplicates", "count"), counts, "site frequencies")
+        equal(column(items, "duplicates", "percentage"), counts / sum(counts), "site shares")
       }
     },
     reportcat = {
@@ -338,16 +374,46 @@ check_results <- function(response, d) {
     crosstable = {
       n <- sum(complete.cases(d[c(vars, opt$group)]))
       equal(n, 245, "Cross Tables denominator")
-      check(grepl("number of non-missing observations in that group for that variable",
-                  plain(items$tablestyle4), fixed = TRUE), "Cross Tables denominator legend")
-      check(grepl(paste("Age", n), plain(items$tablestyle4), fixed = TRUE), "saved age denominator")
+      legend <- "number of non-missing observations in that group for that variable"
+      notes <- vapply(items$tangramTable$table$notes, function(x) x$note, character(1))
+      check(any(grepl(legend, notes, fixed = TRUE)), "Cross Tables denominator legend")
+      labels <- column(items, "tangramTable", "label", TRUE)
+      equal(labels, c("N", vars), "Cross Tables row labels")
+      equal(column(items, "tangramTable", "n")[-1], rep(n, length(vars)), "row denominators")
+      check(grepl(legend, plain(items$tablestyle4), fixed = TRUE), "styled table legend")
+      check(grepl(paste("Age", n), plain(items$tablestyle4), fixed = TRUE), "styled age N")
     },
     tableone = {
       n <- if (opt$excl) sum(complete.cases(d[vars])) else nrow(d)
-      if (opt$sty == "t3") {
-        if (nrow(d) == 150) equal(n, 123, "complete laboratory panel")
-        check(grepl(paste0("N=", n), plain(items$tablestyle3), fixed = TRUE), "table sample")
-      } else check(grepl(paste("N =", n), plain(items$assumptions), fixed = TRUE), "table sample")
+      id <- switch(opt$sty, t1 = "standardTable", t2 = "publicationTable",
+                   t3 = "comprehensiveTable", t4 = "frequencyTable")
+      fields <- column(items, id, "variable", TRUE)
+      if (opt$sty == "t4") {
+        equal(unique(fields), vars, "frequency table variables")
+        for (v in vars) {
+          rows <- fields == v
+          counts <- column(items, id, "n")[rows]
+          total <- column(items, id, "level", TRUE)[rows] == "Total"
+          equal(counts[total], n, paste(v, "table sample"))
+          equal(sum(counts[!total]), n, paste(v, "contributing cases"))
+          equal(column(items, id, "percent")[rows], counts / n, paste(v, "shares"))
+        }
+      } else {
+        if (opt$sty == "t3" && nrow(d) == 150) equal(n, 123, "complete laboratory panel")
+        equal(column(items, id, "overall", TRUE)[1], as.character(n), "table sample")
+        equal(unique(fields[-1]), vars, "table variables")
+        missing <- if (opt$excl) rep(0, length(vars)) else colSums(is.na(d[vars]))
+        first <- match(vars, fields)
+        equal(column(items, id, "missing")[first], missing, "missing observations")
+        equal(column(items, id, "missingPercent")[first], missing / n, "missing shares")
+      }
+      if (isTRUE(opt$styledTable)) {
+        styled <- items[[paste0("tablestyle", substring(opt$sty, 2))]]
+        check(nzchar(trimws(plain(styled))), "styled table")
+      }
+      if (isTRUE(opt$showDataQuality)) {
+        check(nzchar(trimws(plain(items$assumptions))), "data quality panel")
+      }
     },
     vartree = {
       check(grepl("<svg ", items$text1$html$content, fixed = TRUE), "inline tree")
