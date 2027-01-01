@@ -39,6 +39,7 @@ Re-run saved analyses so that their tables take the new form. No option was rena
 - **Alluvial Diagrams** keeps the area of the condensation plot when the plot cannot be drawn, and a notice says why.
 - **Multi-Variable Visual Quality** lists its counts in a new table, `visualCounts` in R. They were part of the text before.
 - **Outlier Detection** adds an *Expected by Chance* row to the Exclusion Summary for the methods that have a known rate. The text no longer repeats that rate.
+- **Outlier Detection** shows the column headings of its tables from the start, before the calculation ends.
 - **Outlier Detection** no longer stops when one of several methods cannot run, for example ICS with fewer than 8 cases or MCD when most values of a variable are equal. The other methods run, and a notice names the ones left out and what they need. If you chose that single method, the message says how many cases it needs.
 - **Cross Tables:** the Clinical summary (finalfit) style no longer stops when a variable is named `n`, `value`, `prop` or like another column that finalfit uses itself.
 - **For developers:** the longest functions are split into short ones. Their results were compared before and after the split.
