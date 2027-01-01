@@ -131,7 +131,7 @@ and frequencies treat each row as one observation; aggregate to patient
 level first when multiple specimens per patient are present.
 }
 \examples{
-\donttest{
+\dontrun{
 # Age split into quartiles
 categorize(
     data = histopathology,

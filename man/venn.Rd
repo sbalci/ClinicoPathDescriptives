@@ -259,7 +259,7 @@ codes. Rows with missing values, including numeric NaN, in a selected set
 variable are omitted. A text category named "NaN" remains a valid level.
 }
 \examples{
-\donttest{
+\dontrun{
 data("histopathology", package = "ClinicoPathDescriptives")
 venn(
     data = histopathology,

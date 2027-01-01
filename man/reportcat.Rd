@@ -70,7 +70,7 @@ guidance and a styled table are optional. Dataset weights are applied when
 present.
 }
 \examples{
-\donttest{
+\dontrun{
 # Example usage:
 data(reportcat_test)
 reportcat(

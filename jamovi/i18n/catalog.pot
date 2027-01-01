@@ -3023,11 +3023,11 @@ msgid "Adjust visualization options as needed"
 msgstr ""
 
 #: R/crosstable.b.R
-msgid "adjusted p"
+msgid "Adjusted p"
 msgstr ""
 
 #: R/crosstable.b.R
-msgid "Adjusted p"
+msgid "adjusted p"
 msgstr ""
 
 #: R/crosstable.b.R
@@ -7008,13 +7008,13 @@ msgstr ""
 msgid "Distribution plot"
 msgstr ""
 
+#: summarydata/results/distributionPlots.title
+msgid "Distribution Plots"
+msgstr ""
+
 #: R/summarydata.b.R
 #: summarydata/options/distribution_plots.title
 msgid "Distribution plots"
-msgstr ""
-
-#: summarydata/results/distributionPlots.title
-msgid "Distribution Plots"
 msgstr ""
 
 #: R/summarydata.b.R
@@ -15133,15 +15133,15 @@ msgstr ""
 msgid "Report sentence"
 msgstr ""
 
+#: R/reportcat.b.R
+#: reportcat/results/reportSentences.title
+msgid "Report Sentences"
+msgstr ""
+
 #: chisqposttest/options/copyReadySentences.title
 #: reportcat/options/showReportSentences.title
 #: venn/options/reportSentences.title
 msgid "Report sentences"
-msgstr ""
-
-#: R/reportcat.b.R
-#: reportcat/results/reportSentences.title
-msgid "Report Sentences"
 msgstr ""
 
 #: categorize/options/showsummary.title

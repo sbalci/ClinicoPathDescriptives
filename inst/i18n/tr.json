@@ -1568,11 +1568,11 @@
             "Adjust visualization options as needed": [
                 "Görselleştirme seçeneklerini gerektiği gibi ayarlayın"
             ],
-            "adjusted p": [
-                "düzeltilmiş p"
-            ],
             "Adjusted p": [
                 "Düzeltilmiş p"
+            ],
+            "adjusted p": [
+                "düzeltilmiş p"
             ],
             "Adjusted p < 0.05: Meets the conventional α = 0.05 FWER threshold across the tested variables.": [
                 "Düzeltilmiş p < 0.05: Test edilen değişkenler genelinde geleneksel α = 0.05 FWER eşiğini karşılar."
@@ -4022,11 +4022,11 @@
             "Distribution plot": [
                 "Dağılım grafiği"
             ],
-            "Distribution plots": [
-                "Dağılım grafikleri"
-            ],
             "Distribution Plots": [
                 "Dağılım Grafikleri"
+            ],
+            "Distribution plots": [
+                "Dağılım grafikleri"
             ],
             "Distribution plots of each variable": [
                 "Her değişkenin dağılım grafiği"
@@ -8819,11 +8819,11 @@
             "Report sentence": [
                 "Rapor cümlesi"
             ],
-            "Report sentences": [
-                "Rapor cümleleri"
-            ],
             "Report Sentences": [
                 "Rapor Cümleleri"
+            ],
+            "Report sentences": [
+                "Rapor cümleleri"
             ],
             "Report summary": [
                 "Rapor özeti"

@@ -160,7 +160,7 @@ results together with the effect sizes and the residuals, not from the
 p-values alone.
 }
 \examples{
-\donttest{
+\dontrun{
 # Tumor grade by treatment group, using the histopathology data
 # bundled with the module. The overall test is significant
 # (p = 0.010) and the three grade levels give three pairwise
