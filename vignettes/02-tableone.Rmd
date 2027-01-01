@@ -36,51 +36,67 @@ basic <- tableone(
   nonnormal = TRUE, showSummary = TRUE, showAbout = TRUE,
   showReportSentence = TRUE
 )
-cat(basic$tablestyle1$content)
+basic$standardTable
 ```
 
 Median age is 61.5 years and the middle half of recorded ages runs from 55 to
 70. The brackets give the two quartiles. Their difference, 15 years, is the
 interquartile range. The binary row identifies the level being counted
 (here 91/150 Male). Check which level appears before quoting its percentage.
-The **Missing** column is a percentage. To check its units, add
-`PreinvasiveComponent` and leave **Missing-value exclusion (NA)** off.
-Three of 150 records lack this result, so the missing percentage is 2.0%.
-Switch to **Publication-ready descriptives** or **Comprehensive descriptive
-table** to see the missing count of 3.
+A note below the table says that a variable with two categories is shown by
+its second category only. The last two columns, **N** and **Percent** under
+the heading **Missing**, count the records without a value. Both are 0 here.
+Add `PreinvasiveComponent` and leave **Missing-value exclusion (NA)** off.
+Three of 150 records lack this result, so the columns show 3 and 2%.
+**Publication-ready descriptives** and **Comprehensive descriptive table**
+have the same two columns.
 
 ## Publication-ready descriptives
 
-```{r pathology-summary, results='asis'}
+```{r pathology-summary}
 pathology <- tableone(
   data = tableone_test,
   vars = c("TumorSize", "TumorStage", "Grade", "LymphNodes",
            "LVI", "PNI", "PreinvasiveComponent", "TumorType"),
   sty = "t2", excl = FALSE, showReportSentence = TRUE
 )
-cat(as.character(pathology$tablestyle2$content))
+pathology$publicationTable
 ```
 
 This style reports medians and quartiles for continuous measurements.
 It uses R quantile type 2, which can differ from the type 7 quartiles of
 Standard medical format. The `nonnormal` switch only affects `"t1"`.
-Check how numeric variables with fewer than ten distinct values are
-displayed, as this style can classify them as categories. Set category codes
-to Nominal or Ordinal in jamovi, or use a factor in R.
+This style can show a numeric variable with fewer than ten distinct values
+as categories. A notice above the results names such variables. Set category
+codes to Nominal or Ordinal in jamovi, or use a factor in R.
 
 With `excl = FALSE` (default), each variable uses its recorded cases.
 For example, three records lack `PreinvasiveComponent` in this dataset.
 Its category percentages use 147 recorded values. The other variables
 can retain all 150 cases.
 
+The jamovi table follows your number format and theme, and copies into a
+document as a table. For a version with the layout of a printed table, tick
+**Styled table** below **Table style**. In R, set `styledTable = TRUE` and
+read `tablestyle2`. The numbers are the same.
+
+```{r pathology-styled, results='asis'}
+styled <- tableone(
+  data = tableone_test,
+  vars = c("TumorSize", "TumorStage", "PreinvasiveComponent"),
+  sty = "t2", styledTable = TRUE
+)
+cat(as.character(styled$tablestyle2$content))
+```
+
 ## Comprehensive descriptive table
 
-```{r laboratory-complete-cases, results='asis'}
+```{r laboratory-complete-cases}
 labs <- tableone(
   data = tableone_test, vars = c("Hemoglobin", "WBC", "Ki67", "CA199"),
   sty = "t3", excl = TRUE, showSummary = TRUE
 )
-cat(as.character(labs$tablestyle3$content))
+labs$comprehensiveTable
 ```
 
 Here **Missing-value exclusion (NA)** restricts all four laboratory summaries
@@ -108,9 +124,11 @@ Keep the three missing responses visible and avoid counting them as
 treatment failures without a specified endpoint definition.
 
 This style accepts nominal, ordinal, text and logical variables with at
-most 20 recorded categories. It omits unused levels and skips numeric
-measurements. Variables omitted from a style or entirely missing do not
-define the complete-case sample.
+most 20 recorded categories. A level without observations is listed with a
+count of 0, and numeric measurements are skipped. Variables omitted from a
+style or entirely missing do not define the complete-case sample. With
+**Styled table** on (`styledTable = TRUE`) the same values also appear as
+styled HTML tables, one per variable, in `outcomes$tablestyle4`.
 
 Try selecting `Age` and `Response` together. The **Not tabulated** note
 explains why the frequency table covers only `Response`. For a missing
@@ -123,6 +141,11 @@ If a calculation fails for one column, review the surviving tables and
 the note for that column. Table One withholds the analysis summary and
 copy-ready text until the error is resolved. If no table can be produced,
 check the selected variables, active filters and missing-value exclusion.
+
+Warnings about a small sample, missing values, lost cases and numbers that
+look like category codes appear above the results. **Data quality check**
+(`showDataQuality = TRUE`) adds general advice in a separate panel. It is
+off by default.
 
 ## Check weights before reporting
 

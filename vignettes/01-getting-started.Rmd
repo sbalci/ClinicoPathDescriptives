@@ -120,10 +120,9 @@ Generate detailed summaries for continuous variables:
 summarydata(
   data = histopathology,
   vars = c("Age", "OverallTime", "MeasurementA"),
-  distr = TRUE,          # add normality / distribution diagnostics
-  decimal_places = 2,    # digits used throughout the table
+  distr = TRUE,          # add a table of distribution diagnostics
   outliers = TRUE,       # flag outlying values
-  report_sentences = TRUE # copy-ready summary sentences
+  report_sentences = TRUE # draft report sentences
 )
 ```
 

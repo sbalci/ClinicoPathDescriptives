@@ -76,7 +76,7 @@ See [Venn diagrams and UpSet plots](15-function-venn.Rmd) for the counts.
 | `showSetLabels` | Set names | Bool | `TRUE` |  |
 | `setLabelColor` | Set label color | String | `"black"` |  |
 | `fillColorMapping` | Fill color mapping | Bool | `TRUE` |  |
-| `colorPalette` | Color palette | List | `"default"` | `default` = Default; `Blues` = Blues (Sequential); `Greens` = Greens (Sequential); `OrRd` = Orange-Red (Sequential); `YlGnBu` = Yellow-Green-Blue (Sequential); `PuBu` = Purple-Blue (Sequential); `YlOrRd` = Yellow-Orange-Red (Sequential); `viridis` = Viridis (Perceptually Uniform); `plasma` = Plasma (Perceptually Uniform); `magma` = Magma (Perceptually Uniform); `inferno` = Inferno (Perceptually Uniform); `cividis` = Cividis (Colorblind-Safe) |
+| `colorPalette` | Color palette | List | `"default"` | `default` = Default; `Blues` = Blues (sequential); `Greens` = Greens (sequential); `OrRd` = Orange-Red (sequential); `YlGnBu` = Yellow-Green-Blue (sequential); `PuBu` = Purple-Blue (sequential); `YlOrRd` = Yellow-Orange-Red (sequential); `viridis` = Viridis (perceptually uniform); `plasma` = Plasma (perceptually uniform); `magma` = Magma (perceptually uniform); `inferno` = Inferno (perceptually uniform); `cividis` = Cividis (colorblind-safe) |
 | `showSetCalculations` | Set calculations | Bool | `FALSE` |  |
 | `calculateOverlap` | Overlap calculations | Bool | `FALSE` |  |
 | `calculateDiscern` | Unique member calculations | Bool | `FALSE` |  |
@@ -99,7 +99,7 @@ Pass every `Level` argument when calling the analysis from R. Use `NULL` for unu
 | `plotComplexUpset` | Annotated UpSet Plot | Image | `(show_complexUpset)` |
 | `aboutAnalysis` | About This Analysis | Html | `(aboutAnalysis \|\| explanatory)` |
 | `clinicalSummary` | Clinical Summary | Html | `(clinicalSummary \|\| explanatory)` |
-| `reportSentences` | Copy-Ready Clinical Summary | Html | `(reportSentences \|\| explanatory)` |
+| `reportSentences` | Copy-Ready Report Sentences | Html | `(reportSentences \|\| explanatory)` |
 | `assumptions` | Interpretation Guide & Assumptions | Html | `(assumptions \|\| explanatory)` |
 | `setCalculations` | Set Calculations | Html | `(showSetCalculations)` |
 | `membershipTable` | Membership Table | Table | `(showMembershipTable)` |

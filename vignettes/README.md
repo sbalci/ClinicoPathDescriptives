@@ -1,6 +1,6 @@
 # ClinicoPathDescriptives Vignettes & Guides
 
-**Package Version:** 1.2.0  
+**Package Version:** 1.2.3  
 **Repository:** <https://github.com/sbalci/ClinicoPathDescriptives>  
 **Website:** <https://www.serdarbalci.com/ClinicoPathDescriptives/>
 

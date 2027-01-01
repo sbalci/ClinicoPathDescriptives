@@ -56,9 +56,6 @@
             "'Always Fisher's exact' is selected, but Fisher's exact test could not be computed for this table, and the Monte Carlo version of it failed as well. The Pearson chi-square result is shown instead. It relies on a large-sample approximation, so read it with that in mind, and consider merging sparse categories.": [
                 ""
             ],
-            "'Plot orientation' is set to Horizontal, so the diagram is drawn from top to bottom although 'Flow direction' shows Left to Right. Set 'Plot orientation' to Vertical and choose the direction under 'Flow direction'.": [
-                ""
-            ],
             "'Prune counts <' is set to {threshold}, which hides part of the figure. Branches not shown: {nodes}; cases they hold: {cases}.": [
                 ""
             ],
@@ -113,31 +110,10 @@
             "{cat} (n = {n}, {pct})": [
                 ""
             ],
-            "{cell}: residual": [
-                ""
-            ],
             "{checks}. Enable these options in Analysis Options before concluding the dataset is free of duplicate records or non-random missingness.": [
                 ""
             ],
             "{chi} = {stat}, df = {df}": [
-                ""
-            ],
-            "{comparison}: adjusted p-value": [
-                ""
-            ],
-            "{comparison}: bootstrap 95% CI": [
-                ""
-            ],
-            "{comparison}: chi-square": [
-                ""
-            ],
-            "{comparison}: effect size": [
-                ""
-            ],
-            "{comparison}: raw p-value": [
-                ""
-            ],
-            "{comparison}: test": [
                 ""
             ],
             "{count} observations flagged (values: {values}).": [
@@ -207,6 +183,12 @@
                 ""
             ],
             "{k} of the {n} analyzed cases are negative for every selected variable and have no bar in the Classic UpSet plot below, so its bars add up to {m} cases. The summary table, both Venn diagrams and the Annotated UpSet plot count them.": [
+                ""
+            ],
+            "{l2} = {length}, {stat2nl} = {stat}, df = {df}": [
+                ""
+            ],
+            "{label} is the number of missing values.": [
                 ""
             ],
             "{label}; not applicable at this digit count because of recording precision": [
@@ -407,7 +389,7 @@
             "{n} variables exceed {threshold}% missing threshold": [
                 ""
             ],
-            "{n} variables exceed 20% missing data (up to {rate}: {vars}); review Data Quality & Assumptions.": [
+            "{n} variables exceed 20% missing data (up to {rate}: {vars}); check whether the missing values could bias the percentages.": [
                 ""
             ],
             "{n} variables have more than 20 observed categories: {vars}. As a convention, such variables are usually easier to interpret after recoding.": [
@@ -506,9 +488,6 @@
             "{specificMethod} (considering relationships between variables)": [
                 ""
             ],
-            "{stat2nl} = {stat}, df = {df}": [
-                ""
-            ],
             "{summaryNote} No observation reached the outlier threshold, so there is nothing to list here.": [
                 ""
             ],
@@ -563,13 +542,19 @@
             "{variable} has only one observed value, which the inline distribution plots cannot draw, so a numeric summary table is shown instead. Remove this variable to see the inline plots of the others.": [
                 ""
             ],
-            "{variable} has values far from the bulk of its data, so its inline histogram would need {bars} bars; a numeric summary table is shown instead. Check the variable for sentinel codes such as 999 before analysis.": [
+            "{variable} has values far from the bulk of its data, so its inline histogram would need {bars} bars; a numeric summary table is shown instead.": [
+                ""
+            ],
+            "{variable} has values far from the bulk of its data. Check the variable for sentinel codes such as 999 before analysis.": [
                 ""
             ],
             "{variable} have only one observed value each, which the inline distribution plots cannot draw, so a numeric summary table is shown instead. Remove these variables to see the inline plots of the others.": [
                 ""
             ],
-            "{variable} have values far from the bulk of their data, so their inline histograms would need more than 200 bars each; a numeric summary table is shown instead. Check these variables for sentinel codes such as 999 before analysis.": [
+            "{variable} have values far from the bulk of their data, so their inline histograms would need more than 200 bars each; a numeric summary table is shown instead.": [
+                ""
+            ],
+            "{variable} have values far from the bulk of their data. Check these variables for sentinel codes such as 999 before analysis.": [
                 ""
             ],
             "{variable} was excluded from the summary because every value in it is missing. Check the import and any active row filter for this column.": [
@@ -591,6 +576,9 @@
                 ""
             ],
             "* marks cells with |residual| > %.3f": [
+                ""
+            ],
+            "* The residual is beyond ±{cutoff} ({k} of {m} cells). A positive value means more observations than expected (over-represented), a negative value fewer (under-represented).": [
                 ""
             ],
             "#1F77B4": [
@@ -627,9 +615,6 @@
                 ""
             ],
             "%d of %d cells have an expected count below 1. The chi-square approximation is not valid for that table even though most cells are adequate, so the overall p-value above is not dependable. Use Fisher's exact test, or merge the sparse category if there is a substantive reason to, and see the Assumptions check panel for the per-cell detail.": [
-                ""
-            ],
-            "%d of %d cells significant": [
                 ""
             ],
             "%d of %d rows (%.1f%%) had a missing value on %s and were dropped before the contingency table was built, so every result below describes the remaining %d rows. Missing values are never counted as a category of their own: that would add a row or column and change the degrees of freedom of the test. If the dropped rows may differ systematically from the rest, say so when reporting the association, or analyze missingness explicitly.": [
@@ -746,10 +731,28 @@
             "`Condensation Plot ${condensationvar}`": [
                 ""
             ],
-            "`Cross Table - ${group}`": [
+            "`Cross Table - ${group} (Clinical summary, styled)`": [
                 ""
             ],
-            "±%s for significance": [
+            "`Cross Table - ${group} (Clinical summary)`": [
+                ""
+            ],
+            "`Cross Table - ${group} (Comprehensive comparison, styled)`": [
+                ""
+            ],
+            "`Cross Table - ${group} (Comprehensive comparison)`": [
+                ""
+            ],
+            "`Cross Table - ${group} (Publication-ready, styled)`": [
+                ""
+            ],
+            "`Cross Table - ${group} (Publication-ready)`": [
+                ""
+            ],
+            "`Cross Table - ${group} (styled)`": [
+                ""
+            ],
+            "`Cross Table - ${group}`": [
                 ""
             ],
             "< Q1-1.5{times}IQR or > Q3+1.5{times}IQR": [
@@ -1343,10 +1346,16 @@
             "A categorical SMD has no direction, so the SMD cell of a categorical variable is left empty and its size is given under |SMD|.": [
                 ""
             ],
+            "A category without observations in a comparison is left out of its test and has no expected count; a row without observations has no percent. There are no expected counts either when both groups have all their observations in one category, because no test is computed.": [
+                ""
+            ],
             "A chi-square test of independence, without continuity correction, was performed to examine the relationship between two binary categorical variables.": [
                 ""
             ],
             "A chi-square test of independence, without continuity correction, was performed to examine the relationship between two categorical variables.": [
+                ""
+            ],
+            "A comparison of two row categories uses all columns; a comparison of two column categories uses those two columns, and the others are blank.": [
                 ""
             ],
             "a comprehensive set of {nActiveMethods} active detection methods ({activeMethods}; {nOmitted} additional method could not be computed on these data and was excluded)": [
@@ -1359,9 +1368,6 @@
                 ""
             ],
             "A copy-ready paragraph below the table: sample size, groups, the tests the chosen style applied, and which variables differed at p < 0.05.": [
-                ""
-            ],
-            "A gtsummary row labeled flag = TRUE with 0 (0%) means no recorded value was TRUE; it does not mean there were no observations. Check which category the row label names before interpreting a percentage.": [
                 ""
             ],
             "A high %Duplicates is expected for categorical variables with few levels. Repeated identifiers may represent legitimate visits or specimens.": [
@@ -1397,10 +1403,13 @@
             "A screening tool: flagged observations are candidates to verify against source records, not errors by themselves": [
                 ""
             ],
+            "A single value has no standard deviation.": [
+                ""
+            ],
             "A site or surgeon code with almost as many levels as patients": [
                 ""
             ],
-            "A string naming the categorical variable from `data` that will be used to color the flows in the ggalluvial plot.": [
+            "A string naming the categorical variable from `data` that will be used to color the flows. Needs the custom layout.": [
                 ""
             ],
             "A string naming the primary variable from `data`.": [
@@ -1419,6 +1428,15 @@
                 ""
             ],
             "A variable with only two categories is not split into pairs. Its single pair is the whole table, which is the overall test reported above, so including it would repeat that test inside its own post-hoc family and enlarge the multiple-testing correction. Only variables with three or more categories contribute pairwise comparisons.": [
+                ""
+            ],
+            "A variable with two categories is shown by its second category only.": [
+                ""
+            ],
+            "A yes/no variable is one row, which counts the category it names.": [
+                ""
+            ],
+            "About Adjusted Standardized Residuals": [
                 ""
             ],
             "About Age Pyramids": [
@@ -1505,9 +1523,6 @@
             "Add a continuous variable for statistical summaries (mean/SD or median/IQR)": [
                 ""
             ],
-            "Add a table that lists every reported statistic as one row (measure, value, interpretation), ready to copy into a spreadsheet. Nothing is written to a file.": [
-                ""
-            ],
             "Add an alternative split-panel pyramid visualization as a second plot.": [
                 ""
             ],
@@ -1517,7 +1532,13 @@
             "Add Membership Groups to Data": [
                 ""
             ],
+            "Add the journal-style version of the table below it, with the same values.": [
+                ""
+            ],
             "Add the new categorized variable directly to the dataset.": [
+                ""
+            ],
+            "Add the styled version of the table below the jamovi table, in the layout of the chosen style. It holds the same values with a fixed number format.": [
                 ""
             ],
             "Add to data": [
@@ -1548,6 +1569,9 @@
                 ""
             ],
             "adjusted p": [
+                ""
+            ],
+            "Adjusted p": [
                 ""
             ],
             "Adjusted p < 0.05: Meets the conventional α = 0.05 FWER threshold across the tested variables.": [
@@ -1724,6 +1748,9 @@
             "All observed values are identical, so no value can be flagged as an outlier.": [
                 ""
             ],
+            "All values are below 0.000001 in size: {variables}. They can read as 0 in the table. Consider rescaling the units before summarizing.": [
+                ""
+            ],
             "All values are integers (whole numbers)": [
                 ""
             ],
@@ -1784,6 +1811,9 @@
             "An excess over the expected rate is consistent with heavier tails than multivariate normality, distinct subgroups, or data errors; conversely, masking can produce 0% flags on contaminated data.": [
                 ""
             ],
+            "An observation is listed because of its leading digits, not because it is individually unusual. Row numbers refer to the rows included in this analysis. If a row filter is active they will not match the spreadsheet row numbers.": [
+                ""
+            ],
             "An optional variable from `data`.": [
                 ""
             ],
@@ -1806,6 +1836,9 @@
                 ""
             ],
             "Analysis Guidelines": [
+                ""
+            ],
+            "Analysis guidelines": [
                 ""
             ],
             "Analysis Interpretation": [
@@ -1949,9 +1982,6 @@
             "As a convention, variables with more than 20 observed categories may benefit from recoding or grouping for readable summary tables": [
                 ""
             ],
-            "As expected": [
-                ""
-            ],
             "Ascending": [
                 ""
             ],
@@ -2031,6 +2061,9 @@
                 ""
             ],
             "Automatic (Pearson overall; Fisher pairwise if expected < 5)": [
+                ""
+            ],
+            "Automatic layout": [
                 ""
             ],
             "Automatic type detection and validation": [
@@ -2202,9 +2235,6 @@
                 ""
             ],
             "Bootstrap 95% CI (Cramér's V)": [
-                ""
-            ],
-            "Bootstrap 95%% CI (Cramér's V) = %s": [
                 ""
             ],
             "Bootstrap confidence interval skipped for very large count total": [
@@ -2414,6 +2444,15 @@
             "Categories reasonably balanced": [
                 ""
             ],
+            "Categories show the count and its percentage of the recorded values in the group.": [
+                ""
+            ],
+            "Categories show the count, the number of recorded values in the group, and the percentage.": [
+                ""
+            ],
+            "Categories without observations are left out of the tests and have no expected count or residual: {categories}.": [
+                ""
+            ],
             "Categorization completed using the {method} method (observations categorized: {nobs}; groups: {ncat}). Note: Categorization reduces statistical power and may obscure dose-response relationships (Altman & Royston, BMJ 2006;332:1080). Continuous analyses are generally preferred unless there is strong clinical justification.": [
                 ""
             ],
@@ -2546,9 +2585,6 @@
             "Chi-Square": [
                 ""
             ],
-            "Chi-square = %s": [
-                ""
-            ],
             "Chi-square goodness-of-fit test indicates a departure from Benford's Law (p {p}). MAD = {mad}, which is {ratio} times the deviation expected from sampling noise alone at N={n} with {digits}-digit analysis ({floor}). The '{label}' label is not informative at this sample size, so this conclusion rests on the chi-square test and the size of the deviation relative to that noise level.": [
                 ""
             ],
@@ -2562,9 +2598,6 @@
                 ""
             ],
             "Chi-Square Post-Hoc Tests": [
-                ""
-            ],
-            "Chi-Square Statistic": [
                 ""
             ],
             "Chi-square test": [
@@ -2583,9 +2616,6 @@
                 ""
             ],
             "Chi-square: {stat} (p {p})": [
-                ""
-            ],
-            "Chi-square(%d) = %s": [
                 ""
             ],
             "Choose 2-4 categorical variables (diagnosis, treatment, stage, etc.)": [
@@ -2636,19 +2666,16 @@
             "Choose one or more variables to assess": [
                 ""
             ],
-            "Choose plotting engine: easyalluvial for automatic plots, ggalluvial for manual control with curve types and Sankey styling.": [
-                ""
-            ],
             "Choose Style:": [
                 ""
             ],
-            "Choose table style from Options (Publication-ready by default; Comprehensive comparison, Clinical summary, NEJM, Lancet and Hmisc are also available).": [
+            "Choose table style from Options (Publication-ready by default; Comprehensive comparison, Clinical summary, NEJM, Lancet and Quartile summary are also available).": [
                 ""
             ],
             "Choose the 'true' level for each variable (e.g., 'Positive', 'Present', 'Yes')": [
                 ""
             ],
-            "Choose the descriptive format. Standard medical format (t1) shows mean (SD), or median (Q1, Q3) when requested; Publication-ready descriptives (t2) shows median (Q1, Q3); Comprehensive descriptive table (t3) shows mean (SD) and range. Simple frequency tables (t4) tabulate categorical variables with at most 20 recorded categories and skip numeric measurements. Set numeric category codes to Nominal or Ordinal first. Unused factor levels are hidden in t4; dichotomous t2 labels name the counted level.": [
+            "Choose the descriptive format. Standard medical format (t1) shows mean (SD), or median (Q1, Q3) when requested; Publication-ready descriptives (t2) shows median (Q1, Q3); Comprehensive descriptive table (t3) shows mean (SD) and range. Simple frequency tables (t4) tabulate categorical variables with at most 20 recorded categories and skip numeric measurements. Set numeric category codes to Nominal or Ordinal first. Styled table adds the journal-style version of the chosen table. In t4 a factor level without observations is listed with a count of 0; dichotomous t2 labels name the counted level.": [
                 ""
             ],
             "Choose the Female and Male levels": [
@@ -2756,6 +2783,9 @@
             "Clinical Interpretation": [
                 ""
             ],
+            "Clinical interpretation": [
+                ""
+            ],
             "Clinical Interpretation Guide": [
                 ""
             ],
@@ -2784,9 +2814,6 @@
                 ""
             ],
             "Clinical Relevance:": [
-                ""
-            ],
-            "Clinical Report": [
                 ""
             ],
             "Clinical Report Template": [
@@ -2936,15 +2963,6 @@
             "column categories with no observations: %s": [
                 ""
             ],
-            "Column category": [
-                ""
-            ],
-            "Column share": [
-                ""
-            ],
-            "Column total": [
-                ""
-            ],
             "Column-wise Pairwise Comparisons": [
                 ""
             ],
@@ -3074,7 +3092,7 @@
             "Comprehensive descriptive table": [
                 ""
             ],
-            "Comprehensive descriptive table (arsenal): continuous variables as mean (SD) with the range; categorical variables as N (percent); missing counts on an N-Miss row.": [
+            "Comprehensive descriptive table: continuous variables as mean (SD) with the range; categorical variables as N (percent).": [
                 ""
             ],
             "Comprehensive outlier detection using easystats performance package": [
@@ -3293,9 +3311,6 @@
             "Continuous Condensation Variable": [
                 ""
             ],
-            "Continuous Data Plots": [
-                ""
-            ],
             "Continuous Fill Variable Not Allowed": [
                 ""
             ],
@@ -3323,11 +3338,17 @@
             "Continuous variables are displayed as Mean (SD), but the Publication-ready style tests them with a rank-based test - Wilcoxon rank-sum for two groups, Kruskal-Wallis for three or more - so the p-value compares the distributions rather than the means. The two do not have to agree. Choose the Comprehensive comparison or Clinical summary style if you need the test to match the statistic on display: both run ANOVA (for two groups, the pooled-variance t-test, which assumes equal variances) when means are shown and Kruskal-Wallis when medians are shown.": [
                 ""
             ],
+            "Continuous variables are shown as mean (SD) and range; categorical variables as N (percent of cases with a recorded value for that variable).": [
+                ""
+            ],
             "Continuous variables are shown as mean (SD); categorical variables as N (percent of cases with a recorded value for that variable).": [
                 ""
             ],
-            "Continuous variables are shown as median (Q1, Q3) using R type-7 quartiles (brackets hold Q1 and Q3 despite the engine's IQR row header); categorical variables as N (percent of cases with a recorded value for that variable).": [
-                "Continuous variables are shown as median (Q1, Q3) using R type-7 quartiles (brackets hold Q1 and Q3 despite the engine's IQR row header); categorical variables as N (percent of cases with a recorded value for that variable)."
+            "Continuous variables are shown as median (Q1, Q3) using R type-7 quartiles; categorical variables as N (percent of cases with a recorded value for that variable).": [
+                ""
+            ],
+            "Continuous variables are shown as median (Q1, Q3) using type-2 quartiles; categorical variables as N (percent of cases with a recorded value for that variable).": [
+                ""
             ],
             "Continuous variables show the lower quartile, the median and the upper quartile. Categorical variables show the proportion followed by the count over the number of non-missing observations in that group for that variable.": [
                 ""
@@ -3357,9 +3378,6 @@
                 ""
             ],
             "Copy to Manuscript": [
-                ""
-            ],
-            "Copy-Ready Clinical Summary": [
                 ""
             ],
             "Copy-Ready Report Sentence": [
@@ -3446,6 +3464,9 @@
             "Cramér's V": [
                 ""
             ],
+            "Cramér's V comes from the Pearson chi-square statistic without continuity correction.": [
+                ""
+            ],
             "Create an ordered factor to preserve the natural ordering of categories. The variable added to the dataset is then marked ordinal rather than nominal.": [
                 ""
             ],
@@ -3482,19 +3503,19 @@
             "Critical reminder: This is an automated screening tool to identify potential issues.": [
                 ""
             ],
-            "Critical Value": [
-                ""
-            ],
             "Critical value for identifying significant residuals (typically 2.0 or 3.0). Used only when 'Residual significance criterion' is set to 'Fixed cutoff'.": [
-                ""
-            ],
-            "Critical value for significance:": [
                 ""
             ],
             "Critical: %d of %d cells (%.1f%%) have expected counts < 1": [
                 ""
             ],
             "Critical: Automated quality assessment is a starting point, not a substitute for statistical and clinical judgment. Always combine algorithmic screening with expert review before making data cleaning decisions.": [
+                ""
+            ],
+            "Cross Table - {group} ({style}, styled)": [
+                ""
+            ],
+            "Cross Table - {group} ({style})": [
                 ""
             ],
             "Cross table of %d rows comparing %d variable (%s) across %s (%s) using the %s style.": [
@@ -3518,7 +3539,7 @@
             "Current Method: {method}": [
                 ""
             ],
-            "Curve style for flows. Requires ggalluvial engine.": [
+            "Curve style for flows. Needs the custom layout.": [
                 ""
             ],
             "Curve type": [
@@ -3575,6 +3596,12 @@
             "Custom labels were selected but none were entered, so generic 'Category 1, 2, ...' labels are used. Enter comma-separated labels, one per category.": [
                 ""
             ],
+            "Custom layout (weights, curves, node labels)": [
+                ""
+            ],
+            "Custom Layout Not Available": [
+                ""
+            ],
             "Custom title": [
                 ""
             ],
@@ -3594,6 +3621,9 @@
                 ""
             ],
             "Dashed": [
+                ""
+            ],
+            "Dashed line: median": [
                 ""
             ],
             "Dashed lines are reading guides, not statistical cut-offs: at 50 distinct paths per 100 rows a path holds two rows on average, and above 1500 paths a diagram is hard to read.": [
@@ -3653,6 +3683,9 @@
             "Data quality alert: Some variables contain infinite or extreme values that may require investigation.": [
                 ""
             ],
+            "Data quality and assumptions": [
+                ""
+            ],
             "Data Quality Assessment": [
                 ""
             ],
@@ -3660,6 +3693,9 @@
                 ""
             ],
             "Data Quality Check": [
+                ""
+            ],
+            "Data quality check": [
                 ""
             ],
             "Data quality check not performed": [
@@ -3767,9 +3803,6 @@
             "Decimal places": [
                 ""
             ],
-            "Decimal places must be a whole number between 0 and 5.": [
-                ""
-            ],
             "Decimal precision for percentages.": [
                 ""
             ],
@@ -3801,9 +3834,6 @@
                 ""
             ],
             "Degree": [
-                ""
-            ],
-            "Degrees of Freedom": [
                 ""
             ],
             "Demographics:": [
@@ -3845,6 +3875,9 @@
             "Descriptive statistics: mean, standard deviation, median, interquartile range (IQR: Q1 to Q3), and observed minimum/maximum": [
                 ""
             ],
+            "Descriptive Table (Comprehensive, styled)": [
+                ""
+            ],
             "Descriptive Table (Comprehensive)": [
                 ""
             ],
@@ -3860,16 +3893,10 @@
             "Detailed comparison tables": [
                 ""
             ],
-            "Detailed Pairwise Comparison Tables": [
-                ""
-            ],
-            "Detailed pairwise sub-tables are not shown because the overall test was not statistically significant.": [
-                ""
-            ],
-            "Detailed Results": [
-                ""
-            ],
             "Detailed results table": [
+                ""
+            ],
+            "Detailed text output": [
                 ""
             ],
             "Details": [
@@ -3885,9 +3912,6 @@
                 ""
             ],
             "df": [
-                ""
-            ],
-            "df = %s": [
                 ""
             ],
             "Diagnostic criteria overlap": [
@@ -3935,9 +3959,6 @@
             "Display glossary of statistical terms with clinical interpretations": [
                 ""
             ],
-            "display individual pairwise contingency sub-tables (2xC or Rx2) for each pairwise comparison": [
-                ""
-            ],
             "Display methodology notes, assumptions, caveats, and a short glossary.": [
                 ""
             ],
@@ -3956,7 +3977,7 @@
             "Display shares within each gender or of all observations, in both the table and the bars.": [
                 ""
             ],
-            "display standardized residuals analysis with interpretation": [
+            "Display the data quality check with advice on how variables are stored. Warnings about your data appear above the results with or without it.": [
                 ""
             ],
             "Display validation of chi-square test assumptions": [
@@ -3999,6 +4020,15 @@
                 ""
             ],
             "Distribution plot": [
+                ""
+            ],
+            "Distribution plots": [
+                ""
+            ],
+            "Distribution Plots": [
+                ""
+            ],
+            "Distribution plots of each variable": [
                 ""
             ],
             "Distribution Shape": [
@@ -4067,10 +4097,13 @@
             "Draft Statistical Summary": [
                 ""
             ],
+            "Drawn from top to bottom": [
+                ""
+            ],
             "Draws an age pyramid from an age variable and a gender variable, and tabulates the counts and percentages in each age band. Age bands can be set by width, by custom break points or from presets (WHO, pediatric, reproductive, geriatric, life course), and percentages can be taken within each gender or of the whole cohort. Dataset weights are applied when present.": [
                 ""
             ],
-            "Draws an alluvial diagram: a flow picture of how cases move between the categories of several categorical variables. Ribbon width is the number of cases taking that path; with the GG Alluvial engine and a weight variable it is the total of that weight over those cases, while the Easy Alluvial engine always counts cases. Every axis variable is drawn with its own recorded values as the strata.": [
+            "Draws an alluvial diagram: a flow picture of how cases move between the categories of several categorical variables. Ribbon width is the number of cases taking that path; with the custom layout and a weight variable it is the total of that weight over those cases, while the automatic layout always counts cases. Every axis variable is drawn with its own recorded values as the strata.": [
                 ""
             ],
             "Driven by": [
@@ -4142,6 +4175,15 @@
             "Each node shows percentages for variable combinations (counts are currently off)": [
                 ""
             ],
+            "Each pairwise comparison uses Fisher's exact test, as selected in the options.": [
+                ""
+            ],
+            "Each pairwise comparison uses the chi-square test without continuity correction, as selected in the options.": [
+                ""
+            ],
+            "Each pairwise comparison uses the chi-square test without continuity correction. Fisher's exact test replaces it when an expected count of the comparison is below 5.": [
+                ""
+            ],
             "Each row is counted as one independent case; if the dataset contains multiple biopsies, blocks, slides, or lesions per patient, aggregate to the patient level before reporting patient prevalence": [
                 ""
             ],
@@ -4163,10 +4205,10 @@
             "Each variable is summarized using its recorded values. Denominators can differ by variable. The Missing column shows the missing percentage for each variable.": [
                 ""
             ],
-            "Each variable works best with about 3-7 categories for readability": [
+            "Each variable uses its own non-missing values, one per row, without weights. If a patient has several rows (blocks, cores, specimens or visits), aggregate to one row per patient before reading these as patient-level results.": [
                 ""
             ],
-            "Easy Alluvial (automatic)": [
+            "Each variable works best with about 3-7 categories for readability": [
                 ""
             ],
             "Edge color": [
@@ -4191,9 +4233,6 @@
                 ""
             ],
             "Effect Size (Phi/V)": [
-                ""
-            ],
-            "Effect size (Phi/V) = %s": [
                 ""
             ],
             "Effect size measure for chi-square tests. Ranges from 0 (no association) to 1 (perfect association). Cohen's benchmarks depend on the table shape: they are 0.1 (small), 0.3 (medium) and 0.5 (large) divided by the square root of min(rows, columns) - 1. So they are 0.1 / 0.3 / 0.5 for a 2xC or Rx2 table, and 0.07 / 0.21 / 0.35 for a table with three categories on both sides.": [
@@ -4341,6 +4380,9 @@
                 ""
             ],
             "Every top-level branch has fewer than {threshold} cases, so the figure is blank. Lower 'Prune counts <' or disable small-node pruning to display the tree.": [
+                ""
+            ],
+            "Every value of this variable is missing.": [
                 ""
             ],
             "evidence of departure from normality": [
@@ -4559,13 +4601,13 @@
             "Fill by": [
                 ""
             ],
-            "Fill by (GG Alluvial)": [
-                ""
-            ],
             "Fill color mapping": [
                 ""
             ],
             "Fill opacity": [
+                ""
+            ],
+            "Fill variable": [
                 ""
             ],
             "Fill variable '{variable}' contains non-finite numeric values (NaN or Inf). Select a categorical variable or clean the values before plotting.": [
@@ -4580,7 +4622,7 @@
             "Fill variable '{variable}' has {n} unique numeric values and appears continuous. Choose a categorical variable or group the values first with the categorize analysis or Data > Transform.": [
                 ""
             ],
-            "Fill Variable (GG Alluvial)": [
+            "Fill Variable (Optional)": [
                 ""
             ],
             "Fill Variable Not Found": [
@@ -4634,6 +4676,9 @@
             "Fisher's exact test for %s used Monte Carlo simulation (B = %d), whose smallest possible raw p-value (1/%d = %.6f) cannot reach significance after adjusting for %d comparisons at α = %g. Consider merging categories or using the chi-square option when expected counts allow.": [
                 ""
             ],
+            "Fisher's exact test replaces the chi-square test for a comparison with an expected count below 5.": [
+                ""
+            ],
             "Fisher's exact test was performed to examine the relationship between two binary categorical variables.": [
                 ""
             ],
@@ -4643,10 +4688,16 @@
             "Fisher's exact test was selected for the comparison %s because at least one of its expected counts is below 5, but it could not be computed, and the Monte Carlo version of it failed as well. The chi-square p-value is reported for that comparison instead. It relies on a large-sample approximation that the low expected counts undermine, so read it with that in mind.": [
                 ""
             ],
+            "Fisher's exact test was selected in the options and used for every pairwise comparison.": [
+                ""
+            ],
             "Fisher's exact test was selected in the options for the comparison %s, but it could not be computed, and the Monte Carlo version of it failed as well. The chi-square p-value is reported for that comparison instead.": [
                 ""
             ],
             "Fisher's exact test was used for the pairwise comparisons whose expected counts fell below 5.": [
+                ""
+            ],
+            "Fisher's exact test, estimated by Monte Carlo simulation with 10,000 draws (random seed {seed})": [
                 ""
             ],
             "Fisher's exact test, with its p-value estimated from %s Monte Carlo simulated tables, was performed to examine the relationship between two categorical variables.": [
@@ -4725,6 +4776,12 @@
                 ""
             ],
             "Flow direction": [
+                ""
+            ],
+            "Flow direction decides": [
+                ""
+            ],
+            "Flow Shape": [
                 ""
             ],
             "Flow table": [
@@ -4808,9 +4865,6 @@
             "For analysis:": [
                 ""
             ],
-            "For at least one comparison the exact computation could not be completed, and Fisher's test was evaluated by Monte Carlo simulation (B = %s simulated tables) instead; the Test Method column names those comparisons.": [
-                ""
-            ],
             "For categorical variables with few unique levels (e.g., 'Gender', 'Status'), a high number of 'Duplicates' often reflects data redundancy (many observations sharing the same valid value), not necessarily data errors. For identifier variables (e.g., 'Patient ID'), duplicates would typically indicate errors.": [
                 ""
             ],
@@ -4868,7 +4922,13 @@
             "Frequency counts:": [
                 ""
             ],
+            "Frequency Table for '{variable}'": [
+                ""
+            ],
             "Frequency Tables": [
+                ""
+            ],
+            "Frequency Tables (styled)": [
                 ""
             ],
             "Frequency-weighted sample": [
@@ -4898,7 +4958,7 @@
             "Generally low - still check mechanism and rare subgroups": [
                 ""
             ],
-            "Generate an overall-cohort descriptive Table One for clinicopathological research. Four output styles are available. This analysis does not stratify by group or compute p-values, confidence intervals or standardized mean differences. Each row is treated as one case; check for repeated records before interpreting counts as patients.": [
+            "Generate an overall-cohort descriptive Table One for clinicopathological research. Four output styles are available. Each fills a table; Styled table adds the journal-style version of the same table below it. This analysis does not stratify by group or compute p-values, confidence intervals or standardized mean differences. Each row is treated as one case; check for repeated records before interpreting counts as patients.": [
                 ""
             ],
             "Generate copy-ready sentences for clinical reports": [
@@ -4907,10 +4967,10 @@
             "Generate copy-ready sentences for reports.": [
                 ""
             ],
-            "Generate publication-ready cross tables comparing continuous and categorical variables across groups in six styles (Comprehensive comparison, Clinical summary, Publication-ready, NEJM, Lancet, and Hmisc) with style-appropriate hypothesis tests (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based F), optional multiple-testing correction in Publication-ready style (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli), unweighted two-group standardized mean differences, plain-language summaries, and data-quality warnings. Runs unweighted per row assuming independent observations (dataset weights are not applied; clustered multi-core or repeated-measure data require patient-level aggregation or mixed-effects models).": [
+            "Generate publication-ready cross tables comparing continuous and categorical variables across groups in six styles (Comprehensive comparison, Clinical summary, Publication-ready, NEJM, Lancet, and Quartile summary) with style-appropriate hypothesis tests (chi-square, Fisher's exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based F), optional multiple-testing correction in Publication-ready style (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli), unweighted two-group standardized mean differences, plain-language summaries, and data-quality warnings. The result is a jamovi table; a styled version of the same table can be added below it. Runs unweighted per row assuming independent observations (dataset weights are not applied; clustered multi-core or repeated-measure data require patient-level aggregation or mixed-effects models).": [
                 ""
             ],
-            "Generate unweighted per-row descriptive statistics (mean, standard deviation, median, interquartile range, and observed minimum/maximum) and a visual summary table for continuous variables, with optional Type-1 distribution diagnostics (Shapiro-Wilk test, skewness, kurtosis), 1.5 x IQR outlier screening, and draft statistical summary sentences.": [
+            "Generate unweighted per-row descriptive statistics (mean, standard deviation, median, interquartile range, and observed minimum/maximum) and distribution plots for continuous variables, with optional Type-1 distribution diagnostics (Shapiro-Wilk test, skewness, kurtosis), 1.5 x IQR outlier screening, and draft statistical summary sentences.": [
                 ""
             ],
             "Generated by ClinicoPath Data Quality Assessment Module": [
@@ -4944,12 +5004,6 @@
                 ""
             ],
             "Getting Started:": [
-                ""
-            ],
-            "GG Alluvial (manual control)": [
-                ""
-            ],
-            "GG Alluvial Engine Not Available": [
                 ""
             ],
             "Glossary": [
@@ -5144,9 +5198,6 @@
             "Historical rule of thumb:": [
                 ""
             ],
-            "Hmisc": [
-                ""
-            ],
             "Holm": [
                 ""
             ],
@@ -5228,12 +5279,6 @@
             "If this is a coded or graded variable (for example a grade, a stage or a score), analyze it as an ordinal or nominal variable rather than as a continuous measurement": [
                 ""
             ],
-            "Ignored by the Easy Alluvial engine: {options}.": [
-                ""
-            ],
-            "Ignored by the GG Alluvial engine: {options}.": [
-                ""
-            ],
             "Implications:": [
                 ""
             ],
@@ -5258,7 +5303,10 @@
             "In multi-variable pattern/sequence mode, the first split and Pattern Table use the total sample size N. Each child percentage uses the count in its parent node.": [
                 ""
             ],
-            "In multi-variable pattern/sequence mode, the first split and the Pattern Table use the total sample size (N={n}), including combinations with missing values. Child nodes use their parent as the denominator and can show 100% when all its cases follow the same path. Decimal places used for percentages: {d}.": [
+            "In multi-variable pattern/sequence mode, the first split and the Pattern Table use the total sample size (N={n}), including combinations with missing values. Child nodes use their parent as the denominator and can show 100% when all its cases follow the same path. Decimal places used for percentages in the tree: {d}.": [
+                ""
+            ],
+            "In the Publication-ready descriptives style, a row for TRUE with 0 (0%) means no recorded value was TRUE; it does not mean there were no observations. Check which category the row label names before interpreting a percentage.": [
                 ""
             ],
             "In this dataset of %s cases, '%s' are equally the most prevalent, each with %s positive cases (%s%%).": [
@@ -5361,9 +5409,6 @@
                 ""
             ],
             "Insufficient data (n < 4) for any outlier detection": [
-                ""
-            ],
-            "Insufficient data for outlier detection": [
                 ""
             ],
             "Insufficient data for Table One analysis. Check for missing values. Try selecting different variables or disabling missing-value exclusion.": [
@@ -5492,7 +5537,7 @@
             "Invalid table style selected.": [
                 ""
             ],
-            "Invalid table style selected. Choose t1 (Standard medical format / tableone), t2 (Publication-ready descriptives / gtsummary), t3 (Comprehensive descriptive table / arsenal), or t4 (Simple frequency tables / janitor).": [
+            "Invalid table style selected. Choose t1 (Standard medical format), t2 (Publication-ready descriptives), t3 (Comprehensive descriptive table), or t4 (Simple frequency tables).": [
                 ""
             ],
             "Invalid Weight Variable": [
@@ -5603,7 +5648,13 @@
             "Kruskal-Wallis test": [
                 ""
             ],
+            "Kruskal-Wallis test, F approximation": [
+                ""
+            ],
             "Kurtosis": [
+                ""
+            ],
+            "Kurtosis needs at least 4 values that are not all identical.": [
                 ""
             ],
             "Label (with background)": [
@@ -5654,7 +5705,7 @@
             "Layout": [
                 ""
             ],
-            "Layout of the table. Comprehensive comparison, Clinical summary and Publication-ready apply the test and statistic settings below; NEJM, Lancet and Hmisc use their own built-in tests. P-value adjustment is available with Publication-ready only.": [
+            "Layout of the table. Comprehensive comparison, Clinical summary and Publication-ready apply the test and statistic settings below. NEJM, Lancet and Quartile summary use their own built-in tests and hold the same values: quartiles for continuous variables, proportions for categorical ones, and the test statistic. They differ in the look of the styled table only. P-value adjustment is available with Publication-ready only.": [
                 ""
             ],
             "Leading digits": [
@@ -5837,16 +5888,13 @@
             "Low expected counts in %s × %s table (smallest expected count %s; Cochran, 1954). Fisher's exact test is selected, so its p-value is exact (or seeded Monte Carlo if exact workspace is exceeded); the sparse cells still make its percentages imprecise.": [
                 ""
             ],
-            "Low expected counts in %s × %s table (smallest expected count %s; Cochran, 1954). The chi-square approximation is unreliable here, and the NEJM, Lancet and Hmisc styles always apply an uncorrected Pearson chi-square and never switch to an exact test, so this variable's p-value should not be relied on. Choose the Publication-ready style, which switches to Fisher's exact test automatically, or the Comprehensive comparison or Clinical summary style with Fisher's exact test selected.": [
+            "Low expected counts in %s × %s table (smallest expected count %s; Cochran, 1954). The chi-square approximation is unreliable here, and the NEJM, Lancet and Quartile summary styles always apply an uncorrected Pearson chi-square and never switch to an exact test, so this variable's p-value should not be relied on. Choose the Publication-ready style, which switches to Fisher's exact test automatically, or the Comprehensive comparison or Clinical summary style with Fisher's exact test selected.": [
                 ""
             ],
             "Low expected counts in %s × %s table (smallest expected count %s; Cochran, 1954). The chi-square approximation is unreliable here, so this variable's chi-square p-value should not be relied on. Select Fisher's exact test in Options.": [
                 ""
             ],
             "Low expected counts in %s × %s table (smallest expected count %s; Cochran, 1954). The Publication-ready style switches this variable to Fisher's exact test automatically, so its p-value is exact (or seeded Monte Carlo if exact workspace is exceeded); the sparse cells still make its percentages imprecise.": [
-                ""
-            ],
-            "Low expected counts make this adjusted p-value exploratory.": [
                 ""
             ],
             "Low Prevalence": [
@@ -5963,7 +6011,7 @@
             "Marginal plots": [
                 ""
             ],
-            "Marginal plots are switched on, so the diagram and its histograms are assembled into a fixed grid that cannot take further styling. These settings were left out of this plot: color palette, theme style, translucent flow shading, plot orientation, flow direction, plot subtitle and custom title.": [
+            "Marginal plots are switched on, so the diagram and its histograms are assembled into a fixed grid that cannot take further styling. These settings were left out of this plot: color palette, theme style, translucent flow shading, flow direction, plot subtitle and custom title.": [
                 ""
             ],
             "Marginally acceptable conformity": [
@@ -6179,7 +6227,7 @@
             "Method comparison": [
                 ""
             ],
-            "Method for adjusting p-values for multiple comparisons across variables. Only available with the Publication-ready (gtsummary) table style.": [
+            "Method for adjusting p-values for multiple comparisons across variables. Only available with the Publication-ready table style, which then shows the adjusted values in a column of their own.": [
                 ""
             ],
             "Method for p-value adjustment in post-hoc tests. IMPORTANT: Selecting 'None' DISABLES all pairwise comparisons entirely (not just adjustment). Unadjusted pairwise testing is not supported to prevent inappropriate multiple testing. Choose Bonferroni (most conservative), Holm (less conservative), or FDR (controls false discovery rate) for pairwise testing.": [
@@ -6195,12 +6243,6 @@
                 ""
             ],
             "Method notes and caveats": [
-                ""
-            ],
-            "Method notice: Fisher's exact test was selected in the options and used for every pairwise comparison; the reported p-values use that exact method.": [
-                ""
-            ],
-            "Method notice: Pairwise comparisons with expected cell counts below 5 are automatically analyzed with Fisher's exact test; the reported p-values use that exact method.": [
                 ""
             ],
             "Method Summary (informative only)": [
@@ -6333,6 +6375,9 @@
                 ""
             ],
             "Missing = percentage of cases with a missing value for that variable.": [
+                ""
+            ],
+            "Missing counts the cases without a recorded value, as a number and as a percentage of all cases in the table.": [
                 ""
             ],
             "Missing Data": [
@@ -6692,6 +6737,9 @@
             "N": [
                 ""
             ],
+            "N (%)": [
+                ""
+            ],
             "N (missing):": [
                 ""
             ],
@@ -6720,6 +6768,9 @@
                 ""
             ],
             "N and Percent count all cases, including the missing (NA) row. Valid Percent counts only the cases with a recorded value, so it equals Percent for a variable with no missing values.": [
+                ""
+            ],
+            "N is the number of recorded values of the variable in all groups.": [
                 ""
             ],
             "N-Miss": [
@@ -6791,7 +6842,7 @@
             "NEJM": [
                 ""
             ],
-            "NEJM / Lancet: Journal-specific formatting.": [
+            "NEJM, Lancet and Quartile summary: Quartiles, proportions and the test statistic.": [
                 ""
             ],
             "New variable name": [
@@ -6822,6 +6873,9 @@
                 ""
             ],
             "No categorical variables available for summary table.": [
+                ""
+            ],
+            "No category was recorded for this variable.": [
                 ""
             ],
             "No complete cases. 0 of {} rows contain finite values for every selected variable. Check the missing values or select fewer variables.": [
@@ -6947,13 +7001,7 @@
             "No other variable differed between the groups at p < 0.05.": [
                 ""
             ],
-            "No outlier rule could be applied": [
-                ""
-            ],
             "No outlier screening was performed, so the Outliers component of the quality grade carries no penalty and the grade says nothing about extreme values here.": [
-                ""
-            ],
-            "No outliers detected": [
                 ""
             ],
             "no pairwise comparisons (more than 500 would be needed)": [
@@ -6969,9 +7017,6 @@
                 ""
             ],
             "No pairwise comparisons were performed for this table.": [
-                ""
-            ],
-            "No pairwise comparisons were performed. Select Bonferroni, Holm or FDR to obtain them.": [
                 ""
             ],
             "No pairwise comparisons were run because the overall test is not significant.": [
@@ -7011,9 +7056,6 @@
                 ""
             ],
             "No sorting": [
-                ""
-            ],
-            "No statistically significant association detected at α = %g; absence of evidence is not evidence of absence, so read the effect size and its precision alongside this": [
                 ""
             ],
             "No test was computed for {pairs}: both groups have all their observations in the same category, so there is nothing to compare. Such a row shows p = 1 by convention, with a chi-square of 0 and the degrees of freedom of the full comparison where a chi-square is displayed, and it still counts in the multiple-testing adjustment.": [
@@ -7169,6 +7211,9 @@
             "None (use raw data)": [
                 ""
             ],
+            "None of the {m} cells has a residual beyond ±{cutoff}, so no cell is marked.": [
+                ""
+            ],
             "None of the analyzed observations are positive for any selected variable.": [
                 ""
             ],
@@ -7256,6 +7301,9 @@
             "Not defined (single category - no variability)": [
                 ""
             ],
+            "Not drawn because the values cover too wide a range: {variables}.": [
+                ""
+            ],
             "Not every age is a whole number, so read the band labels as completed years of age (age at last birthday): a band labeled '10-14' holds every age from 10 up to just below 15, so 14.6 years is counted in it, and an age of exactly 15 starts the next band. Counts and percentages are computed from the ages as recorded, not from rounded ages.": [
                 ""
             ],
@@ -7274,9 +7322,6 @@
             "Not shown: {variables}": [
                 ""
             ],
-            "Not significant after correction": [
-                ""
-            ],
             "Not suitable for regulatory submissions or as standalone quality metric.": [
                 ""
             ],
@@ -7284,6 +7329,12 @@
                 ""
             ],
             "Not tabulated": [
+                ""
+            ],
+            "Not used by the automatic layout: {options}.": [
+                ""
+            ],
+            "Not used by the custom layout: {options}.": [
                 ""
             ],
             "notable (>= 0.2)": [
@@ -7328,9 +7379,6 @@
             "Note: Statistics refer to the {nAnalyzed} sampled observations from the original {originalN} observations.": [
                 ""
             ],
-            "Note: Statistics use each variable's available observations per row (unweighted). If rows are repeated blocks, cores, specimens, or visits per patient, aggregate to one row per patient before interpreting results at the patient level.": [
-                ""
-            ],
             "Note: This assessment uses heuristic quality rules and should be combined with clinical/domain expertise for final data quality decisions.": [
                 ""
             ],
@@ -7353,6 +7401,9 @@
                 ""
             ],
             "Number (n) of observations (rows) in that subgroup": [
+                ""
+            ],
+            "Number of cases": [
                 ""
             ],
             "Number of cases with a missing value that were left out of the statistic printed beside it": [
@@ -7385,7 +7436,7 @@
             "Number of first digits to analyze (1-3)": [
                 ""
             ],
-            "Number of observations analyzed": [
+            "Number of observations analyzed. The values run from {min} to {max}, a range ratio of {ratio}.": [
                 ""
             ],
             "Number of observations with an age above 120 years: {n} (highest age {maxAge}). Values that large are usually a missing-value code such as 999, or an age recorded in months rather than years. Nothing was removed: each such observation is counted in the age band that contains its value, at the top of the pyramid. Check the age column before reading the figure.": [
@@ -7395,6 +7446,9 @@
                 ""
             ],
             "Number of observations with an age above 120 years: {n} (highest age {maxAge}). Values that large are usually a missing-value code such as 999, or an age recorded in months rather than years. Nothing was removed: every such observation is counted in the highest age band of the pyramid, and because empty intermediate bands are omitted, that outlier band is drawn directly above the highest populated age group without a visible gap. Check the age column before reading the figure.": [
+                ""
+            ],
+            "Number of rows": [
                 ""
             ],
             "Number of sets:": [
@@ -7421,6 +7475,9 @@
             "Numeric variables that look like coded categories": [
                 ""
             ],
+            "Numeric variables that take fewer than 5 distinct whole-number values, counting missing as one of them, are summarized as categories rather than as measurements.": [
+                ""
+            ],
             "Numeric variables with fewer than 10 distinct values may be reported as categories by the Publication-ready descriptives style but as measurements by the Standard medical format and Comprehensive descriptive table styles. Set category codes to Nominal or Ordinal in jamovi, or factor() in R.": [
                 ""
             ],
@@ -7431,9 +7488,6 @@
                 ""
             ],
             "Observations": [
-                ""
-            ],
-            "Observations falling in the 2 most-deviating leading-digit bins. This is bin membership, not a count of outliers - compare it with the share those bins hold under Benford's Law, shown in the listing below.": [
                 ""
             ],
             "Observations in Most-Deviating Bins": [
@@ -7448,13 +7502,13 @@
             "Observations Retained": [
                 ""
             ],
+            "Observations with leading digits {bins}, the two bins that deviate most from Benford's Law. The law expects {pct} of the observations there. This is bin membership, not a count of outliers.": [
+                ""
+            ],
             "Observed": [
                 "Observed"
             ],
             "Observed categories with fewer than 5 cases are flagged as a rule of thumb; downstream chi-square validity depends on expected contingency cell counts (Cochran, 1954), and exact tests or penalized models are alternatives to collapsing biologically distinct categories": [
-                ""
-            ],
-            "Observed count: %s": [
                 ""
             ],
             "Observed integer frequency counts for aggregated contingency table data. When specified, each row is treated as a category combination with its observed case count. If the same frequency column is active as dataset weights, it is applied once. Clear either selection if they differ. Do not supply survey or sampling weights: standard Pearson chi-square tests require unweighted case frequencies.": [
@@ -7503,6 +7557,9 @@
                 ""
             ],
             "one-way ANOVA": [
+                ""
+            ],
+            "One-way ANOVA assumes equal variances in the groups; a warning is shown when the standard deviation of one group is more than twice that of another or one group has no spread.": [
                 ""
             ],
             "one-way ANOVA, which for two groups is the pooled-variance t-test": [
@@ -7562,6 +7619,9 @@
             "Only the first {shown} of {selected} selected variables are plotted, because 'Maximum variables' is set to {max}.": [
                 ""
             ],
+            "Only the first {shown} of {total} variables are drawn. The tables list all of them.": [
+                ""
+            ],
             "Only the level '%s' is left, holding all %d rows.": [
                 ""
             ],
@@ -7586,9 +7646,6 @@
             "OPTICS clustering requires more observations than twice the number of variables (more than {minN} complete cases for {p} variables), because minPts is set to 2 x p. With {n} complete cases, no density cluster can form. Select fewer variables, provide more observations, or choose Mahalanobis distance or MCD instead.": [
                 ""
             ],
-            "Optional GG Alluvial weight for flow thickness. When dataset weights are active, select the same frequency column to apply it once or turn off dataset weighting. With this weight selected, the condensation panel counts each analyzed source row once.": [
-                ""
-            ],
             "Optional normality testing and distribution diagnostics": [
                 ""
             ],
@@ -7596,6 +7653,9 @@
                 ""
             ],
             "Optional Variables: %d": [
+                ""
+            ],
+            "Optional weight for the flow width in the custom layout. When dataset weights are active, select the same frequency column to apply it once or turn off dataset weighting. With this weight selected, the condensation panel counts each analyzed source row once.": [
                 ""
             ],
             "Optionally add Variables 3-7 for complex analysis": [
@@ -7616,10 +7676,7 @@
             "ordinal": [
                 ""
             ],
-            "Ordinal variables should maintain their natural ordering (preserved in both Variable Summaries and the Summary Table)": [
-                ""
-            ],
-            "Orientation of the plot. Superseded by Flow direction, which offers the same choices and more, so this setting applies only while Flow direction is Left to Right.": [
+            "Ordinal variables should maintain their natural ordering (the frequency table lists their categories in that order)": [
                 ""
             ],
             "Original custom theme": [
@@ -7704,9 +7761,6 @@
                 ""
             ],
             "Outlier Detection Method Summary (Heuristic)": [
-                ""
-            ],
-            "Outlier detection not applicable": [
                 ""
             ],
             "Outlier Detection Plot": [
@@ -7880,9 +7934,6 @@
             "outside the break points": [
                 ""
             ],
-            "Over-represented": [
-                ""
-            ],
             "Over-represented. There are more observations in this cell than expected.": [
                 ""
             ],
@@ -7899,9 +7950,6 @@
                 ""
             ],
             "Overall Quality Grade:": [
-                ""
-            ],
-            "Overall Test": [
                 ""
             ],
             "Overall Test Results": [
@@ -7923,15 +7971,6 @@
                 ""
             ],
             "p-value": [
-                ""
-            ],
-            "P-value": [
-                ""
-            ],
-            "P-value (Fisher's exact test, Monte Carlo)": [
-                ""
-            ],
-            "P-value (Fisher's exact test)": [
                 ""
             ],
             "p-value {p}. Not used for Assessment because the variable spans less than two orders of magnitude.": [
@@ -7968,9 +8007,6 @@
                 ""
             ],
             "Pairwise Comparison Results": [
-                ""
-            ],
-            "Pairwise Comparisons": [
                 ""
             ],
             "Pairwise comparisons disabled for high-cardinality table": [
@@ -8030,10 +8066,10 @@
             "Pattern table": [
                 ""
             ],
-            "Pattern Table percentages use the non-missing case count as the denominator because 'Valid percentages' is ON (missing rows appear without a percentage). Decimal places used for percentages: {d}.": [
+            "Pattern Table percentages use the non-missing case count as the denominator because 'Valid percentages' is ON (missing rows appear without a percentage).": [
                 ""
             ],
-            "Pattern Table percentages use the total sample size (N={n}) as the denominator across all observed combinations (including missing-value combinations). Decimal places used for percentages: {d}.": [
+            "Pattern Table percentages use the total sample size (N={n}) as the denominator across all observed combinations (including missing-value combinations).": [
                 ""
             ],
             "Pattern tree": [
@@ -8264,12 +8300,6 @@
             "Please select the Variables you wish to analyze.": [
                 ""
             ],
-            "Plot Engine": [
-                ""
-            ],
-            "Plot engine": [
-                ""
-            ],
             "Plot interpretations:": [
                 ""
             ],
@@ -8277,9 +8307,6 @@
                 ""
             ],
             "Plot orientation": [
-                ""
-            ],
-            "Plot orientation overrides Flow direction": [
                 ""
             ],
             "Plot Overview": [
@@ -8429,7 +8456,7 @@
             "Publication-ready descriptives": [
                 ""
             ],
-            "Publication-ready descriptives (gtsummary): continuous variables as median (Q1, Q3) using type-2 quartiles and adaptive precision; categorical variables as N (percent); missing counts on an {unknown} row. Dichotomous row labels name the counted level, such as TRUE, 1 or yes. Because tableone uses type-7 and gtsummary uses type-2 quartiles, small-sample quartiles can differ slightly between styles.": [
+            "Publication-ready descriptives: continuous variables as median (Q1, Q3) using type-2 quartiles and adaptive precision; categorical variables as N (percent). A yes/no variable is one row, which names the counted level, such as TRUE, 1 or yes. The Standard medical format uses type-7 quartiles, so small-sample quartiles can differ slightly between the two styles.": [
                 ""
             ],
             "Publication-ready: Modern layout with optional adjusted p-values / q-values (recommended).": [
@@ -8466,6 +8493,9 @@
                 ""
             ],
             "Q1": [
+                ""
+            ],
+            "Q1 / median / Q3": [
                 ""
             ],
             "Q1 and Q3 are identical (IQR = 0), so the 1.5{times}IQR rule was not applied: its fences collapse to a single value and would flag every observation that differs from it.": [
@@ -8552,13 +8582,16 @@
             "Quartile definition (quantile type)": [
                 ""
             ],
-            "Quartiles (Q1, Q3) in the %s style use Hyndman-Fan quantile type 7 (R default; Hyndman & Fan, 1996), which can differ slightly at small n from type 2 in the Publication-ready style or type 8 in NEJM, Lancet and Hmisc.": [
+            "Quartile summary": [
                 ""
             ],
-            "Quartiles (Q1, Q3) in the Publication-ready style use Hyndman-Fan quantile type 2 (SAS default), which can differ slightly at small n from R's default type 7 used by the Comprehensive comparison and Clinical summary styles or type 8 used by NEJM, Lancet and Hmisc (Hyndman & Fan, 1996).": [
+            "Quartiles (Q1, Q3) in the %s style use Hyndman-Fan quantile type 7 (R default; Hyndman & Fan, 1996), which can differ slightly at small n from type 2 in the Publication-ready style or type 8 in NEJM, Lancet and Quartile summary.": [
                 ""
             ],
-            "Quartiles in the NEJM, Lancet and Hmisc styles use Hyndman-Fan quantile type 8 (Hmisc default; Hyndman & Fan, 1996), which can differ slightly at small n from type 2 in the Publication-ready style or type 7 in the Comprehensive comparison and Clinical summary styles.": [
+            "Quartiles (Q1, Q3) in the Publication-ready style use Hyndman-Fan quantile type 2 (SAS default), which can differ slightly at small n from R's default type 7 used by the Comprehensive comparison and Clinical summary styles or type 8 used by NEJM, Lancet and Quartile summary (Hyndman & Fan, 1996).": [
+                ""
+            ],
+            "Quartiles in the NEJM, Lancet and Quartile summary styles use Hyndman-Fan quantile type 8 (Hyndman & Fan, 1996), which can differ slightly at small n from type 2 in the Publication-ready style or type 7 in the Comprehensive comparison and Clinical summary styles.": [
                 ""
             ],
             "Quick Start": [
@@ -8609,7 +8642,7 @@
             "Range": [
                 ""
             ],
-            "Range ratio: {ratio}x": [
+            "Range ratio: {ratio}": [
                 ""
             ],
             "Range:": [
@@ -8636,9 +8669,6 @@
             "Raw outlier rate {raw}% ({n} values) is confounded by right skewness (drops to {log}% after square-root transform); raw-scale penalty suppressed": [
                 ""
             ],
-            "Raw p %s": [
-                ""
-            ],
             "Raw rate {raw}% confounded by right skew ({log}% after log transform; penalty suppressed - use Log transform)": [
                 ""
             ],
@@ -8660,6 +8690,9 @@
             "Read %Outliers rather than the raw count: under Tukey's 1.5{times}IQR rule (computed with Hyndman-Fan type-7 quartiles, which can differ from boxplot hinges in small samples), the asymptotic Normal outside rate is 0.698% (n -> Inf), whereas finite Normal samples have higher expected rates (~2% at n=30 and ~3.5% at n=11; Hoaglin, Iglewicz & Tukey, 1986). The rule is not applied to variables with 10 or fewer non-missing values, and the >5% summary warning requires at least 2 flagged values and IQR > 0.": [
                 ""
             ],
+            "Read the category frequencies and any warnings above them": [
+                ""
+            ],
             "Readable age group labels:": [
                 ""
             ],
@@ -8667,9 +8700,6 @@
                 ""
             ],
             "Ready to begin? Select at least 2 categorical variables from the left panel.": [
-                ""
-            ],
-            "Reason: {detail}": [
                 ""
             ],
             "Reassess completeness after resolving the entirely unobserved fields.": [
@@ -8714,7 +8744,7 @@
             "Recorded precision too low for this digit count": [
                 ""
             ],
-            "Recording patterns that produce leading-digit departures include systematic rounding, preferred or repeated values, truncation at a detection limit, and a subset of records entered differently. This test does not distinguish among them, and a departure can also arise where the variable simply does not follow Benford's Law. The leading-digit bin listing below shows which digit combinations carry the deviation.": [
+            "Recording patterns that produce leading-digit departures include systematic rounding, preferred or repeated values, truncation at a detection limit, and a subset of records entered differently. This test does not distinguish among them, and a departure can also arise where the variable simply does not follow Benford's Law. The digit tables show which digit combinations carry the deviation.": [
                 ""
             ],
             "Recover information where valid:": [
@@ -8786,7 +8816,13 @@
             "Report Sentence": [
                 ""
             ],
+            "Report sentence": [
+                ""
+            ],
             "Report sentences": [
+                ""
+            ],
+            "Report Sentences": [
                 ""
             ],
             "Report summary": [
@@ -8847,9 +8883,6 @@
                 ""
             ],
             "Residuals analysis": [
-                ""
-            ],
-            "Residuals Analysis": [
                 ""
             ],
             "Residuals Analysis:": [
@@ -8922,9 +8955,6 @@
                 ""
             ],
             "Review the results": [
-                ""
-            ],
-            "Review the variable summaries and data quality metrics": [
                 ""
             ],
             "Review visual plots below for detailed patterns": [
@@ -9002,9 +9032,6 @@
             "Row": [
                 ""
             ],
-            "Row %": [
-                ""
-            ],
             "Row and value-level duplicate analysis": [
                 ""
             ],
@@ -9023,7 +9050,7 @@
             "Row numbers refer to the rows included in this analysis. If a row filter is active they will not match the spreadsheet row numbers.": [
                 ""
             ],
-            "Row total": [
+            "Row percent": [
                 ""
             ],
             "Row-level duplicate analysis needs at least two variables to compare multi-column row signatures. With one variable selected, the row-level count below counts repeated values including repeated missing (NA) entries (unlike value-level mode, which excludes NAs). Select more variables to compare full row signatures.": [
@@ -9041,7 +9068,7 @@
             "Rows and columns must be two different variables. Select distinct row and column variables and re-run.": [
                 ""
             ],
-            "Rows count observations with positive weight. Percentages use valid weight or total weight, as indicated. Missing values have no valid percentage.": [
+            "Rows count observations with positive weight. Percentages use valid weight or total weight, as indicated. Missing values have no valid percentage. A variable without a Missing row has no missing values among these rows.": [
                 ""
             ],
             "Rows excluded for a weight of 0 in '{weight}': {n}. A zero-weight flow has zero width and is not drawn.": [
@@ -9056,6 +9083,9 @@
             "Rows excluded from the diagram for a weight of 0 in '{weight}': {n}.": [
                 ""
             ],
+            "Rows in the data: {n}. Valid percentages exclude missing values. Total percentages use all rows. Missing values have no valid percentage. A variable without a Missing row has no missing values.": [
+                ""
+            ],
             "Rows removed for having no value for the weight variable '{weight}': {n}.": [
                 ""
             ],
@@ -9065,22 +9095,16 @@
             "Rows to analyze when subsampling": [
                 ""
             ],
-            "Rows with a missing value on the row, column or counts variable are always excluded before the contingency table is built, because counting missing values as a category of their own adds a row or column to the table and changes the degrees of freedom of the chi-square test. This option is checked by default and is retained so that saved analyses and existing scripts continue to load; clearing it does not re-admit missing values. A notice reports how many rows were dropped whenever any were.": [
-                ""
-            ],
-            "Rows with a missing value on the row, column or counts variable are always excluded before the contingency table is built, whether or not this box is ticked. Counting missing values as a category of their own would add a row or a column to the table and change the degrees of freedom of the chi-square test.": [
-                ""
-            ],
             "Rows with a missing weight: {n}. They were given weight 0 and do not contribute to any count or percentage.": [
                 ""
             ],
             "Rows with missing values were excluded": [
                 ""
             ],
-            "Rows: {rows}; columns: {cols}": [
+            "Rows without weight that have a missing value in a selected variable: {n}. They are not counted here.": [
                 ""
             ],
-            "Rows: {rows}. Columns: {cols}.": [
+            "Rows: {rows}; columns: {cols}": [
                 ""
             ],
             "Run Analysis:": [
@@ -9314,6 +9338,12 @@
             "Serious concern - complete-case results may be biased": [
                 ""
             ],
+            "Set 'Layout' to 'Automatic layout', or install the module again.": [
+                ""
+            ],
+            "Set 'Layout' to 'Custom layout' to draw weighted flows.": [
+                ""
+            ],
             "Set any fixed width in years for automatic age grouping.": [
                 ""
             ],
@@ -9389,6 +9419,12 @@
             "Shapiro-Wilk tests are reported for eligible variables without multiplicity adjustment. Treat these as exploratory distribution checks, not confirmatory hypothesis tests, and interpret them with the visual summaries.": [
                 ""
             ],
+            "Shapiro-Wilk tests for a departure from the normal distribution. A p-value of 0.05 or less is evidence of a departure; a larger one does not establish normality. Skewness is 0 for a symmetric distribution and Pearson kurtosis is 3 for a normal one (both Type 1, method of moments).": [
+                ""
+            ],
+            "Shapiro-Wilk W": [
+                ""
+            ],
             "Share expected in those same bins under Benford's Law: {pct}": [
                 ""
             ],
@@ -9419,13 +9455,10 @@
             "Show detailed set calculations and membership tables.": [
                 ""
             ],
-            "show expected values in the table": [
-                ""
-            ],
             "Show interpretation guidelines and assumptions.": [
                 ""
             ],
-            "Show node labels (for ggalluvial engine).": [
+            "Show node labels. Needs the custom layout.": [
                 ""
             ],
             "Show or hide set name labels.": [
@@ -9435,6 +9468,9 @@
                 ""
             ],
             "Show relationships between symptoms, diagnosis and outcomes": [
+                ""
+            ],
+            "Show the adjusted standardized residual of every cell, with a mark on the cells that exceed the critical value, and how to read them.": [
                 ""
             ],
             "Show the advanced Venn diagram (2 to 7 variables, with styling options).": [
@@ -9449,6 +9485,12 @@
             "Show the classic Venn diagram (up to 4 variables).": [
                 ""
             ],
+            "Show the expected count below each observed count in the contingency table.": [
+                ""
+            ],
+            "Show the observed counts, expected counts and row percentages of each pairwise comparison, and which test it used.": [
+                ""
+            ],
             "Show which specific cell combinations contribute to significance. Each is a z-type statistic, so a cell is flagged when it exceeds the critical value printed beneath the residuals table (2.0 is the usual rule of thumb; the Bonferroni criterion uses a larger value that accounts for the number of cells). Because they grow with sample size, they rank cells within one table but are not an effect size.": [
                 ""
             ],
@@ -9461,10 +9503,13 @@
             "Showing the {max} most frequent of {total} duplicated values.": [
                 ""
             ],
+            "Showing the first {r} of {rows} row categories and the first {c} of {cols} column categories. All calculations and totals use every category. The display limit keeps large tables responsive.": [
+                ""
+            ],
             "Showing the first {shown} of {total} cases. Tick <b>Membership groups</b> under Set Calculations to get the group for every case as a dataset column; rendering one table row per case is slow and is capped here.": [
                 ""
             ],
-            "Showing the first {shown} of {total} cells. Calculations use all cells. The display limit keeps large tables responsive.": [
+            "Showing the first {shown} of {total} comparisons. All calculations use every comparison. The display limit keeps large tables responsive.": [
                 ""
             ],
             "Showing the first {shown} of {total} flagged outliers.": [
@@ -9503,12 +9548,6 @@
             "Significant": [
                 ""
             ],
-            "Significant after correction": [
-                ""
-            ],
-            "Significant Cells": [
-                ""
-            ],
             "Simple comparisons; prefer exact tests": [
                 ""
             ],
@@ -9518,10 +9557,10 @@
             "Simple frequency tables": [
                 ""
             ],
-            "Simple frequency tables (janitor) tabulate categorical, ordinal, text and logical variables with at most 20 recorded categories. Numeric measurements are not converted to categories automatically. Use another style for measurements; set numeric category codes to Nominal or Ordinal in jamovi, or convert them with factor() in R. Omitted variables do not enter missing-value exclusion or the analysis summary.": [
+            "Simple frequency tables tabulate categorical, ordinal, text and logical variables with at most 20 recorded categories. Numeric measurements are not converted to categories automatically. Use another style for measurements; set numeric category codes to Nominal or Ordinal in jamovi, or convert them with factor() in R. Omitted variables do not enter missing-value exclusion or the analysis summary.": [
                 ""
             ],
-            "Simple frequency tables (janitor): counts and percentages for categorical, ordinal, text and logical variables with at most 20 recorded categories. Unused factor levels are not displayed. Numeric measurements are skipped; convert numeric category codes to factors explicitly. Percent uses all cases; Valid Percent uses recorded cases.": [
+            "Simple frequency tables: counts and percentages for categorical, ordinal, text and logical variables with at most 20 recorded categories. A category without observations is listed with a count of 0. Numeric measurements are skipped; convert numeric category codes to factors explicitly. Percent uses all cases; Valid Percent uses recorded cases.": [
                 ""
             ],
             "Sine": [
@@ -9570,6 +9609,9 @@
                 ""
             ],
             "Skewness is the unadjusted population moment coefficient g1 (differs from jamovi Descriptives bias-adjusted G1 by sqrt(n*(n-1))/(n-2)); quartiles/IQR use R Type 7 linear interpolation; CV and skewness interpretation labels are descriptive rules of thumb (skewness bands per Bulmer, 1979).": [
+                ""
+            ],
+            "Skewness needs at least 3 values that are not all identical.": [
                 ""
             ],
             "Skewness-confounded outlier rate: %.1f%% raw vs %.1f%% after log transform (skewness = %.2f). Raw-scale outlier penalty suppressed; enable Log transform under Outlier-detection transformation to screen this right-skewed variable properly.": [
@@ -9731,7 +9773,7 @@
             "Standard medical format": [
                 ""
             ],
-            "Standard medical format (tableone): continuous variables as mean (SD), or median (Q1, Q3) using R type-7 quartiles when requested (row header prints IQR for the quartile pair); categorical variables as N (percent). Missingness is shown as a percentage column. Only the second level of a binary factor is displayed, with that level named.": [
+            "Standard medical format: continuous variables as mean (SD), or median (Q1, Q3) using R type-7 quartiles when requested; categorical variables as N (percent). Only the second level of a binary factor is displayed, with that level named.": [
                 ""
             ],
             "standard statistical methods": [
@@ -9776,7 +9818,7 @@
             "Start with fewer variables and add more once you understand the patterns": [
                 ""
             ],
-            "Start with this variable. The chart shows distinct paths per 100 rows. Lower values mean more rows share paths. Dataset frequencies expand rows unless you select an explicit GG Alluvial weight. In that case, each analyzed source row counts once.": [
+            "Start with this variable. The chart shows distinct paths per 100 rows. Lower values mean more rows share paths. Dataset frequencies expand rows unless you select a weight variable for the custom layout. In that case, each analyzed source row counts once.": [
                 ""
             ],
             "State as constant in descriptive statistics": [
@@ -9854,9 +9896,6 @@
             "Statistical tests:": [
                 ""
             ],
-            "Statistically significant association at α = %g": [
-                ""
-            ],
             "Status": [
                 ""
             ],
@@ -9881,7 +9920,19 @@
             "Step-down Family-Wise Error Rate (FWER) control. Less conservative than Bonferroni while maintaining strong control against any false positive.": [
                 ""
             ],
+            "Stored as numbers but with fewer than 10 distinct values: {variables}. The table treats them as measurements. If the numbers are category codes, set the variables to Nominal or Ordinal in jamovi, or use factor() in R.": [
+                ""
+            ],
+            "Stored as numbers but with fewer than 10 distinct values: {variables}. This table style shows them as categories, with N (percent). If they are measurements, choose another table style.": [
+                ""
+            ],
             "Study-specific quality requirements": [
+                ""
+            ],
+            "Styled table": [
+                ""
+            ],
+            "Styled Table": [
                 ""
             ],
             "Styling": [
@@ -9908,13 +9959,13 @@
             "suggests marked skew, a mixture of subpopulations, or a coding problem (e.g. 999 entered as a missing indicator)": [
                 ""
             ],
-            "Summarize continuous variables as median (Q1, Q3) rather than mean (SD). Use for skewed measurements. Applies to the 'tableone' style only.": [
+            "Summarize continuous variables as median (Q1, Q3) rather than mean (SD). Use for skewed measurements. Applies to the Standard medical format only.": [
                 ""
             ],
             "Summarize the analyzed cohort. Equal weights use interpolated age quantiles and unequal weights use cumulative weight.": [
                 ""
             ],
-            "Summarizes categorical variables with counts, percentages of valid and of all cases, and missing-value information. Results are given as plain-language sentences for each variable, a category frequency table and a compact summary table. Dataset weights are applied when present.": [
+            "Summarizes categorical variables with counts, percentages of valid and of all cases, and missing-value information in a category frequency table. Sentences for each variable, a clinical interpretation, report sentences, guidance and a styled table are optional. Dataset weights are applied when present.": [
                 ""
             ],
             "Summary": [
@@ -9941,10 +9992,16 @@
             "Summary Options": [
                 ""
             ],
+            "Summary sentences": [
+                ""
+            ],
+            "Summary Sentences": [
+                ""
+            ],
             "Summary statistic": [
                 ""
             ],
-            "Summary Table": [
+            "Summary Table (Publication-ready, styled)": [
                 ""
             ],
             "Summary Table (Publication-ready)": [
@@ -9983,12 +10040,6 @@
             "Switch on the flow table to list every path with its number of cases": [
                 ""
             ],
-            "Switch the 'Plot engine' option to 'Easy Alluvial', or run install.packages(\"ggalluvial\") in R and restart jamovi.": [
-                ""
-            ],
-            "Switch to the GG Alluvial engine to use weighted flows.": [
-                ""
-            ],
             "Table generation failed: {err}": [
                 ""
             ],
@@ -9996,6 +10047,9 @@
                 ""
             ],
             "Table One": [
+                ""
+            ],
+            "Table One (Standard medical format, styled)": [
                 ""
             ],
             "Table One (Standard medical format)": [
@@ -10061,9 +10115,6 @@
             "Test Method": [
                 ""
             ],
-            "Test method: %s": [
-                ""
-            ],
             "Test N = {n} of {total} rows with at least one observed value among eligible numeric variables.": [
                 ""
             ],
@@ -10074,6 +10125,9 @@
                 ""
             ],
             "Test used for categorical variables. Applied by the Comprehensive comparison, Clinical summary and Publication-ready styles only. With chi-square selected, Publication-ready still switches to Fisher's exact test automatically when an expected cell count falls below 5. On 2x2 tables, Clinical summary applies Yates' continuity correction while Comprehensive comparison and Publication-ready report the uncorrected Pearson chi-square.": [
+                ""
+            ],
+            "Test Used for Each Comparison": [
                 ""
             ],
             "Tests if there's any association between variables": [
@@ -10089,12 +10143,6 @@
                 ""
             ],
             "Text (no background)": [
-                ""
-            ],
-            "The 'GG Alluvial' plot engine needs the R package 'ggalluvial', which is not installed on this computer, so no alluvial plot can be drawn. What to do next: switch the 'Plot engine' option to 'Easy Alluvial' - it is already installed and shows the same category flows (weighted flows and a separate fill variable are only available in GG Alluvial); or install the package by running install.packages(\"ggalluvial\") in R, then restart jamovi and run the analysis again.": [
-                ""
-            ],
-            "The 'Missing-value exclusion (always applied)' box has no effect": [
                 ""
             ],
             "The 'Prune counts <' threshold has to be a whole number of 2 or more before it can hide anything, because every displayed node holds at least one case. The current setting removed no branches.": [
@@ -10113,9 +10161,6 @@
                 ""
             ],
             "The {style} style does not apply the following settings, so the table below is unchanged by them: {settings}.": [
-                ""
-            ],
-            "The <b>Clinical summary</b> style (finalfit) compares continuous variables with <em>aov</em> (one-way analysis of variance) when Mean (SD) is displayed. For two groups this is the pooled-variance t-test, so it assumes equal variances in the groups; a warning is shown when one group's standard deviation is more than twice another's or one group has no spread. When Median (Q1 to Q3) is displayed, Kruskal-Wallis is used instead (equivalent to the Mann-Whitney U / Wilcoxon rank sum test in two-group settings). Categorical variables use the chi-square or Fisher's exact test selected in Options, and numeric variables that take fewer than 5 distinct whole-number values, counting missing as one of them, are summarized as categories rather than as measurements. See full documentation <a href='https://finalfit.org/reference/summary_factorlist.html'>here</a>.": [
                 ""
             ],
             "The <em>Method comparison</em> output reports what each individual method flagged, which is the comparison available here.": [
@@ -10148,7 +10193,7 @@
             "The analysis included %d exploratory pairwise comparisons using %s with %s p-value adjustment.": [
                 ""
             ],
-            "The analysis provides counts and valid-case percentages, a visual summary table, clinical interpretation, data quality guidance and report sentences. Calculate uncertainty intervals separately using a method appropriate for the sampling design and any weights.": [
+            "The analysis lists the count and the percentages of each category. Variable summaries, a clinical interpretation, report sentences, data quality guidance and a styled table are optional. Calculate uncertainty intervals separately using a method appropriate for the sampling design and any weights.": [
                 ""
             ],
             "The analyzed cohort included {n} observations ({nInit} initial rows) spanning ages {minAge} to {maxAge} years (median {med} years, IQR {q1}-{q3}).": [
@@ -10167,6 +10212,9 @@
                 ""
             ],
             "The approximate chi-square p-value is descriptive only because an expected count is below one.": [
+                ""
+            ],
+            "The argument orient = \"horr\" still draws the diagram from top to bottom. Use flowDirection = \"top_bottom\" instead.": [
                 ""
             ],
             "The Assessment row reports what the tests found, not how concerned to be - that judgement depends on how the variable was collected and belongs to you. {nodeparture} means the leading-digit frequencies are consistent with Benford's Law; it does not establish that the data are free of errors, because this test looks only at leading digits. {departure} means the frequencies differ from Benford's Law by more than sampling noise explains; systematic rounding, preferred or repeated values, truncation at a detection limit, and a subset of records entered differently all produce this, as does a variable that simply does not follow Benford's Law, and the test does not distinguish among them. {notassessable} means the data span less than two orders of magnitude, where the method does not apply. {limited} means that the sample is below 100 or at least one digit bin has an expected count below one.": [
@@ -10188,6 +10236,12 @@
                 ""
             ],
             "The association between %s was statistically significant at α = %g (χ²(%d) = %.2f, p %s, n = %s).": [
+                ""
+            ],
+            "The automatic layout counts cases and can add marginal plots. The custom layout can use a weight variable and a fill variable of its own, and sets the curves and the node labels.": [
+                ""
+            ],
+            "The automatic layout counts rows and cannot use a weight variable.": [
                 ""
             ],
             "The bands are not all the same width: in years of age, '{widest}' spans {widestYears} and '{narrowest}' spans {narrowestYears}. The bar lengths and the 'Female (%)' / 'Male (%)' columns are counts per band, not per year of age, so a wider band collects more people simply by covering more years and its bar is longer for that reason alone. Compare bands of equal width with each other, or divide a band's count by its width in years before comparing. Bands of one fixed width come from the 'Custom (use bin width)' preset.": [
@@ -10238,7 +10292,7 @@
             "The Classic Venn diagram can only display up to 4 variables effectively.": [
                 ""
             ],
-            "The Clinical summary style prints every continuous variable to one decimal, which is too coarse for {variables}: their summaries can read 0.0. The Comprehensive comparison, Publication-ready, NEJM, Lancet and Hmisc styles choose the decimals of each variable.": [
+            "The Clinical summary style prints every continuous variable to one decimal, which is too coarse for {variables}: their summaries can read 0.0. The Comprehensive comparison, Publication-ready, NEJM, Lancet and Quartile summary styles choose the decimals of each variable.": [
                 ""
             ],
             "The co-occurrence figure covers %s and %s alone, whereas \"only\" means meeting that condition and not the other %d selected variables; the remaining variable (%s) and the higher-order intersections are shown in the diagram and, if enabled, in the Set Calculations panel.": [
@@ -10289,6 +10343,9 @@
             "The Counts column matches the active dataset weights. Each frequency contributes once to the contingency table.": [
                 ""
             ],
+            "The counts come from {counts}. They must be observed frequencies, not survey weights.": [
+                ""
+            ],
             "The counts variable '%s' does not exist in the data. Please select a valid numeric variable for counts.": [
                 ""
             ],
@@ -10302,6 +10359,12 @@
                 ""
             ],
             "The custom age breaks could not be used": [
+                ""
+            ],
+            "The custom layout is not available because a required R package is missing, so no alluvial plot can be drawn. What to do next: set 'Layout' to 'Automatic layout', which shows the same category flows without weights and without a separate fill variable, or install the module again.": [
+                ""
+            ],
+            "The custom layout is not available because a required R package is missing.": [
                 ""
             ],
             "The dashed line is a reading guide, not a statistical cut-off: at 50 distinct paths per 100 rows a path holds two rows on average.": [
@@ -10382,19 +10445,16 @@
             "The dataset passed to this analysis contains zero rows, so no leading digits could be extracted and nothing below was computed. Check whether a row filter is excluding every case.": [
                 ""
             ],
-            "The dataset weights and GG Alluvial weight variable differ. Turn off dataset weighting or select the same frequency column in both places.": [
+            "The dataset weights and the weight variable differ. Turn off dataset weighting or select the same frequency column in both places.": [
                 ""
             ],
-            "The decimal places option governs the text summary, the skewness and kurtosis values, the visual summary table, the outlier report and the draft statistical summary. P-values are normally shown to 3 decimal places, with additional digits near 0.05 when needed to preserve the test decision.": [
+            "The departure is small relative to the MAD cut-offs. At this sample size the chi-square test also detects small, diffuse deviations, such as those of a variable that only approximately follows Benford's Law. Systematic rounding, preferred values or a subset of records entered differently can produce it as well; this test does not distinguish among them. The digit tables show which digit combinations carry it.": [
                 ""
             ],
-            "The departure is small relative to the MAD cut-offs. At this sample size the chi-square test also detects small, diffuse deviations, such as those of a variable that only approximately follows Benford's Law. Systematic rounding, preferred values or a subset of records entered differently can produce it as well; this test does not distinguish among them. The leading-digit bin listing below shows which digit combinations carry it.": [
+            "The deviation is detectable but modest relative to sampling noise. The digit tables show which digit combinations carry it. Collecting at least {needed} observations would additionally make the MAD conformity classification usable.": [
                 ""
             ],
-            "The deviation is detectable but modest relative to sampling noise. The leading-digit bin listing below shows which digit combinations carry it. Collecting at least {needed} observations would additionally make the MAD conformity classification usable.": [
-                ""
-            ],
-            "The deviation is larger than sampling noise accounts for. Leading-digit departures arise from systematic rounding, preferred or repeated values, a subset of records entered differently, and other recording patterns; this test does not distinguish among them. The leading-digit bin listing below shows which digit combinations carry the deviation.": [
+            "The deviation is larger than sampling noise accounts for. Leading-digit departures arise from systematic rounding, preferred or repeated values, a subset of records entered differently, and other recording patterns; this test does not distinguish among them. The digit tables show which digit combinations carry the deviation.": [
                 ""
             ],
             "The deviation sits in Nigrini's marginal band. Leading-digit departures of this size are produced by systematic rounding and by preferred values, among other recording patterns; this test does not distinguish among them.": [
@@ -10421,16 +10481,16 @@
             "The exact test could not be computed for the whole table": [
                 ""
             ],
-            "The F statistic of a continuous variable is a one-way analysis of variance on the ranks. It approximates the Wilcoxon rank-sum test for two groups and the Kruskal-Wallis test for three or more, which is what the table footnote names, so its p-value can differ slightly from the exact form of those tests. Categorical variables are tested with Pearson's chi-square test without continuity correction.": [
+            "The F statistic of a continuous variable is a one-way analysis of variance on the ranks. It approximates the Wilcoxon rank-sum test for two groups and the Kruskal-Wallis test for three or more; its p-value can differ slightly from the exact form of those tests. Categorical variables are tested with Pearson's chi-square test without continuity correction.": [
                 ""
             ],
             "The female group contributed {fCount} ({fPct}%) and the male group contributed {mCount} ({mPct}%) of the total weight.": [
                 ""
             ],
-            "the first and third quartiles coincide and both fences equal that value, so every differing observation would be flagged. The rule is not applied to these variables and their cells are blank.": [
+            "The first {shown} of {total} observations are listed.": [
                 ""
             ],
-            "The GG Alluvial engine needs the R package 'ggalluvial', which is not installed, so this plot cannot be drawn.": [
+            "the first and third quartiles coincide and both fences equal that value, so every differing observation would be flagged. The rule is not applied to these variables and their cells are blank.": [
                 ""
             ],
             "The ggcharts pyramid cannot be drawn": [
@@ -10472,7 +10532,7 @@
             "The highest density interval cannot flag any observation at a confidence level of {ci} from {n} complete cases: that level needs at least {needed} observations to leave at least one observation outside the interval bounds (below {needed}, HDI either returns NA or spans the full observed range and reports zero outliers regardless of extreme values). {advice}": [
                 ""
             ],
-            "The inline distribution plots could not be rendered, so a numeric summary table is shown instead. The descriptive estimates remain available; review the text summary for the same values.": [
+            "The inline distribution plots could not be rendered, so a numeric summary table is shown instead. The Descriptive Statistics table holds the same values.": [
                 ""
             ],
             "The inline distribution plots need the svglite package, which is not installed, so a numeric summary table is shown instead. The descriptive estimates remain available.": [
@@ -10484,7 +10544,13 @@
             "the Kruskal-Wallis test": [
                 ""
             ],
-            "the Kruskal-Wallis test, through the F approximation the NEJM, Lancet and Hmisc layouts use": [
+            "the Kruskal-Wallis test, through the F approximation the NEJM, Lancet and Quartile summary styles use": [
+                ""
+            ],
+            "The label IQR in the printed table stands for Q1 and Q3.": [
+                ""
+            ],
+            "The last column holds the p-values adjusted across all variables of the table by the {method} method.": [
                 ""
             ],
             "The leading-digit distribution departs from Benford's Law (MAD={mad}, {label}; chi-square p {p}). The deviation exceeds Nigrini's nonconformity cut-off for this digit setting. Benford's Law describes how leading digits are distributed in data spanning several orders of magnitude; a departure indicates the values do not follow that pattern and does not by itself identify a cause.": [
@@ -10524,6 +10590,15 @@
                 ""
             ],
             "The level of the gender variable that identifies male subjects. It must be chosen: it is never read from the level names or their order. While it is empty the levels found are listed and nothing is drawn, unless Female level is set and the data hold no other level, in which case the female-only cohort is drawn.": [
+                ""
+            ],
+            "The limit is the fixed cutoff set in the options.": [
+                ""
+            ],
+            "The limit is the normal deviate at alpha = {alpha}, corrected for the number of cells (Bonferroni).": [
+                ""
+            ],
+            "The limit is the normal deviate at alpha = {alpha}. The four residuals of a 2x2 table are equal in size and make one test, so it is not corrected for the number of cells.": [
                 ""
             ],
             "The main Age Pyramid plot and the Population Data table above are complete and unaffected - only this second, optional plot is missing.": [
@@ -10584,9 +10659,6 @@
                 ""
             ],
             "The Outliers component of the grade above therefore carries no penalty, and the grade says nothing about extreme values in this variable.": [
-                ""
-            ],
-            "The Outliers component of the quality grade carries no penalty as a result.": [
                 ""
             ],
             "The overall chi-square test is not significant (p = %s ≥ %g). This analysis's policy is to run pairwise comparisons only after a significant overall test. A non-significant overall result does not establish that all groups are equivalent or rule out prespecified contrasts with an appropriate multiple-testing correction.": [
@@ -10658,7 +10730,7 @@
             "The Rows column counts every row, including those with a missing value; %Duplicates and %Outliers are percentages of the non-missing values.": [
                 ""
             ],
-            "The same frequency column is selected for the dataset and GG Alluvial. Each row contributes its weight once. The row counts and condensation panel use the original rows.": [
+            "The same frequency column is selected as dataset weight and as weight variable. Each row contributes its weight once. The row counts and condensation panel use the original rows.": [
                 ""
             ],
             "The same variable is selected more than once ({}). Each set in a Venn diagram must be a different variable.": [
@@ -10706,6 +10778,12 @@
             "The split-panel pyramid could not be drawn.": [
                 ""
             ],
+            "The standard deviation cannot be computed from these values.": [
+                ""
+            ],
+            "The standard deviation could not be computed.": [
+                ""
+            ],
             "The standard deviation is too large to display. Rescale the summary variable and try again.": [
                 ""
             ],
@@ -10715,7 +10793,10 @@
             "The study may be underpowered (Power = %.1f%% at α = %g) to detect a medium effect size (w = 0.3, Cohen's convention).": [
                 ""
             ],
-            "The summary table could not be produced ({reason}). The other results are unaffected.": [
+            "The styled summary table could not be drawn in full ({reason}); the styled table is a simplified one with counts only.": [
+                ""
+            ],
+            "The styled summary table could not be produced ({reason}). The other results are unaffected.": [
                 ""
             ],
             "The table lists observations for {variable}.": [
@@ -10725,6 +10806,9 @@
                 ""
             ],
             "The table shows all nine first digits. Difference is the observed share minus the expected share.": [
+                ""
+            ],
+            "The tables follow jamovi's number format. The sentences and the styled table show the decimals of the data, with one more for the mean and the SD. P-values in sentences are normally shown to 3 decimal places, with additional digits near 0.05 when needed to preserve the test decision.": [
                 ""
             ],
             "The test does not reject the MCAR assumption, but this does not prove that the data are MCAR.": [
@@ -10760,6 +10844,9 @@
             "The variable '{column}' is selected for both Age and Gender. Choose a numeric age column for Age and a separate categorical column for Gender.": [
                 ""
             ],
+            "The variable has no recorded value in this group.": [
+                ""
+            ],
             "the variable is non-numeric, has 10 or fewer non-missing values, or has IQR = 0, so the rule was not applied to it": [
                 ""
             ],
@@ -10781,19 +10868,10 @@
             "The Venn and UpSet diagrams and the Summary of True Counts table are computed separately and are unaffected. Select fewer variables and run again, or switch off 'Set calculations'.": [
                 ""
             ],
-            "The visual distribution summary could not be produced; counts only are shown below.": [
-                ""
-            ],
-            "The visual summary table could not be produced ({reason}); a simplified counts table is shown below.": [
-                ""
-            ],
             "The weight variable contains only missing values.": [
                 ""
             ],
             "The weight variable is invalid or does not match the number of dataset rows.": [
-                ""
-            ],
-            "The weight variable is only supported by the GG Alluvial engine.": [
                 ""
             ],
             "The weight variable must contain at least one positive value among the remaining observations.": [
@@ -10808,7 +10886,7 @@
             "the Wilcoxon rank-sum test": [
                 ""
             ],
-            "the Wilcoxon rank-sum test, through the F approximation the NEJM, Lancet and Hmisc layouts use": [
+            "the Wilcoxon rank-sum test, through the F approximation the NEJM, Lancet and Quartile summary styles use": [
                 ""
             ],
             "Theme style": [
@@ -10844,7 +10922,10 @@
             "These styles use their own built-in tests. Choose the Comprehensive comparison, Clinical summary or Publication-ready style to control the test; p-value adjustment is available in the Publication-ready style only.": [
                 ""
             ],
-            "These variables are stored as numbers but take 6 or fewer distinct values, so they are most likely category codes such as grade 1, 2, 3: %s. The styles handle them differently: the Publication-ready style tabulates them and uses a chi-square or Fisher's exact test; the Clinical summary style does so only below 5 distinct values, counting missing as one, so a four-value score with missing data is continuous there; the Comprehensive comparison, NEJM, Lancet and Hmisc styles treat them as continuous (ANOVA or Kruskal-Wallis). Their p-value can therefore change with the style alone. To get the same handling in every style, set their measure type to Nominal or Ordinal in the data. If they really are measurements, choose the Comprehensive comparison, NEJM, Lancet or Hmisc style: the Publication-ready and Clinical summary styles tabulate them as categories even when their measure type is Continuous.": [
+            "These three styles give the number and percentage of missing values of each variable in columns of their own.": [
+                ""
+            ],
+            "These variables are stored as numbers but take 6 or fewer distinct values, so they are most likely category codes such as grade 1, 2, 3: %s. The styles handle them differently: the Publication-ready style tabulates them and uses a chi-square or Fisher's exact test; the Clinical summary style does so only below 5 distinct values, counting missing as one, so a four-value score with missing data is continuous there; the Comprehensive comparison, NEJM, Lancet and Quartile summary styles treat them as continuous (ANOVA or Kruskal-Wallis). Their p-value can therefore change with the style alone. To get the same handling in every style, set their measure type to Nominal or Ordinal in the data. If they really are measurements, choose the Comprehensive comparison, NEJM, Lancet or Quartile summary style: the Publication-ready and Clinical summary styles tabulate them as categories even when their measure type is Continuous.": [
                 ""
             ],
             "These variables could not be matched to a column in the data: {vars} - so no rows are shown for them and they are not included in any test. This usually happens when a column was renamed, removed or re-typed after it was selected. Re-select them in the Dependent Variables box, or drop them from the selection to clear this message.": [
@@ -10887,6 +10968,9 @@
                 ""
             ],
             "This analysis runs unweighted per row (weightsSupport: none); active dataset weights are ignored rather than rounded or row-duplicated. Weighted or propensity-weighted cohorts require dedicated survey/weighted estimators.": [
+                ""
+            ],
+            "This analysis was saved with the former setting 'Plot orientation' at Horizontal. 'Flow direction' alone now decides. Set it to 'Top to Bottom' to draw the diagram as before.": [
                 ""
             ],
             "This categorical variable contains {n} observations across {nuniq} unique categories with {pct}% missing data ({nmiss}/{ntot} cases).": [
@@ -10937,6 +11021,9 @@
             "This is a very small effective sample, and estimates may be unstable.": [
                 ""
             ],
+            "This method was left out of the run; a notice above the results says why.": [
+                ""
+            ],
             "This non-numeric variable (date, date-time, or logical) contains {n} observations ({nuniq} distinct values) with {pct}% missing data ({nmiss}/{ntot} cases).": [
                 ""
             ],
@@ -10950,6 +11037,12 @@
                 ""
             ],
             "This numeric variable contains 1 observation with {pct}% missing data ({nmiss}/{ntot} cases).": [
+                ""
+            ],
+            "This option has no effect and is kept so that scripts and saved analyses load. Rows with a missing value on a selected variable are always excluded.": [
+                ""
+            ],
+            "This option has no effect and is kept so that scripts and saved analyses load. The other tables report every statistic that this table listed.": [
                 ""
             ],
             "This row count is moderate for basic descriptive comparisons; verify outcome event counts before multivariable modeling.": [
@@ -10988,6 +11081,9 @@
             "This variable is neither (for example a date, date-time or logical column); convert it to a numeric or a nominal variable to describe it here.": [
                 ""
             ],
+            "This variable is not numeric.": [
+                ""
+            ],
             "Three-Step Comprehensive Analysis:": [
                 ""
             ],
@@ -11000,7 +11096,13 @@
             "Thresholds and penalty weights are based on statistical rules of thumb, not empirical validation studies": [
                 ""
             ],
+            "Tick the optional outputs you need, such as the report sentences or the styled table": [
+                ""
+            ],
             "Tied most frequent categories: {cat} ({freq} of {total}, {pct}% each)": [
+                ""
+            ],
+            "Tied values, or a boundary outside the data, left fewer categories than expected.": [
                 ""
             ],
             "Tip": [
@@ -11162,9 +11264,6 @@
             "uncorrected Pearson chi-square tests (with automatic Fisher's exact tests where expected counts fell below 5)": [
                 ""
             ],
-            "Under-represented": [
-                ""
-            ],
             "Under-represented. There are fewer observations in this cell than expected.": [
                 ""
             ],
@@ -11267,9 +11366,6 @@
             "Unsupported non-scalar columns: {variables}. Matrix, array and list columns cannot be summarized. Select scalar columns or explicitly extract the intended measurements first.": [
                 ""
             ],
-            "Unused factor levels are not displayed.": [
-                ""
-            ],
             "Unweighted case counts are shown; native jamovi dataset weights are supported automatically when attached to the dataset.": [
                 ""
             ],
@@ -11298,6 +11394,9 @@
                 ""
             ],
             "Use a custom title for the plot.": [
+                ""
+            ],
+            "Use a weight variable with the custom layout for aggregated data with frequency counts": [
                 ""
             ],
             "Use an exact test before drawing a conclusion about independence.": [
@@ -11351,9 +11450,6 @@
             "Use the Classic or Annotated UpSet plot for complex intersections": [
                 ""
             ],
-            "Use the copy-ready sentences for clinical reports if needed": [
-                ""
-            ],
             "Use this text as a draft only. Add the measurement units, study population, time point, and missing-data handling before using it in a manuscript or clinical document.": [
                 ""
             ],
@@ -11364,9 +11460,6 @@
                 ""
             ],
             "Use visdat for visual data quality assessment": [
-                ""
-            ],
-            "Use weighted flows (GG Alluvial engine) for aggregated data with frequency counts": [
                 ""
             ],
             "Use with naturally occurring numerical data (lab values, measurements, counts) that span multiple orders of magnitude. Requires at least 100 independent observations and an expected count of at least one per digit bin (deduplicate or aggregate repeated measurements per patient). Not suitable for artificial ranges, assigned IDs, or categorical data.": [
@@ -11391,9 +11484,6 @@
                 ""
             ],
             "Valid percentages": [
-                ""
-            ],
-            "Valid percentages exclude missing values. Total percentages use all rows. Missing values have no valid percentage.": [
                 ""
             ],
             "Validate data types match analysis requirements": [
@@ -11427,6 +11517,9 @@
                 ""
             ],
             "Values exceeding ±%.3f are flagged.": [
+                ""
+            ],
+            "Values far from the rest": [
                 ""
             ],
             "Values repeat often, as expected for rounded, integer or coded measurements": [
@@ -11516,19 +11609,13 @@
             "Variable '{variable}' has many unique text values. Consider grouping categories.": [
                 ""
             ],
-            "Variable '{variable}' has very small numeric magnitude (max absolute value below 1e-6) and may round to zero in fixed-decimal tables. Consider rescaling units before summarizing.": [
-                "Variable '{variable}' has very small numeric magnitude (max absolute value below 1e-6) and may round to zero in fixed-decimal tables. Consider rescaling units before summarizing."
-            ],
-            "Variable '{variable}' is stored as a number but has only {n} distinct values.": [
-                ""
-            ],
             "Variable '{variable}' was not found in the data. Make sure every selected variable still exists in the dataset.": [
                 ""
             ],
             "Variable '{vars}' contains numeric decimal values that appear continuous; consider continuous summary statistics instead.": [
                 ""
             ],
-            "Variable '{vars}' has {rate} missing data (above the 20% rule-of-thumb threshold); review Data Quality & Assumptions.": [
+            "Variable '{vars}' has {rate} missing data (above the 20% rule-of-thumb threshold); check whether the missing values could bias the percentages.": [
                 ""
             ],
             "Variable '%s' contains only missing values. Please select a different variable with valid data.": [
@@ -11667,6 +11754,9 @@
                 ""
             ],
             "Variable Summaries": [
+                ""
+            ],
+            "Variable summaries": [
                 ""
             ],
             "Variable Summary": [
@@ -11978,9 +12068,6 @@
             "Visual summary simplified": [
                 ""
             ],
-            "Visual summary tables with distribution plots": [
-                ""
-            ],
             "Visual thinning: all {n_out} flagged outliers and {n_norm} of {n_norm_tot} normal points shown": [
                 ""
             ],
@@ -12155,10 +12242,10 @@
             "What to try next: choose a categorical condensation variable; group categories with very few cases (Data > Transform).": [
                 ""
             ],
-            "What to try next: switch 'Plot engine' to Easy Alluvial; plot fewer variables; group categories with few cases (Data > Transform); check that every selected variable is still in the data.": [
+            "What to try next: set 'Layout' to 'Automatic layout'; plot fewer variables; group categories with few cases (Data > Transform); check that every selected variable is still in the data.": [
                 ""
             ],
-            "What to try next: switch 'Plot engine' to GG Alluvial; plot fewer variables; group categories with few cases (Data > Transform); check that every selected variable is still in the data.": [
+            "What to try next: set 'Layout' to 'Custom layout'; plot fewer variables; group categories with few cases (Data > Transform); check that every selected variable is still in the data.": [
                 ""
             ],
             "What to try next: widen the age bin width (or choose a preset) so more than one age group is produced, and check that any custom bar colors are valid color names or #RRGGBB codes. If you do not need this view, clear the 'Split-panel pyramid' checkbox to hide it.": [
@@ -12177,6 +12264,9 @@
                 ""
             ],
             "When no explicit unit label appears in the variable name, units are inferred from the data median and may be misclassified in edge cases (e.g., height in meters vs cm, hemoglobin in g/dL vs g/L, creatinine in mg/dL vs µmol/L); verify the units of flagged values": [
+                ""
+            ],
+            "When several tests are performed, the chance of at least one false positive grows. The p-values of pairwise comparisons are therefore adjusted for their number, here with the {method} method.": [
                 ""
             ],
             "When several tests are performed, the chance of at least one false positive grows. With %d comparisons at α = %g, that chance would be about %.0f%% if the tests were independent and no correction were applied.": [
@@ -12201,6 +12291,9 @@
                 ""
             ],
             "When you can tolerate a small proportion of false positives.": [
+                ""
+            ],
+            "Where the Test Method column names Monte Carlo, the exact computation could not be completed and the p-value comes from {b} simulated tables.": [
                 ""
             ],
             "Whether continuous variables are summarized as mean (SD) or median (Q1, Q3). In the Comprehensive comparison and Clinical summary styles this also selects the test (ANOVA vs Kruskal-Wallis); in Publication-ready it changes the displayed statistic only.": [
@@ -12270,6 +12363,12 @@
                 ""
             ],
             "Width of boundary lines.": [
+                ""
+            ],
+            "Wilcoxon rank-sum test": [
+                ""
+            ],
+            "Wilcoxon rank-sum test, F approximation": [
                 ""
             ],
             "With a log or square-root transform, flagged values are shown on the original scale while the z-scores in the table and the IQR fences are computed on the transformed scale; the severity label states which scale it used": [

@@ -187,7 +187,7 @@ each gender or of the whole cohort. Dataset weights are applied when
 present.
 }
 \examples{
-\dontrun{
+\donttest{
 # `female` and `male` are Level options: jamovi forbids a default on
 # them, so they are REQUIRED arguments of this function. They are
 # never read from the level names or order: NULL leaves the analysis

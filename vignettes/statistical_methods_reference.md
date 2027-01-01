@@ -312,9 +312,9 @@ Report how the planned sample size was chosen, including the target difference, 
 
 ## Implementation in ClinicoPathDescriptives
 
-- [Cross Tables](09-crosstable.Rmd) compares unweighted independent observations. Publication-ready uses rank tests even when displaying means and switches from Pearson to Fisher if an expected count falls below 5. Only that style supports `p_adjust`. Clinical summary and Comprehensive comparison use pooled ANOVA for `cont = "mean"` and Kruskal–Wallis for `"median"`. Both allow Pearson or Fisher. Clinical summary uses Yates correction for 2 × 2 chi-square tests. NEJM, Lancet and Hmisc use an F test on ranks and uncorrected Pearson.
+- [Cross Tables](09-crosstable.Rmd) compares unweighted independent observations. Publication-ready uses rank tests even when displaying means and switches from Pearson to Fisher if an expected count falls below 5. Only that style supports `p_adjust`. Clinical summary and Comprehensive comparison use pooled ANOVA for `cont = "mean"` and Kruskal–Wallis for `"median"`. Both allow Pearson or Fisher. Clinical summary uses Yates correction for 2 × 2 chi-square tests. NEJM, Lancet and Quartile summary use an F test on ranks and uncorrected Pearson.
 - [Chi-Square Post-Hoc Tests](12-chisqposttest.Rmd) in automatic mode uses uncorrected Pearson overall and switches to Fisher for pairwise tables with any expected count below 5. `testSelection = "fisher"` requests Fisher overall and for pairs. Read the method actually reported. Pairwise testing requires overall p below `sig` and at least one dimension with three or more levels. **Disable dataset weights before using Counts** and verify the analyzed total.
-- [Summary of Continuous Variables](03-summarydata.Rmd) provides unweighted descriptive statistics. `distr = TRUE` adds Shapiro–Wilk, skewness and Pearson kurtosis where defined.
+- [Summary of Continuous Variables](03-summarydata.Rmd) provides unweighted descriptive statistics. `distr = TRUE` adds a table with Shapiro–Wilk, skewness and Pearson kurtosis where defined.
 - [Summary of Categorical Variables](03-reportcat.Rmd) uses recorded and total denominators, incorporating positive dataset weights when present.
 - [Table One](02-tableone.Rmd) describes the whole cohort without inferential tests. Active frequency weights can cause rows to be replicated.
 

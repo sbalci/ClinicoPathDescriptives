@@ -1,10 +1,41 @@
 # ClinicoPathDescriptives 1.2.3 (2026-12-27)
 
-- No statistic or default has changed since 1.2.0. Versions 1.2.1 and 1.2.2 updated only version numbers and release dates.
+No statistic has changed since 1.2.0. Versions 1.2.1 and 1.2.2 updated only version numbers and release dates.
+
+## If you use saved analyses or R scripts
+
+Re-run saved analyses so that their tables take the new form. No option was renamed or removed, so saved files open as before. Scripts that read results may need these changes:
+
+- **Cross Tables, Table One and Summary of Continuous Variables:** the formatted HTML tables (`tablestyle1` to `tablestyle4`, `text1`) are filled only with `styledTable = TRUE`. Read the values from the jamovi tables instead.
+- **Chi-Square Post-Hoc Tests:** the contingency, residual and pairwise tables have one column per category of the column variable, for example `1[observed]` and `1[expected]`, instead of one row per cell. `exportTable` is gone; its numbers are in these tables. `exportResults` and `excl` are accepted and do nothing.
+- **Summary of Categorical Variables, Benford Analysis and Table One:** explanatory panels are filled only when their option is on, for example `showSummaries`, `showInterpretation`, `showReport`, `showAbout` or `showDataQuality`.
+- **Summary of Continuous Variables:** the summary sentences need `summary_text = TRUE`, and `decimal_places` is ignored.
+- **Variable Tree:** the percentage column of the pattern table holds a proportion (0.25 instead of 25).
+- **Single Variable Quality Check:** `duplicates$percentage` holds a proportion (0.2 instead of 20) and is no longer rounded. Advice about outliers is a note of the `outliers` table; `noOutliers` is plain text.
+- **More rows:** tables that show their rows from the start can have more rows than before, with `NA` in the number columns of `$asDF`. Select rows by their label, not by position or row name.
+- **Messages:** cautions that stood in `assumptions`, `multipleTestingInfo` or `setCalculations` are jamovi notices.
+
+## Tables
+
+- **Every table style fills a jamovi table** in Cross Tables and Table One. The tables follow your number format and theme, and copy into Word or Excel as tables. The journal-style version is still there: tick *Styled table*.
+- **Cross Tables:** the test behind each p-value is a footnote, and adjusted p-values have their own column. The style called *Hmisc* is now *Quartile summary*.
+- **Table One:** the number and percentage of missing values have their own columns in the first three styles.
+- **Chi-Square Post-Hoc Tests** shows the categories of the column variable across the top, with observed and expected counts, percentages and residuals below each other, as in jamovi's own contingency tables. Cramer's V is a column of the test table. Up to 25 column categories are shown.
+- **Summary of Continuous Variables:** Shapiro-Wilk, skewness and kurtosis have their own table, and the small distribution plots are a jamovi plot. *Decimal places* has left the panel: tables use the number format of jamovi, and sentences follow the precision of the data.
+- **Benford Analysis:** the summary table also gives the data range, L² of the Mantissa Arc Test and the expected share of the two selected bins.
+
+## Options panel
+
+- **Explanations are optional.** Summary of Categorical Variables, Benford Analysis and Table One show their results only. Summaries, interpretation, report sentences, guidance and the data quality text each have a checkbox.
+- **Alluvial Diagrams:** *Plot engine* is now *Layout*, with *Automatic layout* and *Custom layout (weights, curves, node labels)*, directly below the variable boxes. *Plot orientation* has left the panel; use *Flow direction*. A saved analysis that used Horizontal shows a notice that tells how to draw it as before.
+- **Chi-Square Post-Hoc Tests:** two checkboxes that had no effect or repeated the other tables have left the panel.
+
+## Other changes in 1.2.3
+
 - **After an input error** the previous results stay on screen, greyed, below the error message. Before, they disappeared. jamovi still removes tables and plots that depend on the setting you changed.
-- **Single Variable Quality Check:** the percentage column of the duplicate values table, now titled *Percent of complete*, holds a proportion (0.2 instead of 20) and is no longer rounded. jamovi shows it as a percentage, with the number format chosen in its settings. R scripts that read `duplicates$percentage` need this change. Re-run saved analyses that show this table.
-- **Tables show their rows from the start.** Single Variable Quality Check keeps an outlier table without rows on screen, with a note that gives the reason. In R, the row names of the finalfit table in Cross Tables changed; read its rows by number.
-- **Cautions are jamovi notices** instead of coloured boxes or text inside a panel. This affects Summary of Categorical Variables (sparse, constant and very many categories, missing values), Table One (small sample, missing values, lost cases), Chi-Square Post-Hoc Tests (why no pairwise tests were run), Venn Diagram and Alluvial Diagrams. R scripts that read these messages from `assumptions`, `multipleTestingInfo` or `setCalculations` no longer find them there.
+- **Tables show their rows from the start**, so the results no longer jump while an analysis runs. This applies to Summary of Continuous Variables, Summary of Categorical Variables, Benford Analysis, Chi-Square Post-Hoc Tests, Categorize Continuous Variables, Age Pyramid, Variable Tree, Single Variable Quality Check, Outlier Detection, Cross Tables and Table One. A row that cannot be filled stays blank, with a footnote that gives the reason. A category that nobody has is listed with a count of 0. Pairwise comparisons still appear only when they are run.
+- Single Variable Quality Check keeps an outlier table without rows on screen, with a note that gives the reason.
+- **Cautions are jamovi notices** instead of coloured boxes or text inside a panel. This affects Summary of Categorical Variables (sparse, constant and very many categories, missing values), Benford Analysis, Table One (small sample, missing values, lost cases), Chi-Square Post-Hoc Tests (why no pairwise tests were run), Single Variable Quality Check (outlier checks that do not apply), Venn Diagram and Alluvial Diagrams.
 - **Alluvial Diagrams** keeps the area of the condensation plot when the plot cannot be drawn, and a notice says why.
 - **Multi-Variable Visual Quality** lists its counts in a new table, `visualCounts` in R. They were part of the text before.
 - **Outlier Detection** adds an *Expected by Chance* row to the Exclusion Summary for the methods that have a known rate. The text no longer repeats that rate.

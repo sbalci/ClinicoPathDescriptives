@@ -21,8 +21,9 @@ combinations from the total observed before pruning.
   `percvar` values matching that level in the subgroup. When `excl = TRUE`,
   missing active reference or summary values can remove a row from the tree.
 - In a pattern table with three records and no pruning, two records sharing
-  a pattern give 66.7% at one decimal place. The result stays numeric
-  with a decimal point or a decimal comma.
+  a pattern give 66.7%. The column follows the number format of jamovi, and
+  **Percentage decimals** applies to the tree. In R, `text2$asDF$pct` is an
+  unrounded proportion, 0.667 here.
 - A node with one usable measurement has a mean but no sample SD. Report
   the measurement units for both values when an SD is available.
 - Small-node pruning hides counts strictly below `prunesmaller`. It leaves

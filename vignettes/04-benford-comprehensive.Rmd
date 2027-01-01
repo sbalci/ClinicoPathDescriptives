@@ -97,34 +97,39 @@ and preserves the assessment. A span from 0.07 to 6.99 falls short. Check
 other eligibility conditions separately. Avoid adding extreme observations
 to reach the threshold.
 
-Clearing the selected variable clears the tables, narrative and plot. If a
-configured analysis stops, correct the input and rerun it before copying
-results. When the decimal separator is a comma, spaces separate thousands in
-the detailed range.
+Clearing the selected variable hides the tables, text and plot. If a
+configured analysis stops, earlier results can stay on screen, greyed, below
+the error message. Correct the input and rerun it before copying results.
+When the decimal separator is a comma, spaces separate thousands in the data
+range.
 
 # Getting Started with Benford Analysis
 
 ## The `benford` analysis in one line
 
-In jamovi the analysis is under **Exploration > ClinicoPath Data Quality > Benford Analysis**. It has exactly **two** options:
+In jamovi the analysis is under **Exploration > ClinicoPath Data Quality > Benford Analysis**. It has two main options. Four checkboxes in the box **Additional Outputs** add text and are off by default:
 
 | Option   | UI label         | Type     | Default | Meaning |
 |----------|------------------|----------|---------|---------|
 | `var`    | Variable         | Variable | -       | The numeric variable to analyze |
 | `digits` | Number of digits | Integer  | `2`     | Number of leading digits tested, min `1`, max `3` (`1` = first digit, `2` = first-two digits, `3` = first-three digits) |
+| `showReport` | Report sentence | Bool | `FALSE` | Fills `reportSentence` |
+| `showDetails` | Detailed text output | Bool | `FALSE` | Fills `text` and `text2` |
+| `showAbout` | About this analysis | Bool | `FALSE` | Fills `explanation` |
+| `showGuidelines` | Analysis guidelines | Bool | `FALSE` | Fills `todo` |
 
-It returns these result items:
+It returns these result items. Those marked *optional* are empty until their checkbox is ticked:
 
 | Result item         | Title in jamovi                         | Type         | Content |
 |---------------------|-----------------------------------------|--------------|---------|
-| `explanation`       | About Benford's Law in Clinical Data    | Html         | What the analysis does and how to read the finding |
-| `summary`           | Analysis Summary                        | Table        | Sample size, MAD, chi-square test, Mantissa Arc Test, observations in the most-deviating bins, Assessment |
-| `todo`              | Guidelines                              | Html         | Analysis guidelines |
-| `text`              | Detailed Analysis Results               | Preformatted | Data range and the test statistics |
+| `explanation`       | About Benford's Law in Clinical Data    | Html         | *Optional.* What the analysis does and how to read the finding |
+| `summary`           | Analysis Summary                        | Table        | Sample size and data range, MAD, chi-square test, Mantissa Arc Test, observations in the two most-deviating bins and the expected share there, Assessment |
+| `todo`              | Guidelines                              | Html         | *Optional.* Analysis guidelines |
+| `text`              | Detailed Analysis Results               | Preformatted | *Optional.* Data range and the test statistics |
 | `digitDistribution` | Leading-Digit Distribution              | Table        | Expected and observed share per leading-digit bin |
-| `text2`             | Leading-Digit Bin Membership            | Preformatted | Which two bins deviate most and how many observations fall in them |
+| `text2`             | Leading-Digit Bin Membership            | Preformatted | *Optional.* Which two bins deviate most and how many observations fall in them |
 | `binMembership`     | Observations in the Two Selected Bins   | Table        | Up to 100 observations in those two bins |
-| `reportSentence`    | Clinical Report                         | Html         | A copy-ready summary sentence |
+| `reportSentence`    | Report Sentence                         | Html         | *Optional.* A copy-ready summary sentence |
 | `plot`              | Digit Distribution Analysis             | Image        | Diagnostic panels comparing observed and expected digit frequencies |
 
 Errors and warnings appear as notices at the top of the results.
@@ -174,7 +179,8 @@ and provides no evidence about a patient's result or the integrity of any study.
 benford_result <- benford(
   data = benford_test,
   var = "transaction_amount",
-  digits = 2                    # 2 is the default; use 1 for first-digit only
+  digits = 2,                   # 2 is the default; use 1 for first-digit only
+  showDetails = TRUE            # fills the text output; FALSE is the default
 )
 
 # The Analysis Summary table as a data frame
@@ -273,10 +279,11 @@ The first is reported as "No departure detected" and the second as "Departure de
 
 # Reading the Results in R
 
-`benford()` returns a jamovi results object. Tables convert to data frames with `$asDF`; the `Preformatted` items print as text.
+`benford()` returns a jamovi results object. Tables convert to data frames with `$asDF`; the `Preformatted` items print as text and need `showDetails = TRUE`.
 
 ```{r reading-results, eval=FALSE}
-res <- benford(data = benford_test, var = "transaction_amount", digits = 1)
+res <- benford(data = benford_test, var = "transaction_amount", digits = 1,
+               showDetails = TRUE)
 
 res$summary$asDF            # statistic, value, interpretation
 res$digitDistribution$asDF  # leadingDigits, expected, observed, deviation
@@ -347,7 +354,7 @@ These cut-offs were derived for large accounting populations. In smaller samples
 
 Below these sizes the MAD value is still shown, the row states that the label is not reliable, and the Assessment rests on the chi-square test.
 
-When the label is used, a MAD in the "Marginally acceptable conformity" band is reported as a departure, and the explanation says whether the chi-square test also detects one; if it does not, the evidence for that departure is described as weak.
+When the label is used, a MAD in the "Marginally acceptable conformity" band is reported as a departure, and the Assessment row says whether the chi-square test also detects one; if it does not, the evidence for that departure is described as weak.
 
 ## Mantissa Arc Test
 
@@ -356,8 +363,8 @@ The Mantissa Arc Test (Alexander, 2009) examines whether the mantissas of log₁
 ## Observations in Most-Deviating Bins
 
 The "Observations in Most-Deviating Bins" row counts all observations in
-the two bins whose shares deviate most from Benford's Law. `text2` reports the
-expected share for those two bins. With `population_size` and one digit, 170
+the two bins whose shares deviate most from Benford's Law. The same row names
+the bins and gives the share expected there. With `population_size` and one digit, 170
 rows fall in the selected bins and the table lists the first 100. Membership
 alone says nothing about the quality of an individual record. After a jamovi
 filter, the row numbers refer to positions in the filtered data.

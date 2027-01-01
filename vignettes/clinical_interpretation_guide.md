@@ -94,8 +94,8 @@ language about transitions when the variables represent ordered occasions
 for the same units. Missing later observations may reflect follow-up or data
 collection. The plot cannot establish why they are absent.
 
-Check the unit represented by width. GG Alluvial uses matching dataset and
-explicit weights once. Resolve any conflict by checking which column
+Check the unit represented by width. The custom layout uses matching dataset
+and explicit weights once. Resolve any conflict by checking which column
 contains the intended frequencies. For aggregated
 records, reconcile path totals against source counts before interpreting
 proportions. [jamovi's weighting guide](https://dev.jamovi.org/tutorial/tuts0202b-weighted-data)

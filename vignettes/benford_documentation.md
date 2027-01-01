@@ -26,9 +26,14 @@ calculation can set isolated values aside. A 100-fold span meets the
 range requirement. For example, 0.07–7 and 7–700 each span two decades.
 A span of 0.07–6.99 falls below the threshold.
 
-An unusable selection stops the analysis and clears any previous results.
+An unusable selection stops the analysis with an error message. Earlier
+results can stay on screen, greyed, below the message. Do not copy them.
 Remove the selection to return to the instructions. In a locale with a
-decimal comma, the detailed range uses a space to separate thousands.
+decimal comma, the data range uses a space to separate thousands.
+
+The tables and the plot are the default output. The report sentence, the
+detailed text, the explanation and the guidelines each have a checkbox under
+**Additional Outputs**. Without it their results are empty in R.
 
 See the [Benford guide](04-benford-comprehensive.Rmd) for examples.
 
@@ -38,21 +43,25 @@ See the [Benford guide](04-benford-comprehensive.Rmd) for examples.
 | :--- | :--- | :--- | :--- | :--- |
 | `var` | Variable | Variable | - | permitted: numeric |
 | `digits` | Number of digits | Integer | `2` | 1 to 3 |
+| `showReport` | Report sentence | Bool | `FALSE` |  |
+| `showDetails` | Detailed text output | Bool | `FALSE` |  |
+| `showAbout` | About this analysis | Bool | `FALSE` |  |
+| `showGuidelines` | Analysis guidelines | Bool | `FALSE` |  |
 
 ## Results
 
 | Result (`.r.yaml`) | Title | Type | Shown when |
 | :--- | :--- | :--- | :--- |
-| `welcome` | Getting Started | Html | Set by the analysis at run time |
-| `explanation` | About Benford's Law in Clinical Data | Html | Always |
-| `summary` | Analysis Summary | Table | Always |
-| `todo` | Guidelines | Html | Always |
-| `text` | Detailed Analysis Results | Preformatted | Always |
-| `digitDistribution` | Leading-Digit Distribution | Table | Always |
-| `text2` | Leading-Digit Bin Membership | Preformatted | Always |
-| `binMembership` | Observations in the Two Selected Bins | Table | Always |
-| `reportSentence` | Clinical Report | Html | Always |
-| `plot` | Digit Distribution Analysis | Image | Always |
+| `welcome` | Getting Started | Html | No variable selected |
+| `summary` | Analysis Summary | Table | `(var)` |
+| `digitDistribution` | Leading-Digit Distribution | Table | `(var)` |
+| `binMembership` | Observations in the Two Selected Bins | Table | `(var)` |
+| `plot` | Digit Distribution Analysis | Image | `(var)` |
+| `reportSentence` | Report Sentence | Html | `(length(var) > 0 && showReport)` |
+| `text` | Detailed Analysis Results | Preformatted | `(length(var) > 0 && showDetails)` |
+| `text2` | Leading-Digit Bin Membership | Preformatted | `(length(var) > 0 && showDetails)` |
+| `explanation` | About Benford's Law in Clinical Data | Html | `(showAbout)` |
+| `todo` | Guidelines | Html | `(showGuidelines)` |
 
 "Shown when" gives the jamovi visibility rule: an option name means that option is switched on, and `option:value` means the option is set to that value.
 

@@ -163,7 +163,7 @@ small subgroups, following or pruning below specific levels,
 reference-level percentages, and plain-language interpretation.
 }
 \examples{
-\dontrun{
+\donttest{
 # percvarLevel, pruneLevel1, pruneLevel2, followLevel1 and followLevel2 are
 # 'Level' options. The jamovi compiler forbids a default on those, so the
 # generated R function takes them as REQUIRED arguments: pass NULL whenever

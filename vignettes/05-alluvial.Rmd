@@ -28,9 +28,10 @@ joining stage, invasion and outcome can show a common combination. Only an
 explicitly longitudinal design justifies interpreting the axis order as time.
 
 Choose **Exploration > ClinicoPath Descriptive Plots > Alluvial Diagrams**.
-**Easy Alluvial** uses an automatic layout and counts rows. **GG Alluvial**
-adds control over curves, node labels and an optional weight. The notice above
-the diagram lists ignored settings. The worked examples run the analysis
+**Layout**, below the variable boxes, sets how the diagram is drawn.
+**Automatic layout** counts rows. **Custom layout (weights, curves, node
+labels)** adds control over curves, node labels and an optional weight. The
+notice above the diagram lists ignored settings. The worked examples run the analysis
 in R. The remaining snippets show options to try in jamovi.
 
 ## Loading Required Libraries and Data
@@ -100,7 +101,8 @@ alluvial(
 
 ## Fill Color Options
 
-Use `fill` to color paths in Easy Alluvial. GG Alluvial uses `fillGgalluvial`.
+Use **Fill by** (`fill`) to color paths in the automatic layout. The custom
+layout uses **Fill variable** (`fillGgalluvial`).
 
 ### Fill by First Variable (Default)
 
@@ -146,38 +148,39 @@ alluvial(
 )
 ```
 
-## Plot Orientation
+## Flow Direction
 
-Set `orient` while `flowDirection` is at its default (`"left_right"`). Other
-`flowDirection` settings take precedence over `orient`.
+**Flow direction** (`flowDirection`) sets where the first variable stands.
+**Right to Left** (`"right_left"`) and **Bottom to Top** (`"bottom_top"`)
+are also available. It replaces the earlier **Plot orientation** setting.
 
-### Vertical Orientation (Default)
+### Left to Right (Default)
 
-```{r orient-vertical}
-# Vertical flow (default)
+```{r flow-left-right}
+# Left to right (default)
 alluvial(
     data = histopathology,
     vars = c("Sex", "Race", "Group"),
-    orient = "vert"
+    flowDirection = "left_right"
 )
 ```
 
-### Horizontal Orientation
+### Top to Bottom
 
-```{r orient-horizontal}
-# Horizontal flow
+```{r flow-top-bottom}
+# Top to bottom
 alluvial(
     data = histopathology,
     vars = c("Sex", "Race", "Group"),
-    orient = "horr"
+    flowDirection = "top_bottom"
 )
 ```
 
 ## Marginal Plots
 
-Easy Alluvial can add a histogram of each variable. When marginal plots
-are on, the diagram and histograms occupy a fixed grid. The notice above
-the plot lists which style and orientation settings the grid ignores.
+The automatic layout can add a histogram of each variable. When marginal
+plots are on, the diagram and histograms occupy a fixed grid. The notice above
+the plot lists which style and direction settings the grid ignores.
 
 ```{r marginal-plots}
 # Alluvial diagram with marginal histograms
@@ -207,8 +210,8 @@ alluvial(
 
 With `excl = FALSE` a separate missing category preserves the row. Treat
 that category as a recording gap. With `excl = TRUE` the main diagram requires
-complete observations on the displayed axes and any active GG Alluvial fill
-variable. An extra fill variable can therefore change the sample even though
+complete observations on the displayed axes and any active **Fill variable**
+of the custom layout. An extra fill variable can therefore change the sample even though
 it adds no axis.
 
 ### Include Missing Values (Default)
@@ -264,8 +267,8 @@ axis or a conflicting weight prevents the main analysis from running.
 
 ### Distinguish records from weights
 
-With dataset weights off, choose GG Alluvial and select one numeric
-**Weight variable**. If you enable the same column as a dataset
+With dataset weights off, set **Layout** to the custom layout and select one
+numeric **Weight Variable**. If you enable the same column as a dataset
 weight, the diagram uses it once. If the sources disagree, the analysis
 stops. For paths with weights 1, 2 and 3, check that the largest path
 accounts for 3 of 6 units (50%).
@@ -303,14 +306,14 @@ Enter the three rows above in jamovi and use `Stage` as the **Condensation
 variable**. Set the dataset weight to `Frequency`. Compare the last point
 of the condensation plot under these settings.
 
-| Plot engine | Weight variable | Rows counted | Distinct paths per 100 rows |
+| Layout | Weight Variable | Rows counted | Distinct paths per 100 rows |
 | --- | --- | ---: | ---: |
-| GG Alluvial | Empty | 6 expanded records | 50 |
-| GG Alluvial | Frequency | 3 source rows | 100 |
-| Easy Alluvial | Inactive | 6 expanded records | 50 |
+| Custom layout | Empty | 6 expanded records | 50 |
+| Custom layout | Frequency | 3 source rows | 100 |
+| Automatic layout | Inactive | 6 expanded records | 50 |
 
-There are three paths throughout. With the explicit GG Alluvial weight,
-each analyzed source row counts once for condensation and its frequency
+There are three paths throughout. With the explicit weight, each analyzed
+source row counts once for condensation and its frequency
 determines ribbon width. Otherwise jamovi expands the dataset frequencies
 before counting paths. Leaving both weight settings empty counts the three
 source rows for both displays.
@@ -325,7 +328,6 @@ alluvial(
     condensationvar = "PNI",
     excl = TRUE,
     fill = "all_flows",
-    orient = "vert",
     usetitle = TRUE,
     mytitle = "Comprehensive Histopathological Characteristics Analysis"
 )
@@ -345,7 +347,7 @@ treatment_data <- data.frame(
   Response = sample(c("Complete", "Partial", "Stable", "Progressive"), 100, replace = TRUE)
 )
 
-# GG Alluvial engine: color by a chosen variable, label the nodes,
+# Custom layout: color by a chosen variable, label the nodes,
 # and list every path in a table
 alluvial(
     data = treatment_data,
@@ -382,20 +384,20 @@ alluvial(
 
 ### Important Constraints
 
-1. **Marginal plots** (`marg = TRUE`) require Easy Alluvial and disable palette, theme, shading, orientation, flow direction, subtitle and custom title settings.
+1. **Marginal plots** (`marg = TRUE`) require the automatic layout and disable palette, theme, shading, flow direction, subtitle and custom title settings.
 
-2. **Easy Alluvial** uses `fill` and `marg`. **GG Alluvial** uses `fillGgalluvial`, `weight`, `labelNodes`, `showCounts`, `sankeyStyle` and `curveType`.
+2. The **automatic layout** (`engine = "easyalluvial"`, the default) uses `fill` and `marg`. The **custom layout** (`engine = "ggalluvial"`) uses `fillGgalluvial`, `weight`, `labelNodes`, `showCounts`, `sankeyStyle` and `curveType`.
 
-3. **Orientation** (`orient`) is applied only while `flowDirection = "left_right"`.
+3. **Plot orientation** (`orient`) is no longer in the panel. Use `flowDirection`. A script with `orient = "horr"` still draws from top to bottom, and a notice names the setting to use instead.
 
 4. **Condensation variable** adds a second plot when the selected data are usable.
 
-Settings that the chosen engine ignores are listed in the notice above the plot.
+Settings that the chosen layout ignores are listed in the notice above the plot.
 
 ### Valid Parameter Combinations
 
 ```{r valid-combinations}
-# Valid: Marginal plots with the default (Easy Alluvial) engine
+# Valid: Marginal plots with the automatic layout (default)
 alluvial(
     data = histopathology,
     vars = c("Sex", "Grade_Level", "LVI"),
@@ -403,14 +405,14 @@ alluvial(
     usetitle = FALSE
 )
 
-# Valid: Custom title with horizontal orientation
+# Valid: Custom title with flow from top to bottom
 alluvial(
     data = histopathology,
     vars = c("Sex", "Race", "Group"),
     marg = FALSE,
-    orient = "horr",
+    flowDirection = "top_bottom",
     usetitle = TRUE,
-    mytitle = "Horizontal Flow Diagram"
+    mytitle = "Top-to-Bottom Flow Diagram"
 )
 
 # Valid: All flow coloring
@@ -429,25 +431,25 @@ alluvial(
 | `vars` | Variables | - | `NULL` | Variables for the alluvial diagram (at least two) |
 | `condensationvar` | Variable | - | `NULL` | Variable for condensation plot |
 | `excl` | Boolean | `TRUE`/`FALSE` | `FALSE` | Exclude missing values |
-| `marg` | Boolean | `TRUE`/`FALSE` | `FALSE` | Include marginal histograms, `easyalluvial` engine only |
-| `fill` | List | `first_variable`, `last_variable`, `all_flows`, `values` | `first_variable` | Color fill strategy, `easyalluvial` engine only |
-| `orient` | List | `vert`, `horr` | `vert` | Plot orientation (applied while `flowDirection` is `left_right`) |
+| `marg` | Boolean | `TRUE`/`FALSE` | `FALSE` | Include marginal histograms, automatic layout only |
+| `fill` | List | `first_variable`, `last_variable`, `all_flows`, `values` | `first_variable` | Color fill strategy, automatic layout only |
+| `orient` | List | `vert`, `horr` | `vert` | Not in the panel, kept for older scripts. Use `flowDirection` |
 | `usetitle` | Boolean | `TRUE`/`FALSE` | `FALSE` | Use custom title |
 | `mytitle` | String | - | `"Alluvial Plot"` | Custom title text |
-| `fillGgalluvial` | Variable | - | `NULL` | Fill variable, `ggalluvial` engine only |
+| `fillGgalluvial` | Variable | - | `NULL` | Fill variable, custom layout only |
 | `maxvars` | Integer | 2 to 20 | `8` | Draw the first selected axes up to this limit |
 | `showFlowTable` | Boolean | `TRUE`/`FALSE` | `FALSE` | Table of every path with its number of cases and percentage |
 | `colorPalette` | List | `default`, `jamovi`, `viridis`, `plasma`, `set3`, `pastel1`, `dark2` | `default` | Color palette (`jamovi` follows jamovi's global palette) |
-| `showCounts` | Boolean | `TRUE`/`FALSE` | `FALSE` | Show counts on nodes, `ggalluvial` engine only |
+| `showCounts` | Boolean | `TRUE`/`FALSE` | `FALSE` | Show counts on nodes, custom layout only |
 | `themeStyle` | List | `jamovi`, `default`, `minimal`, `classic`, `grey`, `bw` | `jamovi` | Plot theme (`jamovi` follows jamovi's global plot theme) |
 | `enhancedGradients` | Boolean | `TRUE`/`FALSE` | `FALSE` | Translucent flow shading (when `colorPalette` is `default`) |
 | `plotSubtitle` | String | - | `""` | Plot subtitle |
-| `weight` | Variable | - | `NULL` | Weight variable for ribbon width, `ggalluvial` engine only |
-| `sankeyStyle` | Boolean | `TRUE`/`FALSE` | `FALSE` | Sankey styling (narrow nodes, sigmoid curves), `ggalluvial` engine only |
-| `curveType` | List | `cubic`, `linear`, `quintic`, `sine`, `arctangent`, `sigmoid` | `cubic` | Flow curve shape, `ggalluvial` engine only |
+| `weight` | Variable | - | `NULL` | Weight variable for ribbon width, custom layout only |
+| `sankeyStyle` | Boolean | `TRUE`/`FALSE` | `FALSE` | Sankey styling (narrow nodes, sigmoid curves), custom layout only |
+| `curveType` | List | `cubic`, `linear`, `quintic`, `sine`, `arctangent`, `sigmoid` | `cubic` | Flow curve shape, custom layout only |
 | `flowDirection` | List | `left_right`, `top_bottom`, `right_left`, `bottom_top` | `left_right` | Flow direction |
-| `engine` | List | `easyalluvial`, `ggalluvial` | `easyalluvial` | Plotting engine |
-| `labelNodes` | Boolean | `TRUE`/`FALSE` | `FALSE` | Label the nodes, `ggalluvial` engine only |
+| `engine` | List | `easyalluvial`, `ggalluvial` | `easyalluvial` | Layout: `easyalluvial` = Automatic layout, `ggalluvial` = Custom layout |
+| `labelNodes` | Boolean | `TRUE`/`FALSE` | `FALSE` | Label the nodes, custom layout only |
 
 ## Best Practices
 
@@ -461,7 +463,7 @@ alluvial(
 
 ## Interpretation Guidelines
 
-Width reflects the row count or, for explicitly weighted GG Alluvial diagrams,
+Width reflects the row count or, in the custom layout with a weight variable,
 the weight total. Fill color can split the same path into multiple ribbons.
 The flow table groups by the displayed axes. Reversing an axis or changing
 the palette cannot establish a causal direction or test an association.

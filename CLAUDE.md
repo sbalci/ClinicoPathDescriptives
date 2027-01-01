@@ -54,8 +54,10 @@ pkgdown::preview_site()
 
 ### Testing
 ```r
-# No formal test suite - relies on R CMD check and examples
-# Test functions by running examples
+# testthat suite in tests/testthat/; run without the user profile, which attaches magrittr
+Sys.setenv(NOT_CRAN = "true"); devtools::test()   # start R with --vanilla
+testthat::test_file("tests/testthat/test-clinicopath-descriptives-audit.R", load_package = "source")
+# Examples
 example("tableone")
 example("crosstable")
 
@@ -288,7 +290,7 @@ Listed in DESCRIPTION file. Key dependencies:
 
 ## Version Management
 
-Current version scheme: `0.0.32.56` (major.minor.patch.build)
+Version scheme: `major.minor.patch`, for example `1.2.3`. `DESCRIPTION` holds the current version.
 
 **Update locations** when changing version:
 1. `DESCRIPTION` - Package version field

@@ -36,9 +36,9 @@ See the [multi-variable guide](05-dataquality-comprehensive.Rmd).
 | Option (`.a.yaml`) | UI label | Type | Default | Allowed values |
 | :--- | :--- | :--- | :--- | :--- |
 | `vars` | Variables | Variables | - |  |
-| `check_duplicates` | Duplicate values | Bool | `FALSE` |  |
+| `check_duplicates` | Duplicate detection | Bool | `FALSE` |  |
 | `check_missing` | Missing value analysis | Bool | `FALSE` |  |
-| `row_level_duplicates` | Duplicate rows | Bool | `FALSE` |  |
+| `row_level_duplicates` | Compare whole rows | Bool | `FALSE` |  |
 | `plot_data_overview` | Data overview plot | Bool | `FALSE` |  |
 | `plot_missing_patterns` | Missing patterns plot | Bool | `FALSE` |  |
 | `plot_data_types` | Data types plot | Bool | `FALSE` |  |
@@ -54,6 +54,7 @@ See the [multi-variable guide](05-dataquality-comprehensive.Rmd).
 | `todo` |  | Html | Always |
 | `qualitySummary` | Variable Quality Summary | Table | `(vars)` |
 | `visualOverview` | Visual Analysis Overview | Table | `(length(vars) > 0 && (plot_data_overview \|\| plot_missing_patterns \|\| plot_data_types))` |
+| `visualCounts` | Visual Analysis Counts | Table | `(length(vars) > 0 && (plot_data_overview \|\| plot_missing_patterns \|\| plot_data_types))` |
 | `text` | Data Quality Summary | Html | Always |
 | `summary` | Plain-Language Summary | Html | `(length(vars) > 0 && showSummary)` |
 | `recommendations` | Recommended Actions | Html | `(length(vars) > 0 && showRecommendations)` |

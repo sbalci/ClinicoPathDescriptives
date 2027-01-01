@@ -35,6 +35,10 @@ gives the conversion of 1 mg/dL to 88.4 µmol/L. The module uses these
 limits to prompt a data review. Consult the laboratory's reference interval
 for clinical interpretation. Results retain the original measurement units.
 
+Messages about outlier screening are notes under the outlier table, or a
+notice when the check does not apply. In R, `duplicates$asDF$percentage` is
+an unrounded proportion, for example 0.2 for 20%.
+
 Use the counts alongside percentages. For example, one missing observation
 among 2,001 records appears as 0.050%. Extra decimals distinguish a small
 nonzero rate from complete data.
@@ -66,7 +70,7 @@ See the [single-variable guide](01-comprehensive-data-quality.Rmd).
 | `todo` | Getting Started | Html | Always |
 | `qualityText` | Quality Assessment Summary | Preformatted | Always |
 | `missingVals` | Missing Data Analysis | Table | Always |
-| `noOutliers` | Outlier Detection (Consensus: >=2 methods) | Html | `(showOutliers)` |
+| `noOutliers` | Outlier Detection | Html | Never. Plain text for R scripts, the message is a note of `outliers` |
 | `outliers` | Outlier Detection (Consensus: >=2 methods) | Table | `(showOutliers)` |
 | `outlierMethodSummary` | Outlier Detection Method Summary (Heuristic) | Table | `(showOutliers)` |
 | `distribution` | Distribution Analysis | Table | `(showDistribution)` |

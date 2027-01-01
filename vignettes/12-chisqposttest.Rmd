@@ -42,12 +42,19 @@ The R example has 248 complete observations out of 250. Under independence,
 the expected count for high grade in the control group is
 `93 × 119 / 248 = 44.625`. The observed count is 56. Pearson's overall test
 gives χ² = 9.219 with 2 degrees of freedom and p = 0.00996. The association
-describes the sample. Grade may have been assessed before treatment, and
-these counts cannot establish a treatment effect.
+describes the sample. Cramér's V in the same row is 0.193. Grade may have
+been assessed before treatment, and these counts cannot establish a
+treatment effect.
+
+In jamovi the categories of the column variable stand across the top, and the
+observed and expected counts are stacked in each row. The last row and
+column give the totals. In R each category has one column per statistic,
+numbered by the position of the category. Here `1[observed]` holds the
+observed Control counts and `2[expected]` the expected Treatment counts.
 
 Records with a missing row category, column category or required frequency
-are excluded. The compatibility argument `excl = FALSE` leaves that rule in
-place. Verify the missing-value codes on import. Adding an explicit
+are always excluded, and a notice gives their number. Verify the
+missing-value codes on import. Adding an explicit
 *Unknown* level changes the hypothesis and can change the degrees of freedom.
 
 The overall decision uses the unrounded p-value. For example, the
@@ -93,7 +100,10 @@ subgroups may require a wider multiplicity plan.
 their expectations in the whole table. The high-grade cells have residuals
 of about +2.99 for control and −2.99 for treatment. A single excess forces
 changes elsewhere because the margins constrain the counts. These two
-residuals do not represent independent discoveries.
+residuals do not represent independent discoveries. In jamovi an asterisk
+marks the cells beyond the cutoff, and the note below the table gives the
+cutoff and the number of such cells. The R printout has no asterisk, so
+compare the values with the cutoff in the note.
 
 - Enable **Residual plot** (`plot = TRUE`) for a heatmap. The sign gives the
   direction of the deviation and its absolute value gives the magnitude.
@@ -157,30 +167,33 @@ freq <- data.frame(
 )
 counted <- chisqposttest(
   data = freq, rows = "grade", cols = "site", counts = "cases",
-  posthoc = "none", exp = TRUE, exportResults = TRUE
+  posthoc = "none", exp = TRUE
 )
-counted$contingencyTable$asDF
+cells <- counted$contingencyTable$asDF
+cells
 counted$chisqTable$asDF
-stopifnot(sum(counted$contingencyTable$asDF$observed) == sum(freq$cases))
+stopifnot(cells[cells$rowLevel == "Total", "total[observed]"] == sum(freq$cases))
 
 # Check the same four rows with the same dataset weight enabled.
 attr(freq, "jmv-weights") <- as.integer(freq$cases)
 attr(freq, "jmv-weights-name") <- "cases"
 matched <- chisqposttest(
   data = freq, rows = "grade", cols = "site", counts = "cases",
-  posthoc = "none", exp = TRUE, exportResults = TRUE
+  posthoc = "none", exp = TRUE
 )
 stopifnot(identical(matched$contingencyTable$asDF, counted$contingencyTable$asDF))
 ```
 
 Here four input rows represent 100 cases. The overall Pearson p-value is
 about 0.0704. Check the grand total before interpreting a saved analysis.
-For large tables the displayed cell lists are limited to 250 cells, so verify
-the total from the complete input after exclusions.
+A large table shows at most 250 cells and 25 categories of the column
+variable. A note then says how many are shown. The tests and totals use every
+category.
 
-**Detailed results table** (`exportResults`) adds a table in the results
-pane. Use the numeric overall and pairwise tables for further calculations,
-especially when a rounded p-value is close to `sig`. The optional educational
+Use the numeric overall and pairwise tables for further calculations,
+especially when a rounded p-value is close to `sig`. **Detailed comparison
+tables** adds the counts, expected counts and row percentages behind each
+pairwise test. The optional educational
 panels, glossary, clinical summary and report sentences can help explain the
 output. Check each draft against the group labels, counts, method actually
 used and adjusted p-values.

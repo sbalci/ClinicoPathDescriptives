@@ -2,13 +2,15 @@
 
 **Exploration > ClinicoPath Comparisons > Chi-Square Post-Hoc Tests**
 
-Use two categorical variables and independent observations. **Switch off dataset weights before selecting Counts.** Leave Counts empty for one row per case. For aggregated records supply actual nonnegative integer frequencies and check the analyzed total against their sum after exclusions. Matching dataset weights and Counts contribute once. Conflicting sources stop the calculation. Rows with missing categories or required counts are always excluded, even with `excl = FALSE`.
+Use two categorical variables and independent observations. **Switch off dataset weights before selecting Counts.** Leave Counts empty for one row per case. For aggregated records supply actual nonnegative integer frequencies and check the analyzed total against their sum after exclusions. Matching dataset weights and Counts contribute once. Conflicting sources stop the calculation. Rows with missing categories or required counts are always excluded.
 
 Automatic selection uses uncorrected Pearson for the overall test, including sparse tables. For individual pairs it switches to Fisher when any expected count is below 5. Inspect expected counts and select `testSelection = "fisher"` for an exact overall test when indicated. Check the reported method for simulated results or a fallback to Pearson.
 
-Pairwise testing requires overall p below `sig` and a dimension with at least three observed levels. Both dimensions share one adjustment family. Use `padj` for decisions and the original proportions for direction. `posthoc = "none"` disables comparisons. More than 500 comparisons disables pairwise testing. Cell lists display at most 250 cells. Use numeric `chisqTable$asDF` and `posthocTable$asDF` near decision thresholds. `exportResults` adds a formatted table in jamovi.
+Pairwise testing requires overall p below `sig` and a dimension with at least three observed levels. Both dimensions share one adjustment family. Use `padj` for decisions and the original proportions for direction. `posthoc = "none"` disables comparisons. More than 500 comparisons disables pairwise testing. The cell tables show at most 250 cells and 25 categories of the column variable. Totals and tests use every category. Use numeric `chisqTable$asDF` and `posthocTable$asDF` near decision thresholds. `chisqTable` also gives Cramér's V.
 
-The residual cutoff is separate from pairwise adjustment. The Bonferroni rule uses the number of cells, or one contrast in a 2 × 2 table. Fixed cutoffs are exploratory. Pairwise bootstrap intervals are pointwise. Record the seed when using simulation or bootstrap intervals.
+The contingency, residual and pairwise tables have one column per category of the column variable. In R the columns are numbered by category, for example `1[observed]`, `1[expected]`, `1[residual]` and `total[observed]`. The label of category 1 is `contingencyTable$columns[["1[observed]"]]$title`.
+
+The residual cutoff is separate from pairwise adjustment. The Bonferroni rule uses the number of cells, or one contrast in a 2 × 2 table. Fixed cutoffs are exploratory. In jamovi an asterisk marks the cells beyond the cutoff. Pairwise bootstrap intervals are pointwise. Record the seed when using simulation or bootstrap intervals.
 
 [Worked examples in jamovi and R](12-chisqposttest.Rmd)
 
@@ -28,7 +30,6 @@ in the test table when drafting a report.
 | `counts` | Counts (optional) | Variable | `NULL` | permitted: numeric |
 | `posthoc` | Post-hoc method | List | `"bonferroni"` | `bonferroni` = Bonferroni; `holm` = Holm; `fdr` = FDR; `none` = None (disable post-hoc) |
 | `sig` | Significance level | Number | `0.05` | 0.001 to 0.1 |
-| `excl` | Missing-value exclusion (always applied) | Bool | `TRUE` |  |
 | `exp` | Expected values | Bool | `FALSE` |  |
 | `plot` | Residual plot | Bool | `FALSE` |  |
 | `showResiduals` | Residuals analysis | Bool | `FALSE` |  |
@@ -39,11 +40,12 @@ in the test table when drafting a report.
 | `phiCI` | Bootstrap confidence intervals for the pairwise effect size (Phi/V) | Bool | `FALSE` |  |
 | `seed` | Random seed | Integer | `42` | 1 to 2147483647 |
 | `testSelection` | Statistical test selection | List | `"auto"` | `auto` = Automatic (Pearson overall; Fisher pairwise if expected < 5); `chisquare` = Always chi-square; `fisher` = Always Fisher's exact |
-| `exportResults` | Detailed results table | Bool | `FALSE` |  |
 | `showClinicalSummary` | Clinical summary | Bool | `FALSE` |  |
 | `copyReadySentences` | Report sentences | Bool | `FALSE` |  |
 | `showAssumptionsCheck` | Assumptions check | Bool | `FALSE` |  |
 | `showGlossary` | Statistical glossary | Bool | `FALSE` |  |
+
+`excl` and `exportResults` are still accepted in R and do nothing. They are not in the panel.
 
 ## Results
 
@@ -54,16 +56,15 @@ in the test table when drafting a report.
 | `assumptionsCheck` | Assumptions Validation | Html | `(showAssumptionsCheck)` |
 | `clinicalSummary` | Clinical Summary | Html | `(showClinicalSummary)` |
 | `educationalOverview` | Analysis Guide | Html | `(showEducational)` |
-| `weightedDataInfo` | Aggregated Frequency Counts Information | Html | `(counts)` |
+| `weightedDataInfo` | Aggregated Frequency Counts Information | Html | `(length(counts) > 0 && showEducational)` |
 | `contingencyTable` | Contingency Table | Table | `(length(rows) > 0 && length(cols) > 0)` |
 | `residualsGuidance` | Residuals Interpretation Guidance | Html | `(showResiduals)` |
-| `residualsAnalysis` | Adjusted Standardized Residuals | Html | `(showResiduals)` |
+| `residualsAnalysis` | About Adjusted Standardized Residuals | Html | `(showResiduals)` |
 | `residualCells` | Cell Residuals | Table | `(length(rows) > 0 && length(cols) > 0 && showResiduals)` |
-| `multipleTestingInfo` | Multiple Testing Information | Html | When adjustment, test selection or omitted comparisons need explanation |
+| `multipleTestingInfo` | Multiple Testing Information | Html | `(showEducational && (posthoc:bonferroni \|\| posthoc:holm \|\| posthoc:fdr))` |
 | `posthocTable` | Pairwise Comparison Results | Table | `(posthoc:bonferroni \|\| posthoc:holm \|\| posthoc:fdr)` |
-| `detailedComparisons` | Detailed Pairwise Comparison Tables | Html | `(showDetailedTables && (posthoc:bonferroni \|\| posthoc:holm \|\| posthoc:fdr))` |
+| `detailedComparisons` | Test Used for Each Comparison | Html | `(showDetailedTables && (posthoc:bonferroni \|\| posthoc:holm \|\| posthoc:fdr))` |
 | `pairwiseCells` | Pairwise Contingency Tables | Table | `(length(rows) > 0 && length(cols) > 0 && showDetailedTables && (posthoc:bonferroni \|\| posthoc:holm \|\| posthoc:fdr))` |
-| `exportTable` | Detailed Results | Table | `(exportResults)` |
 | `reportSentences` | Report-Ready Sentences | Html | `(copyReadySentences)` |
 | `glossaryPanel` | Statistical Glossary | Html | `(showGlossary)` |
 | `plot` | Adjusted Standardized Residuals | Image | `(plot)` |

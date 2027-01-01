@@ -27,7 +27,7 @@ Repeated measurements, paired observations or multiple specimens per patient
 need an analysis that accounts for their dependence. For an overall cohort
 description without group comparisons, use **Table One**.
 
-```{r journal-style, results='asis'}
+```{r journal-style}
 library(ClinicoPathDescriptives)
 data("histopathology", package = "ClinicoPathDescriptives")
 
@@ -35,16 +35,17 @@ journal <- crosstable(
   data = histopathology, vars = c("Age", "Sex", "LVI", "PNI"),
   group = "Mortality5yr", sty = "nejm", excl = TRUE
 )
-cat(as.character(journal$tablestyle4$content))
+journal$tangramTable
 ```
 
 The three numbers for age are the lower quartile, median and upper quartile.
-Read a categorical entry such as `0.346 27/78` as a proportion followed by
+A variable with two categories is shown by its second category only.
+Read a categorical entry such as `0.346 (27/78)` as a proportion followed by
 its numerator and denominator. The example uses complete cases, so the
 denominators are the group totals. With exclusion off, the denominator
 is the number of records in that group with a value for that variable.
 For example, if 10 of 20 people in a group have a recorded test result
-and two are positive, the entry is `0.200 2/10`. Only half the group had
+and two are positive, the entry is `0.200 (2/10)`. Only half the group had
 a result. Report that coverage alongside the 20% positivity among those
 with recorded results.
 
@@ -54,6 +55,24 @@ a pooled column give it a separate heading when a group already uses
 the usual heading. In **Comprehensive comparison**, a recorded category
 called *N-Miss* keeps its label and the missing count has a distinct label
 such as *Missing (NA)*.
+
+The jamovi table follows your number format and theme, and copies into a
+document as a table. The test behind each p-value is a footnote. To see the
+table in the typography of the journal, tick **Styled table** below **Table
+style**. In R, set `styledTable = TRUE` and read `tablestyle4`. The numbers
+are the same.
+
+```{r journal-styled, results='asis'}
+styled <- crosstable(
+  data = histopathology, vars = c("Age", "Sex", "LVI", "PNI"),
+  group = "Mortality5yr", sty = "nejm", excl = TRUE, styledTable = TRUE
+)
+cat(as.character(styled$tablestyle4$content))
+```
+
+In R, read `gtsummaryTable`, `arsenalTable` or `finalfitTable` for the first
+three styles below. NEJM, Lancet and Quartile summary share `tangramTable`.
+Its title names the style you chose.
 
 ## Match the style to the comparison
 
@@ -65,7 +84,7 @@ analysis plan before comparing results across styles.
 | Publication-ready (`"gtsummary"`, default) | `cont` selects mean (SD) or median (Q1, Q3). Tests use Wilcoxon rank-sum for two groups and Kruskal–Wallis for more. | `pcat = "chisq"` uses uncorrected Pearson, switching to Fisher when any expected count is below 5. `"fisher"` requests Fisher throughout. |
 | Comprehensive comparison (`"arsenal"`) | `cont = "mean"` uses one-way ANOVA. `"median"` uses Kruskal–Wallis. | Uncorrected Pearson or Fisher according to `pcat`. |
 | Clinical summary (`"finalfit"`) | Same continuous choices as Comprehensive comparison. | Pearson with Yates correction for 2 × 2, uncorrected Pearson for larger tables, or Fisher according to `pcat`. |
-| `"nejm"`, `"lancet"`, `"hmisc"` | Quartiles and an F test on ranks. | Uncorrected Pearson. These styles ignore `cont` and `pcat`. |
+| NEJM (`"nejm"`), Lancet (`"lancet"`) and Quartile summary (`"hmisc"`) | Quartiles and an F test on ranks. | Uncorrected Pearson. These styles ignore `cont` and `pcat`. |
 
 For two groups, the ANOVA comparison of means assumes equal variances and
 is equivalent to the pooled two-sample t-test. Rank tests compare
@@ -121,14 +140,17 @@ when judging whether differences matter.
 
 ## Adjust a family of tests
 
-```{r adjusted-comparisons, results='asis'}
+```{r adjusted-comparisons}
 adjusted <- crosstable(
   data = histopathology, vars = c("Age", "Sex", "LVI", "PNI"),
   group = "Mortality5yr", sty = "gtsummary", excl = FALSE,
   cont = "median", pcat = "chisq", p_adjust = "holm", showSummary = TRUE
 )
-cat(as.character(adjusted$tablestyle3$content))
+adjusted$gtsummaryTable
 ```
+
+The unadjusted p-values are in column **p** and the Holm-adjusted p-values
+in column **Adjusted p**.
 
 All styles exclude missing group membership. The default `excl = FALSE`
 uses each variable's recorded values, so denominators may differ. Setting

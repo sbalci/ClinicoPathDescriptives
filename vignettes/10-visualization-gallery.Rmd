@@ -165,9 +165,10 @@ print(paths$plot)
 ```
 
 Both checks give 246. A path percentage uses all plotted records. To display
-frequency totals from aggregated data, use **GG Alluvial** with one explicit
-**Weight Variable** and turn off dataset weighting. If you select the same column
-in both places, GG Alluvial counts it once. It rejects conflicting weights.
+frequency totals from aggregated data, set **Layout** to **Custom layout
+(weights, curves, node labels)**, select one **Weight Variable** and turn off
+dataset weighting. If you select the same column in both places, it counts
+once. Conflicting weights stop the analysis.
 
 ## Section 3. Set relationships
 
