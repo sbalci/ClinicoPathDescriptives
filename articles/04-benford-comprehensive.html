@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,7 +71,7 @@ applying Benford’s Law as a leading-digit screen in clinical and
 research data</h3>
                         <h4 data-toc-skip class="author">ClinicoPath</h4>
             
-            <h4 data-toc-skip class="date">2026-12-27</h4>
+            <h4 data-toc-skip class="date">2027-01-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/vignettes/04-benford-comprehensive.Rmd" class="external-link"><code>vignettes/04-benford-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>04-benford-comprehensive.Rmd</code></div>
@@ -248,10 +248,11 @@ span meets the range requirement, including decimal endpoints such as
 7 and 700 and preserves the assessment. A span from 0.07 to 6.99 falls
 short. Check other eligibility conditions separately. Avoid adding
 extreme observations to reach the threshold.</p>
-<p>Clearing the selected variable clears the tables, narrative and plot.
-If a configured analysis stops, correct the input and rerun it before
-copying results. When the decimal separator is a comma, spaces separate
-thousands in the detailed range.</p>
+<p>Clearing the selected variable hides the tables, text and plot. If a
+configured analysis stops, earlier results can stay on screen, greyed,
+below the error message. Correct the input and rerun it before copying
+results. When the decimal separator is a comma, spaces separate
+thousands in the data range.</p>
 </div>
 </div>
 </div>
@@ -262,8 +263,9 @@ thousands in the detailed range.</p>
 <h3 id="the-benford-analysis-in-one-line">The <code>benford</code> analysis in one line<a class="anchor" aria-label="anchor" href="#the-benford-analysis-in-one-line"></a>
 </h3>
 <p>In jamovi the analysis is under <strong>Exploration &gt; ClinicoPath
-Data Quality &gt; Benford Analysis</strong>. It has exactly
-<strong>two</strong> options:</p>
+Data Quality &gt; Benford Analysis</strong>. It has two main options.
+Four checkboxes in the box <strong>Additional Outputs</strong> add text
+and are off by default:</p>
 <table class="table">
 <colgroup>
 <col width="17%">
@@ -296,9 +298,42 @@ Data Quality &gt; Benford Analysis</strong>. It has exactly
 <code>3</code> (<code>1</code> = first digit, <code>2</code> = first-two
 digits, <code>3</code> = first-three digits)</td>
 </tr>
+<tr class="odd">
+<td><code>showReport</code></td>
+<td>Report sentence</td>
+<td>Bool</td>
+<td><code>FALSE</code></td>
+<td>Fills <code>reportSentence</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>showDetails</code></td>
+<td>Detailed text output</td>
+<td>Bool</td>
+<td><code>FALSE</code></td>
+<td>Fills <code>text</code> and <code>text2</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code>showAbout</code></td>
+<td>About this analysis</td>
+<td>Bool</td>
+<td><code>FALSE</code></td>
+<td>Fills <code>explanation</code>
+</td>
+</tr>
+<tr class="even">
+<td><code>showGuidelines</code></td>
+<td>Analysis guidelines</td>
+<td>Bool</td>
+<td><code>FALSE</code></td>
+<td>Fills <code>todo</code>
+</td>
+</tr>
 </tbody>
 </table>
-<p>It returns these result items:</p>
+<p>It returns these result items. Those marked <em>optional</em> are
+empty until their checkbox is ticked:</p>
 <table class="table">
 <colgroup>
 <col width="24%">
@@ -317,26 +352,31 @@ digits, <code>3</code> = first-three digits)</td>
 <td><code>explanation</code></td>
 <td>About Benford’s Law in Clinical Data</td>
 <td>Html</td>
-<td>What the analysis does and how to read the finding</td>
+<td>
+<em>Optional.</em> What the analysis does and how to read the
+finding</td>
 </tr>
 <tr class="even">
 <td><code>summary</code></td>
 <td>Analysis Summary</td>
 <td>Table</td>
-<td>Sample size, MAD, chi-square test, Mantissa Arc Test, observations
-in the most-deviating bins, Assessment</td>
+<td>Sample size and data range, MAD, chi-square test, Mantissa Arc Test,
+observations in the two most-deviating bins and the expected share
+there, Assessment</td>
 </tr>
 <tr class="odd">
 <td><code>todo</code></td>
 <td>Guidelines</td>
 <td>Html</td>
-<td>Analysis guidelines</td>
+<td>
+<em>Optional.</em> Analysis guidelines</td>
 </tr>
 <tr class="even">
 <td><code>text</code></td>
 <td>Detailed Analysis Results</td>
 <td>Preformatted</td>
-<td>Data range and the test statistics</td>
+<td>
+<em>Optional.</em> Data range and the test statistics</td>
 </tr>
 <tr class="odd">
 <td><code>digitDistribution</code></td>
@@ -348,8 +388,9 @@ in the most-deviating bins, Assessment</td>
 <td><code>text2</code></td>
 <td>Leading-Digit Bin Membership</td>
 <td>Preformatted</td>
-<td>Which two bins deviate most and how many observations fall in
-them</td>
+<td>
+<em>Optional.</em> Which two bins deviate most and how many
+observations fall in them</td>
 </tr>
 <tr class="odd">
 <td><code>binMembership</code></td>
@@ -359,9 +400,10 @@ them</td>
 </tr>
 <tr class="even">
 <td><code>reportSentence</code></td>
-<td>Clinical Report</td>
+<td>Report Sentence</td>
 <td>Html</td>
-<td>A copy-ready summary sentence</td>
+<td>
+<em>Optional.</em> A copy-ready summary sentence</td>
 </tr>
 <tr class="odd">
 <td><code>plot</code></td>
@@ -472,7 +514,8 @@ almost four orders of magnitude.</p>
 <code class="sourceCode R"><span><span class="va">benford_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">benford_test</span>,</span>
 <span>  var <span class="op">=</span> <span class="st">"transaction_amount"</span>,</span>
-<span>  digits <span class="op">=</span> <span class="fl">2</span>                    <span class="co"># 2 is the default; use 1 for first-digit only</span></span>
+<span>  digits <span class="op">=</span> <span class="fl">2</span>,                   <span class="co"># 2 is the default; use 1 for first-digit only</span></span>
+<span>  showDetails <span class="op">=</span> <span class="cn">TRUE</span>            <span class="co"># fills the text output; FALSE is the default</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># The Analysis Summary table as a data frame</span></span>
@@ -593,9 +636,11 @@ knowing that preferred values caused it.</p>
 </h2>
 <p><code><a href="../reference/benford.html">benford()</a></code> returns a jamovi results object. Tables
 convert to data frames with <code>$asDF</code>; the
-<code>Preformatted</code> items print as text.</p>
+<code>Preformatted</code> items print as text and need
+<code>showDetails = TRUE</code>.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">benford_test</span>, var <span class="op">=</span> <span class="st">"transaction_amount"</span>, digits <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/benford.html">benford</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">benford_test</span>, var <span class="op">=</span> <span class="st">"transaction_amount"</span>, digits <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>               showDetails <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">summary</span><span class="op">$</span><span class="va">asDF</span>            <span class="co"># statistic, value, interpretation</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">digitDistribution</span><span class="op">$</span><span class="va">asDF</span>  <span class="co"># leadingDigits, expected, observed, deviation</span></span>
@@ -741,7 +786,7 @@ expected sampling noise:</p>
 the label is not reliable, and the Assessment rests on the chi-square
 test.</p>
 <p>When the label is used, a MAD in the “Marginally acceptable
-conformity” band is reported as a departure, and the explanation says
+conformity” band is reported as a departure, and the Assessment row says
 whether the chi-square test also detects one; if it does not, the
 evidence for that departure is described as weak.</p>
 </div>
@@ -756,8 +801,8 @@ supplementary result; the Assessment row is not based on it.</p>
 <h3 id="observations-in-most-deviating-bins">Observations in Most-Deviating Bins<a class="anchor" aria-label="anchor" href="#observations-in-most-deviating-bins"></a>
 </h3>
 <p>The “Observations in Most-Deviating Bins” row counts all observations
-in the two bins whose shares deviate most from Benford’s Law.
-<code>text2</code> reports the expected share for those two bins. With
+in the two bins whose shares deviate most from Benford’s Law. The same
+row names the bins and gives the share expected there. With
 <code>population_size</code> and one digit, 170 rows fall in the
 selected bins and the table lists the first 100. Membership alone says
 nothing about the quality of an individual record. After a jamovi

@@ -7,7 +7,9 @@ ClinicoPath Descriptives \> Summary of Continuous Variables**. Compare
 `age_normal` and `weight_normal` with `psa_mild_skew` and
 `crp_moderate_skew`. Enable **Distribution diagnostics**, **Outlier
 detection**, **Draft report sentences** and **Interpretation guidance
-and glossary**. Try changing **Decimal places** from 2 to 1.
+and glossary**. **Distribution plots** is on by default. The tables
+follow the number format of jamovi, which you can change in the jamovi
+settings.
 
 ``` r
 
@@ -17,7 +19,7 @@ data("summarydata_test", package = "ClinicoPathDescriptives")
 measurements <- summarydata(
   data = summarydata_test,
   vars = c("age_normal", "weight_normal", "psa_mild_skew", "crp_moderate_skew"),
-  distr = TRUE, decimal_places = 1, outliers = TRUE,
+  distr = TRUE, outliers = TRUE,
   report_sentences = TRUE, show_guidance = TRUE
 )
 stats_table <- measurements$statistics$asDF
@@ -35,6 +37,13 @@ stats_table
     ## "psa_mild_skew"      3.275   5.50  8.350    40.7
     ## "crp_moderate_skew"  1.400   3.00  5.400    41.8
 
+``` r
+
+print(measurements$distributionPlots)
+```
+
+![](03-summarydata_files/figure-html/continuous-summaries-1.png)
+
 The age mean (64.645) and median (65) are close. For `crp_moderate_skew`
 the mean is 4.719, the median is 3.0 and the maximum is 41.8. Review the
 plot and the recorded units. A few large values can raise the mean. The
@@ -43,10 +52,17 @@ be relevant when the target is an average. State the quantity of
 interest and check the draft against the data before reporting it.
 
 The analysis uses unweighted rows and each variable’s available values.
-The numeric table retains unrounded results even when the narrative and
-plots use fewer decimal places. Q1 and Q3 are the 25th and 75th
-percentiles using R quantile type 7. The interquartile range (IQR) is Q3
-minus Q1. The SD is the sample standard deviation.
+In R, `$asDF` returns unrounded results. The report sentences follow the
+precision of the data, with one more decimal for the mean and the SD. Q1
+and Q3 are the 25th and 75th percentiles using R quantile type 7. The
+interquartile range (IQR) is Q3 minus Q1. The SD is the sample standard
+deviation.
+
+Two more outputs are off by default. **Summary sentences**
+(`summary_text = TRUE`) gives one line of text per variable, and
+**Styled table** (`styledTable = TRUE`) gives a formatted table with
+small plots. Without these options `measurements$text` and
+`measurements$text1` are empty.
 
 ## Reproduce an outlier flag
 
@@ -93,6 +109,27 @@ detection limit.
 
 ## Read the distribution diagnostics
 
+``` r
+
+measurements$distribution$asDF
+```
+
+    ##                              variable         w            p   skewness
+    ## "age_normal"               age_normal 0.9958667 8.670186e-01 -0.1493091
+    ## "weight_normal"         weight_normal 0.9909311 2.433621e-01  0.1585822
+    ## "psa_mild_skew"         psa_mild_skew 0.7449304 2.814742e-17  3.1153432
+    ## "crp_moderate_skew" crp_moderate_skew 0.6240450 9.725205e-21  3.4915423
+    ##                      kurtosis
+    ## "age_normal"         3.094072
+    ## "weight_normal"      2.988995
+    ## "psa_mild_skew"     18.286422
+    ## "crp_moderate_skew" 18.457521
+
+The four statistics have their own table, **Distribution Diagnostics**.
+A value that cannot be computed is an empty cell, and a footnote gives
+the reason. For `crp_moderate_skew` the skewness is 3.49 and the
+kurtosis 18.46.
+
 - Shapiro–Wilk uses 3 to 5,000 nonmissing, nonconstant observations. It
   can detect small departures in large samples and miss important
   departures in small samples. Ties and measurement rounding affect the
@@ -109,9 +146,10 @@ detection limit.
   precision. For example, subtract a documented time origin before
   summarizing elapsed times. Retain the origin and units with any
   transformed results.
-- If an inline histogram would require more than 200 bars, the panel
-  shows a numeric summary. Check distant values for different units or
-  missing-value codes such as 999 against the codebook.
+- If a histogram of a variable would need more than 200 bars, a warning
+  says that the variable has values far from the rest. Check those
+  values for different units or missing-value codes such as 999 against
+  the codebook.
 
 ## Audit changing sample sizes
 
@@ -131,11 +169,12 @@ available$statistics$asDF[, c("variable", "n", "missing")]
 
 Adding a variable with missing results leaves the other summaries on
 their own available records. Record the valid N and missing count for
-each measurement. The missing percentage uses extra decimal places close
-to 0% and 100%. For example, one missing value in 2,501 records appears
-as 0.040% missing. Entirely missing columns cannot supply a summary.
-Repeated measurements contribute separate rows, so a patient with more
-visits can influence the result more heavily.
+each measurement. **Interpretation guidance and glossary** also gives
+the missing percentage, with extra decimal places close to 0% and 100%.
+For example, one missing value in 2,501 records appears as 0.040%
+missing. Entirely missing columns cannot supply a summary. Repeated
+measurements contribute separate rows, so a patient with more visits can
+influence the result more heavily.
 
 For another exercise, open `treatmentResponse.omv` and inspect
 `ResponseValue`. Compare the distribution and flagged observations with

@@ -101,6 +101,7 @@ A results object containing:
 | `results$todo`                |     |     |     |     | a html   |
 | `results$qualitySummary`      |     |     |     |     | a table  |
 | `results$visualOverview`      |     |     |     |     | a table  |
+| `results$visualCounts`        |     |     |     |     | a table  |
 | `results$text`                |     |     |     |     | a html   |
 | `results$summary`             |     |     |     |     | a html   |
 | `results$recommendations`     |     |     |     |     | a html   |
@@ -211,9 +212,9 @@ dataquality(
 #>  still depend on outcome event counts, predictors, and independent
 #>  patients. The count is of rows: if multiple cores, slides, or visits
 #>  exist per patient, the effective sample size is the number of
-#>  independent patients.<div style='background-color: rgba(255, 195, 5,
-#>  0.2); color: inherit; padding: 15px; border-radius: 5px; border-left:
-#>  4px solid #ff8f00;'><p style='margin: 0; font-weight: bold;'>Overall
+#>  independent patients.<div style='background-color: rgba(138, 155, 172,
+#>  0.06); color: inherit; padding: 15px; border-radius: 5px; border-left:
+#>  4px solid #8a9bac;'><p style='margin: 0; font-weight: bold;'>Overall
 #>  Assessment: Minor quality flags raised - see Recommended Actions below
 #> 
 #>  <p style='margin-top: 15px; font-size: 0.9em; color: inherit; opacity:
@@ -221,10 +222,9 @@ dataquality(
 #>  documentation. Copy this text for inclusion in study reports, quality
 #>  control logs, or data management plans.*
 #> 
-#>  <div style='background-color: rgba(255, 169, 33, 0.14); padding: 20px;
-#>  border-radius: 8px; border-left: 5px solid #ff8f00; color:
-#>  inherit;'><h3 style='color: inherit; margin-top: 0;'>Recommended
-#>  Actions
+#>  <div style='background-color: rgba(138, 155, 172, 0.06); padding:
+#>  20px; border-radius: 8px; color: inherit;'><h3 style='color: inherit;
+#>  margin-top: 0;'>Recommended Actions
 #> 
 #>  <p style='font-size: 1.05em; margin-bottom: 20px;'>Based on the
 #>  quality assessment, here are specific actions to improve your data

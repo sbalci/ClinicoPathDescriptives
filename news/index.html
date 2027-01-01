@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,6 +46,78 @@
       <small>Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.3" id="clinicopathdescriptives-123-2026-12-27">ClinicoPathDescriptives 1.2.3 (2026-12-27)<a class="anchor" aria-label="anchor" href="#clinicopathdescriptives-123-2026-12-27"></a></h2>
+<p>No statistic has changed since 1.2.0. Versions 1.2.1 and 1.2.2 updated only version numbers and release dates.</p>
+<div class="section level3">
+<h3 id="if-you-use-saved-analyses-or-r-scripts-1-2-3">If you use saved analyses or R scripts<a class="anchor" aria-label="anchor" href="#if-you-use-saved-analyses-or-r-scripts-1-2-3"></a></h3>
+<p>Re-run saved analyses so that their tables take the new form. No option was renamed or removed, so saved files open as before. Scripts that read results may need these changes:</p>
+<ul><li>
+<strong>Cross Tables, Table One and Summary of Continuous Variables:</strong> the formatted HTML tables (<code>tablestyle1</code> to <code>tablestyle4</code>, <code>text1</code>) are filled only with <code>styledTable = TRUE</code>. Read the values from the jamovi tables instead.</li>
+<li>
+<strong>Chi-Square Post-Hoc Tests:</strong> the contingency, residual and pairwise tables have one column per category of the column variable, for example <code>1[observed]</code> and <code>1[expected]</code>, instead of one row per cell. <code>exportTable</code> is gone; its numbers are in these tables. <code>exportResults</code> and <code>excl</code> are accepted and do nothing.</li>
+<li>
+<strong>Summary of Categorical Variables, Benford Analysis and Table One:</strong> explanatory panels are filled only when their option is on, for example <code>showSummaries</code>, <code>showInterpretation</code>, <code>showReport</code>, <code>showAbout</code> or <code>showDataQuality</code>.</li>
+<li>
+<strong>Summary of Continuous Variables:</strong> the summary sentences need <code>summary_text = TRUE</code>, and <code>decimal_places</code> is ignored.</li>
+<li>
+<strong>Variable Tree:</strong> the percentage column of the pattern table holds a proportion (0.25 instead of 25).</li>
+<li>
+<strong>Single Variable Quality Check:</strong> <code>duplicates$percentage</code> holds a proportion (0.2 instead of 20) and is no longer rounded. Advice about outliers is a note of the <code>outliers</code> table; <code>noOutliers</code> is plain text.</li>
+<li>
+<strong>More rows:</strong> tables that show their rows from the start can have more rows than before, with <code>NA</code> in the number columns of <code>$asDF</code>. Select rows by their label, not by position or row name.</li>
+<li>
+<strong>Messages:</strong> cautions that stood in <code>assumptions</code>, <code>multipleTestingInfo</code> or <code>setCalculations</code> are jamovi notices.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="tables-1-2-3">Tables<a class="anchor" aria-label="anchor" href="#tables-1-2-3"></a></h3>
+<ul><li>
+<strong>Every table style fills a jamovi table</strong> in Cross Tables and Table One. The tables follow your number format and theme, and copy into Word or Excel as tables. The journal-style version is still there: tick <em>Styled table</em>.</li>
+<li>
+<strong>Cross Tables:</strong> the test behind each p-value is a footnote, and adjusted p-values have their own column. The style called <em>Hmisc</em> is now <em>Quartile summary</em>.</li>
+<li>
+<strong>Table One:</strong> the number and percentage of missing values have their own columns in the first three styles.</li>
+<li>
+<strong>Chi-Square Post-Hoc Tests</strong> shows the categories of the column variable across the top, with observed and expected counts, percentages and residuals below each other, as in jamovi’s own contingency tables. Cramer’s V is a column of the test table. Up to 25 column categories are shown.</li>
+<li>
+<strong>Summary of Continuous Variables:</strong> Shapiro-Wilk, skewness and kurtosis have their own table, and the small distribution plots are a jamovi plot. <em>Decimal places</em> has left the panel: tables use the number format of jamovi, and sentences follow the precision of the data.</li>
+<li>
+<strong>Benford Analysis:</strong> the summary table also gives the data range, L² of the Mantissa Arc Test and the expected share of the two selected bins.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="options-panel-1-2-3">Options panel<a class="anchor" aria-label="anchor" href="#options-panel-1-2-3"></a></h3>
+<ul><li>
+<strong>Explanations are optional.</strong> Summary of Categorical Variables, Benford Analysis and Table One show their results only. Summaries, interpretation, report sentences, guidance and the data quality text each have a checkbox.</li>
+<li>
+<strong>Alluvial Diagrams:</strong> <em>Plot engine</em> is now <em>Layout</em>, with <em>Automatic layout</em> and <em>Custom layout (weights, curves, node labels)</em>, directly below the variable boxes. <em>Plot orientation</em> has left the panel; use <em>Flow direction</em>. A saved analysis that used Horizontal shows a notice that tells how to draw it as before.</li>
+<li>
+<strong>Chi-Square Post-Hoc Tests:</strong> two checkboxes that had no effect or repeated the other tables have left the panel.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="other-changes-in-1-2-3">Other changes in 1.2.3<a class="anchor" aria-label="anchor" href="#other-changes-in-1-2-3"></a></h3>
+<ul><li>
+<strong>After an input error</strong> the previous results stay on screen, greyed, below the error message. Before, they disappeared. jamovi still removes tables and plots that depend on the setting you changed.</li>
+<li>
+<strong>Tables show their rows from the start</strong>, so the results no longer jump while an analysis runs. This applies to Summary of Continuous Variables, Summary of Categorical Variables, Benford Analysis, Chi-Square Post-Hoc Tests, Categorize Continuous Variables, Age Pyramid, Variable Tree, Single Variable Quality Check, Outlier Detection, Cross Tables and Table One. A row that cannot be filled stays blank, with a footnote that gives the reason. A category that nobody has is listed with a count of 0. Pairwise comparisons still appear only when they are run.</li>
+<li>Single Variable Quality Check keeps an outlier table without rows on screen, with a note that gives the reason.</li>
+<li>
+<strong>Cautions are jamovi notices</strong> instead of coloured boxes or text inside a panel. This affects Summary of Categorical Variables (sparse, constant and very many categories, missing values), Benford Analysis, Table One (small sample, missing values, lost cases), Chi-Square Post-Hoc Tests (why no pairwise tests were run), Single Variable Quality Check (outlier checks that do not apply), Venn Diagram and Alluvial Diagrams.</li>
+<li>
+<strong>Alluvial Diagrams</strong> keeps the area of the condensation plot when the plot cannot be drawn, and a notice says why.</li>
+<li>
+<strong>Multi-Variable Visual Quality</strong> lists its counts in a new table, <code>visualCounts</code> in R. They were part of the text before.</li>
+<li>
+<strong>Outlier Detection</strong> adds an <em>Expected by Chance</em> row to the Exclusion Summary for the methods that have a known rate. The text no longer repeats that rate.</li>
+<li>
+<strong>Outlier Detection</strong> shows the column headings of its tables from the start, before the calculation ends.</li>
+<li>
+<strong>Outlier Detection</strong> no longer stops when one of several methods cannot run, for example ICS with fewer than 8 cases or MCD when most values of a variable are equal. The other methods run, and a notice names the ones left out and what they need. If you chose that single method, the message says how many cases it needs.</li>
+<li>
+<strong>Cross Tables:</strong> the Clinical summary (finalfit) style no longer stops when a variable is named <code>n</code>, <code>value</code>, <code>prop</code> or like another column that finalfit uses itself.</li>
+<li>
+<strong>For developers:</strong> the longest functions are split into short ones. Their results were compared before and after the split.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.0" id="clinicopathdescriptives-120-2026-12-23">ClinicoPathDescriptives 1.2.0 (2026-12-23)<a class="anchor" aria-label="anchor" href="#clinicopathdescriptives-120-2026-12-23"></a></h2>
 <div class="section level3">

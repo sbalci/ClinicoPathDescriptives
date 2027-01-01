@@ -79,18 +79,14 @@ chisqposttest(
 
 - excl:
 
-  Rows with a missing value on the row, column or counts variable are
-  always excluded before the contingency table is built, because
-  counting missing values as a category of their own adds a row or
-  column to the table and changes the degrees of freedom of the
-  chi-square test. This option is checked by default and is retained so
-  that saved analyses and existing scripts continue to load; clearing it
-  does not re-admit missing values. A notice reports how many rows were
-  dropped whenever any were.
+  This option has no effect and is kept so that scripts and saved
+  analyses load. Rows with a missing value on a selected variable are
+  always excluded.
 
 - exp:
 
-  show expected values in the table
+  Show the expected count below each observed count in the contingency
+  table.
 
 - plot:
 
@@ -98,7 +94,8 @@ chisqposttest(
 
 - showResiduals:
 
-  display standardized residuals analysis with interpretation
+  Show the adjusted standardized residual of every cell, with a mark on
+  the cells that exceed the critical value, and how to read them.
 
 - showEducational:
 
@@ -106,8 +103,8 @@ chisqposttest(
 
 - showDetailedTables:
 
-  display individual pairwise contingency sub-tables (2xC or Rx2) for
-  each pairwise comparison
+  Show the observed counts, expected counts and row percentages of each
+  pairwise comparison, and which test it used.
 
 - residualsCriterion:
 
@@ -154,9 +151,9 @@ chisqposttest(
 
 - exportResults:
 
-  Add a table that lists every reported statistic as one row (measure,
-  value, interpretation), ready to copy into a spreadsheet. Nothing is
-  written to a file.
+  This option has no effect and is kept so that scripts and saved
+  analyses load. The other tables report every statistic that this table
+  listed.
 
 - showClinicalSummary:
 
@@ -195,7 +192,6 @@ A results object containing:
 | `results$posthocTable`        |     |     |     |     | a table  |
 | `results$detailedComparisons` |     |     |     |     | a html   |
 | `results$pairwiseCells`       |     |     |     |     | a table  |
-| `results$exportTable`         |     |     |     |     | a table  |
 | `results$reportSentences`     |     |     |     |     | a html   |
 | `results$glossaryPanel`       |     |     |     |     | a html   |
 | `results$plot`                |     |     |     |     | an image |

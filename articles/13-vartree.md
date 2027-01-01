@@ -131,9 +131,10 @@ To check rounding, create two categorical columns named `Site` and
 with site B and finding Absent. Turn on **Pattern tree**, **Pattern
 table** and **Percentages (reference affects exclusions)**, then set
 **Percentage decimals** to 1. Leave pruning off. The two combinations
-account for 2/3 and 1/3 of the sample. Expect 66.7% and 33.3% with
-either decimal convention. The percentages remain numeric when you
-extract the table in R.
+account for 2/3 and 1/3 of the sample. Expect 66.7% and 33.3% in the
+tree. **Percentage decimals** applies to the tree. The **Percent**
+column of the table follows the number format of jamovi. In R, `$asDF`
+returns it as an unrounded proportion, here 0.667 and 0.333.
 
 Enable `pattern = TRUE` and `ptable = TRUE` for the Pattern Table. A row
 is one observed combination. The following example keeps missing values
@@ -164,24 +165,25 @@ res_pat <- vartree(
 
 pat <- res_pat$text2$asDF
 pat
-#>      n  pct    Sex     LVI     PNI PreinvasiveComponent.Present
-#> "1" 49 19.6 Female  Absent  Absent                   12 (24.5%)
-#> "2" 47 18.8   Male  Absent  Absent                    7 (14.9%)
-#> "3" 38 15.2   Male Present  Absent                    9 (23.7%)
-#> "4" 30 12.0 Female Present  Absent                   10 (33.3%)
-#> "5" 26 10.4   Male  Absent Present                    4 (15.4%)
-#> "6" 21  8.4 Female Present Present               6 (30.0%) mv=1
-#> "7" 20  8.0 Female  Absent Present                   10 (50.0%)
-#> "8" 16  6.4   Male Present Present                    4 (25.0%)
+#>      n   pct    Sex     LVI     PNI PreinvasiveComponent.Present
+#> "1" 49 0.196 Female  Absent  Absent                   12 (24.5%)
+#> "2" 47 0.188   Male  Absent  Absent                    7 (14.9%)
+#> "3" 38 0.152   Male Present  Absent                    9 (23.7%)
+#> "4" 30 0.120 Female Present  Absent                   10 (33.3%)
+#> "5" 26 0.104   Male  Absent Present                    4 (15.4%)
+#> "6" 21 0.084 Female Present Present               6 (30.0%) mv=1
+#> "7" 20 0.080 Female  Absent Present                   10 (50.0%)
+#> "8" 16 0.064   Male Present Present                    4 (25.0%)
 sum(pat$n)
 #> [1] 247
 ```
 
 Of the 250 records, 21 have `Sex = Female`, `LVI = Present` and
-`PNI = Present`. This pattern accounts for 21/250 = 8.4% of all records.
-One of the 21 lacks a recorded `PreinvasiveComponent`. The reference
-percentage uses the 20 known values, so six positive records give 6/20 =
-30.0%. The table shows `mv=1`.
+`PNI = Present`. This pattern accounts for 21/250 = 8.4% of all records,
+stored as 0.084 in the `pct` column. One of the 21 lacks a recorded
+`PreinvasiveComponent`. The reference percentage uses the 20 known
+values, so six positive records give 6/20 = 30.0%. The table shows
+`mv=1`.
 
 With `excl = TRUE` an active percentage reference also contributes to
 row exclusion. Setting `pct = FALSE` deactivates that reference and can

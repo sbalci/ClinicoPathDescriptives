@@ -191,8 +191,7 @@ biomarker_summary <- summarydata(
   data = clinical_data,
   vars = c("MeasurementA", "MeasurementB", "OverallTime"),
   distr = TRUE,
-  outliers = TRUE,
-  decimal_places = 2
+  outliers = TRUE
 )
 
 print(biomarker_summary)

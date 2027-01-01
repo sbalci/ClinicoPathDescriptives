@@ -120,7 +120,7 @@ steps:
 
 Open `dataquality_test.omv` in the Data Library. The example selects the
 full set of columns and enables all three plots, detailed missingness,
-duplicate values and educational explanations. Find
+duplicate detection and educational explanations. Find
 `psa_moderate_missing` and change **Missing-data flag threshold** from
 10% to 25%. The missing-value count stays at 30 of 205 (14.6%). This
 column exceeds 10% but falls below 25%. The 62 missing entries in
@@ -365,8 +365,8 @@ missingness patterns - **Integrated Analysis**: Statistical and visual
 assessment combined - **Documentation**: Tables, text panels, and plots
 are saved with the jamovi file
 
-With **Duplicate rows** selected, each repeated combination after the
-first counts once. Numeric `NA` and `NaN` match as missing values. A
+With **Compare whole rows** selected, each repeated combination after
+the first counts once. Numeric `NA` and `NaN` match as missing values. A
 literal text label such as `"NA"` remains a recorded category unless you
 declare it missing. Value-level duplicate counts exclude missing
 observations.
@@ -755,13 +755,15 @@ metric.
 #### **Parameter Configuration in jamovi**
 
 1.  **Variables**: Select variables for quality assessment
-2.  **Duplicate values**: `check_duplicates` - duplicate detection
+2.  **Duplicate detection**: `check_duplicates` - repeated values within
+    each variable
 3.  **Missing value analysis**: `check_missing` - detailed missing
     statistics
-4.  **Duplicate rows**: `row_level_duplicates` - when on, look for
+4.  **Compare whole rows**: `row_level_duplicates` - when on, look for
     duplicate *rows* across all selected variables instead of duplicate
-    *values* within each variable (requires **Duplicate values**. With
-    one selected column this mode also counts repeated missing entries)
+    *values* within each variable (requires **Duplicate detection**.
+    With one selected column this mode also counts repeated missing
+    entries)
 5.  **Data overview plot**: `plot_data_overview` (drawn with `vis_dat`)
 6.  **Missing patterns plot**: `plot_missing_patterns` (drawn with
     `vis_miss`)
@@ -778,6 +780,8 @@ metric.
 - **Variable Quality Summary**: One row per variable with type, N,
   missing, unique values, duplicates, constant and high-cardinality
   flags, and IQR-based outlier counts
+- **Visual Analysis Counts**: The counts behind the selected plots
+  (`visualCounts` in R)
 - **Data Quality Summary**: Missing-value, duplicate, and completeness
   details
 - **Summary / Recommendations / Explanations**: Plain-language

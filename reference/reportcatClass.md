@@ -4,7 +4,7 @@ Summary of Categorical Variables
 
 ## Value
 
-Category frequencies, visual summaries and explanatory text.
+Category frequencies, and optional summaries and explanatory text.
 
 ## Super classes
 

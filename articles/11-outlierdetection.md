@@ -115,10 +115,10 @@ res_uni <- outlierdetection(
 res_uni$outlier_table
 ```
 
-| Outlier Detection Results |
-|:---|
-|  |
-| *Note.* Method: Robust Z-Score (MAD-based). Complete Cases: 250. Outliers Detected: 0 (0% of observations). No observation reached the outlier threshold, so there is nothing to list here. |
+| Outlier Detection Results |  |  |  |  |
+|:---|:---|:---|:---|:---|
+| Row | Score for Robust Z-score (MAD-based) | Flagged by Robust Z-score (MAD-based) | Proportion flagged | Driven by |
+| *Note.* Method: Robust Z-Score (MAD-based). Complete Cases: 250. Outliers Detected: 0 (0% of observations). No observation reached the outlier threshold, so there is nothing to list here. |  |  |  |  |
 
 To check the **Standard Z-score** option, run the same measurements in
 two units related by a positive scale factor. For example, multiply each

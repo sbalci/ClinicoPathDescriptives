@@ -13,16 +13,16 @@ data(histopathology)
 
 [`summarydata()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/summarydata.md)
 provides descriptive statistics (mean, median, quartiles) for numeric
-variables. Beyond `vars` it accepts `distr`, `decimal_places`,
-`outliers`, `report_sentences` and `show_guidance`.
+variables. Beyond `vars` it accepts `distr`, `outliers`,
+`report_sentences`, `show_guidance`, `distribution_plots` (on by
+default), `summary_text` and `styledTable`.
 
 ``` r
 
 summarydata(
   data = histopathology,
   vars = c("Age", "OverallTime"),  # `vars` is restricted to numeric variables
-  distr = TRUE,
-  decimal_places = 2
+  distr = TRUE
 )
 ```
 
@@ -31,7 +31,10 @@ summarydata(
 [`reportcat()`](https://www.serdarbalci.com/ClinicoPathDescriptives/reference/reportcat.md)
 summarizes categorical variables with counts and percentages. Its `vars`
 argument only accepts categorical variables, so use `Grade_Level`
-(character) rather than `Grade` (numeric).
+(character) rather than `Grade` (numeric). The frequency table is the
+default output. Text summaries, report sentences and a styled table are
+added with options such as `showSummaries`, `showReportSentences` and
+`styledTable`.
 
 ``` r
 
@@ -90,5 +93,5 @@ tableone(
 
 These functions return results objects. Native tables can be converted
 to data frames with `$asDF` (for example
-`summarydata(...)$statistics$asDF`); the styled tables are HTML and are
-read with `$content`.
+`summarydata(...)$statistics$asDF`). The styled tables are HTML and are
+read with `$content`. They are filled only with `styledTable = TRUE`.

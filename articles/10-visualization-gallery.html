@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Development Team</h4>
             
-            <h4 data-toc-skip class="date">2026-12-27</h4>
+            <h4 data-toc-skip class="date">2027-01-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/vignettes/10-visualization-gallery.Rmd" class="external-link"><code>vignettes/10-visualization-gallery.Rmd</code></a></small>
       <div class="d-none name"><code>10-visualization-gallery.Rmd</code></div>
@@ -284,10 +284,11 @@ values.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">paths</span><span class="op">$</span><span class="va">plot</span><span class="op">)</span></span></code></pre></div>
 <p><img src="10-visualization-gallery_files/figure-html/complete-paths-1.png" class="r-plt" alt="" width="960"></p>
 <p>Both checks give 246. A path percentage uses all plotted records. To
-display frequency totals from aggregated data, use <strong>GG
-Alluvial</strong> with one explicit <strong>Weight Variable</strong> and
-turn off dataset weighting. If you select the same column in both
-places, GG Alluvial counts it once. It rejects conflicting weights.</p>
+display frequency totals from aggregated data, set
+<strong>Layout</strong> to <strong>Custom layout (weights, curves, node
+labels)</strong>, select one <strong>Weight Variable</strong> and turn
+off dataset weighting. If you select the same column in both places, it
+counts once. Conflicting weights stop the analysis.</p>
 </div>
 </div>
 <div class="section level3">
@@ -626,13 +627,13 @@ of usable measurements before comparing medians.</p>
 <span>  pattern <span class="op">=</span> <span class="cn">TRUE</span>, ptable <span class="op">=</span> <span class="cn">TRUE</span>, pct <span class="op">=</span> <span class="cn">TRUE</span>, pctdigits <span class="op">=</span> <span class="fl">1</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">patterns</span><span class="op">$</span><span class="va">text2</span><span class="op">$</span><span class="va">asDF</span></span>
-<span><span class="co">#&gt;      n  pct     LVI     PNI                                   Age</span></span>
-<span><span class="co">#&gt; "1" 96 38.4  Absent  Absent median=50.0 mv=1, IQR=39.0, 62.0 mv=1</span></span>
-<span><span class="co">#&gt; "2" 69 27.6 Present  Absent           median=45.0, IQR=36.0, 57.0</span></span>
-<span><span class="co">#&gt; "3" 46 18.4  Absent Present           median=48.0, IQR=36.2, 61.0</span></span>
-<span><span class="co">#&gt; "4" 37 14.8 Present Present           median=54.0, IQR=39.0, 63.0</span></span>
-<span><span class="co">#&gt; "5"  1  0.4  Absent Missing           median=58.0, IQR=58.0, 58.0</span></span>
-<span><span class="co">#&gt; "6"  1  0.4 Missing  Absent           median=26.0, IQR=26.0, 26.0</span></span></code></pre></div>
+<span><span class="co">#&gt;      n   pct     LVI     PNI                                   Age</span></span>
+<span><span class="co">#&gt; "1" 96 0.384  Absent  Absent median=50.0 mv=1, IQR=39.0, 62.0 mv=1</span></span>
+<span><span class="co">#&gt; "2" 69 0.276 Present  Absent           median=45.0, IQR=36.0, 57.0</span></span>
+<span><span class="co">#&gt; "3" 46 0.184  Absent Present           median=48.0, IQR=36.2, 61.0</span></span>
+<span><span class="co">#&gt; "4" 37 0.148 Present Present           median=54.0, IQR=39.0, 63.0</span></span>
+<span><span class="co">#&gt; "5"  1 0.004  Absent Missing           median=58.0, IQR=58.0, 58.0</span></span>
+<span><span class="co">#&gt; "6"  1 0.004 Missing  Absent           median=26.0, IQR=26.0, 26.0</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level3">
@@ -657,13 +658,13 @@ bin for an assessment. A departure alone cannot identify the cause.</p>
 <span>  digits <span class="op">=</span> <span class="fl">2</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">pairs_result</span><span class="op">$</span><span class="va">digitDistribution</span><span class="op">$</span><span class="va">asDF</span><span class="op">)</span></span>
-<span><span class="co">#&gt;    leadingDigits    expected observed    deviation</span></span>
-<span><span class="co">#&gt; 3             12 0.034762106    0.058  0.023237894</span></span>
-<span><span class="co">#&gt; 18            27 0.015794267    0.026  0.010205733</span></span>
-<span><span class="co">#&gt; 29            38 0.011281010    0.002 -0.009281010</span></span>
-<span><span class="co">#&gt; 51            60 0.007178585    0.016  0.008821415</span></span>
-<span><span class="co">#&gt; 17            26 0.016390416    0.008 -0.008390416</span></span>
-<span><span class="co">#&gt; 47            56 0.007686829    0.016  0.008313171</span></span>
+<span><span class="co">#&gt;   leadingDigits    expected observed    deviation</span></span>
+<span><span class="co">#&gt; 1            12 0.034762106    0.058  0.023237894</span></span>
+<span><span class="co">#&gt; 2            27 0.015794267    0.026  0.010205733</span></span>
+<span><span class="co">#&gt; 3            38 0.011281010    0.002 -0.009281010</span></span>
+<span><span class="co">#&gt; 4            60 0.007178585    0.016  0.008821415</span></span>
+<span><span class="co">#&gt; 5            26 0.016390416    0.008 -0.008390416</span></span>
+<span><span class="co">#&gt; 6            56 0.007686829    0.016  0.008313171</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">pairs_result</span><span class="op">$</span><span class="va">plot</span><span class="op">)</span></span></code></pre></div>
 <p><img src="10-visualization-gallery_files/figure-html/leading-pairs-1.png" class="r-plt" alt="" width="960"></p>
 </div>

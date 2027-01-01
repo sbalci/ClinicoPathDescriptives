@@ -13,12 +13,13 @@ Features:
 
 - Marginal histograms for additional context
 
-- Flexible orientation (horizontal/vertical)
+- Four flow directions
 
 - Fill options and an optional flow table (one row per path, commonest
   first)
 
-- Multiple plot engines (easyalluvial and ggalluvial)
+- An automatic layout and a custom one with weights, curves and node
+  labels
 
 - Color palettes and theme styling
 

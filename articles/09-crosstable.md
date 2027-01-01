@@ -30,7 +30,55 @@ journal <- crosstable(
   data = histopathology, vars = c("Age", "Sex", "LVI", "PNI"),
   group = "Mortality5yr", sty = "nejm", excl = TRUE
 )
-cat(as.character(journal$tablestyle4$content))
+journal$tangramTable
+```
+
+| Cross Table - Mortality5yr (NEJM) |  |  |  |  |  |  |  |
+|:---|----|----|:---|:---|----|----|----|
+|  |  |  | Mortality5yr |  |  |  |  |
+| Variable |  | N | Alive | Dead | Statistic | df | p |
+| N |  |  | 78 | 167 |  |  |  |
+| Age | Q1 / median / Q3 | 245 | 39.0 / 51.0 / 62.1 | 36.2 / 48.0 / 61.0 | 1.2423 | 1, 243 | .266^(a) |
+| Sex | Male | 245 | 0.590 (46/78) | 0.485 (81/167) | 2.3351 | 1 | .126^(b) |
+| LVI | Present | 245 | 0.346 (27/78) | 0.461 (77/167) | 2.8744 | 1 | .090^(b) |
+| PNI | Present | 245 | 0.295 (23/78) | 0.359 (60/167) | 0.9847 | 1 | .321^(b) |
+| *Note.* Continuous variables show the lower quartile, the median and the upper quartile. Categorical variables show the proportion followed by the count over the number of non-missing observations in that group for that variable. |  |  |  |  |  |  |  |
+| *Note.* The F statistic of a continuous variable is a one-way analysis of variance on the ranks. It approximates the Wilcoxon rank-sum test for two groups and the Kruskal-Wallis test for three or more; its p-value can differ slightly from the exact form of those tests. Categorical variables are tested with Pearson's chi-square test without continuity correction. |  |  |  |  |  |  |  |
+| *Note.* A variable with two categories is shown by its second category only. |  |  |  |  |  |  |  |
+| ^(a) Wilcoxon rank-sum test, F approximation |  |  |  |  |  |  |  |
+| ^(b) Pearson's chi-square test without continuity correction |  |  |  |  |  |  |  |
+
+The three numbers for age are the lower quartile, median and upper
+quartile. A variable with two categories is shown by its second category
+only. Read a categorical entry such as `0.346 (27/78)` as a proportion
+followed by its numerator and denominator. The example uses complete
+cases, so the denominators are the group totals. With exclusion off, the
+denominator is the number of records in that group with a value for that
+variable. For example, if 10 of 20 people in a group have a recorded
+test result and two are positive, the entry is `0.200 (2/10)`. Only half
+the group had a result. Report that coverage alongside the 20%
+positivity among those with recorded results.
+
+Check the group labels and sample sizes before copying a table. A
+recorded group called *Overall* still describes only that group. Styles
+that show a pooled column give it a separate heading when a group
+already uses the usual heading. In **Comprehensive comparison**, a
+recorded category called *N-Miss* keeps its label and the missing count
+has a distinct label such as *Missing (NA)*.
+
+The jamovi table follows your number format and theme, and copies into a
+document as a table. The test behind each p-value is a footnote. To see
+the table in the typography of the journal, tick **Styled table** below
+**Table style**. In R, set `styledTable = TRUE` and read `tablestyle4`.
+The numbers are the same.
+
+``` r
+
+styled <- crosstable(
+  data = histopathology, vars = c("Age", "Sex", "LVI", "PNI"),
+  group = "Mortality5yr", sty = "nejm", excl = TRUE, styledTable = TRUE
+)
+cat(as.character(styled$tablestyle4$content))
 ```
 
 [TABLE]
@@ -45,27 +93,14 @@ variable.
 
 The F statistic of a continuous variable is a one-way analysis of
 variance on the ranks. It approximates the Wilcoxon rank-sum test for
-two groups and the Kruskal-Wallis test for three or more, which is what
-the table footnote names, so its p-value can differ slightly from the
-exact form of those tests. Categorical variables are tested with
-Pearson’s chi-square test without continuity correction.
+two groups and the Kruskal-Wallis test for three or more; its p-value
+can differ slightly from the exact form of those tests. Categorical
+variables are tested with Pearson’s chi-square test without continuity
+correction.
 
-The three numbers for age are the lower quartile, median and upper
-quartile. Read a categorical entry such as `0.346 27/78` as a proportion
-followed by its numerator and denominator. The example uses complete
-cases, so the denominators are the group totals. With exclusion off, the
-denominator is the number of records in that group with a value for that
-variable. For example, if 10 of 20 people in a group have a recorded
-test result and two are positive, the entry is `0.200 2/10`. Only half
-the group had a result. Report that coverage alongside the 20%
-positivity among those with recorded results.
-
-Check the group labels and sample sizes before copying a table. A
-recorded group called *Overall* still describes only that group. Styles
-that show a pooled column give it a separate heading when a group
-already uses the usual heading. In **Comprehensive comparison**, a
-recorded category called *N-Miss* keeps its label and the missing count
-has a distinct label such as *Missing (NA)*.
+In R, read `gtsummaryTable`, `arsenalTable` or `finalfitTable` for the
+first three styles below. NEJM, Lancet and Quartile summary share
+`tangramTable`. Its title names the style you chose.
 
 ## Match the style to the comparison
 
@@ -77,7 +112,7 @@ analysis plan before comparing results across styles.
 | Publication-ready (`"gtsummary"`, default) | `cont` selects mean (SD) or median (Q1, Q3). Tests use Wilcoxon rank-sum for two groups and Kruskal–Wallis for more. | `pcat = "chisq"` uses uncorrected Pearson, switching to Fisher when any expected count is below 5. `"fisher"` requests Fisher throughout. |
 | Comprehensive comparison (`"arsenal"`) | `cont = "mean"` uses one-way ANOVA. `"median"` uses Kruskal–Wallis. | Uncorrected Pearson or Fisher according to `pcat`. |
 | Clinical summary (`"finalfit"`) | Same continuous choices as Comprehensive comparison. | Pearson with Yates correction for 2 × 2, uncorrected Pearson for larger tables, or Fisher according to `pcat`. |
-| `"nejm"`, `"lancet"`, `"hmisc"` | Quartiles and an F test on ranks. | Uncorrected Pearson. These styles ignore `cont` and `pcat`. |
+| NEJM (`"nejm"`), Lancet (`"lancet"`) and Quartile summary (`"hmisc"`) | Quartiles and an F test on ranks. | Uncorrected Pearson. These styles ignore `cont` and `pcat`. |
 
 For two groups, the ANOVA comparison of means assumes equal variances
 and is equivalent to the pooled two-sample t-test. Rank tests compare
@@ -120,24 +155,24 @@ clinical <- crosstable(
 clinical$finalfitTable$asDF
 ```
 
-    ##         label            levels                  g1                  g2
-    ## 1 Total N (%)              <NA>           78 (31.8)          167 (68.2)
-    ## 2         Age Median (Q1 to Q3) 51.0 (39.8 to 62.0) 48.0 (36.5 to 61.0)
-    ## 3         Sex            Female           32 (41.0)           86 (51.5)
-    ## 4        <NA>              Male           46 (59.0)           81 (48.5)
-    ## 5         LVI            Absent           51 (65.4)           90 (53.9)
-    ## 6        <NA>           Present           27 (34.6)           77 (46.1)
-    ## 7         PNI            Absent           55 (70.5)          107 (64.1)
-    ## 8        <NA>           Present           23 (29.5)           60 (35.9)
-    ##                 total         p
-    ## 1                 245        NA
-    ## 2 49.0 (38.0 to 62.0) 0.2652577
-    ## 3          118 (48.2) 0.1642699
-    ## 4          127 (51.8)        NA
-    ## 5          141 (57.6) 0.1195493
-    ## 6          104 (42.4)        NA
-    ## 7          162 (66.1) 0.3967628
-    ## 8           83 (33.9)        NA
+    ##                       label            levels                  g1
+    ## ""              Total N (%)              <NA>           78 (31.8)
+    ## "Age"                   Age Median (Q1 to Q3) 51.0 (39.8 to 62.0)
+    ## "Sex\\nFemale"          Sex            Female           32 (41.0)
+    ## "Sex\\nMale"           <NA>              Male           46 (59.0)
+    ## "LVI\\nAbsent"          LVI            Absent           51 (65.4)
+    ## "LVI\\nPresent"        <NA>           Present           27 (34.6)
+    ## "PNI\\nAbsent"          PNI            Absent           55 (70.5)
+    ## "PNI\\nPresent"        <NA>           Present           23 (29.5)
+    ##                                  g2               total         p
+    ## ""                       167 (68.2)                 245        NA
+    ## "Age"           48.0 (36.5 to 61.0) 49.0 (38.0 to 62.0) 0.2652577
+    ## "Sex\\nFemale"            86 (51.5)          118 (48.2) 0.1642699
+    ## "Sex\\nMale"              81 (48.5)          127 (51.8)        NA
+    ## "LVI\\nAbsent"            90 (53.9)          141 (57.6) 0.1195493
+    ## "LVI\\nPresent"           77 (46.1)          104 (42.4)        NA
+    ## "PNI\\nAbsent"           107 (64.1)          162 (66.1) 0.3967628
+    ## "PNI\\nPresent"           60 (35.9)           83 (33.9)        NA
 
 ``` r
 
@@ -174,10 +209,33 @@ adjusted <- crosstable(
   group = "Mortality5yr", sty = "gtsummary", excl = FALSE,
   cont = "median", pcat = "chisq", p_adjust = "holm", showSummary = TRUE
 )
-cat(as.character(adjusted$tablestyle3$content))
+adjusted$gtsummaryTable
 ```
 
-[TABLE]
+| Cross Table - Mortality5yr (Publication-ready) |  |  |  |  |  |  |  |
+|:---|----|----|:---|:---|:---|----|----|
+|  |  |  | Mortality5yr |  |  |  |  |
+| Variable |  | N | Alive | Dead | Overall | p | Adjusted p |
+| N (%) |  |  | 80 (32%) | 169 (68%) | 249 (100%) |  |  |
+| Age | Median (Q1, Q3) | 248 | 51.00 (40.50, 62.00) | 47.50 (36.00, 61.00) | 49.00 (37.50, 62.00) | .216^(a) | .462 |
+|  | (Missing) |  | 0 | 1 | 1 |  |  |
+| Sex | Female | 248 | 33/79 (42%) | 87/169 (51%) | 120/248 (48%) | .154^(b) | .462 |
+|  | Male |  | 46/79 (58%) | 82/169 (49%) | 128/248 (52%) |  |  |
+|  | (Missing) |  | 1 | 0 | 1 |  |  |
+| LVI | Absent | 248 | 52/80 (65%) | 91/168 (54%) | 143/248 (58%) | .107^(b) | .426 |
+|  | Present |  | 28/80 (35%) | 77/168 (46%) | 105/248 (42%) |  |  |
+|  | (Missing) |  | 0 | 1 | 1 |  |  |
+| PNI | Absent | 248 | 56/79 (71%) | 109/169 (64%) | 165/248 (67%) | .321^(b) | .462 |
+|  | Present |  | 23/79 (29%) | 60/169 (36%) | 83/248 (33%) |  |  |
+|  | (Missing) |  | 1 | 0 | 1 |  |  |
+| *Note.* N is the number of recorded values of the variable in all groups. |  |  |  |  |  |  |  |
+| *Note.* Categories show the count, the number of recorded values in the group, and the percentage. |  |  |  |  |  |  |  |
+| *Note.* The last column holds the p-values adjusted across all variables of the table by the Holm method. |  |  |  |  |  |  |  |
+| ^(a) Wilcoxon rank-sum test |  |  |  |  |  |  |  |
+| ^(b) Pearson's chi-square test without continuity correction |  |  |  |  |  |  |  |
+
+The unadjusted p-values are in column **p** and the Holm-adjusted
+p-values in column **Adjusted p**.
 
 All styles exclude missing group membership. The default `excl = FALSE`
 uses each variable’s recorded values, so denominators may differ.

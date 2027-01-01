@@ -32,13 +32,16 @@ grades <- chisqposttest(
 grades$contingencyTable$asDF
 ```
 
-    ##   rowLevel  colLevel observed expected
-    ## 1     high   Control       56 44.62500
-    ## 2     high Treatment       37 48.37500
-    ## 3      low   Control       33 36.94758
-    ## 4      low Treatment       44 40.05242
-    ## 5 moderate   Control       30 37.42742
-    ## 6 moderate Treatment       48 40.57258
+    ##         rowLevel type[observed] type[expected] 1[observed] 1[expected]
+    ## "1"         high       Observed       Expected          56    44.62500
+    ## "2"          low       Observed       Expected          33    36.94758
+    ## "3"     moderate       Observed       Expected          30    37.42742
+    ## "total"    Total       Observed       Expected         119   119.00000
+    ##         2[observed] 2[expected] total[observed] total[expected]
+    ## "1"              37    48.37500              93              93
+    ## "2"              44    40.05242              77              77
+    ## "3"              48    40.57258              78              78
+    ## "total"         129   129.00000             248             248
 
 ``` r
 
@@ -47,19 +50,28 @@ grades$chisqTable$asDF
 
     ##                                              stat    value df           p
     ## "1" Pearson chi-square (no continuity correction) 9.218758  2 0.009957999
+    ##      cramersV
+    ## "1" 0.1928015
 
 The R example has 248 complete observations out of 250. Under
 independence, the expected count for high grade in the control group is
 `93 × 119 / 248 = 44.625`. The observed count is 56. Pearson’s overall
 test gives χ² = 9.219 with 2 degrees of freedom and p = 0.00996. The
-association describes the sample. Grade may have been assessed before
-treatment, and these counts cannot establish a treatment effect.
+association describes the sample. Cramér’s V in the same row is 0.193.
+Grade may have been assessed before treatment, and these counts cannot
+establish a treatment effect.
+
+In jamovi the categories of the column variable stand across the top,
+and the observed and expected counts are stacked in each row. The last
+row and column give the totals. In R each category has one column per
+statistic, numbered by the position of the category. Here `1[observed]`
+holds the observed Control counts and `2[expected]` the expected
+Treatment counts.
 
 Records with a missing row category, column category or required
-frequency are excluded. The compatibility argument `excl = FALSE` leaves
-that rule in place. Verify the missing-value codes on import. Adding an
-explicit *Unknown* level changes the hypothesis and can change the
-degrees of freedom.
+frequency are always excluded, and a notice gives their number. Verify
+the missing-value codes on import. Adding an explicit *Unknown* level
+changes the hypothesis and can change the degrees of freedom.
 
 The overall decision uses the unrounded p-value. For example, the two
 columns of a 2 × 2 table contain counts (5, 22) and (21, 19).
@@ -77,22 +89,19 @@ pairs[, c("comparison", "test_method", "p", "padj", "effect_size")]
 ```
 
     ##         comparison test_method           p       padj effect_size
-    ## 1      high vs low  Chi-square 0.024092713 0.04818543       0.173
-    ## 2 high vs moderate  Chi-square 0.004600901 0.01380270       0.217
-    ## 3  low vs moderate  Chi-square 0.577476841 0.57747684       0.045
+    ## 1      high vs low  Chi-square 0.024092713 0.04818543  0.17300027
+    ## 2 high vs moderate  Chi-square 0.004600901 0.01380270  0.21670031
+    ## 3  low vs moderate  Chi-square 0.577476841 0.57747684  0.04474526
 
 ``` r
 
 grades$residualCells$asDF
 ```
 
-    ##   rowLevel  colLevel  residual              interpretation
-    ## 1     high   Control  2.986436  Over-represented (|z| 2-3)
-    ## 2     high Treatment -2.986436 Under-represented (|z| 2-3)
-    ## 3      low   Control -1.084418                 As expected
-    ## 4      low Treatment  1.084418                 As expected
-    ## 5 moderate   Control -2.033178                 As expected
-    ## 6 moderate Treatment  2.033178                 As expected
+    ##     rowLevel    type[residual] 1[residual] 2[residual]
+    ## "1"     high Adjusted residual    2.986436   -2.986436
+    ## "2"      low Adjusted residual   -1.084418    1.084418
+    ## "3" moderate Adjusted residual   -2.033178    2.033178
 
 **Pairwise tests** run when the overall p-value is below `sig` and at
 least one variable has three or more observed levels. Each grade pair
@@ -123,7 +132,10 @@ markers or subgroups may require a wider multiplicity plan.
 below their expectations in the whole table. The high-grade cells have
 residuals of about +2.99 for control and −2.99 for treatment. A single
 excess forces changes elsewhere because the margins constrain the
-counts. These two residuals do not represent independent discoveries.
+counts. These two residuals do not represent independent discoveries. In
+jamovi an asterisk marks the cells beyond the cutoff, and the note below
+the table gives the cutoff and the number of such cells. The R printout
+has no asterisk, so compare the values with the cutoff in the note.
 
 - Enable **Residual plot** (`plot = TRUE`) for a heatmap. The sign gives
   the direction of the deviation and its absolute value gives the
@@ -159,8 +171,8 @@ sparse <- chisqposttest(
 sparse$chisqTable$asDF
 ```
 
-    ##                    stat value df         p
-    ## "1" Fisher's exact test    NA NA 0.2318634
+    ##                    stat value df         p cramersV
+    ## "1" Fisher's exact test    NA NA 0.2318634 0.277746
 
 In this synthetic example 3 of 20 versus 0 of 18 had the event. Fisher’s
 two-sided p-value is about 0.232. With so few events the data leave
@@ -196,16 +208,20 @@ freq <- data.frame(
 )
 counted <- chisqposttest(
   data = freq, rows = "grade", cols = "site", counts = "cases",
-  posthoc = "none", exp = TRUE, exportResults = TRUE
+  posthoc = "none", exp = TRUE
 )
-counted$contingencyTable$asDF
+cells <- counted$contingencyTable$asDF
+cells
 ```
 
-    ##   rowLevel colLevel observed expected
-    ## 1        I        A       32     27.5
-    ## 2        I        B       23     27.5
-    ## 3       II        A       18     22.5
-    ## 4       II        B       27     22.5
+    ##         rowLevel type[observed] type[expected] 1[observed] 1[expected]
+    ## "1"            I       Observed       Expected          32        27.5
+    ## "2"           II       Observed       Expected          18        22.5
+    ## "total"    Total       Observed       Expected          50        50.0
+    ##         2[observed] 2[expected] total[observed] total[expected]
+    ## "1"              23        27.5              55              55
+    ## "2"              27        22.5              45              45
+    ## "total"          50        50.0             100             100
 
 ``` r
 
@@ -214,32 +230,36 @@ counted$chisqTable$asDF
 
     ##                                              stat    value df          p
     ## "1" Pearson chi-square (no continuity correction) 3.272727  1 0.07044043
+    ##      cramersV
+    ## "1" 0.1809068
 
 ``` r
 
-stopifnot(sum(counted$contingencyTable$asDF$observed) == sum(freq$cases))
+stopifnot(cells[cells$rowLevel == "Total", "total[observed]"] == sum(freq$cases))
 
 # Check the same four rows with the same dataset weight enabled.
 attr(freq, "jmv-weights") <- as.integer(freq$cases)
 attr(freq, "jmv-weights-name") <- "cases"
 matched <- chisqposttest(
   data = freq, rows = "grade", cols = "site", counts = "cases",
-  posthoc = "none", exp = TRUE, exportResults = TRUE
+  posthoc = "none", exp = TRUE
 )
 stopifnot(identical(matched$contingencyTable$asDF, counted$contingencyTable$asDF))
 ```
 
 Here four input rows represent 100 cases. The overall Pearson p-value is
 about 0.0704. Check the grand total before interpreting a saved
-analysis. For large tables the displayed cell lists are limited to 250
-cells, so verify the total from the complete input after exclusions.
+analysis. A large table shows at most 250 cells and 25 categories of the
+column variable. A note then says how many are shown. The tests and
+totals use every category.
 
-**Detailed results table** (`exportResults`) adds a table in the results
-pane. Use the numeric overall and pairwise tables for further
-calculations, especially when a rounded p-value is close to `sig`. The
-optional educational panels, glossary, clinical summary and report
-sentences can help explain the output. Check each draft against the
-group labels, counts, method actually used and adjusted p-values.
+Use the numeric overall and pairwise tables for further calculations,
+especially when a rounded p-value is close to `sig`. **Detailed
+comparison tables** adds the counts, expected counts and row percentages
+behind each pairwise test. The optional educational panels, glossary,
+clinical summary and report sentences can help explain the output. Check
+each draft against the group labels, counts, method actually used and
+adjusted p-values.
 
 ## References
 

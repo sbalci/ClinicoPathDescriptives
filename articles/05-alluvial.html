@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Development Team</h4>
             
-            <h4 data-toc-skip class="date">2026-12-27</h4>
+            <h4 data-toc-skip class="date">2027-01-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/vignettes/05-alluvial.Rmd" class="external-link"><code>vignettes/05-alluvial.Rmd</code></a></small>
       <div class="d-none name"><code>05-alluvial.Rmd</code></div>
@@ -85,11 +85,13 @@ ribbon joining stage, invasion and outcome can show a common
 combination. Only an explicitly longitudinal design justifies
 interpreting the axis order as time.</p>
 <p>Choose <strong>Exploration &gt; ClinicoPath Descriptive Plots &gt;
-Alluvial Diagrams</strong>. <strong>Easy Alluvial</strong> uses an
-automatic layout and counts rows. <strong>GG Alluvial</strong> adds
-control over curves, node labels and an optional weight. The notice
-above the diagram lists ignored settings. The worked examples run the
-analysis in R. The remaining snippets show options to try in jamovi.</p>
+Alluvial Diagrams</strong>. <strong>Layout</strong>, below the variable
+boxes, sets how the diagram is drawn. <strong>Automatic layout</strong>
+counts rows. <strong>Custom layout (weights, curves, node
+labels)</strong> adds control over curves, node labels and an optional
+weight. The notice above the diagram lists ignored settings. The worked
+examples run the analysis in R. The remaining snippets show options to
+try in jamovi.</p>
 </div>
 <div class="section level2">
 <h2 id="loading-required-libraries-and-data">Loading Required Libraries and Data<a class="anchor" aria-label="anchor" href="#loading-required-libraries-and-data"></a>
@@ -180,8 +182,9 @@ follow.</p>
 <div class="section level2">
 <h2 id="fill-color-options">Fill Color Options<a class="anchor" aria-label="anchor" href="#fill-color-options"></a>
 </h2>
-<p>Use <code>fill</code> to color paths in Easy Alluvial. GG Alluvial
-uses <code>fillGgalluvial</code>.</p>
+<p>Use <strong>Fill by</strong> (<code>fill</code>) to color paths in
+the automatic layout. The custom layout uses <strong>Fill
+variable</strong> (<code>fillGgalluvial</code>).</p>
 <div class="section level3">
 <h3 id="fill-by-first-variable-default">Fill by First Variable (Default)<a class="anchor" aria-label="anchor" href="#fill-by-first-variable-default"></a>
 </h3>
@@ -228,41 +231,43 @@ uses <code>fillGgalluvial</code>.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="plot-orientation">Plot Orientation<a class="anchor" aria-label="anchor" href="#plot-orientation"></a>
+<h2 id="flow-direction">Flow Direction<a class="anchor" aria-label="anchor" href="#flow-direction"></a>
 </h2>
-<p>Set <code>orient</code> while <code>flowDirection</code> is at its
-default (<code>"left_right"</code>). Other <code>flowDirection</code>
-settings take precedence over <code>orient</code>.</p>
+<p><strong>Flow direction</strong> (<code>flowDirection</code>) sets
+where the first variable stands. <strong>Right to Left</strong>
+(<code>"right_left"</code>) and <strong>Bottom to Top</strong>
+(<code>"bottom_top"</code>) are also available. It replaces the earlier
+<strong>Plot orientation</strong> setting.</p>
 <div class="section level3">
-<h3 id="vertical-orientation-default">Vertical Orientation (Default)<a class="anchor" aria-label="anchor" href="#vertical-orientation-default"></a>
+<h3 id="left-to-right-default">Left to Right (Default)<a class="anchor" aria-label="anchor" href="#left-to-right-default"></a>
 </h3>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Vertical flow (default)</span></span>
+<code class="sourceCode R"><span><span class="co"># Left to right (default)</span></span>
 <span><span class="fu"><a href="../reference/alluvial.html">alluvial</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">histopathology</span>,</span>
 <span>    vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>, <span class="st">"Race"</span>, <span class="st">"Group"</span><span class="op">)</span>,</span>
-<span>    orient <span class="op">=</span> <span class="st">"vert"</span></span>
+<span>    flowDirection <span class="op">=</span> <span class="st">"left_right"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
-<h3 id="horizontal-orientation">Horizontal Orientation<a class="anchor" aria-label="anchor" href="#horizontal-orientation"></a>
+<h3 id="top-to-bottom">Top to Bottom<a class="anchor" aria-label="anchor" href="#top-to-bottom"></a>
 </h3>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Horizontal flow</span></span>
+<code class="sourceCode R"><span><span class="co"># Top to bottom</span></span>
 <span><span class="fu"><a href="../reference/alluvial.html">alluvial</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">histopathology</span>,</span>
 <span>    vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>, <span class="st">"Race"</span>, <span class="st">"Group"</span><span class="op">)</span>,</span>
-<span>    orient <span class="op">=</span> <span class="st">"horr"</span></span>
+<span>    flowDirection <span class="op">=</span> <span class="st">"top_bottom"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
 <div class="section level2">
 <h2 id="marginal-plots">Marginal Plots<a class="anchor" aria-label="anchor" href="#marginal-plots"></a>
 </h2>
-<p>Easy Alluvial can add a histogram of each variable. When marginal
-plots are on, the diagram and histograms occupy a fixed grid. The notice
-above the plot lists which style and orientation settings the grid
-ignores.</p>
+<p>The automatic layout can add a histogram of each variable. When
+marginal plots are on, the diagram and histograms occupy a fixed grid.
+The notice above the plot lists which style and direction settings the
+grid ignores.</p>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Alluvial diagram with marginal histograms</span></span>
 <span><span class="fu"><a href="../reference/alluvial.html">alluvial</a></span><span class="op">(</span></span>
@@ -291,9 +296,9 @@ ignores.</p>
 <p>With <code>excl = FALSE</code> a separate missing category preserves
 the row. Treat that category as a recording gap. With
 <code>excl = TRUE</code> the main diagram requires complete observations
-on the displayed axes and any active GG Alluvial fill variable. An extra
-fill variable can therefore change the sample even though it adds no
-axis.</p>
+on the displayed axes and any active <strong>Fill variable</strong> of
+the custom layout. An extra fill variable can therefore change the
+sample even though it adds no axis.</p>
 <div class="section level3">
 <h3 id="include-missing-values-default">Include Missing Values (Default)<a class="anchor" aria-label="anchor" href="#include-missing-values-default"></a>
 </h3>
@@ -349,11 +354,11 @@ prevents the main analysis from running.</p>
 <div class="section level3">
 <h3 id="distinguish-records-from-weights">Distinguish records from weights<a class="anchor" aria-label="anchor" href="#distinguish-records-from-weights"></a>
 </h3>
-<p>With dataset weights off, choose GG Alluvial and select one numeric
-<strong>Weight variable</strong>. If you enable the same column as a
-dataset weight, the diagram uses it once. If the sources disagree, the
-analysis stops. For paths with weights 1, 2 and 3, check that the
-largest path accounts for 3 of 6 units (50%).</p>
+<p>With dataset weights off, set <strong>Layout</strong> to the custom
+layout and select one numeric <strong>Weight Variable</strong>. If you
+enable the same column as a dataset weight, the diagram uses it once. If
+the sources disagree, the analysis stops. For paths with weights 1, 2
+and 3, check that the largest path accounts for 3 of 6 units (50%).</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">counts</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  Stage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"I"</span>, <span class="st">"II"</span>, <span class="st">"II"</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -401,35 +406,35 @@ under these settings.</p>
 <col width="28%">
 </colgroup>
 <thead><tr class="header">
-<th>Plot engine</th>
-<th>Weight variable</th>
+<th>Layout</th>
+<th>Weight Variable</th>
 <th align="right">Rows counted</th>
 <th align="right">Distinct paths per 100 rows</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td>GG Alluvial</td>
+<td>Custom layout</td>
 <td>Empty</td>
 <td align="right">6 expanded records</td>
 <td align="right">50</td>
 </tr>
 <tr class="even">
-<td>GG Alluvial</td>
+<td>Custom layout</td>
 <td>Frequency</td>
 <td align="right">3 source rows</td>
 <td align="right">100</td>
 </tr>
 <tr class="odd">
-<td>Easy Alluvial</td>
+<td>Automatic layout</td>
 <td>Inactive</td>
 <td align="right">6 expanded records</td>
 <td align="right">50</td>
 </tr>
 </tbody>
 </table>
-<p>There are three paths throughout. With the explicit GG Alluvial
-weight, each analyzed source row counts once for condensation and its
-frequency determines ribbon width. Otherwise jamovi expands the dataset
+<p>There are three paths throughout. With the explicit weight, each
+analyzed source row counts once for condensation and its frequency
+determines ribbon width. Otherwise jamovi expands the dataset
 frequencies before counting paths. Leaving both weight settings empty
 counts the three source rows for both displays.</p>
 </div>
@@ -444,7 +449,6 @@ counts the three source rows for both displays.</p>
 <span>    condensationvar <span class="op">=</span> <span class="st">"PNI"</span>,</span>
 <span>    excl <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    fill <span class="op">=</span> <span class="st">"all_flows"</span>,</span>
-<span>    orient <span class="op">=</span> <span class="st">"vert"</span>,</span>
 <span>    usetitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    mytitle <span class="op">=</span> <span class="st">"Comprehensive Histopathological Characteristics Analysis"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -464,7 +468,7 @@ treatment benefit.</p>
 <span>  Response <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Complete"</span>, <span class="st">"Partial"</span>, <span class="st">"Stable"</span>, <span class="st">"Progressive"</span><span class="op">)</span>, <span class="fl">100</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># GG Alluvial engine: color by a chosen variable, label the nodes,</span></span>
+<span><span class="co"># Custom layout: color by a chosen variable, label the nodes,</span></span>
 <span><span class="co"># and list every path in a table</span></span>
 <span><span class="fu"><a href="../reference/alluvial.html">alluvial</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">treatment_data</span>,</span>
@@ -505,26 +509,30 @@ classification rule.</p>
 </h3>
 <ol style="list-style-type: decimal">
 <li><p><strong>Marginal plots</strong> (<code>marg = TRUE</code>)
-require Easy Alluvial and disable palette, theme, shading, orientation,
-flow direction, subtitle and custom title settings.</p></li>
-<li><p><strong>Easy Alluvial</strong> uses <code>fill</code> and
-<code>marg</code>. <strong>GG Alluvial</strong> uses
+require the automatic layout and disable palette, theme, shading, flow
+direction, subtitle and custom title settings.</p></li>
+<li><p>The <strong>automatic layout</strong>
+(<code>engine = "easyalluvial"</code>, the default) uses
+<code>fill</code> and <code>marg</code>. The <strong>custom
+layout</strong> (<code>engine = "ggalluvial"</code>) uses
 <code>fillGgalluvial</code>, <code>weight</code>,
 <code>labelNodes</code>, <code>showCounts</code>,
 <code>sankeyStyle</code> and <code>curveType</code>.</p></li>
-<li><p><strong>Orientation</strong> (<code>orient</code>) is applied
-only while <code>flowDirection = "left_right"</code>.</p></li>
+<li><p><strong>Plot orientation</strong> (<code>orient</code>) is no
+longer in the panel. Use <code>flowDirection</code>. A script with
+<code>orient = "horr"</code> still draws from top to bottom, and a
+notice names the setting to use instead.</p></li>
 <li><p><strong>Condensation variable</strong> adds a second plot when
 the selected data are usable.</p></li>
 </ol>
-<p>Settings that the chosen engine ignores are listed in the notice
+<p>Settings that the chosen layout ignores are listed in the notice
 above the plot.</p>
 </div>
 <div class="section level3">
 <h3 id="valid-parameter-combinations">Valid Parameter Combinations<a class="anchor" aria-label="anchor" href="#valid-parameter-combinations"></a>
 </h3>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Valid: Marginal plots with the default (Easy Alluvial) engine</span></span>
+<code class="sourceCode R"><span><span class="co"># Valid: Marginal plots with the automatic layout (default)</span></span>
 <span><span class="fu"><a href="../reference/alluvial.html">alluvial</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">histopathology</span>,</span>
 <span>    vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>, <span class="st">"Grade_Level"</span>, <span class="st">"LVI"</span><span class="op">)</span>,</span>
@@ -532,14 +540,14 @@ above the plot.</p>
 <span>    usetitle <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Valid: Custom title with horizontal orientation</span></span>
+<span><span class="co"># Valid: Custom title with flow from top to bottom</span></span>
 <span><span class="fu"><a href="../reference/alluvial.html">alluvial</a></span><span class="op">(</span></span>
 <span>    data <span class="op">=</span> <span class="va">histopathology</span>,</span>
 <span>    vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sex"</span>, <span class="st">"Race"</span>, <span class="st">"Group"</span><span class="op">)</span>,</span>
 <span>    marg <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>    orient <span class="op">=</span> <span class="st">"horr"</span>,</span>
+<span>    flowDirection <span class="op">=</span> <span class="st">"top_bottom"</span>,</span>
 <span>    usetitle <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>    mytitle <span class="op">=</span> <span class="st">"Horizontal Flow Diagram"</span></span>
+<span>    mytitle <span class="op">=</span> <span class="st">"Top-to-Bottom Flow Diagram"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Valid: All flow coloring</span></span>
@@ -600,8 +608,7 @@ above the plot.</p>
 <code>TRUE</code>/<code>FALSE</code>
 </td>
 <td><code>FALSE</code></td>
-<td>Include marginal histograms, <code>easyalluvial</code> engine
-only</td>
+<td>Include marginal histograms, automatic layout only</td>
 </tr>
 <tr class="odd">
 <td><code>fill</code></td>
@@ -611,7 +618,7 @@ only</td>
 <code>all_flows</code>, <code>values</code>
 </td>
 <td><code>first_variable</code></td>
-<td>Color fill strategy, <code>easyalluvial</code> engine only</td>
+<td>Color fill strategy, automatic layout only</td>
 </tr>
 <tr class="even">
 <td><code>orient</code></td>
@@ -620,8 +627,9 @@ only</td>
 <code>vert</code>, <code>horr</code>
 </td>
 <td><code>vert</code></td>
-<td>Plot orientation (applied while <code>flowDirection</code> is
-<code>left_right</code>)</td>
+<td>Not in the panel, kept for older scripts. Use
+<code>flowDirection</code>
+</td>
 </tr>
 <tr class="odd">
 <td><code>usetitle</code></td>
@@ -644,7 +652,7 @@ only</td>
 <td>Variable</td>
 <td>-</td>
 <td><code>NULL</code></td>
-<td>Fill variable, <code>ggalluvial</code> engine only</td>
+<td>Fill variable, custom layout only</td>
 </tr>
 <tr class="even">
 <td><code>maxvars</code></td>
@@ -681,7 +689,7 @@ palette)</td>
 <code>TRUE</code>/<code>FALSE</code>
 </td>
 <td><code>FALSE</code></td>
-<td>Show counts on nodes, <code>ggalluvial</code> engine only</td>
+<td>Show counts on nodes, custom layout only</td>
 </tr>
 <tr class="even">
 <td><code>themeStyle</code></td>
@@ -716,8 +724,7 @@ theme)</td>
 <td>Variable</td>
 <td>-</td>
 <td><code>NULL</code></td>
-<td>Weight variable for ribbon width, <code>ggalluvial</code> engine
-only</td>
+<td>Weight variable for ribbon width, custom layout only</td>
 </tr>
 <tr class="even">
 <td><code>sankeyStyle</code></td>
@@ -726,8 +733,8 @@ only</td>
 <code>TRUE</code>/<code>FALSE</code>
 </td>
 <td><code>FALSE</code></td>
-<td>Sankey styling (narrow nodes, sigmoid curves),
-<code>ggalluvial</code> engine only</td>
+<td>Sankey styling (narrow nodes, sigmoid curves), custom layout
+only</td>
 </tr>
 <tr class="odd">
 <td><code>curveType</code></td>
@@ -737,7 +744,7 @@ only</td>
 <code>sine</code>, <code>arctangent</code>, <code>sigmoid</code>
 </td>
 <td><code>cubic</code></td>
-<td>Flow curve shape, <code>ggalluvial</code> engine only</td>
+<td>Flow curve shape, custom layout only</td>
 </tr>
 <tr class="even">
 <td><code>flowDirection</code></td>
@@ -756,7 +763,8 @@ only</td>
 <code>easyalluvial</code>, <code>ggalluvial</code>
 </td>
 <td><code>easyalluvial</code></td>
-<td>Plotting engine</td>
+<td>Layout: <code>easyalluvial</code> = Automatic layout,
+<code>ggalluvial</code> = Custom layout</td>
 </tr>
 <tr class="even">
 <td><code>labelNodes</code></td>
@@ -765,7 +773,7 @@ only</td>
 <code>TRUE</code>/<code>FALSE</code>
 </td>
 <td><code>FALSE</code></td>
-<td>Label the nodes, <code>ggalluvial</code> engine only</td>
+<td>Label the nodes, custom layout only</td>
 </tr>
 </tbody>
 </table>
@@ -788,8 +796,8 @@ the flow table if ribbons overlap.</li>
 <div class="section level2">
 <h2 id="interpretation-guidelines">Interpretation Guidelines<a class="anchor" aria-label="anchor" href="#interpretation-guidelines"></a>
 </h2>
-<p>Width reflects the row count or, for explicitly weighted GG Alluvial
-diagrams, the weight total. Fill color can split the same path into
+<p>Width reflects the row count or, in the custom layout with a weight
+variable, the weight total. Fill color can split the same path into
 multiple ribbons. The flow table groups by the displayed axes. Reversing
 an axis or changing the palette cannot establish a causal direction or
 test an association.</p>
@@ -827,7 +835,7 @@ condensation panel.</p>
 <span><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; other attached packages:</span></span>
-<span><span class="co">#&gt; [1] ClinicoPathDescriptives_1.2.2</span></span>
+<span><span class="co">#&gt; [1] ClinicoPathDescriptives_1.2.3</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
 <span><span class="co">#&gt;   [1] naniar_1.1.0           RColorBrewer_1.1-3     gtExtras_0.6.2        </span></span>
@@ -856,7 +864,7 @@ condensation panel.</p>
 <span><span class="co">#&gt;  [70] classInt_0.4-11        tools_4.6.2            otel_0.3.0            </span></span>
 <span><span class="co">#&gt;  [73] httpuv_1.6.17          ICSOutlier_0.4-1       visdat_0.6.1          </span></span>
 <span><span class="co">#&gt;  [76] future.apply_1.21.0    nnet_7.3-21            glue_1.8.1            </span></span>
-<span><span class="co">#&gt;  [79] dbscan_1.3.1           promises_1.5.0         grid_4.6.2            </span></span>
+<span><span class="co">#&gt;  [79] dbscan_1.3.2           promises_1.5.0         grid_4.6.2            </span></span>
 <span><span class="co">#&gt;  [82] ggvenn_0.1.19          generics_0.1.4         recipes_1.4.0         </span></span>
 <span><span class="co">#&gt;  [85] gtable_0.3.6           labelled_2.16.1        class_7.3-24          </span></span>
 <span><span class="co">#&gt;  [88] tidyr_1.3.2            data.table_1.18.6.1    hms_1.1.4             </span></span>

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,7 +71,7 @@ the ClinicoPathDescriptives dataquality function for clinical research
 data validation</h3>
                         <h4 data-toc-skip class="author">ClinicoPath</h4>
             
-            <h4 data-toc-skip class="date">2026-12-27</h4>
+            <h4 data-toc-skip class="date">2027-01-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/ClinicoPathDescriptives/blob/HEAD/vignettes/05-dataquality-comprehensive.Rmd" class="external-link"><code>vignettes/05-dataquality-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>05-dataquality-comprehensive.Rmd</code></div>
@@ -251,7 +251,7 @@ recommendations</li>
 </h3>
 <p>Open <code>dataquality_test.omv</code> in the Data Library. The
 example selects the full set of columns and enables all three plots,
-detailed missingness, duplicate values and educational explanations.
+detailed missingness, duplicate detection and educational explanations.
 Find <code>psa_moderate_missing</code> and change <strong>Missing-data
 flag threshold</strong> from 10% to 25%. The missing-value count stays
 at 30 of 205 (14.6%). This column exceeds 10% but falls below 25%. The
@@ -484,7 +484,7 @@ selected variables and missingness patterns - <strong>Integrated
 Analysis</strong>: Statistical and visual assessment combined -
 <strong>Documentation</strong>: Tables, text panels, and plots are saved
 with the jamovi file</p>
-<p>With <strong>Duplicate rows</strong> selected, each repeated
+<p>With <strong>Compare whole rows</strong> selected, each repeated
 combination after the first counts once. Numeric <code>NA</code> and
 <code>NaN</code> match as missing values. A literal text label such as
 <code>"NA"</code> remains a recorded category unless you declare it
@@ -899,17 +899,18 @@ not a validated quality metric.</p>
 <strong>Variables</strong>: Select variables for quality
 assessment</li>
 <li>
-<strong>Duplicate values</strong>: <code>check_duplicates</code> -
-duplicate detection</li>
+<strong>Duplicate detection</strong>: <code>check_duplicates</code>
+- repeated values within each variable</li>
 <li>
 <strong>Missing value analysis</strong>: <code>check_missing</code>
 - detailed missing statistics</li>
 <li>
-<strong>Duplicate rows</strong>: <code>row_level_duplicates</code> -
-when on, look for duplicate <em>rows</em> across all selected variables
-instead of duplicate <em>values</em> within each variable (requires
-<strong>Duplicate values</strong>. With one selected column this mode
-also counts repeated missing entries)</li>
+<strong>Compare whole rows</strong>:
+<code>row_level_duplicates</code> - when on, look for duplicate
+<em>rows</em> across all selected variables instead of duplicate
+<em>values</em> within each variable (requires <strong>Duplicate
+detection</strong>. With one selected column this mode also counts
+repeated missing entries)</li>
 <li>
 <strong>Data overview plot</strong>: <code>plot_data_overview</code>
 (drawn with <code>vis_dat</code>)</li>
@@ -942,6 +943,9 @@ are selected</li>
 <strong>Variable Quality Summary</strong>: One row per variable with
 type, N, missing, unique values, duplicates, constant and
 high-cardinality flags, and IQR-based outlier counts</li>
+<li>
+<strong>Visual Analysis Counts</strong>: The counts behind the
+selected plots (<code>visualCounts</code> in R)</li>
 <li>
 <strong>Data Quality Summary</strong>: Missing-value, duplicate, and
 completeness details</li>

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -86,15 +86,15 @@ textual summaries.</p>
 </h2>
 <p><code><a href="../reference/summarydata.html">summarydata()</a></code> provides descriptive statistics (mean,
 median, quartiles) for numeric variables. Beyond <code>vars</code> it
-accepts <code>distr</code>, <code>decimal_places</code>,
-<code>outliers</code>, <code>report_sentences</code> and
-<code>show_guidance</code>.</p>
+accepts <code>distr</code>, <code>outliers</code>,
+<code>report_sentences</code>, <code>show_guidance</code>,
+<code>distribution_plots</code> (on by default),
+<code>summary_text</code> and <code>styledTable</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/summarydata.html">summarydata</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
 <span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Age"</span>, <span class="st">"OverallTime"</span><span class="op">)</span>,  <span class="co"># `vars` is restricted to numeric variables</span></span>
-<span>  distr <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  decimal_places <span class="op">=</span> <span class="fl">2</span></span>
+<span>  distr <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -103,7 +103,10 @@ accepts <code>distr</code>, <code>decimal_places</code>,
 <p><code><a href="../reference/reportcat.html">reportcat()</a></code> summarizes categorical variables with counts
 and percentages. Its <code>vars</code> argument only accepts categorical
 variables, so use <code>Grade_Level</code> (character) rather than
-<code>Grade</code> (numeric).</p>
+<code>Grade</code> (numeric). The frequency table is the default output.
+Text summaries, report sentences and a styled table are added with
+options such as <code>showSummaries</code>,
+<code>showReportSentences</code> and <code>styledTable</code>.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/reportcat.html">reportcat</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>,</span>
@@ -153,8 +156,9 @@ Simple frequency tables.</p>
 <span><span class="op">)</span></span></code></pre></div>
 <p>These functions return results objects. Native tables can be
 converted to data frames with <code>$asDF</code> (for example
-<code>summarydata(...)$statistics$asDF</code>); the styled tables are
-HTML and are read with <code>$content</code>.</p>
+<code>summarydata(...)$statistics$asDF</code>). The styled tables are
+HTML and are read with <code>$content</code>. They are filled only with
+<code>styledTable = TRUE</code>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

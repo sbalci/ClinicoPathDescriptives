@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,10 +83,10 @@ Development Team</h4>
 <strong>Exploration &gt; ClinicoPath Descriptives &gt; Summary of
 Categorical Variables</strong>. Start with <code>sex</code>,
 <code>stage</code>, <code>grade</code> and
-<code>biomarker_optional</code> in <strong>Variables</strong>. This
-analysis has a single option, <code>vars</code>. It summarizes each
-variable independently. Use <strong>Cross Tables</strong> for
-comparisons by group.</p>
+<code>biomarker_optional</code> in <strong>Variables</strong>. The
+analysis summarizes each variable independently and shows the
+<strong>Category Frequencies</strong> table. Use <strong>Cross
+Tables</strong> for comparisons by group.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">ClinicoPathDescriptives</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"reportcat_test"</span>, package <span class="op">=</span> <span class="st">"ClinicoPathDescriptives"</span><span class="op">)</span></span>
@@ -182,9 +182,73 @@ accounts for 1/4 of the recorded results and 1/8 of all rows. To compare
 these counts with <strong>Simple frequency tables</strong> in Table One,
 first recode blank strings as missing in the source data. That style
 keeps recorded blanks as categories.</p>
-<p>In R, <code>summary_cat$text$content</code> and
-<code>summary_cat$text1$content</code> contain the narrative and visual
-summaries.</p>
+<p>Text output is optional. The box <strong>Additional Outputs</strong>
+holds six checkboxes, all off by default. Warnings about missing values,
+small categories and blank entries appear above the results whether or
+not a box is ticked.</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>Checkbox</th>
+<th>R argument</th>
+<th>R result</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><strong>Variable summaries</strong></td>
+<td><code>showSummaries</code></td>
+<td><code>text</code></td>
+</tr>
+<tr class="even">
+<td><strong>Clinical interpretation</strong></td>
+<td><code>showInterpretation</code></td>
+<td><code>clinicalSummary</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Report sentences</strong></td>
+<td><code>showReportSentences</code></td>
+<td><code>reportSentences</code></td>
+</tr>
+<tr class="even">
+<td><strong>Data quality and assumptions</strong></td>
+<td><code>showAssumptions</code></td>
+<td><code>assumptions</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Styled table</strong></td>
+<td><code>styledTable</code></td>
+<td><code>text1</code></td>
+</tr>
+<tr class="even">
+<td><strong>About this analysis</strong></td>
+<td><code>showAbout</code></td>
+<td><code>aboutAnalysis</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sentences</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/reportcat.html">reportcat</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">reportcat_test</span>, vars <span class="op">=</span> <span class="st">"biomarker_optional"</span>,</span>
+<span>  showReportSentences <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="va">sentences</span><span class="op">$</span><span class="va">reportSentences</span><span class="op">$</span><span class="va">content</span><span class="op">)</span></span></code></pre></div>
+<div style="padding: 15px; background-color: rgba(138, 155, 172, 0.06); border: 1px solid #dee2e6; border-radius: 4px; color: inherit;">
+<h5 style="margin-top: 0;">
+Report Sentences
+</h5>
+<div style="font-family: Georgia, serif; line-height: 1.6;">
+<p>For biomarker_optional, the most common category was ‘Normal’ (n = 58
+of 120 valid cases, 48.3%). Missing data: 180 of 300 cases (60.0%).</p>
+</div>
+<p><small style="margin-top: 10px; display: block; opacity: 0.8;">Copy
+these sentences directly into clinical reports or manuscripts. Point
+proportions are shown without confidence intervals.</small></p>
+</div>
+<p>Without its option a result is empty.</p>
 </div>
 <div class="section level2">
 <h2 id="interpret-weighted-summaries">Interpret weighted summaries<a class="anchor" aria-label="anchor" href="#interpret-weighted-summaries"></a>
@@ -200,7 +264,7 @@ total weight for the variable. Missing weights count as zero. A category
 or missing result observed only on zero-weight rows can disappear from
 the weighted description.</p>
 <p>For a raw completeness check, switch weights off and repeat the
-summary. Check the draft sentences against both the contributing rows
+summary. Check the report sentences against both the contributing rows
 and the weight totals. Report the weighting scheme explicitly. A
 weighted percentage alone cannot supply a survey design, an independent
 patient count or an appropriate standard error.</p>

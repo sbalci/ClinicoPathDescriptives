@@ -110,8 +110,8 @@ crosstable(
 ``` r
 
 # Example of proper summarydata usage.
-# summarydata() takes: vars, distr, decimal_places, outliers, report_sentences,
-# show_guidance.
+# summarydata() takes: vars, distr, outliers, report_sentences, show_guidance,
+# distribution_plots, summary_text, styledTable.
 summarydata(
   data = histopathology,
   vars = c("Age", "OverallTime"),

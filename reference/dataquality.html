@@ -13,7 +13,7 @@ completeness reporting, and visual data quality plots."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -151,7 +151,7 @@ and statistical tests used in the analysis.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$qualitySummary</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$visualOverview</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$text</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$summary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$recommendations</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$explanations</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plotDataOverview</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plotMissingPatterns</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plotDataTypes</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$qualitySummary</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$visualOverview</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$visualCounts</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$text</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$summary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$recommendations</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$explanations</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plotDataOverview</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plotMissingPatterns</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr><tr><td><code>results$plotDataTypes</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
 <p><code>results$qualitySummary$asDF</code></p>
 <p><code>as.data.frame(results$qualitySummary)</code></p>
     </div>
@@ -249,9 +249,9 @@ and statistical tests used in the analysis.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  still depend on outcome event counts, predictors, and independent</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  patients. The count is of rows: if multiple cores, slides, or visits</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  exist per patient, the effective sample size is the number of</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  independent patients.&lt;div style='background-color: rgba(255, 195, 5,</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  0.2); color: inherit; padding: 15px; border-radius: 5px; border-left:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  4px solid #ff8f00;'&gt;&lt;p style='margin: 0; font-weight: bold;'&gt;Overall</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  independent patients.&lt;div style='background-color: rgba(138, 155, 172,</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  0.06); color: inherit; padding: 15px; border-radius: 5px; border-left:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  4px solid #8a9bac;'&gt;&lt;p style='margin: 0; font-weight: bold;'&gt;Overall</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  Assessment: Minor quality flags raised - see Recommended Actions below</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;p style='margin-top: 15px; font-size: 0.9em; color: inherit; opacity:</span>
@@ -259,10 +259,9 @@ and statistical tests used in the analysis.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  documentation. Copy this text for inclusion in study reports, quality</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  control logs, or data management plans.*</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='background-color: rgba(255, 169, 33, 0.14); padding: 20px;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  border-radius: 8px; border-left: 5px solid #ff8f00; color:</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  inherit;'&gt;&lt;h3 style='color: inherit; margin-top: 0;'&gt;Recommended</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>  Actions</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;div style='background-color: rgba(138, 155, 172, 0.06); padding:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  20px; border-radius: 8px; color: inherit;'&gt;&lt;h3 style='color: inherit;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  margin-top: 0;'&gt;Recommended Actions</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  &lt;p style='font-size: 1.05em; margin-bottom: 20px;'&gt;Based on the</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  quality assessment, here are specific actions to improve your data</span>

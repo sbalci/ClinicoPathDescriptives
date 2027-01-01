@@ -187,10 +187,10 @@ print(paths$plot)
 ![](10-visualization-gallery_files/figure-html/complete-paths-1.png)
 
 Both checks give 246. A path percentage uses all plotted records. To
-display frequency totals from aggregated data, use **GG Alluvial** with
-one explicit **Weight Variable** and turn off dataset weighting. If you
-select the same column in both places, GG Alluvial counts it once. It
-rejects conflicting weights.
+display frequency totals from aggregated data, set **Layout** to
+**Custom layout (weights, curves, node labels)**, select one **Weight
+Variable** and turn off dataset weighting. If you select the same column
+in both places, it counts once. Conflicting weights stop the analysis.
 
 ### Section 3. Set relationships
 
@@ -301,13 +301,13 @@ patterns <- vartree(
   pattern = TRUE, ptable = TRUE, pct = TRUE, pctdigits = 1
 )
 patterns$text2$asDF
-#>      n  pct     LVI     PNI                                   Age
-#> "1" 96 38.4  Absent  Absent median=50.0 mv=1, IQR=39.0, 62.0 mv=1
-#> "2" 69 27.6 Present  Absent           median=45.0, IQR=36.0, 57.0
-#> "3" 46 18.4  Absent Present           median=48.0, IQR=36.2, 61.0
-#> "4" 37 14.8 Present Present           median=54.0, IQR=39.0, 63.0
-#> "5"  1  0.4  Absent Missing           median=58.0, IQR=58.0, 58.0
-#> "6"  1  0.4 Missing  Absent           median=26.0, IQR=26.0, 26.0
+#>      n   pct     LVI     PNI                                   Age
+#> "1" 96 0.384  Absent  Absent median=50.0 mv=1, IQR=39.0, 62.0 mv=1
+#> "2" 69 0.276 Present  Absent           median=45.0, IQR=36.0, 57.0
+#> "3" 46 0.184  Absent Present           median=48.0, IQR=36.2, 61.0
+#> "4" 37 0.148 Present Present           median=54.0, IQR=39.0, 63.0
+#> "5"  1 0.004  Absent Missing           median=58.0, IQR=58.0, 58.0
+#> "6"  1 0.004 Missing  Absent           median=26.0, IQR=26.0, 26.0
 ```
 
 ### Section 5. Data quality
@@ -332,13 +332,13 @@ pairs_result <- benford(
   digits = 2
 )
 head(pairs_result$digitDistribution$asDF)
-#>    leadingDigits    expected observed    deviation
-#> 3             12 0.034762106    0.058  0.023237894
-#> 18            27 0.015794267    0.026  0.010205733
-#> 29            38 0.011281010    0.002 -0.009281010
-#> 51            60 0.007178585    0.016  0.008821415
-#> 17            26 0.016390416    0.008 -0.008390416
-#> 47            56 0.007686829    0.016  0.008313171
+#>   leadingDigits    expected observed    deviation
+#> 1            12 0.034762106    0.058  0.023237894
+#> 2            27 0.015794267    0.026  0.010205733
+#> 3            38 0.011281010    0.002 -0.009281010
+#> 4            60 0.007178585    0.016  0.008821415
+#> 5            26 0.016390416    0.008 -0.008390416
+#> 6            56 0.007686829    0.016  0.008313171
 print(pairs_result$plot)
 ```
 

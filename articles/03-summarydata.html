@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -86,8 +86,9 @@ Continuous Variables</strong>. Compare <code>age_normal</code> and
 <code>crp_moderate_skew</code>. Enable <strong>Distribution
 diagnostics</strong>, <strong>Outlier detection</strong>, <strong>Draft
 report sentences</strong> and <strong>Interpretation guidance and
-glossary</strong>. Try changing <strong>Decimal places</strong> from 2
-to 1.</p>
+glossary</strong>. <strong>Distribution plots</strong> is on by default.
+The tables follow the number format of jamovi, which you can change in
+the jamovi settings.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/sbalci/ClinicoPathJamoviModule/" class="external-link">ClinicoPathDescriptives</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"summarydata_test"</span>, package <span class="op">=</span> <span class="st">"ClinicoPathDescriptives"</span><span class="op">)</span></span>
@@ -95,7 +96,7 @@ to 1.</p>
 <span><span class="va">measurements</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/summarydata.html">summarydata</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">summarydata_test</span>,</span>
 <span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"age_normal"</span>, <span class="st">"weight_normal"</span>, <span class="st">"psa_mild_skew"</span>, <span class="st">"crp_moderate_skew"</span><span class="op">)</span>,</span>
-<span>  distr <span class="op">=</span> <span class="cn">TRUE</span>, decimal_places <span class="op">=</span> <span class="fl">1</span>, outliers <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  distr <span class="op">=</span> <span class="cn">TRUE</span>, outliers <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  report_sentences <span class="op">=</span> <span class="cn">TRUE</span>, show_guidance <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">stats_table</span> <span class="op">&lt;-</span> <span class="va">measurements</span><span class="op">$</span><span class="va">statistics</span><span class="op">$</span><span class="va">asDF</span></span>
@@ -110,6 +111,9 @@ to 1.</p>
 <span><span class="co">## "weight_normal"     64.500  73.95 84.875   123.4</span></span>
 <span><span class="co">## "psa_mild_skew"      3.275   5.50  8.350    40.7</span></span>
 <span><span class="co">## "crp_moderate_skew"  1.400   3.00  5.400    41.8</span></span></code></pre>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">measurements</span><span class="op">$</span><span class="va">distributionPlots</span><span class="op">)</span></span></code></pre></div>
+<p><img src="03-summarydata_files/figure-html/continuous-summaries-1.png" class="r-plt" alt="" width="700"></p>
 <p>The age mean (64.645) and median (65) are close. For
 <code>crp_moderate_skew</code> the mean is 4.719, the median is 3.0 and
 the maximum is 41.8. Review the plot and the recorded units. A few large
@@ -118,15 +122,22 @@ typical record, while the mean may be relevant when the target is an
 average. State the quantity of interest and check the draft against the
 data before reporting it.</p>
 <p>The analysis uses unweighted rows and each variable’s available
-values. The numeric table retains unrounded results even when the
-narrative and plots use fewer decimal places. Q1 and Q3 are the 25th and
-75th percentiles using R quantile type 7. The interquartile range (IQR)
-is Q3 minus Q1. The SD is the sample standard deviation.</p>
+values. In R, <code>$asDF</code> returns unrounded results. The report
+sentences follow the precision of the data, with one more decimal for
+the mean and the SD. Q1 and Q3 are the 25th and 75th percentiles using R
+quantile type 7. The interquartile range (IQR) is Q3 minus Q1. The SD is
+the sample standard deviation.</p>
+<p>Two more outputs are off by default. <strong>Summary
+sentences</strong> (<code>summary_text = TRUE</code>) gives one line of
+text per variable, and <strong>Styled table</strong>
+(<code>styledTable = TRUE</code>) gives a formatted table with small
+plots. Without these options <code>measurements$text</code> and
+<code>measurements$text1</code> are empty.</p>
 </div>
 <div class="section level2">
 <h2 id="reproduce-an-outlier-flag">Reproduce an outlier flag<a class="anchor" aria-label="anchor" href="#reproduce-an-outlier-flag"></a>
 </h2>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">crp</span> <span class="op">&lt;-</span> <span class="va">summarydata_test</span><span class="op">$</span><span class="va">crp_moderate_skew</span></span>
 <span><span class="va">q</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile</a></span><span class="op">(</span><span class="va">crp</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.25</span>, <span class="fl">0.75</span><span class="op">)</span>, type <span class="op">=</span> <span class="fl">7</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span>, names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="va">lower</span> <span class="op">&lt;-</span> <span class="va">q</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span> <span class="op">-</span> <span class="fl">1.5</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/diff.html" class="external-link">diff</a></span><span class="op">(</span><span class="va">q</span><span class="op">)</span></span>
@@ -135,7 +146,7 @@ is Q3 minus Q1. The SD is the sample standard deviation.</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>lower <span class="op">=</span> <span class="va">lower</span>, upper <span class="op">=</span> <span class="va">upper</span>, flagged <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">flag</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   lower   upper flagged </span></span>
 <span><span class="co">##    -4.6    11.4    20.0</span></span></code></pre>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>row <span class="op">=</span> <span class="va">flag</span>, value <span class="op">=</span> <span class="va">crp</span><span class="op">[</span><span class="va">flag</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   row value</span></span>
 <span><span class="co">## 1   1  30.7</span></span>
@@ -161,6 +172,22 @@ detection limit.</p>
 <div class="section level2">
 <h2 id="read-the-distribution-diagnostics">Read the distribution diagnostics<a class="anchor" aria-label="anchor" href="#read-the-distribution-diagnostics"></a>
 </h2>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">measurements</span><span class="op">$</span><span class="va">distribution</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
+<pre><code><span><span class="co">##                              variable         w            p   skewness</span></span>
+<span><span class="co">## "age_normal"               age_normal 0.9958667 8.670186e-01 -0.1493091</span></span>
+<span><span class="co">## "weight_normal"         weight_normal 0.9909311 2.433621e-01  0.1585822</span></span>
+<span><span class="co">## "psa_mild_skew"         psa_mild_skew 0.7449304 2.814742e-17  3.1153432</span></span>
+<span><span class="co">## "crp_moderate_skew" crp_moderate_skew 0.6240450 9.725205e-21  3.4915423</span></span>
+<span><span class="co">##                      kurtosis</span></span>
+<span><span class="co">## "age_normal"         3.094072</span></span>
+<span><span class="co">## "weight_normal"      2.988995</span></span>
+<span><span class="co">## "psa_mild_skew"     18.286422</span></span>
+<span><span class="co">## "crp_moderate_skew" 18.457521</span></span></code></pre>
+<p>The four statistics have their own table, <strong>Distribution
+Diagnostics</strong>. A value that cannot be computed is an empty cell,
+and a footnote gives the reason. For <code>crp_moderate_skew</code> the
+skewness is 3.49 and the kurtosis 18.46.</p>
 <ul>
 <li>Shapiro–Wilk uses 3 to 5,000 nonmissing, nonconstant observations.
 It can detect small departures in large samples and miss important
@@ -178,15 +205,16 @@ the study design.</li>
 precision. For example, subtract a documented time origin before
 summarizing elapsed times. Retain the origin and units with any
 transformed results.</li>
-<li>If an inline histogram would require more than 200 bars, the panel
-shows a numeric summary. Check distant values for different units or
-missing-value codes such as 999 against the codebook.</li>
+<li>If a histogram of a variable would need more than 200 bars, a
+warning says that the variable has values far from the rest. Check those
+values for different units or missing-value codes such as 999 against
+the codebook.</li>
 </ul>
 </div>
 <div class="section level2">
 <h2 id="audit-changing-sample-sizes">Audit changing sample sizes<a class="anchor" aria-label="anchor" href="#audit-changing-sample-sizes"></a>
 </h2>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">available</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/summarydata.html">summarydata</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">summarydata_test</span>,</span>
 <span>  vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"bmi_complete"</span>, <span class="st">"systolic_bp_low_missing"</span>, <span class="st">"ldl_moderate_missing"</span><span class="op">)</span></span>
@@ -198,9 +226,10 @@ missing-value codes such as 999 against the codebook.</li>
 <span><span class="co">## "ldl_moderate_missing"       ldl_moderate_missing 170      30</span></span></code></pre>
 <p>Adding a variable with missing results leaves the other summaries on
 their own available records. Record the valid N and missing count for
-each measurement. The missing percentage uses extra decimal places close
-to 0% and 100%. For example, one missing value in 2,501 records appears
-as 0.040% missing. Entirely missing columns cannot supply a summary.
+each measurement. <strong>Interpretation guidance and glossary</strong>
+also gives the missing percentage, with extra decimal places close to 0%
+and 100%. For example, one missing value in 2,501 records appears as
+0.040% missing. Entirely missing columns cannot supply a summary.
 Repeated measurements contribute separate rows, so a patient with more
 visits can influence the result more heavily.</p>
 <p>For another exercise, open <code>treatmentResponse.omv</code> and

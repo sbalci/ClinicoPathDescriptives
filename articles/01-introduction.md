@@ -282,7 +282,7 @@ For more specific applications, see:
 When using ClinicoPathDescriptives in your research, please cite:
 
     Balci S (2026). ClinicoPathDescriptives: Descriptive Analysis for
-    Clinicopathological Research. R package version 1.2.0.
+    Clinicopathological Research. R package version 1.2.3.
     https://www.serdarbalci.com/ClinicoPathDescriptives/ doi:10.5281/zenodo.3997188
 
 ### Reporting

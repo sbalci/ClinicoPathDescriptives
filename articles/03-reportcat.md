@@ -4,9 +4,9 @@
 
 Open `reportcat_test.omv` in jamovi. Choose **Exploration \> ClinicoPath
 Descriptives \> Summary of Categorical Variables**. Start with `sex`,
-`stage`, `grade` and `biomarker_optional` in **Variables**. This
-analysis has a single option, `vars`. It summarizes each variable
-independently. Use **Cross Tables** for comparisons by group.
+`stage`, `grade` and `biomarker_optional` in **Variables**. The analysis
+summarizes each variable independently and shows the **Category
+Frequencies** table. Use **Cross Tables** for comparisons by group.
 
 ``` r
 
@@ -95,8 +95,38 @@ with **Simple frequency tables** in Table One, first recode blank
 strings as missing in the source data. That style keeps recorded blanks
 as categories.
 
-In R, `summary_cat$text$content` and `summary_cat$text1$content` contain
-the narrative and visual summaries.
+Text output is optional. The box **Additional Outputs** holds six
+checkboxes, all off by default. Warnings about missing values, small
+categories and blank entries appear above the results whether or not a
+box is ticked.
+
+| Checkbox                         | R argument            | R result          |
+|----------------------------------|-----------------------|-------------------|
+| **Variable summaries**           | `showSummaries`       | `text`            |
+| **Clinical interpretation**      | `showInterpretation`  | `clinicalSummary` |
+| **Report sentences**             | `showReportSentences` | `reportSentences` |
+| **Data quality and assumptions** | `showAssumptions`     | `assumptions`     |
+| **Styled table**                 | `styledTable`         | `text1`           |
+| **About this analysis**          | `showAbout`           | `aboutAnalysis`   |
+
+``` r
+
+sentences <- reportcat(
+  data = reportcat_test, vars = "biomarker_optional",
+  showReportSentences = TRUE
+)
+cat(sentences$reportSentences$content)
+```
+
+##### Report Sentences
+
+For biomarker_optional, the most common category was ‘Normal’ (n = 58 of
+120 valid cases, 48.3%). Missing data: 180 of 300 cases (60.0%).
+
+Copy these sentences directly into clinical reports or manuscripts.
+Point proportions are shown without confidence intervals.
+
+Without its option a result is empty.
 
 ## Interpret weighted summaries
 
@@ -112,7 +142,7 @@ observed only on zero-weight rows can disappear from the weighted
 description.
 
 For a raw completeness check, switch weights off and repeat the summary.
-Check the draft sentences against both the contributing rows and the
+Check the report sentences against both the contributing rows and the
 weight totals. Report the weighting scheme explicitly. A weighted
 percentage alone cannot supply a survey design, an independent patient
 count or an appropriate standard error.

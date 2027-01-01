@@ -27,7 +27,7 @@ p-values alone."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -148,17 +148,14 @@ testing.</p></dd>
 
 
 <dt id="arg-excl">excl<a class="anchor" aria-label="anchor" href="#arg-excl"></a></dt>
-<dd><p>Rows with a missing value on the row, column or counts variable
-are always excluded before the contingency table is built, because counting
-missing values as a category of their own adds a row or column to the table
-and changes the degrees of freedom of the chi-square test. This option is
-checked by default and is retained so that saved analyses and existing
-scripts continue to load; clearing it does not re-admit missing values. A
-notice reports how many rows were dropped whenever any were.</p></dd>
+<dd><p>This option has no effect and is kept so that scripts and saved
+analyses load. Rows with a missing value on a selected variable are always
+excluded.</p></dd>
 
 
 <dt id="arg-exp">exp<a class="anchor" aria-label="anchor" href="#arg-exp"></a></dt>
-<dd><p>show expected values in the table</p></dd>
+<dd><p>Show the expected count below each observed count in the
+contingency table.</p></dd>
 
 
 <dt id="arg-plot">plot<a class="anchor" aria-label="anchor" href="#arg-plot"></a></dt>
@@ -166,8 +163,9 @@ notice reports how many rows were dropped whenever any were.</p></dd>
 
 
 <dt id="arg-showresiduals">showResiduals<a class="anchor" aria-label="anchor" href="#arg-showresiduals"></a></dt>
-<dd><p>display standardized residuals analysis with
-interpretation</p></dd>
+<dd><p>Show the adjusted standardized residual of every cell,
+with a mark on the cells that exceed the critical value, and how to read
+them.</p></dd>
 
 
 <dt id="arg-showeducational">showEducational<a class="anchor" aria-label="anchor" href="#arg-showeducational"></a></dt>
@@ -175,8 +173,8 @@ interpretation</p></dd>
 
 
 <dt id="arg-showdetailedtables">showDetailedTables<a class="anchor" aria-label="anchor" href="#arg-showdetailedtables"></a></dt>
-<dd><p>display individual pairwise contingency
-sub-tables (2xC or Rx2) for each pairwise comparison</p></dd>
+<dd><p>Show the observed counts, expected counts and row
+percentages of each pairwise comparison, and which test it used.</p></dd>
 
 
 <dt id="arg-residualscriterion">residualsCriterion<a class="anchor" aria-label="anchor" href="#arg-residualscriterion"></a></dt>
@@ -222,9 +220,9 @@ applies it to the overall table as well as to every pairwise comparison.</p></dd
 
 
 <dt id="arg-exportresults">exportResults<a class="anchor" aria-label="anchor" href="#arg-exportresults"></a></dt>
-<dd><p>Add a table that lists every reported statistic as one
-row (measure, value, interpretation), ready to copy into a spreadsheet.
-Nothing is written to a file.</p></dd>
+<dd><p>This option has no effect and is kept so that scripts
+and saved analyses load. The other tables report every statistic that this
+table listed.</p></dd>
 
 
 <dt id="arg-showclinicalsummary">showClinicalSummary<a class="anchor" aria-label="anchor" href="#arg-showclinicalsummary"></a></dt>
@@ -249,7 +247,7 @@ interpretations</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A results object containing:</p><table class="table table"><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$chisqTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$assumptionsCheck</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$clinicalSummary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$educationalOverview</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$weightedDataInfo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$contingencyTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$residualsGuidance</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$residualsAnalysis</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$residualCells</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$multipleTestingInfo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$posthocTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$detailedComparisons</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$pairwiseCells</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$exportTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$reportSentences</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$glossaryPanel</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
+    <p>A results object containing:</p><table class="table table"><tr><td><code>results$todo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$chisqTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$assumptionsCheck</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$clinicalSummary</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$educationalOverview</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$weightedDataInfo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$contingencyTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$residualsGuidance</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$residualsAnalysis</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$residualCells</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$multipleTestingInfo</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$posthocTable</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$detailedComparisons</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$pairwiseCells</code></td><td></td><td></td><td></td><td></td><td>a table</td></tr><tr><td><code>results$reportSentences</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$glossaryPanel</code></td><td></td><td></td><td></td><td></td><td>a html</td></tr><tr><td><code>results$plot</code></td><td></td><td></td><td></td><td></td><td>an image</td></tr></table><p>Tables can be converted to data frames with <code>asDF</code> or <code><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></code>. For example:</p>
 <p><code>results$chisqTable$asDF</code></p>
 <p><code>as.data.frame(results$chisqTable)</code></p>
     </div>

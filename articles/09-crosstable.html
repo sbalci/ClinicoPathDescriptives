@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ClinicoPathDescriptives</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,7 +106,148 @@ use <strong>Table One</strong>.</p>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>, vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Age"</span>, <span class="st">"Sex"</span>, <span class="st">"LVI"</span>, <span class="st">"PNI"</span><span class="op">)</span>,</span>
 <span>  group <span class="op">=</span> <span class="st">"Mortality5yr"</span>, sty <span class="op">=</span> <span class="st">"nejm"</span>, excl <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">journal</span><span class="op">$</span><span class="va">tablestyle4</span><span class="op">$</span><span class="va">content</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">journal</span><span class="op">$</span><span class="va">tangramTable</span></span></code></pre></div>
+<div class="jmv-results">
+<style>
+.jmv-results {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+    color: #333333;
+    font-size: 12px;
+}
+.jmv-results h1, .jmv-results h2, .jmv-results h3,
+.jmv-results h4, .jmv-results h5, .jmv-results h6 {
+    font-family: inherit; font-weight: bold; border: none; padding: 0;
+    margin-top: 16px; margin-bottom: 12px; font-size: 110%; color: inherit;
+}
+.jmv-results h1 { font-size: 160%; color: #3E6DA9; margin-top: 24px; }
+.jmv-results h2 { font-size: 130%; color: #3E6DA9; margin-top: 24px; }
+.jmv-results table { width: auto; margin: 0; }
+.jmv-results th { font-weight: normal; }
+.jmv-results img { max-width: 100%; height: auto; }
+.jmv-results a { color: #3E6DA9; }
+</style>
+<table data-quarto-disable-processing="true" style="border-collapse: collapse;" class="table">
+<thead>
+<tr><th colspan="8" style="padding: 4px 8px 4px 0px; position: relative; text-align: left; border-bottom: 1px solid #333333;">Cross Table - Mortality5yr (NEJM)</th></tr>
+<tr>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+<th colspan="2" style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Mortality5yr</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+</tr>
+<tr>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Variable</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">N</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Alive</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Dead</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Statistic</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">df</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">N</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">78</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">167</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+</tr>
+<tr>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Age</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Q1 / median / Q3</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">245</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">39.0 / 51.0 / 62.1</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">36.2 / 48.0 / 61.0</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">1.2423</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">1, 243</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">.266<span style="position: absolute; padding-inline-start: 2px;"><sup>a</sup></span>
+</td>
+</tr>
+<tr>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Sex</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Male</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">245</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">0.590 (46/78)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">0.485 (81/167)</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">2.3351</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">1</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">.126<span style="position: absolute; padding-inline-start: 2px;"><sup>b</sup></span>
+</td>
+</tr>
+<tr>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">LVI</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Present</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">245</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">0.346 (27/78)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">0.461 (77/167)</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">2.8744</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">1</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">.090<span style="position: absolute; padding-inline-start: 2px;"><sup>b</sup></span>
+</td>
+</tr>
+<tr>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">PNI</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">Present</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">245</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">0.295 (23/78)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">0.359 (60/167)</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">0.9847</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">1</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right; border-bottom: 2px solid #333333;">.321<span style="position: absolute; padding-inline-start: 2px;"><sup>b</sup></span>
+</td>
+</tr>
+<tr><td colspan="8" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<em>Note.</em> Continuous variables show the lower quartile, the median and the upper quartile. Categorical variables show the proportion followed by the count over the number of non-missing observations in that group for that variable.</td></tr>
+<tr><td colspan="8" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<em>Note.</em> The F statistic of a continuous variable is a one-way analysis of variance on the ranks. It approximates the Wilcoxon rank-sum test for two groups and the Kruskal-Wallis test for three or more; its p-value can differ slightly from the exact form of those tests. Categorical variables are tested with Pearson's chi-square test without continuity correction.</td></tr>
+<tr><td colspan="8" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<em>Note.</em> A variable with two categories is shown by its second category only.</td></tr>
+<tr><td colspan="8" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<sup>a</sup> Wilcoxon rank-sum test, F approximation</td></tr>
+<tr><td colspan="8" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<sup>b</sup> Pearson's chi-square test without continuity correction</td></tr>
+</tbody>
+</table>
+<p></p>
+</div>
+<p>The three numbers for age are the lower quartile, median and upper
+quartile. A variable with two categories is shown by its second category
+only. Read a categorical entry such as <code>0.346 (27/78)</code> as a
+proportion followed by its numerator and denominator. The example uses
+complete cases, so the denominators are the group totals. With exclusion
+off, the denominator is the number of records in that group with a value
+for that variable. For example, if 10 of 20 people in a group have a
+recorded test result and two are positive, the entry is
+<code>0.200 (2/10)</code>. Only half the group had a result. Report that
+coverage alongside the 20% positivity among those with recorded
+results.</p>
+<p>Check the group labels and sample sizes before copying a table. A
+recorded group called <em>Overall</em> still describes only that group.
+Styles that show a pooled column give it a separate heading when a group
+already uses the usual heading. In <strong>Comprehensive
+comparison</strong>, a recorded category called <em>N-Miss</em> keeps
+its label and the missing count has a distinct label such as <em>Missing
+(NA)</em>.</p>
+<p>The jamovi table follows your number format and theme, and copies
+into a document as a table. The test behind each p-value is a footnote.
+To see the table in the typography of the journal, tick <strong>Styled
+table</strong> below <strong>Table style</strong>. In R, set
+<code>styledTable = TRUE</code> and read <code>tablestyle4</code>. The
+numbers are the same.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">styled</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/crosstable.html">crosstable</a></span><span class="op">(</span></span>
+<span>  data <span class="op">=</span> <span class="va">histopathology</span>, vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Age"</span>, <span class="st">"Sex"</span>, <span class="st">"LVI"</span>, <span class="st">"PNI"</span><span class="op">)</span>,</span>
+<span>  group <span class="op">=</span> <span class="st">"Mortality5yr"</span>, sty <span class="op">=</span> <span class="st">"nejm"</span>, excl <span class="op">=</span> <span class="cn">TRUE</span>, styledTable <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">styled</span><span class="op">$</span><span class="va">tablestyle4</span><span class="op">$</span><span class="va">content</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div id="tbl3" class="figure">
 <style>
     #tbl3 body .figbody {
@@ -312,28 +453,15 @@ variable.
 <p style="color: inherit;">
 The F statistic of a continuous variable is a one-way analysis of
 variance on the ranks. It approximates the Wilcoxon rank-sum test for
-two groups and the Kruskal-Wallis test for three or more, which is what
-the table footnote names, so its p-value can differ slightly from the
-exact form of those tests. Categorical variables are tested with
-Pearson’s chi-square test without continuity correction.
+two groups and the Kruskal-Wallis test for three or more; its p-value
+can differ slightly from the exact form of those tests. Categorical
+variables are tested with Pearson’s chi-square test without continuity
+correction.
 </p>
-<p>The three numbers for age are the lower quartile, median and upper
-quartile. Read a categorical entry such as <code>0.346 27/78</code> as a
-proportion followed by its numerator and denominator. The example uses
-complete cases, so the denominators are the group totals. With exclusion
-off, the denominator is the number of records in that group with a value
-for that variable. For example, if 10 of 20 people in a group have a
-recorded test result and two are positive, the entry is
-<code>0.200 2/10</code>. Only half the group had a result. Report that
-coverage alongside the 20% positivity among those with recorded
-results.</p>
-<p>Check the group labels and sample sizes before copying a table. A
-recorded group called <em>Overall</em> still describes only that group.
-Styles that show a pooled column give it a separate heading when a group
-already uses the usual heading. In <strong>Comprehensive
-comparison</strong>, a recorded category called <em>N-Miss</em> keeps
-its label and the missing count has a distinct label such as <em>Missing
-(NA)</em>.</p>
+<p>In R, read <code>gtsummaryTable</code>, <code>arsenalTable</code> or
+<code>finalfitTable</code> for the first three styles below. NEJM,
+Lancet and Quartile summary share <code>tangramTable</code>. Its title
+names the style you chose.</p>
 </div>
 <div class="section level2">
 <h2 id="match-the-style-to-the-comparison">Match the style to the comparison<a class="anchor" aria-label="anchor" href="#match-the-style-to-the-comparison"></a>
@@ -376,10 +504,8 @@ uses Kruskal–Wallis.</td>
 larger tables, or Fisher according to <code>pcat</code>.</td>
 </tr>
 <tr class="even">
-<td>
-<code>"nejm"</code>, <code>"lancet"</code>,
-<code>"hmisc"</code>
-</td>
+<td>NEJM (<code>"nejm"</code>), Lancet (<code>"lancet"</code>) and
+Quartile summary (<code>"hmisc"</code>)</td>
 <td>Quartiles and an F test on ranks.</td>
 <td>Uncorrected Pearson. These styles ignore <code>cont</code> and
 <code>pcat</code>.</td>
@@ -415,32 +541,32 @@ called <code>(Missing)</code> keeps its label. Look for a separate
 <div class="section level2">
 <h2 id="check-denominators-and-standardized-differences">Check denominators and standardized differences<a class="anchor" aria-label="anchor" href="#check-denominators-and-standardized-differences"></a>
 </h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">clinical</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/crosstable.html">crosstable</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>, vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Age"</span>, <span class="st">"Sex"</span>, <span class="st">"LVI"</span>, <span class="st">"PNI"</span><span class="op">)</span>,</span>
 <span>  group <span class="op">=</span> <span class="st">"Mortality5yr"</span>, sty <span class="op">=</span> <span class="st">"finalfit"</span>, excl <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  cont <span class="op">=</span> <span class="st">"median"</span>, pcat <span class="op">=</span> <span class="st">"chisq"</span>, showSMD <span class="op">=</span> <span class="cn">TRUE</span>, showSummary <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">clinical</span><span class="op">$</span><span class="va">finalfitTable</span><span class="op">$</span><span class="va">asDF</span></span></code></pre></div>
-<pre><code><span><span class="co">##         label            levels                  g1                  g2</span></span>
-<span><span class="co">## 1 Total N (%)              &lt;NA&gt;           78 (31.8)          167 (68.2)</span></span>
-<span><span class="co">## 2         Age Median (Q1 to Q3) 51.0 (39.8 to 62.0) 48.0 (36.5 to 61.0)</span></span>
-<span><span class="co">## 3         Sex            Female           32 (41.0)           86 (51.5)</span></span>
-<span><span class="co">## 4        &lt;NA&gt;              Male           46 (59.0)           81 (48.5)</span></span>
-<span><span class="co">## 5         LVI            Absent           51 (65.4)           90 (53.9)</span></span>
-<span><span class="co">## 6        &lt;NA&gt;           Present           27 (34.6)           77 (46.1)</span></span>
-<span><span class="co">## 7         PNI            Absent           55 (70.5)          107 (64.1)</span></span>
-<span><span class="co">## 8        &lt;NA&gt;           Present           23 (29.5)           60 (35.9)</span></span>
-<span><span class="co">##                 total         p</span></span>
-<span><span class="co">## 1                 245        NA</span></span>
-<span><span class="co">## 2 49.0 (38.0 to 62.0) 0.2652577</span></span>
-<span><span class="co">## 3          118 (48.2) 0.1642699</span></span>
-<span><span class="co">## 4          127 (51.8)        NA</span></span>
-<span><span class="co">## 5          141 (57.6) 0.1195493</span></span>
-<span><span class="co">## 6          104 (42.4)        NA</span></span>
-<span><span class="co">## 7          162 (66.1) 0.3967628</span></span>
-<span><span class="co">## 8           83 (33.9)        NA</span></span></code></pre>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<pre><code><span><span class="co">##                       label            levels                  g1</span></span>
+<span><span class="co">## ""              Total N (%)              &lt;NA&gt;           78 (31.8)</span></span>
+<span><span class="co">## "Age"                   Age Median (Q1 to Q3) 51.0 (39.8 to 62.0)</span></span>
+<span><span class="co">## "Sex\\nFemale"          Sex            Female           32 (41.0)</span></span>
+<span><span class="co">## "Sex\\nMale"           &lt;NA&gt;              Male           46 (59.0)</span></span>
+<span><span class="co">## "LVI\\nAbsent"          LVI            Absent           51 (65.4)</span></span>
+<span><span class="co">## "LVI\\nPresent"        &lt;NA&gt;           Present           27 (34.6)</span></span>
+<span><span class="co">## "PNI\\nAbsent"          PNI            Absent           55 (70.5)</span></span>
+<span><span class="co">## "PNI\\nPresent"        &lt;NA&gt;           Present           23 (29.5)</span></span>
+<span><span class="co">##                                  g2               total         p</span></span>
+<span><span class="co">## ""                       167 (68.2)                 245        NA</span></span>
+<span><span class="co">## "Age"           48.0 (36.5 to 61.0) 49.0 (38.0 to 62.0) 0.2652577</span></span>
+<span><span class="co">## "Sex\\nFemale"            86 (51.5)          118 (48.2) 0.1642699</span></span>
+<span><span class="co">## "Sex\\nMale"              81 (48.5)          127 (51.8)        NA</span></span>
+<span><span class="co">## "LVI\\nAbsent"            90 (53.9)          141 (57.6) 0.1195493</span></span>
+<span><span class="co">## "LVI\\nPresent"           77 (46.1)          104 (42.4)        NA</span></span>
+<span><span class="co">## "PNI\\nAbsent"           107 (64.1)          162 (66.1) 0.3967628</span></span>
+<span><span class="co">## "PNI\\nPresent"           60 (35.9)           83 (33.9)        NA</span></span></code></pre>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">clinical</span><span class="op">$</span><span class="va">smdTable</span><span class="op">$</span><span class="va">asDF</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"variable"</span>, <span class="st">"vtype"</span>, <span class="st">"smd"</span>, <span class="st">"absSMD"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
 <pre><code><span><span class="co">##       variable       vtype       smd    absSMD</span></span>
 <span><span class="co">## "Age"      Age  continuous 0.1533956 0.1533956</span></span>
@@ -466,340 +592,196 @@ and observed proportions when judging whether differences matter.</p>
 <div class="section level2">
 <h2 id="adjust-a-family-of-tests">Adjust a family of tests<a class="anchor" aria-label="anchor" href="#adjust-a-family-of-tests"></a>
 </h2>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">adjusted</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/crosstable.html">crosstable</a></span><span class="op">(</span></span>
 <span>  data <span class="op">=</span> <span class="va">histopathology</span>, vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Age"</span>, <span class="st">"Sex"</span>, <span class="st">"LVI"</span>, <span class="st">"PNI"</span><span class="op">)</span>,</span>
 <span>  group <span class="op">=</span> <span class="st">"Mortality5yr"</span>, sty <span class="op">=</span> <span class="st">"gtsummary"</span>, excl <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  cont <span class="op">=</span> <span class="st">"median"</span>, pcat <span class="op">=</span> <span class="st">"chisq"</span>, p_adjust <span class="op">=</span> <span class="st">"holm"</span>, showSummary <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character</a></span><span class="op">(</span><span class="va">adjusted</span><span class="op">$</span><span class="va">tablestyle3</span><span class="op">$</span><span class="va">content</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<table style="border-bottom: 0;" class="table">
-<thead><tr>
-<th scope="col" style="text-align:left;">
-Characteristic
-</th>
-<th scope="col" style="text-align:center;">
-N
-</th>
-<th scope="col" style="text-align:center;">
-Overall<br>N = 249 (100%)
-</th>
-<th scope="col" style="text-align:center;">
-Alive<br>N = 80 (32%)
-</th>
-<th scope="col" style="text-align:center;">
-Dead<br>N = 169 (68%)
-</th>
-<th scope="col" style="text-align:center;">
-p-value
-</th>
-<th scope="col" style="text-align:center;">
-adjusted p
-</th>
-</tr></thead>
+<span><span class="va">adjusted</span><span class="op">$</span><span class="va">gtsummaryTable</span></span></code></pre></div>
+<div class="jmv-results">
+<style>
+.jmv-results {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+    color: #333333;
+    font-size: 12px;
+}
+.jmv-results h1, .jmv-results h2, .jmv-results h3,
+.jmv-results h4, .jmv-results h5, .jmv-results h6 {
+    font-family: inherit; font-weight: bold; border: none; padding: 0;
+    margin-top: 16px; margin-bottom: 12px; font-size: 110%; color: inherit;
+}
+.jmv-results h1 { font-size: 160%; color: #3E6DA9; margin-top: 24px; }
+.jmv-results h2 { font-size: 130%; color: #3E6DA9; margin-top: 24px; }
+.jmv-results table { width: auto; margin: 0; }
+.jmv-results th { font-weight: normal; }
+.jmv-results img { max-width: 100%; height: auto; }
+.jmv-results a { color: #3E6DA9; }
+</style>
+<table data-quarto-disable-processing="true" style="border-collapse: collapse;" class="table">
+<thead>
+<tr><th colspan="8" style="padding: 4px 8px 4px 0px; position: relative; text-align: left; border-bottom: 1px solid #333333;">Cross Table - Mortality5yr (Publication-ready)</th></tr>
+<tr>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+<th colspan="2" style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Mortality5yr</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+</tr>
+<tr>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Variable</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;"></th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">N</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Alive</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Dead</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Overall</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">p</th>
+<th style="padding: 4px 8px 4px 8px; position: relative; text-align: center; vertical-align: bottom; border-bottom: 1px solid #333333;">Adjusted p</th>
+</tr>
+</thead>
 <tbody>
 <tr>
-<td style="text-align:left;">
-<span style="font-weight: bold;">Age</span>
-</td>
-<td style="text-align:center;">
-248
-</td>
-<td style="text-align:center;">
-49.00 (37.50, 62.00)
-</td>
-<td style="text-align:center;">
-51.00 (40.50, 62.00)
-</td>
-<td style="text-align:center;">
-47.50 (36.00, 61.00)
-</td>
-<td style="text-align:center;">
-0.216
-</td>
-<td style="text-align:center;">
-0.462
-</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">N (%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">80 (32%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">169 (68%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">249 (100%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
 </tr>
 <tr>
-<td style="text-align:left;padding-left: 2em;" indentlevel="1">
-(Missing)
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Age</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Median (Q1, Q3)</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">248</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">51.00 (40.50, 62.00)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">47.50 (36.00, 61.00)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">49.00 (37.50, 62.00)</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">.216<span style="position: absolute; padding-inline-start: 2px;"><sup>a</sup></span>
 </td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-1
-</td>
-<td style="text-align:center;">
-0
-</td>
-<td style="text-align:center;">
-1
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">.462</td>
 </tr>
 <tr>
-<td style="text-align:left;">
-<span style="font-weight: bold;">Sex</span>
-</td>
-<td style="text-align:center;">
-248
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-0.154
-</td>
-<td style="text-align:center;">
-0.462
-</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">(Missing)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">0</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">1</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">1</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
 </tr>
 <tr>
-<td style="text-align:left;padding-left: 2em;" indentlevel="1">
-Female
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Sex</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Female</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">248</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">33/79 (42%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">87/169 (51%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">120/248 (48%)</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">.154<span style="position: absolute; padding-inline-start: 2px;"><sup>b</sup></span>
 </td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-120/248 (48%)
-</td>
-<td style="text-align:center;">
-33/79 (42%)
-</td>
-<td style="text-align:center;">
-87/169 (51%)
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">.462</td>
 </tr>
 <tr>
-<td style="text-align:left;padding-left: 2em;" indentlevel="1">
-Male
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-128/248 (52%)
-</td>
-<td style="text-align:center;">
-46/79 (58%)
-</td>
-<td style="text-align:center;">
-82/169 (49%)
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Male</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">46/79 (58%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">82/169 (49%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">128/248 (52%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
 </tr>
 <tr>
-<td style="text-align:left;padding-left: 2em;" indentlevel="1">
-(Missing)
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-1
-</td>
-<td style="text-align:center;">
-1
-</td>
-<td style="text-align:center;">
-0
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">(Missing)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">1</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">0</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">1</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
 </tr>
 <tr>
-<td style="text-align:left;">
-<span style="font-weight: bold;">LVI</span>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">LVI</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Absent</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">248</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">52/80 (65%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">91/168 (54%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">143/248 (58%)</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">.107<span style="position: absolute; padding-inline-start: 2px;"><sup>b</sup></span>
 </td>
-<td style="text-align:center;">
-248
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-0.107
-</td>
-<td style="text-align:center;">
-0.426
-</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">.426</td>
 </tr>
 <tr>
-<td style="text-align:left;padding-left: 2em;" indentlevel="1">
-Absent
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-143/248 (58%)
-</td>
-<td style="text-align:center;">
-52/80 (65%)
-</td>
-<td style="text-align:center;">
-91/168 (54%)
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Present</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">28/80 (35%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">77/168 (46%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">105/248 (42%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
 </tr>
 <tr>
-<td style="text-align:left;padding-left: 2em;" indentlevel="1">
-Present
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-105/248 (42%)
-</td>
-<td style="text-align:center;">
-28/80 (35%)
-</td>
-<td style="text-align:center;">
-77/168 (46%)
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">(Missing)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">0</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">1</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">1</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
 </tr>
 <tr>
-<td style="text-align:left;padding-left: 2em;" indentlevel="1">
-(Missing)
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">PNI</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Absent</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">248</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">56/79 (71%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">109/169 (64%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">165/248 (67%)</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">.321<span style="position: absolute; padding-inline-start: 2px;"><sup>b</sup></span>
 </td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-1
-</td>
-<td style="text-align:center;">
-0
-</td>
-<td style="text-align:center;">
-1
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
+<td style="padding: 4px 20px 4px 8px; position: relative; text-align: right;">.462</td>
 </tr>
 <tr>
-<td style="text-align:left;">
-<span style="font-weight: bold;">PNI</span>
-</td>
-<td style="text-align:center;">
-248
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-0.321
-</td>
-<td style="text-align:center;">
-0.462
-</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">Present</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">23/79 (29%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">60/169 (36%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left;">83/248 (33%)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative;"></td>
 </tr>
 <tr>
-<td style="text-align:left;padding-left: 2em;" indentlevel="1">
-Absent
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-165/248 (67%)
-</td>
-<td style="text-align:center;">
-56/79 (71%)
-</td>
-<td style="text-align:center;">
-109/169 (64%)
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; border-bottom: 2px solid #333333;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">(Missing)</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; border-bottom: 2px solid #333333;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">1</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">0</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; text-align: left; border-bottom: 2px solid #333333;">1</td>
+<td style="padding: 4px 8px 4px 8px; position: relative; border-bottom: 2px solid #333333;"></td>
+<td style="padding: 4px 8px 4px 8px; position: relative; border-bottom: 2px solid #333333;"></td>
 </tr>
-<tr>
-<td style="text-align:left;padding-left: 2em;" indentlevel="1">
-Present
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-83/248 (33%)
-</td>
-<td style="text-align:center;">
-23/79 (29%)
-</td>
-<td style="text-align:center;">
-60/169 (36%)
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
-</tr>
-<tr>
-<td style="text-align:left;padding-left: 2em;" indentlevel="1">
-(Missing)
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-1
-</td>
-<td style="text-align:center;">
-1
-</td>
-<td style="text-align:center;">
-0
-</td>
-<td style="text-align:center;">
-</td>
-<td style="text-align:center;">
-</td>
-</tr>
+<tr><td colspan="8" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<em>Note.</em> N is the number of recorded values of the variable in all groups.</td></tr>
+<tr><td colspan="8" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<em>Note.</em> Categories show the count, the number of recorded values in the group, and the percentage.</td></tr>
+<tr><td colspan="8" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<em>Note.</em> The last column holds the p-values adjusted across all variables of the table by the Holm method.</td></tr>
+<tr><td colspan="8" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<sup>a</sup> Wilcoxon rank-sum test</td></tr>
+<tr><td colspan="8" style="padding: 2px 8px 2px 8px; position: relative; text-align: left; font-size: smaller;">
+<sup>b</sup> Pearson's chi-square test without continuity correction</td></tr>
 </tbody>
-<tfoot>
-<tr>
-<td style="padding: 0; " colspan="100%">
-<sup>1</sup> Median (Q1, Q3); n/N (%)
-</td>
-</tr>
-<tr>
-<td style="padding: 0; " colspan="100%">
-<sup>2</sup> Wilcoxon rank sum test; Pearson’s Chi-squared test
-</td>
-</tr>
-<tr>
-<td style="padding: 0; " colspan="100%">
-<sup>3</sup> Holm correction for multiple testing
-</td>
-</tr>
-</tfoot>
 </table>
+<p></p>
+</div>
+<p>The unadjusted p-values are in column <strong>p</strong> and the
+Holm-adjusted p-values in column <strong>Adjusted p</strong>.</p>
 <p>All styles exclude missing group membership. The default
 <code>excl = FALSE</code> uses each variable’s recorded values, so
 denominators may differ. Setting <code>excl = TRUE</code> uses records

@@ -12,7 +12,15 @@ sampling noise. A departure does not identify a cause.
 ## Usage
 
 ``` r
-benford(data, var = NULL, digits = 2)
+benford(
+  data,
+  var = NULL,
+  digits = 2,
+  showReport = FALSE,
+  showDetails = FALSE,
+  showAbout = FALSE,
+  showGuidelines = FALSE
+)
 ```
 
 ## Arguments
@@ -32,6 +40,25 @@ benford(data, var = NULL, digits = 2)
   Nigrini (2012, Table 7.1) defines MAD conformity cut-offs for 1, 2,
   and 3 leading digits.
 
+- showReport:
+
+  If TRUE, write the result in one sentence, with what to consider next.
+
+- showDetails:
+
+  If TRUE, also show the results as plain text. It repeats the values of
+  the tables.
+
+- showAbout:
+
+  If TRUE, explain Benford's Law, the tests and the wording of the
+  assessment.
+
+- showGuidelines:
+
+  If TRUE, list what the data should fulfil and how to choose the number
+  of digits.
+
 ## Value
 
 A results object containing:
@@ -39,15 +66,15 @@ A results object containing:
 |                             |     |     |     |     |                |
 |-----------------------------|-----|-----|-----|-----|----------------|
 | `results$welcome`           |     |     |     |     | a html         |
-| `results$explanation`       |     |     |     |     | a html         |
 | `results$summary`           |     |     |     |     | a table        |
-| `results$todo`              |     |     |     |     | a html         |
-| `results$text`              |     |     |     |     | a preformatted |
 | `results$digitDistribution` |     |     |     |     | a table        |
-| `results$text2`             |     |     |     |     | a preformatted |
 | `results$binMembership`     |     |     |     |     | a table        |
-| `results$reportSentence`    |     |     |     |     | a html         |
 | `results$plot`              |     |     |     |     | an image       |
+| `results$reportSentence`    |     |     |     |     | a html         |
+| `results$text`              |     |     |     |     | a preformatted |
+| `results$text2`             |     |     |     |     | a preformatted |
+| `results$explanation`       |     |     |     |     | a html         |
+| `results$todo`              |     |     |     |     | a html         |
 
 Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For

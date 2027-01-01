@@ -3,15 +3,16 @@
 Generate publication-ready cross tables comparing continuous and
 categorical variables across groups in six styles (Comprehensive
 comparison, Clinical summary, Publication-ready, NEJM, Lancet, and
-Hmisc) with style-appropriate hypothesis tests (chi-square, Fisher's
-exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based F),
-optional multiple-testing correction in Publication-ready style
+Quartile summary) with style-appropriate hypothesis tests (chi-square,
+Fisher's exact, ANOVA, Kruskal-Wallis, Wilcoxon rank-sum, and rank-based
+F), optional multiple-testing correction in Publication-ready style
 (Bonferroni, Holm, Benjamini-Hochberg, Benjamini-Yekutieli), unweighted
 two-group standardized mean differences, plain-language summaries, and
-data-quality warnings. Runs unweighted per row assuming independent
-observations (dataset weights are not applied; clustered multi-core or
-repeated-measure data require patient-level aggregation or mixed-effects
-models).
+data-quality warnings. The result is a jamovi table; a styled version of
+the same table can be added below it. Runs unweighted per row assuming
+independent observations (dataset weights are not applied; clustered
+multi-core or repeated-measure data require patient-level aggregation or
+mixed-effects models).
 
 ## Usage
 
@@ -26,7 +27,8 @@ crosstable(
   pcat = "chisq",
   p_adjust = "none",
   showSMD = FALSE,
-  showSummary = FALSE
+  showSummary = FALSE,
+  styledTable = FALSE
 )
 ```
 
@@ -47,8 +49,11 @@ crosstable(
 - sty:
 
   Table style. "arsenal", "finalfit" and "gtsummary" honour the test and
-  statistic options below; "nejm", "lancet" and "hmisc" are tangram
-  layouts that apply their own built-in tests. P-value adjustment is
+  statistic options below. "nejm", "lancet" and "hmisc" apply their own
+  built-in tests and hold the same values: the lower quartile, median
+  and upper quartile of continuous variables, the proportion and count
+  of categorical ones, and the test statistic. They differ in the look
+  of the styled table only (see styledTable). P-value adjustment is
   available in "gtsummary" only.
 
 - excl:
@@ -77,8 +82,8 @@ crosstable(
 - p_adjust:
 
   Method for adjusting p-values for multiple comparisons across
-  variables. Only available with the Publication-ready (gtsummary) table
-  style.
+  variables. Only available with the Publication-ready table style,
+  which then shows the adjusted values in a column of their own.
 
 - showSMD:
 
@@ -96,6 +101,12 @@ crosstable(
   0.05 for BH/BY when a p-value adjustment is applied in the gtsummary
   style).
 
+- styledTable:
+
+  Add the styled version of the table below the jamovi table, in the
+  layout of the chosen style. It holds the same values with a fixed
+  number format.
+
 ## Value
 
 A results object containing:
@@ -104,9 +115,13 @@ A results object containing:
 |-----------------------------|-----|-----|-----|-----|----------------|
 | `results$todo`              |     |     |     |     | a html         |
 | `results$todo2`             |     |     |     |     | a html         |
+| `results$arsenalTable`      |     |     |     |     | a table        |
 | `results$tablestyle1`       |     |     |     |     | a html         |
 | `results$finalfitTable`     |     |     |     |     | a table        |
+| `results$tablestyle2`       |     |     |     |     | a html         |
+| `results$gtsummaryTable`    |     |     |     |     | a table        |
 | `results$tablestyle3`       |     |     |     |     | a html         |
+| `results$tangramTable`      |     |     |     |     | a table        |
 | `results$tablestyle4`       |     |     |     |     | a html         |
 | `results$summary`           |     |     |     |     | a html         |
 | `results$qvalueExplanation` |     |     |     |     | a html         |
@@ -117,9 +132,9 @@ Tables can be converted to data frames with `asDF` or
 [`as.data.frame`](https://rdrr.io/r/base/as.data.frame.html). For
 example:
 
-`results$finalfitTable$asDF`
+`results$arsenalTable$asDF`
 
-`as.data.frame(results$finalfitTable)`
+`as.data.frame(results$arsenalTable)`
 
 ## Examples
 
