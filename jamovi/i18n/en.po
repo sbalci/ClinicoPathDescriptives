@@ -3757,6 +3757,10 @@ msgstr ""
 msgid "Assessment Dimensions:"
 msgstr ""
 
+#: R/benford.b.R
+msgid "Assessment. {detail}"
+msgstr ""
+
 #: R/checkdata.b.R
 msgid "Assumes approximate normality:"
 msgstr ""
@@ -6872,6 +6876,12 @@ msgstr ""
 
 #: benford/results/plot.title
 msgid "Digit Distribution Analysis"
+msgstr ""
+
+#: R/benford.b.R
+msgid ""
+"Digits {bins} have the largest deviations. Expected share {pct}. Counts "
+"include all values in these bins."
 msgstr ""
 
 #: R/benford.b.R
@@ -10085,6 +10095,10 @@ msgid ""
 "variables tested."
 msgstr ""
 
+#: R/checkdata.b.R
+msgid "Little's test is multivariate and cannot be computed for one variable."
+msgstr ""
+
 #: R/outlierdetection.b.R
 msgid "Local Outlier Factor"
 msgstr ""
@@ -12897,13 +12911,6 @@ msgstr ""
 msgid "Observations Retained"
 msgstr ""
 
-#: R/benford.b.R
-msgid ""
-"Observations with leading digits {bins}, the two bins that deviate most from "
-"Benford's Law. The law expects {pct} of the observations there. This is bin "
-"membership, not a count of outliers."
-msgstr ""
-
 #: R/chisqposttest.b.R
 #: benford/results/digitDistribution.columns.title
 msgid "Observed"
@@ -13747,13 +13754,7 @@ msgid "p-value {p}. Reported for completeness; sample size is below 100."
 msgstr ""
 
 #: R/benford.b.R
-msgid ""
-"p-value {p}. Supplementary: this test examines the mantissa distribution "
-"rather than the leading digits, and the Assessment row is not based on it. "
-"On data that follow Benford's Law it reaches p below 0.05 about once in "
-"twenty runs, like any other test, so a small p-value here alongside a "
-"chi-square p-value that is not small is an ordinary result rather than a "
-"contradiction."
+msgid "p-value {p}. Supplementary test, excluded from the assessment."
 msgstr ""
 
 #: R/benford.b.R
@@ -15793,6 +15794,12 @@ msgstr ""
 
 #: agepyramid/options/ggcharts_color2.title
 msgid "Second group color"
+msgstr ""
+
+#: R/benford.b.R
+msgid ""
+"See the assessment note for how the data limit interpretation of MAD and the "
+"chi-square test."
 msgstr ""
 
 #: R/checkdata.b.R
@@ -18368,6 +18375,13 @@ msgstr ""
 msgid ""
 "The main Age Pyramid plot and the Population Data table above are complete "
 "and unaffected - only this second, optional plot is missing."
+msgstr ""
+
+#: R/benford.b.R
+msgid ""
+"The Mantissa Arc Test examines the mantissa distribution. Under Benford's "
+"Law, its p-value can fall below 0.05 about once in twenty runs. Its result "
+"can differ from the leading-digit chi-square test."
 msgstr ""
 
 #: R/outlierdetection.b.R

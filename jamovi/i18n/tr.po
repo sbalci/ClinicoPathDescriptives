@@ -4895,6 +4895,10 @@ msgstr "Değerlendirme Tarihi: {date}"
 msgid "Assessment Dimensions:"
 msgstr "Değerlendirme boyutları:"
 
+#: R/benford.b.R
+msgid "Assessment. {detail}"
+msgstr ""
+
 #: R/checkdata.b.R
 msgid "Assumes approximate normality:"
 msgstr "Yaklaşık normallik varsayar:"
@@ -8508,6 +8512,12 @@ msgstr "Ortalamadan 0.2 SS veya daha fazla farklı"
 #: benford/results/plot.title
 msgid "Digit Distribution Analysis"
 msgstr "Basamak Dağılım Analizi"
+
+#: R/benford.b.R
+msgid ""
+"Digits {bins} have the largest deviations. Expected share {pct}. Counts "
+"include all values in these bins."
+msgstr ""
 
 #: R/benford.b.R
 msgid ""
@@ -12359,6 +12369,10 @@ msgstr ""
 "Little testi, incelenen sayısal değişkenlerde eksikliğin tamamen rastgele "
 "olduğu (MCAR) varsayımına karşı kanıt gösterdi."
 
+#: R/checkdata.b.R
+msgid "Little's test is multivariate and cannot be computed for one variable."
+msgstr ""
+
 #: R/outlierdetection.b.R
 msgid "Local Outlier Factor"
 msgstr "Yerel Aykırı Değer Faktörü"
@@ -15754,17 +15768,6 @@ msgstr "Bu aralıklardaki gözlemler: {n} / {total} (%{pct})"
 msgid "Observations Retained"
 msgstr "Korunan Gözlemler"
 
-#: R/benford.b.R
-msgid ""
-"Observations with leading digits {bins}, the two bins that deviate most from "
-"Benford's Law. The law expects {pct} of the observations there. This is bin "
-"membership, not a count of outliers."
-msgstr ""
-"İlk basamakları {bins} olan gözlemler; bunlar Benford Yasası'ndan en fazla "
-"sapan iki gruptur. Yasaya göre gözlemlerin {pct} kadarının bu gruplarda "
-"olması beklenir. Bu sayı grup üyeliğini gösterir, aykırı değer sayısı "
-"değildir."
-
 #: R/chisqposttest.b.R
 #: benford/results/digitDistribution.columns.title
 msgid "Observed"
@@ -16814,20 +16817,8 @@ msgstr ""
 "altındadır."
 
 #: R/benford.b.R
-msgid ""
-"p-value {p}. Supplementary: this test examines the mantissa distribution "
-"rather than the leading digits, and the Assessment row is not based on it. "
-"On data that follow Benford's Law it reaches p below 0.05 about once in "
-"twenty runs, like any other test, so a small p-value here alongside a "
-"chi-square p-value that is not small is an ordinary result rather than a "
-"contradiction."
+msgid "p-value {p}. Supplementary test, excluded from the assessment."
 msgstr ""
-"p-değeri {p}. Ek bilgi: bu test baştaki basamaklar yerine mantis dağılımını "
-"inceler ve Değerlendirme satırı buna dayanmaz. Benford Yasasını takip eden "
-"verilerde, diğer tüm testler gibi yirmi çalıştırmada yaklaşık bir kez p "
-"0.05'in altına düşer, bu nedenle burada küçük olmayan bir ki-kare "
-"p-değerinin yanında küçük bir p-değeri bir çelişki değil, olağan bir "
-"sonuçtur."
 
 #: R/benford.b.R
 msgid "p-value {p}. This is the test the Assessment row is based on."
@@ -19256,6 +19247,12 @@ msgstr "SS:"
 #: agepyramid/options/ggcharts_color2.title
 msgid "Second group color"
 msgstr "İkinci grup rengi"
+
+#: R/benford.b.R
+msgid ""
+"See the assessment note for how the data limit interpretation of MAD and the "
+"chi-square test."
+msgstr ""
 
 #: R/checkdata.b.R
 msgid "See the Method Summary table for what each method flagged on its own."
@@ -22537,6 +22534,13 @@ msgid ""
 msgstr ""
 "Yukarıdaki ana Yaş Piramidi grafiği ve Nüfus Verisi tablosu eksiksizdir ve "
 "etkilenmez - yalnızca bu ikinci, isteğe bağlı grafik eksiktir."
+
+#: R/benford.b.R
+msgid ""
+"The Mantissa Arc Test examines the mantissa distribution. Under Benford's "
+"Law, its p-value can fall below 0.05 about once in twenty runs. Its result "
+"can differ from the leading-digit chi-square test."
+msgstr ""
 
 #: R/outlierdetection.b.R
 msgid ""

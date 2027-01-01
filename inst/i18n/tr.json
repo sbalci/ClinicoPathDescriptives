@@ -2003,6 +2003,9 @@
             "Assessment Dimensions:": [
                 "Değerlendirme boyutları:"
             ],
+            "Assessment. {detail}": [
+                ""
+            ],
             "Assumes approximate normality:": [
                 "Yaklaşık normallik varsayar:"
             ],
@@ -3929,6 +3932,9 @@
             "Digit Distribution Analysis": [
                 "Basamak Dağılım Analizi"
             ],
+            "Digits {bins} have the largest deviations. Expected share {pct}. Counts include all values in these bins.": [
+                ""
+            ],
             "Digits that a value was not recorded with are counted here as zeros, which inflates the bins ending in zero.": [
                 "Bir değerin kaydında bulunmayan basamaklar burada sıfır olarak sayılır; bu, sıfırla biten aralıkları şişirir."
             ],
@@ -5846,6 +5852,9 @@
             "Little's test found evidence against the MCAR assumption for the numeric variables tested.": [
                 "Little testi, incelenen sayısal değişkenlerde eksikliğin tamamen rastgele olduğu (MCAR) varsayımına karşı kanıt gösterdi."
             ],
+            "Little's test is multivariate and cannot be computed for one variable.": [
+                ""
+            ],
             "Local Outlier Factor": [
                 "Yerel Aykırı Değer Faktörü"
             ],
@@ -7502,9 +7511,6 @@
             "Observations Retained": [
                 "Korunan Gözlemler"
             ],
-            "Observations with leading digits {bins}, the two bins that deviate most from Benford's Law. The law expects {pct} of the observations there. This is bin membership, not a count of outliers.": [
-                "İlk basamakları {bins} olan gözlemler; bunlar Benford Yasası'ndan en fazla sapan iki gruptur. Yasaya göre gözlemlerin {pct} kadarının bu gruplarda olması beklenir. Bu sayı grup üyeliğini gösterir, aykırı değer sayısı değildir."
-            ],
             "Observed": [
                 "Gözlenen"
             ],
@@ -7982,8 +7988,8 @@
             "p-value {p}. Reported for completeness; sample size is below 100.": [
                 "p-değeri {p}. Eksiksizlik amacıyla bildirilmiştir; örneklem büyüklüğü 100'ün altındadır."
             ],
-            "p-value {p}. Supplementary: this test examines the mantissa distribution rather than the leading digits, and the Assessment row is not based on it. On data that follow Benford's Law it reaches p below 0.05 about once in twenty runs, like any other test, so a small p-value here alongside a chi-square p-value that is not small is an ordinary result rather than a contradiction.": [
-                "p-değeri {p}. Ek bilgi: bu test baştaki basamaklar yerine mantis dağılımını inceler ve Değerlendirme satırı buna dayanmaz. Benford Yasasını takip eden verilerde, diğer tüm testler gibi yirmi çalıştırmada yaklaşık bir kez p 0.05'in altına düşer, bu nedenle burada küçük olmayan bir ki-kare p-değerinin yanında küçük bir p-değeri bir çelişki değil, olağan bir sonuçtur."
+            "p-value {p}. Supplementary test, excluded from the assessment.": [
+                ""
             ],
             "p-value {p}. This is the test the Assessment row is based on.": [
                 "p-değeri {p}. Değerlendirme satırının dayandığı test budur."
@@ -9208,6 +9214,9 @@
             ],
             "Second group color": [
                 "İkinci grup rengi"
+            ],
+            "See the assessment note for how the data limit interpretation of MAD and the chi-square test.": [
+                ""
             ],
             "See the Method Summary table for what each method flagged on its own.": [
                 "Her yöntemin tek başına işaretlediği değerler için Yöntem Özeti tablosuna bakın."
@@ -10603,6 +10612,9 @@
             ],
             "The main Age Pyramid plot and the Population Data table above are complete and unaffected - only this second, optional plot is missing.": [
                 "Yukarıdaki ana Yaş Piramidi grafiği ve Nüfus Verisi tablosu eksiksizdir ve etkilenmez - yalnızca bu ikinci, isteğe bağlı grafik eksiktir."
+            ],
+            "The Mantissa Arc Test examines the mantissa distribution. Under Benford's Law, its p-value can fall below 0.05 about once in twenty runs. Its result can differ from the leading-digit chi-square test.": [
+                ""
             ],
             "The MCD method needs the MASS package, which is not available in this session. Choose Mahalanobis distance or a univariate method instead, or reinstall the module.": [
                 "MCD yöntemi bu oturumda mevcut olmayan MASS paketini gerektirir. Bunun yerine Mahalanobis uzaklığı veya tek değişkenli bir yöntem seçin ya da modülü yeniden kurun."

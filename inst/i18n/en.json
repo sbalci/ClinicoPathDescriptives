@@ -2003,6 +2003,9 @@
             "Assessment Dimensions:": [
                 ""
             ],
+            "Assessment. {detail}": [
+                ""
+            ],
             "Assumes approximate normality:": [
                 ""
             ],
@@ -3929,6 +3932,9 @@
             "Digit Distribution Analysis": [
                 ""
             ],
+            "Digits {bins} have the largest deviations. Expected share {pct}. Counts include all values in these bins.": [
+                ""
+            ],
             "Digits that a value was not recorded with are counted here as zeros, which inflates the bins ending in zero.": [
                 ""
             ],
@@ -5846,6 +5852,9 @@
             "Little's test found evidence against the MCAR assumption for the numeric variables tested.": [
                 ""
             ],
+            "Little's test is multivariate and cannot be computed for one variable.": [
+                ""
+            ],
             "Local Outlier Factor": [
                 ""
             ],
@@ -7502,9 +7511,6 @@
             "Observations Retained": [
                 ""
             ],
-            "Observations with leading digits {bins}, the two bins that deviate most from Benford's Law. The law expects {pct} of the observations there. This is bin membership, not a count of outliers.": [
-                ""
-            ],
             "Observed": [
                 "Observed"
             ],
@@ -7982,7 +7988,7 @@
             "p-value {p}. Reported for completeness; sample size is below 100.": [
                 ""
             ],
-            "p-value {p}. Supplementary: this test examines the mantissa distribution rather than the leading digits, and the Assessment row is not based on it. On data that follow Benford's Law it reaches p below 0.05 about once in twenty runs, like any other test, so a small p-value here alongside a chi-square p-value that is not small is an ordinary result rather than a contradiction.": [
+            "p-value {p}. Supplementary test, excluded from the assessment.": [
                 ""
             ],
             "p-value {p}. This is the test the Assessment row is based on.": [
@@ -9207,6 +9213,9 @@
                 ""
             ],
             "Second group color": [
+                ""
+            ],
+            "See the assessment note for how the data limit interpretation of MAD and the chi-square test.": [
                 ""
             ],
             "See the Method Summary table for what each method flagged on its own.": [
@@ -10602,6 +10611,9 @@
                 ""
             ],
             "The main Age Pyramid plot and the Population Data table above are complete and unaffected - only this second, optional plot is missing.": [
+                ""
+            ],
+            "The Mantissa Arc Test examines the mantissa distribution. Under Benford's Law, its p-value can fall below 0.05 about once in twenty runs. Its result can differ from the leading-digit chi-square test.": [
                 ""
             ],
             "The MCD method needs the MASS package, which is not available in this session. Choose Mahalanobis distance or a univariate method instead, or reinstall the module.": [
